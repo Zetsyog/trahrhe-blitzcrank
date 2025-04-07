@@ -45,20 +45,18 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          packages =
-            with pkgs;
-            [
-              git
-              gcc
-              cmake
-              bison
-              flex
-              ntl
-              maxima
-              libmpc
-
-            ]
-            ++ [ barvinok ];
+          packages = with pkgs; [
+            git
+            gcc
+            cmake
+            pkgconf
+            bison
+            flex
+            maxima
+            libmpc
+            gmp
+            cmake-format
+          ];
           shellHook = ''
             export PESTO="$PWD/build/pesto"
             export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
