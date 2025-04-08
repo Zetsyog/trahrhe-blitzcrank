@@ -56,6 +56,8 @@
             libmpc
             gmp
             cmake-format
+            valgrind
+            gdb
           ];
           shellHook = ''
             export PESTO="$PWD/build/pesto"

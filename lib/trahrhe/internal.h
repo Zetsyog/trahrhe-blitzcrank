@@ -1,0 +1,54 @@
+#ifndef TRAHRHE_INTERNAL_H
+#define TRAHRHE_INTERNAL_H
+
+#include <isl/ctx.h>
+#include <isl/polynomial.h>
+#include <isl/set.h>
+
+#include <stdbool.h>
+
+#define TRAHRHE_LOG_FILE stderr
+
+struct trahrhe_context {
+	// Input parameters
+	int verbosity;
+	size_t tile_level;
+	bool use_dichotomy;
+	isl_ctx *isl_context;
+	isl_set *input_domain;
+
+	// Computed results
+	isl_set **tiling_set_list;
+	isl_pw_qpolynomial **ehrhart_polynomials;
+	isl_pw_qpolynomial **ranking_polynomials;
+	size_t npolynomials;
+	size_t nranking;
+};
+
+typedef struct trahrhe_context trahrhe_context_t;
+
+void trahrhe_compute_tiling_set(trahrhe_context_t *context);
+
+/**
+ * @brief Compute the Ehrhart polynomial for the input domain in the context.
+ * @param context Pointer to the context.
+ */
+void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context);
+
+/**
+ * @brief Compute the ranking polynomials for the input domain in the context.
+ * @param context Pointer to the context.
+ */
+void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context);
+
+/**
+ * @brief Compute the piecewise minimum and maximum for the context.
+ * @param context Pointer to the context.
+ * @param pcmin Pointer to store the piecewise minimum polynomial.
+ * @param pcmax Pointer to store the piecewise maximum polynomial.
+ */
+void trahrhe_compute_pcminmax(trahrhe_context_t *context,
+							  __isl_give isl_pw_qpolynomial **pcmin,
+							  __isl_give isl_pw_qpolynomial **pcmax);
+
+#endif // TRAHRHE_INTERNAL_H
