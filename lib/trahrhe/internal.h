@@ -9,6 +9,31 @@
 
 #define TRAHRHE_LOG_FILE stderr
 
+#define TRAHRHE_LOG_ERROR(context, ...)                                        \
+	do {                                                                       \
+		if (context->verbosity >= TRAHRHE_VERBOSITY_ERROR) {                   \
+			fprintf(TRAHRHE_LOG_FILE, "[trahrhe] ERROR: " __VA_ARGS__);        \
+		}                                                                      \
+	} while (0)
+#define TRAHRHE_LOG_WARN(context, ...)                                         \
+	do {                                                                       \
+		if (context->verbosity >= TRAHRHE_VERBOSITY_WARNING) {                 \
+			fprintf(TRAHRHE_LOG_FILE, "[trahrhe]  WARN: " __VA_ARGS__);        \
+		}                                                                      \
+	} while (0)
+#define TRAHRHE_LOG_INFO(context, ...)                                         \
+	do {                                                                       \
+		if (context->verbosity >= TRAHRHE_VERBOSITY_INFO) {                    \
+			fprintf(TRAHRHE_LOG_FILE, "[trahrhe]  INFO: " __VA_ARGS__);        \
+		}                                                                      \
+	} while (0)
+#define TRAHRHE_LOG_DEBUG(context, ...)                                        \
+	do {                                                                       \
+		if (context->verbosity >= TRAHRHE_VERBOSITY_DEBUG) {                   \
+			fprintf(TRAHRHE_LOG_FILE, "[trahrhe] DEBUG: " __VA_ARGS__);        \
+		}                                                                      \
+	} while (0)
+
 struct trahrhe_context {
 	// Input parameters
 	int verbosity;

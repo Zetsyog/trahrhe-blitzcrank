@@ -59,26 +59,6 @@ void trahrhe_context_free(trahrhe_context_t *context) {
 	}
 }
 
-void trahrhe_log(trahrhe_context_t *context, int level, const char *format,
-				 ...) {
-	if (context->verbosity >= level) {
-		fprintf(stderr, "[trahrhe] ");
-		if (level == TRAHRHE_VERBOSITY_ERROR) {
-			fprintf(stderr, "ERROR: ");
-		} else if (level == TRAHRHE_VERBOSITY_WARNING) {
-			fprintf(stderr, "WARNING: ");
-		} else if (level == TRAHRHE_VERBOSITY_INFO) {
-			fprintf(stderr, "INFO: ");
-		} else if (level == TRAHRHE_VERBOSITY_DEBUG) {
-			fprintf(stderr, "DEBUG: ");
-		}
-		va_list args;
-		va_start(args, format);
-		vfprintf(TRAHRHE_LOG_FILE, format, args);
-		va_end(args);
-	}
-}
-
 void trahrhe_context_set_verbosity(trahrhe_context_t *context, int verbosity) {
 	if (context) {
 		context->verbosity = verbosity;
@@ -131,7 +111,7 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
 
 	isl_set *domain = isl_set_read_from_str(context->isl_context, domain_str);
 	if (!domain) {
-		trahrhe_log_error(context, "Failed to parse input domain: %s\n",
+		TRAHRHE_LOG_ERROR(context, "Failed to parse input domain: %s\n",
 						  domain_str);
 		return;
 	}
@@ -139,39 +119,11 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
 	trahrhe_context_set_input_domain(context, domain);
 }
 
-void trahrhe_log_error(trahrhe_context_t *context, const char *format, ...) {
-	va_list args;
-	va_start(args, format);
-	trahrhe_log(context, TRAHRHE_VERBOSITY_ERROR, format, args);
-	va_end(args);
-}
-
-void trahrhe_log_warning(trahrhe_context_t *context, const char *format, ...) {
-	va_list args;
-	va_start(args, format);
-	trahrhe_log(context, TRAHRHE_VERBOSITY_WARNING, format, args);
-	va_end(args);
-}
-
-void trahrhe_log_info(trahrhe_context_t *context, const char *format, ...) {
-	va_list args;
-	va_start(args, format);
-	trahrhe_log(context, TRAHRHE_VERBOSITY_INFO, format, args);
-	va_end(args);
-}
-
-void trahrhe_log_debug(trahrhe_context_t *context, const char *format, ...) {
-	va_list args;
-	va_start(args, format);
-	trahrhe_log(context, TRAHRHE_VERBOSITY_DEBUG, format, args);
-	va_end(args);
-}
-
 __isl_give isl_set *
 trahrhe_context_get_input_domain(trahrhe_context_t *context) {
 	assert(context && "Context is NULL");
 	if (!context->input_domain) {
-		trahrhe_log_warning(context, "Input domain is not set");
+		TRAHRHE_LOG_WARN(context, "Input domain is not set");
 		return NULL;
 	}
 	return isl_set_copy(context->input_domain);
@@ -231,7 +183,7 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 	assert(context->input_domain && "Input domain is NULL");
 	assert(len && "Length pointer is NULL");
 
-	trahrhe_log_error(context, "Not implemented yet");
+	TRAHRHE_LOG_ERROR(context, "Not implemented yet");
 	*len = 0;
 	return NULL;
 }

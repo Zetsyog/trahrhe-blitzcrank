@@ -146,50 +146,11 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len);
 char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 											 size_t *len);
 
-/**************************************************************************
- *                  	   Logging functions
- ************************************************************************ */
 /**
- * @brief Log a message with a specific verbosity level.
- * @param context Pointer to the context.
- * @param level Verbosity level of the message.
- * @param format Format string for the message.
- * @param ... Additional arguments for the format string.
+ * @brief Generate a C header file that contains all the trahrhe computations
  */
-void trahrhe_log(trahrhe_context_t *context, int level, const char *format,
-				 ...);
-
-/**
- * @brief Log an error message.
- * @param context Pointer to the context.
- * @param format Format string for the error message.
- * @param ... Additional arguments for the format string.
- */
-void trahrhe_log_error(trahrhe_context_t *context, const char *format, ...);
-
-/**
- * @brief Log a warning message.
- * @param context Pointer to the context.
- * @param format Format string for the warning message.
- * @param ... Additional arguments for the format string.
- */
-void trahrhe_log_warning(trahrhe_context_t *context, const char *format, ...);
-
-/**
- * @brief Log an informational message.
- * @param context Pointer to the context.
- * @param format Format string for the informational message.
- * @param ... Additional arguments for the format string.
- */
-void trahrhe_log_info(trahrhe_context_t *context, const char *format, ...);
-
-/**
- * @brief Log a debug message.
- * @param context Pointer to the context.
- * @param format Format string for the debug message.
- * @param ... Additional arguments for the format string.
- */
-void trahrhe_log_debug(trahrhe_context_t *context, const char *format, ...);
+void trahrhe_generate_header(trahrhe_context_t *context,
+							 char *const output_path);
 
 #ifdef __cplusplus
 }
