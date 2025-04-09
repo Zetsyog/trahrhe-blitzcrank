@@ -9,9 +9,6 @@
 
 #include <isl/printer.h>
 
-#define TRAHRHE_POLYNOMIAL_TYPE_EHRHART 0
-#define TRAHRHE_POLYNOMIAL_TYPE_RANKING 1
-
 // Replace "rep" substring from "orig" string with "with" substring
 char *str_replace(char *orig, const char *rep, const char *with);
 
@@ -63,7 +60,7 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 					isl_pw_qpolynomial *input_ranking,
 					isl_pw_qpolynomial *input_pcmin,
 					isl_pw_qpolynomial *input_pcmax, char **trahrhe_expressions,
-					char *output_file);
+					FILE *output_file);
 
 // Generate the trahrhe_tiling_header.h file from the domains, Ehrhart
 // polynomials and ranking polynomials
@@ -75,15 +72,15 @@ int generate_tiling_header(
 	isl_pw_qpolynomial **input_tiling_ranking,
 	isl_pw_qpolynomial **input_tiling_pcmin,
 	isl_pw_qpolynomial **input_tiling_pcmax, int input_tiling_level,
-	char **trahrhe_expressions, char *output_file);
+	char **trahrhe_expressions, FILE *output_file);
 
 // Proper print to display every isl_pw_qpolynomial case
-void print_pw_qpolynomial(isl_pw_qpolynomial *input_pw_qpolynomial,
+void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 						  int polynomial_type);
 
 // Proper print to display the Trahrhe expressions
-void print_trahrhe_expressions(char **trahrhe_expressions, isl_set *set,
-							   int nb_var);
+void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
+							   isl_set *set, int nb_var);
 
 typedef struct {
 	unsigned mode; // min or max

@@ -1,6 +1,7 @@
 include(barvinok)
 
-set(TRAHRHE_SOURCES trahrhe.c legacy/math.c legacy/codegen.c trahrhe/internal.c)
+set(TRAHRHE_SOURCES trahrhe.c trahrhe/legacy/math.c trahrhe/legacy/codegen.c
+                    trahrhe/internal.c)
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})

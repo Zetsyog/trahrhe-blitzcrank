@@ -930,7 +930,7 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 					isl_pw_qpolynomial *input_ranking,
 					isl_pw_qpolynomial *input_pcmin,
 					isl_pw_qpolynomial *input_pcmax, char **trahrhe_expressions,
-					char *output_file) {
+					FILE *header_file) {
 	// printf("### Printing header ###\n\n");
 
 	int nb_var = isl_set_dim(input_set, isl_dim_out);
@@ -938,20 +938,6 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 	// Get the number of cases for the Ehrhart and ranking polynomials
 	int nb_ehrhart_case = isl_pw_qpolynomial_n_piece(input_ehrhart);
 	int nb_ranking_case = isl_pw_qpolynomial_n_piece(input_ranking);
-
-	FILE *header_file;
-	if (output_file == NULL) {
-		output_file =
-			(char *)malloc(sizeof(char) * (strlen("trahrhe_header.h") + 1));
-		strcpy(output_file, "trahrhe_header.h");
-	}
-	header_file = fopen(output_file, "w");
-
-	if (!header_file) {
-		// File not created hence exit
-		fprintf(stderr, "Unable to create header file\n");
-		return -1;
-	}
 
 	fprintf(header_file,
 			"#include <stdio.h>\n"
@@ -990,10 +976,6 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 		}
 	}
 
-	fclose(header_file);
-
-	printf("**** Header file generated: %s ****\n", output_file);
-
 	return 0;
 }
 
@@ -1007,27 +989,12 @@ int generate_tiling_header(
 	isl_pw_qpolynomial **input_tiling_ranking,
 	isl_pw_qpolynomial **input_tiling_pcmin,
 	isl_pw_qpolynomial **input_tiling_pcmax, int input_tiling_level,
-	char **trahrhe_expressions, char *output_file) {
+	char **trahrhe_expressions, FILE *header_file) {
 	// printf("### Printing tiling header ###\n\n");
 
 	// Get the number of cases for the Ehrhart and ranking polynomials
 	int nb_ehrhart_case = isl_pw_qpolynomial_n_piece(input_ehrhart);
 	int nb_ranking_case = isl_pw_qpolynomial_n_piece(input_ranking);
-
-	FILE *header_file;
-	// header_file = fopen("trahrhe_tiling_header.h", "w");
-	if (output_file == NULL) {
-		output_file = (char *)malloc(sizeof(char) *
-									 (strlen("trahrhe_tiling_header.h") + 1));
-		strcpy(output_file, "trahrhe_tiling_header.h");
-	}
-	header_file = fopen(output_file, "w");
-
-	if (!header_file) {
-		// File not created hence exit
-		fprintf(stderr, "Unable to create header file\n");
-		return -1;
-	}
 
 	fprintf(header_file,
 			"#include <stdio.h>\n"
@@ -1086,22 +1053,18 @@ int generate_tiling_header(
 		}
 	}
 
-	fclose(header_file);
-
-	printf("**** Tiling header file generated: %s ****\n", output_file);
-
 	return 0;
 }
 
 // Proper print to display every isl_pw_qpolynomial case, polynomial_type = 1
 // for ranking and 0 for Ehrhart
-void print_pw_qpolynomial(isl_pw_qpolynomial *input_pw_qpolynomial,
+void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 						  int polynomial_type) {
 	int nb_poly = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
 
 	const char *str_polynomial_type;
 
-	if (polynomial_type == TRAHRHE_POLYNOMIAL_TYPE_EHRHART) {
+	if (polynomial_type == 0) {
 		str_polynomial_type = "Ehrhart";
 	} else {
 		str_polynomial_type = "Ranking";
@@ -1122,18 +1085,20 @@ void print_pw_qpolynomial(isl_pw_qpolynomial *input_pw_qpolynomial,
 
 	token = strtok_r(str_input_pw_qpolynomial, ";", &context);
 
-	printf("==== %s Polynomials ====\n"
-		   "-----------------------------\n",
-		   str_polynomial_type);
+	fprintf(fd,
+			"==== %s Polynomials ====\n"
+			"-----------------------------\n",
+			str_polynomial_type);
 
 	if (!strchr(token, ':')) {
-		printf("Case no. 1\n"
-			   "----------\n"
-			   "Validity domain :\n"
-			   "    Whole domain\n"
-			   "%s Expression :\n"
-			   "    %s\n\n",
-			   str_polynomial_type, token);
+		fprintf(fd,
+				"Case no. 1\n"
+				"----------\n"
+				"Validity domain :\n"
+				"    Whole domain\n"
+				"%s Expression :\n"
+				"    %s\n\n",
+				str_polynomial_type, token);
 	} else {
 		// Loop through the Ehrhart polynomials
 		for (int i = 0; i < nb_poly; i++) {
@@ -1148,13 +1113,14 @@ void print_pw_qpolynomial(isl_pw_qpolynomial *input_pw_qpolynomial,
 			while (*start_cond == ' ')
 				start_cond++;
 
-			printf("Case no. %d\n"
-				   "----------\n"
-				   "Validity domain :\n"
-				   "    %s\n"
-				   "%s Expression :\n"
-				   "    %s\n\n",
-				   i, start_cond, str_polynomial_type, start_expr);
+			fprintf(fd,
+					"Case no. %d\n"
+					"----------\n"
+					"Validity domain :\n"
+					"    %s\n"
+					"%s Expression :\n"
+					"    %s\n\n",
+					i, start_cond, str_polynomial_type, start_expr);
 
 			// Get the next token for the loop
 			token = strtok_r(NULL, ";", &context);
@@ -1163,12 +1129,13 @@ void print_pw_qpolynomial(isl_pw_qpolynomial *input_pw_qpolynomial,
 }
 
 // Proper print to display the Trahrhe expressions
-void print_trahrhe_expressions(char **trahrhe_expressions, isl_set *set,
-							   int nb_var) {
+void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
+							   isl_set *set, int nb_var) {
 	for (int i = 0; i < nb_var; i++) {
-		printf("==== %s Trahrhe expressions ====\n"
-			   "-------------------------------\n",
-			   isl_set_get_dim_name(set, isl_dim_set, i));
+		fprintf(fd,
+				"==== %s Trahrhe expressions ====\n"
+				"-------------------------------\n",
+				isl_set_get_dim_name(set, isl_dim_set, i));
 
 		if (trahrhe_expressions[i] != NULL) {
 			char *local_copy = (char *)malloc(
@@ -1186,11 +1153,12 @@ void print_trahrhe_expressions(char **trahrhe_expressions, isl_set *set,
 			// printf("===> local_copy : %s === token %s\n", local_copy, token);
 
 			if (!strchr(token, '?')) {
-				printf("Case no. %d\n"
-					   "----------\n"
-					   "Trahrhe Expression :\n"
-					   "    %s\n\n",
-					   i, token);
+				fprintf(fd,
+						"Case no. %d\n"
+						"----------\n"
+						"Trahrhe Expression :\n"
+						"    %s\n\n",
+						i, token);
 			} else {
 				// Loop through the polynomials
 				for (int i = 0; i < nb_expression; i++) {
@@ -1205,13 +1173,14 @@ void print_trahrhe_expressions(char **trahrhe_expressions, isl_set *set,
 					while (*start_cond == ' ')
 						start_cond++;
 
-					printf("Case no. %d\n"
-						   "----------\n"
-						   "Validity domain :\n"
-						   "    %s\n"
-						   "Trahrhe Expression :\n"
-						   "    %s\n\n",
-						   i, start_cond, start_expr);
+					fprintf(fd,
+							"Case no. %d\n"
+							"----------\n"
+							"Validity domain :\n"
+							"    %s\n"
+							"Trahrhe Expression :\n"
+							"    %s\n\n",
+							i, start_cond, start_expr);
 
 					// Get the next token for the loop
 					token = strtok_r(NULL, ";", &context);

@@ -146,11 +146,13 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len);
 char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 											 size_t *len);
 
-/**
- * @brief Generate a C header file that contains all the trahrhe computations
- */
-void trahrhe_generate_header(trahrhe_context_t *context,
-							 char *const output_path);
+/**************************************************************************
+ *                        Printing functions
+ ************************************************************************ */
+#define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART 0
+#define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING 1
+void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
+										 int polynomial_type);
 
 #ifdef __cplusplus
 }

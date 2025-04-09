@@ -6,7 +6,6 @@
 #include <isl/ctx.h>
 #include <isl/set.h>
 
-#include <trahrhe/legacy/codegen.h>
 #include <trahrhe/options.h>
 #include <trahrhe/trahrhe.h>
 
@@ -34,12 +33,12 @@ void trahrhe_print(trahrhe_context_t *context, FILE *fp, size_t npolynomials,
 	p = isl_printer_print_set(p, domain);
 	fprintf(fp, "\n");
 	fprintf(fp, "Ehrhart polynomial:\n");
-	print_pw_qpolynomial(ehrhart_polynomials[0],
-						 TRAHRHE_POLYNOMIAL_TYPE_EHRHART);
+	trahrhe_legacy_print_pw_qpolynomial(fp, ehrhart_polynomials[0],
+										TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
 	fprintf(fp, "\n");
 	fprintf(fp, "Ranking polynomial:\n");
-	print_pw_qpolynomial(ranking_polynomials[0],
-						 TRAHRHE_POLYNOMIAL_TYPE_RANKING);
+	trahrhe_legacy_print_pw_qpolynomial(fp, ranking_polynomials[0],
+										TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
 	size_t ntiled_dim = trahrhe_context_get_tile_level(context);
 	if (ntiled_dim == 0 && trahrhe_expressions_len > 0) {
 		// TODO: print trahrhe expressions
@@ -54,12 +53,14 @@ void trahrhe_print(trahrhe_context_t *context, FILE *fp, size_t npolynomials,
 			fprintf(fp, "\n");
 			fprintf(fp, "Tiling level %zu:\n", i);
 			fprintf(fp, "Ehrhart polynomial:\n");
-			print_pw_qpolynomial(ehrhart_polynomials[i],
-								 TRAHRHE_POLYNOMIAL_TYPE_EHRHART);
+			trahrhe_legacy_print_pw_qpolynomial(
+				fp, ehrhart_polynomials[i],
+				TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
 			fprintf(fp, "\n");
 			fprintf(fp, "Ranking polynomial:\n");
-			print_pw_qpolynomial(ranking_polynomials[i],
-								 TRAHRHE_POLYNOMIAL_TYPE_RANKING);
+			trahrhe_legacy_print_pw_qpolynomial(
+				fp, ranking_polynomials[i],
+				TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
 			if (trahrhe_expressions_len == 0)
 				continue;
 

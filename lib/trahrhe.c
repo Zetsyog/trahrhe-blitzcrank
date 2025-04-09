@@ -7,6 +7,7 @@
 
 #include <barvinok/isl.h>
 
+#include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
 #include <trahrhe/trahrhe.h>
 
@@ -186,4 +187,12 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 	TRAHRHE_LOG_ERROR(context, "Not implemented yet");
 	*len = 0;
 	return NULL;
+}
+
+void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
+										 int polynomial_type) {
+	if (!fd || !pwqp) {
+		return;
+	}
+	print_pw_qpolynomial(fd, pwqp, polynomial_type);
 }
