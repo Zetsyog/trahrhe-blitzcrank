@@ -2,6 +2,7 @@
 .direnv/
 flake.lock
 build/
+.cache/
 
 # ide
 .vscode/

@@ -1,14 +1,23 @@
+#ifndef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#else
+#undef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#endif
+
 #include <assert.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <isl/map.h>
-
-#include <barvinok/isl.h>
+#include <isl/ctx.h>
+#include <isl/map_type.h>
+#include <isl/polynomial.h>
+#include <isl/polynomial_type.h>
+#include <isl/set.h>
 
 #include <trahrhe/legacy/codegen.h>
-#include <trahrhe/legacy/math.h>
 #include <trahrhe/trahrhe.h>
 
 #include <trahrhe/internal.h>
@@ -23,12 +32,12 @@ trahrhe_context_t *trahrhe_context_alloc() {
 	context->tile_level = 0;
 	context->use_dichotomy = true;
 	context->isl_context = isl_ctx_alloc();
-	context->input_domain = NULL;
-	context->ehrhart_polynomials = NULL;
+	context->input_domain = nullptr;
+	context->ehrhart_polynomials = nullptr;
 	context->npolynomials = 0;
-	context->ranking_polynomials = NULL;
+	context->ranking_polynomials = nullptr;
 	context->nranking = 0;
-	context->tiling_set_list = NULL;
+	context->tiling_set_list = nullptr;
 	return context;
 }
 
@@ -89,7 +98,7 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 				isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
 			}
 			free(context->ehrhart_polynomials);
-			context->ehrhart_polynomials = NULL;
+			context->ehrhart_polynomials = nullptr;
 			context->npolynomials = 0;
 		}
 		if (context->ranking_polynomials) {
@@ -97,7 +106,7 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 				isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
 			}
 			free(context->ranking_polynomials);
-			context->ranking_polynomials = NULL;
+			context->ranking_polynomials = nullptr;
 			context->nranking = 0;
 		}
 		context->input_domain = isl_set_copy(domain);
@@ -107,8 +116,8 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 
 void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
 										char *const domain_str) {
-	assert(context && "Context is NULL");
-	assert(domain_str && "Domain string is NULL");
+	assert(context && "Context is nullptr");
+	assert(domain_str && "Domain string is nullptr");
 
 	isl_set *domain = isl_set_read_from_str(context->isl_context, domain_str);
 	if (!domain) {
@@ -122,41 +131,41 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
 
 __isl_give isl_set *
 trahrhe_context_get_input_domain(trahrhe_context_t *context) {
-	assert(context && "Context is NULL");
+	assert(context && "Context is nullptr");
 	if (!context->input_domain) {
 		TRAHRHE_LOG_WARN(context, "Input domain is not set");
-		return NULL;
+		return nullptr;
 	}
 	return isl_set_copy(context->input_domain);
 }
 
 int trahrhe_context_get_verbosity(trahrhe_context_t *context) {
-	assert(context && "Context is NULL");
+	assert(context && "Context is nullptr");
 	return context->verbosity;
 }
 
 size_t trahrhe_context_get_tile_level(trahrhe_context_t *context) {
-	assert(context && "Context is NULL");
+	assert(context && "Context is nullptr");
 	return context->tile_level;
 }
 
 bool trahrhe_context_get_use_dichotomy(trahrhe_context_t *context) {
-	assert(context && "Context is NULL");
+	assert(context && "Context is nullptr");
 	return context->use_dichotomy;
 }
 
 __isl_give isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context) {
-	assert(context && "Context is NULL");
+	assert(context && "Context is nullptr");
 	return context->isl_context;
 }
 
 __isl_give isl_pw_qpolynomial **
 trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len) {
-	assert(context && "Context is NULL");
-	assert(context->input_domain && "Input domain is NULL");
-	assert(len && "Length pointer is NULL");
+	assert(context && "Context is nullptr");
+	assert(context->input_domain && "Input domain is nullptr");
+	assert(len && "Length pointer is nullptr");
 
-	if (context->ehrhart_polynomials == NULL) {
+	if (context->ehrhart_polynomials == nullptr) {
 		trahrhe_compute_ehrhart_polynomial(context);
 	}
 
@@ -166,11 +175,11 @@ trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len) {
 
 __isl_give isl_pw_qpolynomial **
 trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
-	assert(context && "Context is NULL");
-	assert(context->input_domain && "Input domain is NULL");
-	assert(len && "Length pointer is NULL");
+	assert(context && "Context is nullptr");
+	assert(context->input_domain && "Input domain is nullptr");
+	assert(len && "Length pointer is nullptr");
 
-	if (context->ranking_polynomials == NULL) {
+	if (context->ranking_polynomials == nullptr) {
 		trahrhe_compute_ranking_polynomials(context);
 	}
 
@@ -180,13 +189,13 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
 
 char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 											 size_t *len) {
-	assert(context && "Context is NULL");
-	assert(context->input_domain && "Input domain is NULL");
-	assert(len && "Length pointer is NULL");
+	assert(context && "Context is nullptr");
+	assert(context->input_domain && "Input domain is nullptr");
+	assert(len && "Length pointer is nullptr");
 
 	TRAHRHE_LOG_ERROR(context, "Not implemented yet");
 	*len = 0;
-	return NULL;
+	return nullptr;
 }
 
 void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,

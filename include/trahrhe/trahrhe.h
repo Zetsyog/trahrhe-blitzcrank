@@ -3,7 +3,6 @@
 
 #include <isl/polynomial.h>
 #include <isl/set.h>
-#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,12 +10,14 @@ extern "C" {
 
 #define TRAHRHE_VERSION "6.0"
 
-#define TRAHRHE_VERBOSITY_NONE 0
-#define TRAHRHE_VERBOSITY_ERROR 1
-#define TRAHRHE_VERBOSITY_WARNING 2
-#define TRAHRHE_VERBOSITY_INFO 3
-#define TRAHRHE_VERBOSITY_DEBUG 4
-#define TRAHRHE_VERBOSITY_ALL 1000
+typedef enum {
+	TRAHRHE_VERBOSITY_NONE = 0,
+	TRAHRHE_VERBOSITY_ERROR = 1,
+	TRAHRHE_VERBOSITY_WARNING = 2,
+	TRAHRHE_VERBOSITY_INFO = 3,
+	TRAHRHE_VERBOSITY_DEBUG = 4,
+	TRAHRHE_VERBOSITY_ALL = 1000
+} trahrhe_verbosity_t;
 
 #define TRAHRHE_VERBOSITY_DEFAULT TRAHRHE_VERBOSITY_ALL
 
@@ -145,6 +146,15 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len);
  */
 char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 											 size_t *len);
+
+/**************************************************************************
+ *                        Codegen functions
+ ************************************************************************ */
+/**
+ * @brief Generate a C header file that contains all the trahrhe computations
+ */
+void trahrhe_generate_header(trahrhe_context_t *context,
+							 char *const output_path);
 
 /**************************************************************************
  *                        Printing functions

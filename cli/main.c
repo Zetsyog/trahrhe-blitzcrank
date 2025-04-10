@@ -1,9 +1,18 @@
+#ifndef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#else
+#undef __STDC_WANT_LIB_EXT1__
+#define __STDC_WANT_LIB_EXT1__ 1
+#endif
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
-#include <barvinok/isl.h>
 #include <isl/ctx.h>
+#include <isl/map_type.h>
+#include <isl/polynomial_type.h>
+#include <isl/printer.h>
 #include <isl/set.h>
 
 #include <trahrhe/options.h>
@@ -12,7 +21,7 @@
 #define TRAHRHE_LOG(opt, ...)                                                  \
 	do {                                                                       \
 		if (!opt->quiet) {                                                     \
-			fprintf(stderr, "[trahrhe-cli] ");                                 \
+			fprintf(stderr, "%s", "[trahrhe-cli] ");                           \
 			fprintf(stderr, __VA_ARGS__);                                      \
 		}                                                                      \
 	} while (0)
@@ -61,9 +70,9 @@ void trahrhe_print(trahrhe_context_t *context, FILE *fp, size_t npolynomials,
 			trahrhe_legacy_print_pw_qpolynomial(
 				fp, ranking_polynomials[i],
 				TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
-			if (trahrhe_expressions_len == 0)
+			if (trahrhe_expressions_len == 0) {
 				continue;
-
+			}
 			fprintf(fp, "Trahrhe expressions:\n");
 			// TODO
 			fprintf(fp, "WIP\n");
@@ -80,9 +89,9 @@ int main(int argc, char **argv) {
 
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();
-	trahrhe_context_set_verbosity(context, options->quiet
-											   ? TRAHRHE_VERBOSITY_NONE
-											   : TRAHRHE_VERBOSITY_DEFAULT);
+	if (options->quiet) {
+		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_NONE);
+	}
 
 	trahrhe_context_set_tile_level(context, options->tile_level);
 	trahrhe_context_set_use_dichotomy(context, options->use_dichotomy);
@@ -90,6 +99,7 @@ int main(int argc, char **argv) {
 	/* Parse input domain */
 	trahrhe_context_parse_input_domain(context, options->domain);
 
+	// TODO: version
 	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli v0.1\n");
 
 	size_t npolynomials = 0;
@@ -97,16 +107,17 @@ int main(int argc, char **argv) {
 	size_t nranking = 0;
 	isl_pw_qpolynomial **ranking_polynomials;
 
-	char **trahrhe_expressions = NULL;
+	char **trahrhe_expressions = nullptr;
 	int trahrhe_expressions_len = 0;
 
-	clock_t start_time, end_time;
+	clock_t start_time;
+	clock_t end_time;
 	start_time = clock();
 
 	TRAHRHE_LOG(options, "computing Ehrhart polynomial...\n");
 	ehrhart_polynomials =
 		trahrhe_get_ehrhart_polynomials(context, &npolynomials);
-	if (ehrhart_polynomials == NULL) {
+	if (ehrhart_polynomials == nullptr) {
 		TRAHRHE_LOG(options, "error: Failed to compute Ehrhart polynomial\n");
 		trahrhe_context_free(context);
 		trahrhe_options_free(options);
@@ -114,7 +125,7 @@ int main(int argc, char **argv) {
 	}
 	TRAHRHE_LOG(options, "computing ranking polynomials...\n");
 	ranking_polynomials = trahrhe_get_ranking_polynomials(context, &nranking);
-	if (ranking_polynomials == NULL) {
+	if (ranking_polynomials == nullptr) {
 		TRAHRHE_LOG(options, "error: Failed to compute ranking polynomials\n");
 		trahrhe_context_free(context);
 		trahrhe_options_free(options);
@@ -125,7 +136,7 @@ int main(int argc, char **argv) {
 		TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
 		// trahrhe_compute_inverted_polynomials(context,
 		// &trahrhe_expressions_len,
-		// &trahrhe_expressions); if (trahrhe_expressions == NULL ||
+		// &trahrhe_expressions); if (trahrhe_expressions == nullptr ||
 		// trahrhe_expressions_len == 0) { 	TRAHRHE_LOG_ERROR(context, "Failed
 		// to compute trahrhe expressions"); 	trahrhe_context_free(context);
 		// 	trahrhe_options_free(options);
@@ -155,7 +166,7 @@ int main(int argc, char **argv) {
 		TRAHRHE_LOG(options, "codegen time: %.5f seconds\n", codegen_time);
 	}
 
-	if (trahrhe_expressions != NULL) {
+	if (trahrhe_expressions != nullptr) {
 		for (int i = 0; i < trahrhe_expressions_len; i++) {
 			free(trahrhe_expressions[i]);
 		}

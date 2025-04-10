@@ -9,7 +9,6 @@
 
 // valgrind --leak-check=yes test "[N, M] -> { [i, j, k] : N >= 11 and M >= 101
 // and 0 <= i < N and i <= j < M and 0 < k < N }"
-
 #include <stdbool.h>
 
 #include <trahrhe/legacy/math.h>

@@ -14,7 +14,7 @@ ExternalProject_Add(
   PREFIX ${NTL_INSTALL_DIR}
   BUILD_IN_SOURCE true
   CONFIGURE_COMMAND cd src/ && ./configure PREFIX=${NTL_INSTALL_DIR}
-                    NTL_GMP_LIP=on
+                    NTL_GMP_LIP=on CXX=${CMAKE_CXX_COMPILER}
   BUILD_COMMAND cd src/ && make -j
   INSTALL_COMMAND cd src/ && make install)
 
@@ -42,9 +42,9 @@ ExternalProject_Add(
   PREFIX ${CMAKE_CURRENT_BINARY_DIR}/barvinok
   BUILD_IN_SOURCE true
   CONFIGURE_COMMAND
-    CC_FOR_BUILD=gcc ./configure --prefix=${BARVINOK_INSTALL_DIR}
-    --with-ntl-prefix=${NTL_INSTALL_DIR}
-  BUILD_COMMAND make -j
+    ./configure --prefix=${BARVINOK_INSTALL_DIR}
+    --with-ntl-prefix=${NTL_INSTALL_DIR} CC=${CMAKE_C_COMPILER} CXX=${CMAKE_CXX_COMPILER} LD=${CMAKE_LINKER}
+  BUILD_COMMAND make
   INSTALL_COMMAND make install)
 
 add_dependencies(barvinok-src ntl-src)

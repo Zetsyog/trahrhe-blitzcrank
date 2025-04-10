@@ -1,11 +1,12 @@
 #ifndef TRAHRHE_INTERNAL_H
 #define TRAHRHE_INTERNAL_H
 
+#include <stdbool.h>
+#include <stdio.h>
+
 #include <isl/ctx.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
-
-#include <stdbool.h>
 
 #define TRAHRHE_LOG_FILE stderr
 

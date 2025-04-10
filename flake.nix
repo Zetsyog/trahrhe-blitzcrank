@@ -13,55 +13,37 @@
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
-        barvinok = pkgs.stdenv.mkDerivation rec {
-          pname = "barvinok";
-          version = "0.41.8";
-          src = pkgs.fetchurl {
-            url = "https://barvinok.sourceforge.io/barvinok-${version}.tar.gz";
-            sha256 = "sha256-zED+7lqILqn7ruaWswPzd+nEayMhgxMDSAvtGtuOyjo=";
-          };
-          buildInputs = [
-            pkgs.stdenv.cc.cc.lib
-            pkgs.gmp
-            pkgs.gcc
-            pkgs.ntl
-            pkgs.libtool
-            pkgs.automake
-            pkgs.autoconf
-            pkgs.bison
-            pkgs.flex
-          ];
-          nativeBuildInputs = [ pkgs.pkgconf ];
-          configurePhase = ''
-            ./configure --prefix=$out
-          '';
-          buildPhase = ''
-            make -j
-          '';
-          installPhase = ''
-            make install
-          '';
-        };
+
+        llvm = pkgs.llvmPackages;
       in
       {
-        devShells.default = pkgs.mkShell {
+        devShells.default = pkgs.mkShell.override { stdenv = pkgs.clangStdenv; } {
           packages = with pkgs; [
-            git
-            gcc
+            llvm.clang-tools
+            llvm.stdenv
+            llvm.libcxxStdenv
+            llvm.libcxx
+            llvm.bintools
+            llvm.libcxxClang
+            llvm.clang-manpages
+
+            lldb
+            valgrind
+
             cmake
+            cmake-format
             pkgconf
+            git
+
             bison
             flex
             maxima
             libmpc
             gmp
-            cmake-format
-            valgrind
-            gdb
           ];
           shellHook = ''
             export PESTO="$PWD/build/pesto"
-            export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
+            export LD_LIBRARY_PATH="${pkgs.clangStdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH"
           '';
         };
       }

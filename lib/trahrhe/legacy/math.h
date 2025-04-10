@@ -14,8 +14,6 @@
 #include <isl/union_set.h>
 #include <isl/val.h>
 #include <stdbool.h>
-#include <stdio.h> // Standard I/O
-#include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
 

@@ -7,6 +7,16 @@ project(trahrhe)
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+
+include(CheckCCompilerFlag)
+# check for gcc analyser flag
+check_c_compiler_flag("-fanalyzer" HAVE_FANALYZER)
+if(HAVE_FANALYZER)
+  message(STATUS "C compiler supports -fanalyzer")
+  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fanalyzer")
+else()
+  message(STATUS "C compiler does not support -fanalyzer")
+endif()
 # Set the CFLAGS
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
@@ -22,6 +32,27 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+if(CMAKE_EXPORT_COMPILE_COMMANDS)
+    set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
+endif()
+
+# Add clang-tidy target
+find_program(CLANG_TIDY_EXE NAMES clang-tidy)
+
+if(CLANG_TIDY_EXE)
+  set(CMAKE_C_CLANG_TIDY ${CLANG_TIDY_EXE})
+else()
+  message(WARNING "clang-tidy not found. Skipping clang-tidy checks.")
+endif()
+
+# Print the chosen C compiler
+message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
+# Print the chosen C++ compiler
+message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
+# Print linker path
+message(STATUS "C Linker: ${CMAKE_LINKER}")
 
 # Add the library
 add_subdirectory(lib)

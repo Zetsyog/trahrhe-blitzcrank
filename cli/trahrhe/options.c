@@ -1,9 +1,8 @@
+#include "options.h"
 #include <getopt.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h> // For strdup
-
-#include "options.h"
+#include <string.h>
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
 	fprintf(stderr, "\t%-30s%s", option, description)
@@ -35,8 +34,8 @@ trahrhe_options_t *trahrhe_options_alloc() {
 		fprintf(stderr, "Failed to allocate memory for options\n");
 		exit(EXIT_FAILURE);
 	}
-	options->domain = NULL;
-	options->header_path = NULL;
+	options->domain = nullptr;
+	options->header_path = nullptr;
 	options->print_results = false;
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
@@ -57,17 +56,24 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 }
 
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
-	const char *optstring = "d:h:t:pnq";
-	struct option longopts[] = {{"domain", required_argument, NULL, 'd'},
-								{"header", required_argument, NULL, 'h'},
-								{"tile-level", required_argument, NULL, 't'},
-								{"print-results", no_argument, NULL, 'p'},
-								{"no-dichotomy", no_argument, NULL, 'n'},
-								{"quiet", no_argument, NULL, 'q'},
-								{NULL, 0, NULL, 0}};
+	const char *optstring = "d:ht:pnqg:";
+	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
+								{"gen-header", required_argument, nullptr, 'g'},
+								{"tile-level", required_argument, nullptr, 't'},
+								{"print-results", no_argument, nullptr, 'p'},
+								{"no-dichotomy", no_argument, nullptr, 'n'},
+								{"quiet", no_argument, nullptr, 'q'},
+								{"help", no_argument, nullptr, 'h'},
+								{nullptr, 0, nullptr, 0}};
 
 	int opt;
-	while ((opt = getopt_long(argc, argv, optstring, longopts, NULL)) != -1) {
+	int option_index = 0;
+	while (1) {
+		opt = getopt_long(argc, argv, optstring, longopts, &option_index);
+		if (opt == -1) {
+			break; // No more options
+		}
+		fprintf(stderr, "Option: %c\n", opt);
 		switch (opt) {
 		case 'd':
 			if (options->domain) {
@@ -75,13 +81,14 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			}
 			options->domain = strdup(optarg); // Duplicate the string
 			break;
-		case 'h':
+		case 'g':
 			if (options->header_path) {
 				free(options->header_path); // Free previously allocated memory
 			}
 			options->header_path = strdup(optarg); // Duplicate the string
 			break;
 		case 't':
+			// TODO: don't use atoi, check for errors
 			options->tile_level = atoi(optarg);
 			break;
 		case 'p':
@@ -93,14 +100,18 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		case 'q':
 			options->quiet = true;
 			break;
+		case 'h':
+			usage(argv[0]);
+			exit(EXIT_SUCCESS);
+		case '?':
+			fprintf(stderr, "Unknown option: %c\n", opt);
+			break;
 		default:
 			fprintf(stderr, "Unknown option: %c %s\n", opt, optarg);
-			usage(argv[0]);
-			exit(EXIT_FAILURE);
 		}
 	}
 
-	if (options->domain == NULL) {
+	if (options->domain == nullptr) {
 		fprintf(stderr, "Error: Domain is required\n");
 		usage(argv[0]);
 		exit(EXIT_FAILURE);
