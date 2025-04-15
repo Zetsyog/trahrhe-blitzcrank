@@ -43,7 +43,8 @@ ExternalProject_Add(
   BUILD_IN_SOURCE true
   CONFIGURE_COMMAND
     ./configure --prefix=${BARVINOK_INSTALL_DIR}
-    --with-ntl-prefix=${NTL_INSTALL_DIR} CC=${CMAKE_C_COMPILER} CXX=${CMAKE_CXX_COMPILER} LD=${CMAKE_LINKER}
+    --with-ntl-prefix=${NTL_INSTALL_DIR} CC=${CMAKE_C_COMPILER}
+    CXX=${CMAKE_CXX_COMPILER} LD=${CMAKE_LINKER}
   BUILD_COMMAND make
   INSTALL_COMMAND make install)
 

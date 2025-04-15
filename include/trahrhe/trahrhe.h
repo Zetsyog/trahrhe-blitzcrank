@@ -1,6 +1,7 @@
 #ifndef TRAHRHE_H
 #define TRAHRHE_H
 
+#include "isl/ctx.h"
 #include <isl/polynomial.h>
 #include <isl/set.h>
 
@@ -119,26 +120,36 @@ __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 
 /**
  * @brief Get the Ehrhart polynomials computed for the context.
- * @param context Pointer to the context.
+ * This function computes the Ehrhart polynomials for the given context
+ * if necessary and the returns them.
+ * This means that the first call to this function will be slower than the
+ * subsequent calls. If the context input domain changes, the function
+ * will recompute the Ehrhart polynomials.
+ *
+ * @param[in] context Pointer to the context.
+ * @param[out] len Pointer to store the number of Ehrhart polynomials.
  * @return Array of pointers to isl_pw_qpolynomial representing the Ehrhart
  * polynomials.
+ * @note The polynomial array and its content should not be freed by the caller
  */
-__isl_give isl_pw_qpolynomial **
+__isl_keep isl_pw_qpolynomial **
 trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len);
 
 /**
  * @brief Get the ranking polynomials computed for the context.
- * @param context Pointer to the context.
+ * @param[in] context Pointer to the context.
+ * @param[out] len Pointer to store the number of ranking polynomials.
  * @return Array of pointers to isl_pw_qpolynomial representing the ranking
  * polynomials.
+ * @note The polynomial array and its content should not be freed by the caller
  */
-__isl_give isl_pw_qpolynomial **
+__isl_keep isl_pw_qpolynomial **
 trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len);
 
 /**
  * @brief Compute the trahrhe expressions for the given context.
  * @param context Pointer to the context.
- * @param len Pointer to store the number of trahrhe expressions.
+ * @param[out] len Pointer to store the number of trahrhe expressions.
  * @return char ** Pointer to an array of char * to store the trahrhe
  * expressions.
  * @note The caller is responsible for freeing the polynomials array and its
@@ -153,8 +164,10 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 /**
  * @brief Generate a C header file that contains all the trahrhe computations
  */
-void trahrhe_generate_header(trahrhe_context_t *context,
-							 char *const output_path);
+void trahrhe_generate_header(
+	trahrhe_context_t *context, FILE *const output_path,
+	size_t ntrahrhe_expressions,
+	char *trahrhe_expressions[static ntrahrhe_expressions]);
 
 /**************************************************************************
  *                        Printing functions

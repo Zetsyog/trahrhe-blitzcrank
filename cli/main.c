@@ -1,3 +1,4 @@
+#include <stddef.h>
 #ifndef __STDC_WANT_LIB_EXT1__
 #define __STDC_WANT_LIB_EXT1__ 1
 #else
@@ -13,6 +14,7 @@
 #include <isl/map_type.h>
 #include <isl/polynomial_type.h>
 #include <isl/printer.h>
+#include <isl/printer_type.h>
 #include <isl/set.h>
 
 #include <trahrhe/options.h>
@@ -28,54 +30,60 @@
 
 #define TRAHRHE_OUTPUT_FILE stderr
 
-void trahrhe_print(trahrhe_context_t *context, FILE *fp, size_t npolynomials,
-				   isl_pw_qpolynomial **ehrhart_polynomials, size_t nranking,
-				   isl_pw_qpolynomial **ranking_polynomials,
-				   size_t trahrhe_expressions_len, char **trahrhe_expressions) {
+void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
+				   FILE *fp, size_t trahrhe_expressions_len,
+				   char **trahrhe_expressions) {
 	isl_ctx *isl_ctx = trahrhe_context_get_isl_ctx(context);
 	isl_printer *p = isl_printer_to_file(isl_ctx, fp);
+
 	isl_set *domain = trahrhe_context_get_input_domain(context);
+	size_t tiling_level = trahrhe_context_get_tile_level(context);
+
+	size_t npolynomials = 0;
+	isl_pw_qpolynomial **ehrhart_polynomials =
+		trahrhe_get_ehrhart_polynomials(context, &npolynomials);
+	size_t nranking = 0;
+	isl_pw_qpolynomial **ranking_polynomials =
+		trahrhe_get_ranking_polynomials(context, &nranking);
+	if (ehrhart_polynomials == nullptr || ranking_polynomials == nullptr) {
+		TRAHRHE_LOG(options, "failed to print polynomials\n");
+		return;
+	}
 
 	// TODO: write prettier output with some awesome formatting and ascii art
 	fprintf(fp, "Trahrhe computations:\n");
 	fprintf(fp, "Domain:\n");
 	p = isl_printer_print_set(p, domain);
 	fprintf(fp, "\n");
-	fprintf(fp, "Ehrhart polynomial:\n");
-	trahrhe_legacy_print_pw_qpolynomial(fp, ehrhart_polynomials[0],
-										TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
-	fprintf(fp, "\n");
-	fprintf(fp, "Ranking polynomial:\n");
-	trahrhe_legacy_print_pw_qpolynomial(fp, ranking_polynomials[0],
-										TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
-	size_t ntiled_dim = trahrhe_context_get_tile_level(context);
-	if (ntiled_dim == 0 && trahrhe_expressions_len > 0) {
-		// TODO: print trahrhe expressions
-	}
 
-	if (ntiled_dim > 1) {
-		for (size_t i = 1; i < ntiled_dim; i++) {
-			if (i >= npolynomials || i >= nranking) {
-				fprintf(fp, "Something weird happened\n");
-				break;
-			}
-			fprintf(fp, "\n");
+	for (size_t i = 0; i < npolynomials; i++) {
+		fprintf(fp, "\n");
+		if (tiling_level > 0) {
 			fprintf(fp, "Tiling level %zu:\n", i);
-			fprintf(fp, "Ehrhart polynomial:\n");
-			trahrhe_legacy_print_pw_qpolynomial(
-				fp, ehrhart_polynomials[i],
-				TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
-			fprintf(fp, "\n");
-			fprintf(fp, "Ranking polynomial:\n");
-			trahrhe_legacy_print_pw_qpolynomial(
-				fp, ranking_polynomials[i],
-				TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
-			if (trahrhe_expressions_len == 0) {
+		}
+
+		fprintf(fp, "Ehrhart polynomial:\n");
+		trahrhe_legacy_print_pw_qpolynomial(
+			fp, ehrhart_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
+		fprintf(fp, "\n");
+		fprintf(fp, "Ranking polynomial:\n");
+		trahrhe_legacy_print_pw_qpolynomial(
+			fp, ranking_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
+
+		fprintf(fp, "Trahrhe expressions:\n");
+		if (options->use_dichotomy) {
+			fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
+			continue;
+		}
+		if (tiling_level < 1) {
+			for (size_t j = 0; j < trahrhe_expressions_len; j++) {
+				fprintf(fp, "%s\n", trahrhe_expressions[j]);
+			}
+		} else {
+			if (i >= trahrhe_expressions_len) {
 				continue;
 			}
-			fprintf(fp, "Trahrhe expressions:\n");
-			// TODO
-			fprintf(fp, "WIP\n");
+			fprintf(fp, "%s\n", trahrhe_expressions[i]);
 		}
 	}
 
@@ -108,7 +116,7 @@ int main(int argc, char **argv) {
 	isl_pw_qpolynomial **ranking_polynomials;
 
 	char **trahrhe_expressions = nullptr;
-	int trahrhe_expressions_len = 0;
+	size_t trahrhe_expressions_len = 0;
 
 	clock_t start_time;
 	clock_t end_time;
@@ -134,14 +142,13 @@ int main(int argc, char **argv) {
 
 	if (!options->use_dichotomy) {
 		TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
-		// trahrhe_compute_inverted_polynomials(context,
-		// &trahrhe_expressions_len,
-		// &trahrhe_expressions); if (trahrhe_expressions == nullptr ||
-		// trahrhe_expressions_len == 0) { 	TRAHRHE_LOG_ERROR(context, "Failed
-		// to compute trahrhe expressions"); 	trahrhe_context_free(context);
-		// 	trahrhe_options_free(options);
-		// 	return EXIT_FAILURE;
-		// }
+		trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(
+			context, &trahrhe_expressions_len);
+		if (trahrhe_expressions == nullptr) {
+			trahrhe_context_free(context);
+			trahrhe_options_free(options);
+			return EXIT_FAILURE;
+		}
 	}
 
 	end_time = clock();
@@ -156,8 +163,7 @@ int main(int argc, char **argv) {
 	}
 
 	if (options->print_results) {
-		trahrhe_print(context, TRAHRHE_OUTPUT_FILE, npolynomials,
-					  ehrhart_polynomials, nranking, ranking_polynomials,
+		trahrhe_print(options, context, TRAHRHE_OUTPUT_FILE,
 					  trahrhe_expressions_len, trahrhe_expressions);
 	}
 
@@ -167,7 +173,7 @@ int main(int argc, char **argv) {
 	}
 
 	if (trahrhe_expressions != nullptr) {
-		for (int i = 0; i < trahrhe_expressions_len; i++) {
+		for (size_t i = 0; i < trahrhe_expressions_len; i++) {
 			free(trahrhe_expressions[i]);
 		}
 		free(trahrhe_expressions);

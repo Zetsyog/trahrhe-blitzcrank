@@ -1,30 +1,31 @@
-#include "options.h"
 #include <getopt.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
 	fprintf(stderr, "\t%-30s%s", option, description)
 
 void usage(const char *binary_name) {
 	fprintf(stderr, "Usage: %s --domain <domain> [options]\n", binary_name);
-	TRAHRHE_USAGE_OPTION(
-		"-d, --domain <domain>",
-		"Specify the domain using isl format (see isl documentation)\n");
+	TRAHRHE_USAGE_OPTION("-d, --domain <domain>",
+						 "Specify the domain using isl format (see isl "
+						 "documentation) (required)\n");
 	fprintf(stderr, "Options:\n");
 	TRAHRHE_USAGE_OPTION("-t, --tile <level>",
 						 "Specify the number of dimension to tile\n");
-	TRAHRHE_USAGE_OPTION("-p, --print",
+	TRAHRHE_USAGE_OPTION("-p, --print-results",
 						 "Print the results in the standard output\n");
-	TRAHRHE_USAGE_OPTION("-e, --header <path>",
+	TRAHRHE_USAGE_OPTION("-g, --gen-header <path>",
 						 "Generate a C header file at the given path\n");
 	TRAHRHE_USAGE_OPTION(
-		"-s, --no-dichotomy",
+		"-n, --no-dichotomy",
 		"Do not use dichotomy search for inversed ranking computation\n");
 	TRAHRHE_USAGE_OPTION("-q, --quiet, --silent", "Do not print anything\n");
-	TRAHRHE_USAGE_OPTION("-v, --version",
-						 "Display the version of the program\n");
+	// TRAHRHE_USAGE_OPTION("-v, --version",
+	// 					 "Display the version of the program\n");
 	TRAHRHE_USAGE_OPTION("-h, --help", "Display this help message\n");
 }
 
@@ -59,10 +60,11 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 	const char *optstring = "d:ht:pnqg:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
 								{"gen-header", required_argument, nullptr, 'g'},
-								{"tile-level", required_argument, nullptr, 't'},
+								{"tile", required_argument, nullptr, 't'},
 								{"print-results", no_argument, nullptr, 'p'},
 								{"no-dichotomy", no_argument, nullptr, 'n'},
 								{"quiet", no_argument, nullptr, 'q'},
+								{"silent", no_argument, nullptr, 'q'},
 								{"help", no_argument, nullptr, 'h'},
 								{nullptr, 0, nullptr, 0}};
 
@@ -73,7 +75,6 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		if (opt == -1) {
 			break; // No more options
 		}
-		fprintf(stderr, "Option: %c\n", opt);
 		switch (opt) {
 		case 'd':
 			if (options->domain) {
