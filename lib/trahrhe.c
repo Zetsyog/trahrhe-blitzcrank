@@ -227,10 +227,27 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 	assert(context && "Context is nullptr");
 	assert(context->input_domain && "Input domain is nullptr");
 
-	if (context->use_dichotomy) {
-		TRAHRHE_LOG_WARN(context,
-						 "No computation required when using dichotomy");
+	isl_size _isl_ndim = isl_set_dim(context->input_domain, isl_dim_set);
+	if (_isl_ndim <= 0) {
+		TRAHRHE_LOG_ERROR(context, "Input domain has no dimensions");
 		return nullptr;
+	}
+	size_t ndim = _isl_ndim;
+
+	if (context->use_dichotomy) {
+		char **expr_list = calloc(ndim, sizeof(char *));
+		if (expr_list == nullptr) {
+			TRAHRHE_LOG_ERROR(
+				context, "Failed to allocate memory for trahrhe expressions");
+			return nullptr;
+		}
+
+		for (size_t i = 0; i < ndim; i++) {
+			expr_list[i] = nullptr;
+		}
+
+		*len = ndim;
+		return expr_list;
 	}
 
 	size_t nset = 0;
@@ -263,7 +280,6 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		return nullptr;
 	}
 
-	isl_size ndim = isl_set_dim(context->input_domain, isl_dim_set);
 	assert(context->tile_level <= ndim &&
 		   "Tiling level is greater than the number of dimensions");
 
@@ -318,27 +334,64 @@ void trahrhe_generate_header(
 	assert(context && "Context is null");
 	assert(fp && "Output path is null");
 
+	size_t nset = 0;
+	isl_set **tiling_set = trahrhe_get_tiling_set_list(context, &nset);
+	if (tiling_set == nullptr) {
+		TRAHRHE_LOG_ERROR(context, "Failed to compute tiling sets\n");
+		return;
+	}
+
 	size_t npolynomials = 0;
-	size_t nranking = 0;
-
-	isl_pw_qpolynomial **ehrhart_polynomials = nullptr;
-	isl_pw_qpolynomial **ranking_polynomials = nullptr;
-
-	ehrhart_polynomials =
+	isl_pw_qpolynomial **ehrhart_polynomials =
 		trahrhe_get_ehrhart_polynomials(context, &npolynomials);
 	if (ehrhart_polynomials == nullptr) {
 		TRAHRHE_LOG_ERROR(context, "Failed to compute Ehrhart polynomial\n");
 		return;
 	}
-	ranking_polynomials = trahrhe_get_ranking_polynomials(context, &nranking);
+
+	size_t nranking = 0;
+	isl_pw_qpolynomial **ranking_polynomials =
+		trahrhe_get_ranking_polynomials(context, &nranking);
 	if (ranking_polynomials == nullptr) {
 		TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials\n");
 		return;
 	}
 
+	size_t npcmin = 0;
+	isl_pw_qpolynomial **pcmin =
+		trahrhe_get_pcmin_polynomials(context, &npcmin);
+	if (pcmin == nullptr) {
+		TRAHRHE_LOG_ERROR(context, "Failed to compute pcmin\n");
+		return;
+	}
+
+	size_t npcmax = 0;
+	isl_pw_qpolynomial **pcmax =
+		trahrhe_get_pcmax_polynomials(context, &npcmax);
+	if (pcmax == nullptr) {
+		TRAHRHE_LOG_ERROR(context, "Failed to compute pcmax\n");
+		return;
+	}
+
 	if (context->tile_level == 0) {
+		TRAHRHE_LOG_DEBUG(context, "Generating header for tile level 0\n");
 		generate_header(context->input_domain, ehrhart_polynomials[0],
-						ranking_polynomials[0], nullptr, nullptr,
+						ranking_polynomials[0], pcmin[0], pcmax[0],
 						trahrhe_expresions, fp);
+	}
+
+	if (context->tile_level == 1) {
+		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
+							   ranking_polynomials[0], pcmin[0], pcmax[0],
+							   nullptr, nullptr, nullptr, nullptr, nullptr, 1,
+							   trahrhe_expresions, fp);
+	}
+
+	if (context->tile_level > 1) {
+		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
+							   ranking_polynomials[0], pcmin[0], pcmax[0],
+							   tiling_set + 1, ehrhart_polynomials + 1,
+							   ranking_polynomials + 1, pcmin + 1, pcmax + 1,
+							   context->tile_level, trahrhe_expresions, fp);
 	}
 }

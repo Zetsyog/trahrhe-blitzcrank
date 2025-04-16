@@ -8,6 +8,13 @@ project(trahrhe)
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+# Print the chosen C compiler
+message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
+# Print the chosen C++ compiler
+message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
+# Print linker path
+message(STATUS "C Linker: ${CMAKE_LINKER}")
+
 include(CheckCCompilerFlag)
 # check for gcc analyser flag
 check_c_compiler_flag("-fanalyzer" HAVE_FANALYZER)
@@ -47,13 +54,6 @@ if(CLANG_TIDY_EXE)
 else()
   message(WARNING "clang-tidy not found. Skipping clang-tidy checks.")
 endif()
-
-# Print the chosen C compiler
-message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
-# Print the chosen C++ compiler
-message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
-# Print linker path
-message(STATUS "C Linker: ${CMAKE_LINKER}")
 
 # Add the library
 add_subdirectory(lib)

@@ -634,17 +634,13 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		return isl_stat_ok;
 	}
 
-	size_t buf_len;
-	char buffer[4096] = {0};
-	FILE *pipe;
-
 	p = isl_printer_print_qpolynomial(p, qp);
 	char *ranking_polynomial = isl_printer_get_str(p);
 
 	p = isl_printer_flush(p);
 
 	// get the local lexmin
-	char *dim_set_values = malloc(strlen(data->main_vars) * sizeof(char));
+	char *dim_set_values = calloc((strlen(data->main_vars) + 1), sizeof(char));
 	strcpy(dim_set_values, data->main_vars);
 	isl_set *lexmin_set = isl_set_move_dims(
 		isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
@@ -669,7 +665,9 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		}
 
 		sprintf(str_temp, ",%s", str_pw_aff);
-		strcat(dim_set_values, str_temp);
+		char *str = trahrhe_legacy_strcat(dim_set_values, str_temp);
+		free(dim_set_values);
+		dim_set_values = str;
 
 		free(str_temp);
 
@@ -677,6 +675,9 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	}
 
 	// printf("=dim_set_values=> %s\n", dim_set_values);
+	size_t buf_len;
+	char buffer[4096] = {0};
+	FILE *pipe;
 
 	char *bash_full_maxima_cmd =
 		malloc((256 + strlen(data->dim_declare_list) +
@@ -1063,6 +1064,16 @@ char *transform_ranking_polynomials_into_trahrhe_expressions(
 	isl_set_free(coalesced_set);
 
 	return return_trahrhe_expressions;
+}
+
+char *trahrhe_legacy_strcat(char *str1, char *str2) {
+	char *result = calloc(strlen(str1) + strlen(str2) + 1,
+						  sizeof(char)); // +1 for the null-terminator
+	if (result != nullptr) {
+		strcpy(result, str1);
+		strcat(result, str2);
+	}
+	return result;
 }
 
 // for the min =>

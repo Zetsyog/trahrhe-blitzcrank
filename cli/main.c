@@ -140,15 +140,13 @@ int main(int argc, char **argv) {
 		return EXIT_FAILURE;
 	}
 
-	if (!options->use_dichotomy) {
-		TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
-		trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(
-			context, &trahrhe_expressions_len);
-		if (trahrhe_expressions == nullptr) {
-			trahrhe_context_free(context);
-			trahrhe_options_free(options);
-			return EXIT_FAILURE;
-		}
+	TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
+	trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(
+		context, &trahrhe_expressions_len);
+	if (trahrhe_expressions == nullptr) {
+		trahrhe_context_free(context);
+		trahrhe_options_free(options);
+		return EXIT_FAILURE;
 	}
 
 	end_time = clock();
@@ -156,11 +154,21 @@ int main(int argc, char **argv) {
 	double codegen_time = 0.0;
 
 	if (options->header_path) {
+		TRAHRHE_LOG(options, "generating header file...\n");
+		FILE *header_file = fopen(options->header_path, "w");
+		if (header_file == nullptr) {
+			TRAHRHE_LOG(options, "error: Failed to open header file\n");
+			goto _trahrhe_gen_end;
+		}
 		// TODO codegen
 		start_time = clock();
+		trahrhe_generate_header(context, header_file, trahrhe_expressions_len,
+								trahrhe_expressions);
 		end_time = clock();
 		codegen_time = (double)(end_time - start_time) / CLOCKS_PER_SEC;
+		fclose(header_file);
 	}
+_trahrhe_gen_end:
 
 	if (options->print_results) {
 		trahrhe_print(options, context, TRAHRHE_OUTPUT_FILE,

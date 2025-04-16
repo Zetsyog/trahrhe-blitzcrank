@@ -1,56 +1,39 @@
 #ifndef TRAHRHE_GENERATE_HEADER_H
 #define TRAHRHE_GENERATE_HEADER_H
 
-#include "math.h"
-
 #include <complex.h>
 
+#include <isl/ctx.h>
+#include <isl/map_type.h>
+#include <isl/polynomial.h>
 #include <isl/printer.h>
+
 
 // Replace "rep" substring from "orig" string with "with" substring
 char *str_replace(char *orig, const char *rep, const char *with);
 
-// Convert the ISL string format into a valid C condition
-char *isl_str_condition_to_c_str_condition(char *input_isl_str_condition);
-
-// Convert the ISL string format into a valid long int C calculation
-char *isl_str_qpolynomial_to_c_str_calculation(char *input_isl_str_qpolynomial);
-
-char *isl_str_to_c_str_calculation(char *input_isl_str);
-
 // Convert an isl_pw_qpolynomial into a string C function
 int isl_pw_qpolynomial_to_c_function_str(
-	isl_pw_qpolynomial *input_pw_qpolynomial, isl_set *input_set,
-	int function_type, FILE *input_header_file);
+	__isl_keep isl_pw_qpolynomial *input_pw_qpolynomial,
+	__isl_keep isl_set *input_set, int function_type, FILE *input_header_file);
 
 // Convert a isl_pw_multi_aff into a string C function that returns the
 // lexicographical min or max
-int isl_lex_pw_multi_aff_to_c_function_str(isl_set *input_set,
-										   isl_pw_multi_aff *input_pw_multi_aff,
-										   char *function_name,
-										   FILE *input_header_file);
+int isl_lex_pw_multi_aff_to_c_function_str(
+	__isl_keep isl_set *input_set,
+	__isl_keep isl_pw_multi_aff *input_pw_multi_aff, char *function_name,
+	FILE *input_header_file);
 
-int isl_pw_aff_to_c_if_statement(isl_pw_aff *input_pw_aff,
+int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 								 FILE *input_header_file, const char *var_name);
 
-int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
+int isl_set_to_c_dichotomic_function_str(__isl_keep isl_set *input_set,
 										 FILE *input_header_file,
 										 unsigned mode);
 
-isl_stat printfbs(__isl_take isl_basic_set *bset, void *user);
-
-isl_stat pw_qpolynomial_piece_pcminmax(__isl_take isl_set *set,
-									   __isl_take isl_qpolynomial *qp,
-									   void *user);
-
-int isl_pw_qpolynomial_to_c_pcminmax_functions_str(
-	isl_pw_qpolynomial *input_pw_qpolynomial, FILE *input_header_file,
-	unsigned input_tiling_level, unsigned mode);
-
-int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
-													  char *trahrhe_expressions,
-													  FILE *input_header_file,
-													  unsigned mode);
+int isl_set_and_trahrhe_expressions_to_c_function_str(
+	__isl_keep isl_set *input_set, char *trahrhe_expressions,
+	FILE *input_header_file, unsigned mode);
 
 // Generate the trahrhe_header.h file from the domaine, Ehrhart polynomial and
 // ranking polynomial
@@ -78,7 +61,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 
 // Proper print to display the Trahrhe expressions
 void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
-							   isl_set *set, int nb_var);
+							   __isl_keep isl_set *set, int nb_var);
 
 typedef struct {
 	unsigned mode; // min or max

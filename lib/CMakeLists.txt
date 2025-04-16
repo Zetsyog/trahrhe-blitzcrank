@@ -4,27 +4,9 @@ include(barvinok)
 find_package(BISON REQUIRED)
 find_package(FLEX REQUIRED)
 
-# Flex/Bison targets Dom2Cond
-set(DOM2COND_DIR ${CMAKE_CURRENT_BINARY_DIR}/Dom2Cond)
-if(NOT EXISTS ${DOM2COND_DIR})
-  file(MAKE_DIRECTORY ${DOM2COND_DIR})
-endif()
-bison_target(
-  Dom2CondParser trahrhe/legacy/Dom2Cond/expression.y ${DOM2COND_DIR}/parser.c
-  DEFINES_FILE ${DOM2COND_DIR}/parser.h
-  COMPILE_FLAGS "--name-prefix=dom2cond_")
-flex_target(
-  Dom2CondLexer trahrhe/legacy/Dom2Cond/expression.l ${DOM2COND_DIR}/lexer.c
-  DEFINES_FILE ${DOM2COND_DIR}/lexer.h
-  COMPILE_FLAGS "--prefix=dom2cond_")
-add_flex_bison_dependency(Dom2CondLexer Dom2CondParser)
-# prevent linting for generated files
-set_source_files_properties(
-  ${BISON_Dom2CondParser_OUTPUTS} ${FLEX_Dom2CondLexer_OUTPUTS}
-  PROPERTIES SKIP_LINTING TRUE)
-
+set(TRAHRHE_PARSER_DIR ${CMAKE_CURRENT_BINARY_DIR}/trahrhe/legacy)
 # Flex/Bison targets for Maxima2Cfloat
-set(MAXIMA2CFLOAT_DIR ${CMAKE_CURRENT_BINARY_DIR}/Maxima2Cfloat)
+set(MAXIMA2CFLOAT_DIR ${TRAHRHE_PARSER_DIR}/maxima2cfloat)
 if(NOT EXISTS ${MAXIMA2CFLOAT_DIR})
   file(MAKE_DIRECTORY ${MAXIMA2CFLOAT_DIR})
 endif()
@@ -42,27 +24,6 @@ add_flex_bison_dependency(Maxima2CfloatLexer Maxima2CfloatParser)
 # prevent linting for generated files
 set_source_files_properties(
   ${BISON_Maxima2CfloatParser_OUTPUTS} ${FLEX_Maxima2CfloatLexer_OUTPUTS}
-  PROPERTIES SKIP_LINTING TRUE)
-
-# Flex/Bison targets Maxima2Cint
-set(MAXIMA2CINT_DIR ${CMAKE_CURRENT_BINARY_DIR}/Maxima2Cint)
-if(NOT EXISTS ${MAXIMA2CINT_DIR})
-  file(MAKE_DIRECTORY ${MAXIMA2CINT_DIR})
-endif()
-bison_target(
-  Maxima2CintParser trahrhe/legacy/Maxima2Cint/expression.y
-  ${MAXIMA2CINT_DIR}/parser.c
-  DEFINES_FILE ${MAXIMA2CINT_DIR}/parser.h
-  COMPILE_FLAGS "--name-prefix=maxima2cint_")
-flex_target(
-  Maxima2CintLexer trahrhe/legacy/Maxima2Cint/expression.l
-  ${MAXIMA2CINT_DIR}/lexer.c
-  DEFINES_FILE ${MAXIMA2CINT_DIR}/lexer.h
-  COMPILE_FLAGS "--prefix=maxima2cint_")
-add_flex_bison_dependency(Maxima2CintLexer Maxima2CintParser)
-# prevent linting for generated files
-set_source_files_properties(
-  ${BISON_Maxima2CintParser_OUTPUTS} ${FLEX_Maxima2CintLexer_OUTPUTS}
   PROPERTIES SKIP_LINTING TRUE)
 
 # ##############################################################################

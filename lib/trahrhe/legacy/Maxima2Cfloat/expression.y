@@ -49,8 +49,10 @@
 
   char* concat(const char*, const char*);
   int yylex();
-  void yyerror(char*);
+  void yyerror(char **, char const *);
 %}
+
+%parse-param {char **output_str}
 
 %union {
   char* string;
@@ -71,9 +73,10 @@
 
 axiom:
   E ';' { //printf("\n/**** C CODE ****/\n");
- 	  printf("%s",concat(concat("floorl(creall(",$1),")+0.00000001)"));
-	  //printf("/**** END OF C CODE ****/\n");
-	  exit(0);
+ 	  // printf("%s",concat(concat("floorl(creall(",$1),")+0.00000001)"));
+    *output_str = concat(concat("floorl(creall(",$1),")+0.00000001)");
+	  // printf("/**** END OF C CODE ****/\n");
+	  // exit(0);
         }
   ;
 
@@ -112,3 +115,7 @@ char *concat(const char *s1, const char *s2) {
     }
     return res;
 }
+
+void yyerror (char **out, char const *s) {
+   fprintf (stderr, "%s\n", s);
+ }

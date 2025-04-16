@@ -6,7 +6,14 @@
 //./generateheader "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N
 // and i <= j < M and j < k < N }" -e -r
 
+#include "trahrhe/legacy/math.h"
+#include "isl/polynomial.h"
+#include "isl/printer.h"
+#include <stdio.h>
+#include <string.h>
 #include <trahrhe/legacy/codegen.h>
+#include <trahrhe/legacy/maxima2cfloat/lexer.h>
+#include <trahrhe/legacy/maxima2cfloat/parser.h>
 
 #define STR_EXPAND(tok) #tok
 #define STR(tok) STR_EXPAND(tok)
@@ -23,10 +30,10 @@ char *str_replace(char *orig, const char *rep, const char *with) {
 
 	// sanity checks and initialization
 	if (!orig || !rep || !with)
-		return NULL;
+		return nullptr;
 	len_rep = strlen(rep);
 	if (len_rep == 0)
-		return NULL; // empty rep causes infinite loop during count
+		return nullptr; // empty rep causes infinite loop during count
 	len_with = strlen(with);
 
 	// count the number of replacements needed
@@ -39,7 +46,7 @@ char *str_replace(char *orig, const char *rep, const char *with) {
 		(char *)malloc(strlen(orig) + (len_with - len_rep) * count + 1);
 
 	if (!result)
-		return NULL;
+		return nullptr;
 
 	while (count--) {
 		ins = strstr(orig, rep);
@@ -52,129 +59,31 @@ char *str_replace(char *orig, const char *rep, const char *with) {
 	return result;
 }
 
-// Convert the ISL string format into a valid C condition
-char *isl_str_condition_to_c_str_condition(char *input_isl_str_condition) {
-	size_t str_size = strlen(input_isl_str_condition) * 2 + 20;
-
-	char *c_str_condition = (char *)malloc(str_size * sizeof(char));
-
-	// Use ./Dom2Cond parser to convert the ISL domain syntax to C condition
-	// syntax
-	char *bash_cmd =
-		(char *)malloc((strlen(input_isl_str_condition) + 50) * sizeof(char));
-	snprintf(bash_cmd, strlen(input_isl_str_condition) + 50,
-			 "echo '%s;' | ./Dom2Cond", input_isl_str_condition);
-
-	char buffer[str_size];
-	FILE *pipe;
-
-	// TODO: replace popen with call to c function
-	pipe = popen(bash_cmd, "r");
-
-	if (!pipe) {
-		perror("pipe");
-		exit(1);
-	}
-
-	fgets(buffer, sizeof(buffer), pipe);
-	snprintf(c_str_condition, str_size, "%s", buffer);
-
-	return c_str_condition;
-}
-
-// Convert the ISL string format into a valid long int C calculation
-char *
-isl_str_qpolynomial_to_c_str_calculation(char *input_isl_str_qpolynomial) {
-	size_t str_size = strlen(input_isl_str_qpolynomial) * 3 + 256;
-
-	char *c_str_calculation = (char *)malloc(str_size * sizeof(char));
-
-	// Remove the spaces to use Maxima's horner()
-	sprintf(c_str_calculation, "%s",
-			str_replace(input_isl_str_qpolynomial, " ", ""));
-
-	// Use Maxima's horner() to factorize
-	char *bash_cmd = (char *)malloc((strlen(input_isl_str_qpolynomial) + 256) *
-									sizeof(char));
-	sprintf(
-		bash_cmd,
-		"echo 'display2d:false$ linel:8192$ horner(%s);' | maxima --very-quiet",
-		c_str_calculation);
-
-	char buffer[str_size];
-	FILE *pipe;
-
-	// TODO: replace popen with call to c function
-	pipe = popen(bash_cmd, "r");
-
-	if (!pipe) {
-		perror("pipe");
-		exit(1);
-	}
-
-	fgets(buffer, sizeof(buffer), pipe);
-	fgets(buffer, sizeof(buffer), pipe);
-
-	sprintf(c_str_calculation, "%s", buffer);
-
-	// Use ./Maxima2Cint parser to convert the factorized Maxima syntax to C
-	// syntax
-	char *bash_cmd2 =
-		(char *)malloc((strlen(c_str_calculation) + 256) * sizeof(char));
-	sprintf(bash_cmd2, "echo '%s;' | ./Maxima2Cint", c_str_calculation);
-
-	printf("--> %s\n", bash_cmd2);
-
-	// TODO: replace popen with call to c function
-	pipe = popen(bash_cmd2, "r");
-
-	fgets(buffer, sizeof(buffer), pipe);
-
-	sprintf(c_str_calculation, "%s", buffer);
-
-	pclose(pipe);
-
-	return c_str_calculation;
-}
-
-// Convert the ISL string format into a valid long int C calculation
-char *isl_str_to_c_str_calculation(char *input_isl_str) {
-	size_t str_size = strlen(input_isl_str) * 3 + 256;
-
-	char *c_str_calculation = (char *)malloc(str_size * sizeof(char));
-
-	// Remove the spaces to use Maxima's horner()
-	sprintf(c_str_calculation, "%s", str_replace(input_isl_str, " ", ""));
-
-	// Use ./Maxima2Cint parser to convert the factorized Maxima syntax to C
-	// syntax
-	char *bash_cmd2 =
-		(char *)malloc((strlen(c_str_calculation) + 256) * sizeof(char));
-	sprintf(bash_cmd2, "echo '%s;' | ./Maxima2Cint", c_str_calculation);
-
-	char buffer[str_size];
-	FILE *pipe;
-
-	// TODO: replace popen with call to c function
-	pipe = popen(bash_cmd2, "r");
-
-	fgets(buffer, sizeof(buffer), pipe);
-
-	sprintf(c_str_calculation, "%s", buffer);
-
-	pclose(pipe);
-
-	return c_str_calculation;
-}
+// YY_BUFFER_STATE buf = dom2cond__scan_string(input_isl_str_condition);
+// int rv = dom2cond_parse();
+// if (rv == 1) {
+// 	fprintf(stderr, "Error parsing input string: syntax error\n%s\n",
+// 			input_isl_str_condition);
+// 	exit(EXIT_FAILURE);
+// } else if (rv == 2) {
+// 	fprintf(stderr, "Error parsing input string: memory exhaustion\n%s\n",
+// 			input_isl_str_condition);
+// 	exit(EXIT_FAILURE);
+// } else if (rv != 0) {
+// 	fprintf(stderr, "Error parsing input string: unknown error\n%s\n",
+// 			input_isl_str_condition);
+// 	exit(EXIT_FAILURE);
+// }
+// dom2cond__delete_buffer(buf);
 
 // Convert an isl_pw_qpolynomial into a string C function, function_type is 1
 // when Ehrhart and 2 when ranking
 int isl_pw_qpolynomial_to_c_function_str(
 	isl_pw_qpolynomial *input_pw_qpolynomial, isl_set *input_set,
 	int function_type, FILE *input_header_file) {
-	struct isl_ctx *printer_ctx = isl_ctx_alloc();
+	isl_ctx *printer_ctx = isl_pw_qpolynomial_get_ctx(input_pw_qpolynomial);
 
-	struct isl_printer *p = isl_printer_to_str(printer_ctx);
+	isl_printer *p = isl_printer_to_str(printer_ctx);
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
@@ -246,7 +155,7 @@ int isl_pw_qpolynomial_to_c_function_str(
 
 	char *start_expr;
 	char *start_cond;
-	char *context = NULL; // For strtok_r
+	char *context = nullptr; // For strtok_r
 	char *token;
 
 	token = strtok_r(str_pw_qpolynomial_input, ":", &context);
@@ -262,7 +171,7 @@ int isl_pw_qpolynomial_to_c_function_str(
 		for (int i = 0; i < nb_case; i++) {
 			// Split the token into expression and condition based on '?'
 			start_cond = strtok_r(token, "?", &token);
-			start_expr = strtok_r(NULL, "?", &token);
+			start_expr = strtok_r(nullptr, "?", &token);
 
 			// Trim spaces
 			while (*start_expr == ' ')
@@ -278,7 +187,7 @@ int isl_pw_qpolynomial_to_c_function_str(
 					start_cond, start_expr);
 
 			// Get the next token for the loop
-			token = strtok_r(NULL, ":", &context);
+			token = strtok_r(nullptr, ":", &context);
 		}
 	}
 
@@ -342,15 +251,17 @@ int isl_pw_qpolynomial_to_c_function_str(
 			"}  /* end %s */\n\n",
 			function_name);
 
+	isl_printer_free(p);
+
 	return 0;
 }
 
-int isl_pw_aff_to_c_if_statement(isl_pw_aff *input_pw_aff,
+int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 								 FILE *input_header_file,
 								 const char *var_name) {
-	struct isl_ctx *printer_ctx = isl_ctx_alloc();
+	isl_ctx *printer_ctx = isl_pw_aff_get_ctx(input_pw_aff);
 
-	struct isl_printer *p = isl_printer_to_str(printer_ctx);
+	isl_printer *p = isl_printer_to_str(printer_ctx);
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
@@ -364,7 +275,7 @@ int isl_pw_aff_to_c_if_statement(isl_pw_aff *input_pw_aff,
 
 	char *start_expr;
 	char *start_cond;
-	char *context = NULL; // For strtok_r
+	char *context = nullptr; // For strtok_r
 	char *token;
 
 	token = strtok_r(str_isl_pw_aff, ":", &context);
@@ -378,7 +289,7 @@ int isl_pw_aff_to_c_if_statement(isl_pw_aff *input_pw_aff,
 			// Split the token into expression and condition based on '?'
 			start_cond = strtok_r(token, "?", &token);
 			// printf("start_cond --> %s\n\n", start_cond);
-			start_expr = strtok_r(NULL, "?", &token);
+			start_expr = strtok_r(nullptr, "?", &token);
 			// printf("start_expr --> %s\n\n", start_expr);
 
 			// Trim spaces
@@ -403,7 +314,7 @@ int isl_pw_aff_to_c_if_statement(isl_pw_aff *input_pw_aff,
 					start_cond, var_name, start_expr);
 
 			// Get the next token for the loop
-			token = strtok_r(NULL, ":", &context);
+			token = strtok_r(nullptr, ":", &context);
 		}
 	}
 	return 0;
@@ -602,177 +513,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	return 0;
 }
 
-isl_stat printfbs(__isl_take isl_basic_set *bset, void *user) {
-	pcminmax_or_data *data = (pcminmax_or_data *)user;
-
-	struct isl_ctx *printer_ctx = isl_ctx_alloc();
-
-	struct isl_printer *p = isl_printer_to_str(printer_ctx);
-
-	struct isl_pw_qpolynomial *pw_qp = isl_pw_qpolynomial_gist_params(
-		isl_pw_qpolynomial_from_qpolynomial(data->qp),
-		isl_basic_set_to_set(isl_basic_set_copy(bset)));
-
-	bset = isl_basic_set_remove_dims(
-		isl_basic_set_copy(bset), isl_dim_out, 0,
-		isl_basic_set_dim(isl_basic_set_copy(bset), isl_dim_out));
-
-	isl_printer_print_basic_set(p, bset);
-
-	// Copy the input string to a modifiable buffer
-	char *str_bset_input = isl_printer_get_str(p);
-
-	p = isl_printer_flush(p);
-
-	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
-
-	isl_printer_print_qpolynomial(p, isl_pw_qpolynomial_as_qpolynomial(pw_qp));
-
-	char *str_qpolynomial_input = isl_printer_get_str(p);
-
-	char *start_cond;
-	char *context = NULL; // For strtok_r
-	char *token;
-
-	// printf("osku %s\n", str_bset_input);
-
-	token = strtok_r(str_bset_input, "}", &context);
-
-	// Split the token into expression and condition based on ':'
-	start_cond = strtok_r(token, ":", &token);
-	start_cond = strtok_r(NULL, ":", &token);
-
-	// Trim spaces
-	while (*start_cond == ' ')
-		start_cond++;
-
-	// Use Maxima2Cifloat parser to convert Maxima syntax to C syntax
-	int str_size = strlen(start_cond) * 4 + 512;
-	char buffer[str_size];
-	FILE *pipe;
-	char *bash_cmd = (char *)malloc((strlen(start_cond) + 256) * sizeof(char));
-	sprintf(bash_cmd, "echo '%s;' | ./Dom2Cond", start_cond);
-
-	// TODO: replace popen with call to c function
-	pipe = popen(bash_cmd, "r");
-
-	// printf("===> %s\n", bash_cmd);
-
-	fgets(buffer, sizeof(buffer), pipe);
-
-	// sprintf(c_str_calculation, "%s", buffer);
-
-	fprintf(data->input_header_file,
-			"    if(%s)\n"
-			"    {\n"
-			"        return %s;\n"
-			"    }\n",
-			buffer, str_qpolynomial_input);
-
-	pclose(pipe);
-
-	// isl_pw_qpolynomial_dump(isl_pw_qpolynomial_gist_params(isl_pw_qpolynomial_from_qpolynomial(data->qp),
-	// isl_basic_set_to_set(isl_basic_set_copy(bset))));
-
-	// isl_basic_set_dump(isl_basic_set_remove_dims(isl_basic_set_copy(bset),
-	// isl_dim_out, 0, isl_basic_set_dim(isl_basic_set_copy(bset),
-	// isl_dim_out)));
-
-	// isl_pw_qpolynomial_dump(isl_pw_qpolynomial_gist(isl_pw_qpolynomial_alloc(isl_basic_set_to_set(isl_basic_set_copy(bset)),
-	// data->qp), isl_basic_set_to_set(isl_basic_set_copy(bset))));
-
-	// isl_basic_set_foreach_constraint(bset, printc, NULL);
-	// isl_pw_qpolynomial_fix_val
-
-	return isl_stat_ok;
-}
-
-isl_stat pw_qpolynomial_piece_pcminmax(__isl_take isl_set *set,
-									   __isl_take isl_qpolynomial *qp,
-									   void *user) {
-	pcminmax_function_data *data = (pcminmax_function_data *)user;
-
-	const char *main_var = (char *)malloc(16 * sizeof(char));
-	char *function_pcminmax_name = (char *)malloc(32 * sizeof(char));
-	char *function_ehrhart_name = (char *)malloc(32 * sizeof(char));
-
-	// Tiling mode
-	if (data->tiling_level == 0) {
-		main_var = isl_set_get_dim_name(set, isl_dim_out, 0);
-		sprintf(function_ehrhart_name, "%s_Ehrhart", main_var);
-
-		if (data->mode == 0) {
-			sprintf(function_pcminmax_name, "%s_PCMin_%d", main_var,
-					data->count);
-		} else {
-			sprintf(function_pcminmax_name, "%s_PCMax_%d", main_var,
-					data->count);
-		}
-	} else {
-		// Non tiling mode
-		sprintf(function_ehrhart_name, "Ehrhart");
-
-		if (data->mode == 0) {
-			sprintf(function_pcminmax_name, "PCMin_%d", data->count);
-		} else {
-			sprintf(function_pcminmax_name, "PCMax_%d", data->count);
-		}
-	}
-
-	fprintf(data->input_header_file, "static inline long int %s(",
-			function_pcminmax_name);
-
-	if (isl_set_dim(set, isl_dim_param) > 0) {
-		for (int i = 0; i < isl_set_dim(set, isl_dim_param) - 1; i++) {
-			fprintf(data->input_header_file, "long int %s, ",
-					isl_set_get_dim_name(set, isl_dim_param, i));
-		}
-
-		fprintf(data->input_header_file, "long int %s",
-				isl_set_get_dim_name(set, isl_dim_param,
-									 isl_set_dim(set, isl_dim_param) - 1));
-	}
-	fprintf(data->input_header_file, ")\n"
-									 "{\n");
-
-	pcminmax_or_data testdata = {isl_qpolynomial_copy(qp),
-								 data->input_header_file};
-
-	isl_set_foreach_basic_set(isl_set_copy(set), printfbs, &testdata);
-
-	if (isl_set_dim(set, isl_dim_param) > 0) {
-		fprintf(data->input_header_file,
-				"\n"
-				"    return %s(",
-				function_ehrhart_name);
-
-		for (int i = 0; i < isl_set_dim(set, isl_dim_param) - 1; i++) {
-			fprintf(data->input_header_file, "%s, ",
-					isl_set_get_dim_name(set, isl_dim_param, i));
-		}
-		fprintf(data->input_header_file, "%s);\n",
-				isl_set_get_dim_name(set, isl_dim_param,
-									 isl_set_dim(set, isl_dim_param) - 1));
-	}
-	fprintf(data->input_header_file, "}\n\n");
-
-	data->count++;
-
-	return isl_stat_ok;
-}
-
-int isl_pw_qpolynomial_to_c_pcminmax_functions_str(
-	isl_pw_qpolynomial *input_pw_qpolynomial, FILE *input_header_file,
-	unsigned input_tiling_level, unsigned mode) {
-	pcminmax_function_data data = {mode, input_tiling_level, 0,
-								   input_header_file};
-
-	isl_pw_qpolynomial_foreach_piece(input_pw_qpolynomial,
-									 pw_qpolynomial_piece_pcminmax, &data);
-
-	return 0;
-}
-
 int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 													  char *trahrhe_expressions,
 													  FILE *input_header_file,
@@ -847,7 +587,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 
 	char *start_expr;
 	char *start_cond;
-	char *context = NULL; // For strtok_r
+	char *context = nullptr; // For strtok_r
 	char *token;
 
 	token = strtok_r(trahrhe_expressions, ";", &context);
@@ -863,9 +603,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	} else {
 		// Loop through the polynomials
 		for (int i = 0; i < nb_expression; i++) {
+			char *subcontext = nullptr;
 			// Split the token into expression and condition based on '?'
-			start_cond = strtok_r(token, "?", &token);
-			start_expr = strtok_r(NULL, "?", &token);
+			start_cond = strtok_r(token, "?", &subcontext);
+			start_expr = strtok_r(nullptr, "?", &subcontext);
 
 			// Trim spaces
 			while (*start_expr == ' ')
@@ -886,17 +627,28 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			} else {
 				// Use Maxima2Cifloat parser to convert Maxima syntax to C
 				// syntax
-				int str_size = strlen(start_expr) * 4 + 512;
-				char buffer[str_size];
-				FILE *pipe;
-				char *bash_cmd =
-					(char *)malloc((strlen(start_expr) + 256) * sizeof(char));
-				sprintf(bash_cmd, "echo '%s;' | ./Maxima2Cfloat", start_expr);
+				char *input_str = trahrhe_legacy_strcat(start_expr, ";");
+				char *buffer = nullptr;
 
-				// TODO: replace popen with call to c function
-				pipe = popen(bash_cmd, "r");
-
-				fgets(buffer, sizeof(buffer), pipe);
+				YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
+				int rv = maxima2cfloat_parse(&buffer);
+				if (rv == 1) {
+					fprintf(stderr,
+							"Error parsing input string: syntax error\n%s\n",
+							input_str);
+					exit(EXIT_FAILURE);
+				} else if (rv == 2) {
+					fprintf(
+						stderr,
+						"Error parsing input string: memory exhaustion\n%s\n",
+						input_str);
+					exit(EXIT_FAILURE);
+				} else if (rv != 0) {
+					fprintf(stderr,
+							"Error parsing input string: unknown error\n%s\n",
+							input_str);
+					exit(EXIT_FAILURE);
+				}
 
 				// sprintf(c_str_calculation, "%s", buffer);
 
@@ -907,11 +659,11 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						"    }\n",
 						start_cond, buffer);
 
-				pclose(pipe);
+				maxima2cfloat__delete_buffer(buf);
 			}
 
 			// Get the next token for the loop
-			token = strtok_r(NULL, ";", &context);
+			token = strtok_r(nullptr, ";", &context);
 		}
 	}
 
@@ -963,12 +715,8 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 	isl_pw_qpolynomial_to_c_function_str(isl_pw_qpolynomial_copy(input_ranking),
 										 input_set, 1, header_file);
 
-	// isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_pcmin, header_file,
-	// 1, 0); isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_pcmax,
-	// header_file, 1, 1);
-
 	for (int i = 1; i < nb_var + 1; i++) {
-		if (trahrhe_expressions[i - 1] != NULL) {
+		if (trahrhe_expressions[i - 1] != nullptr) {
 			isl_set_and_trahrhe_expressions_to_c_function_str(
 				input_set, trahrhe_expressions[i - 1], header_file, i);
 		} else {
@@ -1020,11 +768,7 @@ int generate_tiling_header(
 	isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
 										 header_file);
 
-	// isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_pcmin, header_file,
-	// 0, 0); isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_pcmax,
-	// header_file, 0, 1);
-
-	if (trahrhe_expressions[0] != NULL) {
+	if (trahrhe_expressions[0] != nullptr) {
 		isl_set_and_trahrhe_expressions_to_c_function_str(
 			input_set, trahrhe_expressions[0], header_file, 0);
 	} else {
@@ -1038,12 +782,7 @@ int generate_tiling_header(
 		isl_pw_qpolynomial_to_c_function_str(
 			input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
 
-		// isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_tiling_pcmin[i],
-		// header_file, 0, 0);
-		// isl_pw_qpolynomial_to_c_pcminmax_functions_str(input_tiling_pcmax[i],
-		// header_file, 0, 1);
-
-		if (trahrhe_expressions[i + 1] != NULL) {
+		if (trahrhe_expressions[i + 1] != nullptr) {
 			isl_set_and_trahrhe_expressions_to_c_function_str(
 				input_tiling_set[i], trahrhe_expressions[i + 1], header_file,
 				0);
@@ -1075,7 +814,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 		isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
 	char *start_expr;
 	char *start_cond;
-	char *context = NULL; // For strtok_r
+	char *context = nullptr; // For strtok_r
 	char *token;
 
 	// Remove the enclosing brackets and split by semicolon first
@@ -1105,7 +844,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 
 			// Split the token into expression and condition based on ':'
 			start_expr = strtok_r(token, ":", &token);
-			start_cond = strtok_r(NULL, ":", &token);
+			start_cond = strtok_r(nullptr, ":", &token);
 
 			// Trim spaces
 			while (*start_expr == ' ')
@@ -1123,7 +862,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 					i, start_cond, str_polynomial_type, start_expr);
 
 			// Get the next token for the loop
-			token = strtok_r(NULL, ";", &context);
+			token = strtok_r(nullptr, ";", &context);
 		}
 	}
 }
@@ -1137,7 +876,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 				"-------------------------------\n",
 				isl_set_get_dim_name(set, isl_dim_set, i));
 
-		if (trahrhe_expressions[i] != NULL) {
+		if (trahrhe_expressions[i] != nullptr) {
 			char *local_copy = (char *)malloc(
 				(strlen(trahrhe_expressions[i]) + 16) * sizeof(char));
 			strcpy(local_copy, trahrhe_expressions[i]);
@@ -1146,7 +885,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 
 			char *start_expr;
 			char *start_cond;
-			char *context = NULL; // For strtok_r
+			char *context = nullptr; // For strtok_r
 			char *token;
 
 			token = strtok_r(local_copy, ";", &context);
@@ -1165,7 +904,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 					// Split the token into expression and condition based on
 					// '?'
 					start_cond = strtok_r(token, "?", &token);
-					start_expr = strtok_r(NULL, "?", &token);
+					start_expr = strtok_r(nullptr, "?", &token);
 
 					// Trim spaces
 					while (*start_expr == ' ')
@@ -1183,7 +922,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 							i, start_cond, start_expr);
 
 					// Get the next token for the loop
-					token = strtok_r(NULL, ";", &context);
+					token = strtok_r(nullptr, ";", &context);
 				}
 			}
 		}

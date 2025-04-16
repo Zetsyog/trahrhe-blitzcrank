@@ -47,6 +47,9 @@
   #include "parser.h"
 %}
 
+%option nounput
+%option noyywrap
+
 identifier [a-zA-Z_]+[0-9a-zA-Z_]*
 number     [0-9][0-9]*
 
