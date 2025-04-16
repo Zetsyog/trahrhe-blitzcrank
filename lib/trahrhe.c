@@ -1,3 +1,4 @@
+#include "barvinok/src/barvinok-src/isl/include/isl/polynomial.h"
 #ifndef __STDC_WANT_LIB_EXT1__
 #define __STDC_WANT_LIB_EXT1__ 1
 #else
@@ -73,6 +74,12 @@ void trahrhe_context_free(trahrhe_context_t *context) {
 			}
 			free(context->pcmin);
 		}
+		if (context->pcmax != nullptr) {
+			for (size_t i = 0; i < context->npolynomials; i++) {
+				isl_pw_qpolynomial_free(context->pcmax[i]);
+			}
+			free(context->pcmax);
+		}
 		isl_ctx_free(context->isl_context);
 		free(context);
 	}
@@ -97,13 +104,13 @@ void trahrhe_context_set_use_dichotomy(trahrhe_context_t *context,
 }
 
 void trahrhe_context_set_input_domain(trahrhe_context_t *context,
-									  __isl_give isl_set *domain) {
+									  __isl_take isl_set *domain) {
 	assert(context && "Context is null");
 	assert(domain && "Domain is null");
-	if (context->input_domain) {
+	if (context->input_domain != nullptr) {
 		isl_set_free(context->input_domain);
 	}
-	if (context->ehrhart_polynomials) {
+	if (context->ehrhart_polynomials != nullptr) {
 		for (size_t i = 0; i < context->npolynomials; i++) {
 			isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
 		}
@@ -111,7 +118,7 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 		context->ehrhart_polynomials = nullptr;
 		context->npolynomials = 0;
 	}
-	if (context->ranking_polynomials) {
+	if (context->ranking_polynomials != nullptr) {
 		for (size_t i = 0; i < context->npolynomials; i++) {
 			isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
 		}
@@ -119,7 +126,7 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 		context->ranking_polynomials = nullptr;
 		context->npolynomials = 0;
 	}
-	if (context->tiling_set_list) {
+	if (context->tiling_set_list != nullptr) {
 		for (size_t i = 0; i < context->npolynomials; i++) {
 			isl_set_free(context->tiling_set_list[i]);
 		}
@@ -127,14 +134,14 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 		context->tiling_set_list = nullptr;
 		context->npolynomials = 0;
 	}
-	if (context->pcmin) {
+	if (context->pcmin != nullptr) {
 		for (size_t i = 0; i < context->npolynomials; i++) {
 			isl_pw_qpolynomial_free(context->pcmin[i]);
 		}
 		free(context->pcmin);
 		context->pcmin = nullptr;
 	}
-	if (context->pcmax) {
+	if (context->pcmax != nullptr) {
 		for (size_t i = 0; i < context->npolynomials; i++) {
 			isl_pw_qpolynomial_free(context->pcmax[i]);
 		}
@@ -242,10 +249,6 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 			return nullptr;
 		}
 
-		for (size_t i = 0; i < ndim; i++) {
-			expr_list[i] = nullptr;
-		}
-
 		*len = ndim;
 		return expr_list;
 	}
@@ -300,7 +303,7 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		assert(nranking == 1 && "There is no ranking polynomial");
 		assert(npcmin == nranking && npcmax == nranking &&
 			   "There is no pcmin/pcmax polynomial");
-		for (isl_size i = 0; i < ndim; i++) {
+		for (size_t i = 0; i < ndim; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(context->input_domain), ranking_polynomials[0],

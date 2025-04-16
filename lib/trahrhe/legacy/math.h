@@ -58,16 +58,17 @@ isl_stat test_piece(__isl_take isl_set *set, __isl_take isl_qpolynomial *qp,
 					void *user);
 
 isl_pw_qpolynomial *transform_ranking_polynomials_for_pc_minmax(
-	__isl_take isl_set *input_set, isl_pw_qpolynomial *ranking_pw_qpolynomial,
-	int mode);
+	__isl_take isl_set *input_set,
+	__isl_take isl_pw_qpolynomial *ranking_pw_qpolynomial, int mode);
 
 isl_stat solve_qpolynomial(__isl_take isl_set *set,
 						   __isl_take isl_qpolynomial *qp, void *user);
 
 char *transform_ranking_polynomials_into_trahrhe_expressions(
-	__isl_take isl_set *input_set, isl_pw_qpolynomial *ranking_pw_qpolynomial,
-	isl_pw_qpolynomial *pcmin_pw_qpolynomial,
-	isl_pw_qpolynomial *pcmax_pw_qpolynomial, int tiling_level);
+	__isl_take isl_set *input_set,
+	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial,
+	__isl_keep isl_pw_qpolynomial *pcmin_pw_qpolynomial,
+	__isl_keep isl_pw_qpolynomial *pcmax_pw_qpolynomial, int tiling_level);
 
 typedef struct {
 	int out_pos; // Position of the isl_dim_out

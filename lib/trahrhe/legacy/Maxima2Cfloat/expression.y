@@ -47,7 +47,7 @@
   #include <string.h>
   #include <math.h>
 
-  char* concat(const char*, const char*);
+  char* concat(char*, char*);
   int yylex();
   void yyerror(char **, char const *);
 %}
@@ -69,53 +69,58 @@
 %left '^'
 %left UMOINS
 
+%destructor { if($$ != NULL) { free($$); } } ID NUMBER E T F G H
+
 %%
 
 axiom:
   E ';' { //printf("\n/**** C CODE ****/\n");
  	  // printf("%s",concat(concat("floorl(creall(",$1),")+0.00000001)"));
-    *output_str = concat(concat("floorl(creall(",$1),")+0.00000001)");
+    *output_str = concat(concat(strdup("floorl(creall("),$1),strdup(")+0.00000001)"));
 	  // printf("/**** END OF C CODE ****/\n");
 	  // exit(0);
         }
   ;
 
-E:  E '+' T 	  { $$=concat(concat($1,"+"),$3); }
-  | E '-' T 	  { $$=concat(concat($1,"-"),$3); }
+E:  E '+' T 	  { $$=concat(concat($1,strdup("+")),$3); }
+  | E '-' T 	  { $$=concat(concat($1,strdup("-")),$3); }
   | T		  { $$=$1; }
   ;
-T:  T '*' F       { $$=concat(concat($1,"*"),$3); }
-  | T '/' F       { $$=concat(concat($1,"/"),$3); }
+T:  T '*' F       { $$=concat(concat($1,strdup("*")),$3); }
+  | T '/' F       { $$=concat(concat($1,strdup("/")),$3); }
   | F		  { $$=$1; }
   ;
-F:  F '^' G 	  { $$=concat(concat(concat( concat("cpowl(",$1) ,","),$3),")"); }
+F:  F '^' G 	  { $$=concat(concat(concat( concat(strdup("cpowl("),$1) ,strdup(",")),$3),strdup(")")); }
   | G		  { $$=$1; }
   ;
-G:  G '%' NUMBER  { $$=concat(concat(concat(concat("fmodl(",$1),","),$3),")"); }
-  | MOD '(' E ',' NUMBER ')' { $$=concat(concat(concat(concat("fmodl(",$3),","),$5),")"); }
+G:  G '%' NUMBER  { $$=concat(concat(concat(concat(strdup("fmodl("),$1),strdup(",")),$3),strdup(")")); }
+  | MOD '(' E ',' NUMBER ')' { $$=concat(concat(concat(concat(strdup("fmodl("),$3),strdup(",")),$5),strdup(")")); }
   | H             { $$=$1; }
   ;  
-H:  '-' E         { $$=concat("-",$2); } %prec UMOINS
-  | SQRT '(' E ')' {$$=concat(concat("csqrtl(",$3),")"); } %prec UMOINS
-  | FLOOR '(' E ')' {$$=concat(concat("floorl(",$3),")"); } %prec UMOINS
-  | CEILING '(' E ')' {$$=concat(concat("ceill(",$3),")"); } %prec UMOINS
-  | '(' E ')'  { $$ = concat(concat("(",$2),")"); }
-  | ID            { $$=concat("(long double)",$1); }
-  | NUMBER        { $$=concat($1, ".L"); }
-  | IMAG          { $$="I";}
+H:  '-' E         { $$=concat(strdup("-"),$2); } %prec UMOINS
+  | SQRT '(' E ')' {$$=concat(concat(strdup("csqrtl("),$3),strdup(")")); } %prec UMOINS
+  | FLOOR '(' E ')' {$$=concat(concat(strdup("floorl("),$3),strdup(")")); } %prec UMOINS
+  | CEILING '(' E ')' {$$=concat(concat(strdup("ceill("),$3),strdup(")")); } %prec UMOINS
+  | '(' E ')'  { $$ = concat(concat(strdup("("),$2),strdup(")")); }
+  | ID            { $$=concat(strdup("(long double)"),$1); }
+  | NUMBER        { $$=concat($1, strdup(".L")); }
+  | IMAG          { $$=strdup("I");}
   ;
 
 %%
 
-char *concat(const char *s1, const char *s2) {
-    char *res = malloc(strlen(s1) + strlen(s2) + 1);
+char *concat(char *s1, char *s2) {
+    char *res = calloc(strlen(s1) + strlen(s2) + 1, sizeof(char));
     if (res) {
         strcpy(res, s1);
         strcat(res, s2);
     }
+    free(s1);
+    free(s2);
     return res;
 }
 
 void yyerror (char **out, char const *s) {
-   fprintf (stderr, "%s\n", s);
- }
+  (void) out; // Suppress unused parameter warning
+  fprintf (stderr, "%s\n", s);
+}

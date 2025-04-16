@@ -166,7 +166,7 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 	*/
 	size_t nranking = nset;
 	isl_pw_qpolynomial **ranking_polynomials =
-		malloc(sizeof(isl_pw_qpolynomial *) * nranking);
+		calloc(nranking, sizeof(isl_pw_qpolynomial *));
 	if (ranking_polynomials == nullptr) {
 		TRAHRHE_LOG_ERROR(context, "Failed to allocate memory for ranking "
 								   "polynomials");

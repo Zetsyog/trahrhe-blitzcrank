@@ -1,16 +1,23 @@
 #ifndef TRAHRHE_GENERATE_HEADER_H
 #define TRAHRHE_GENERATE_HEADER_H
 
-#include <complex.h>
+#include <barvinok/barvinok.h> // For Barvinok functions and types
+#include <barvinok/isl.h>
+#include <isl/aff.h>
+#include <isl/constraint.h>
+#include <isl/ctx.h> // For ISL context
+#include <isl/id.h>
+#include <isl/map.h>
+#include <isl/obj.h>
+#include <isl/set.h>
+#include <isl/space.h>
+#include <isl/union_set.h>
+#include <isl/val.h>
 
-#include <isl/ctx.h>
-#include <isl/map_type.h>
-#include <isl/polynomial.h>
-#include <isl/printer.h>
-
-
-// Replace "rep" substring from "orig" string with "with" substring
-char *str_replace(char *orig, const char *rep, const char *with);
+#define TRAHRHE_FUN_TYPE_EHRHART 0
+#define TRAHRHE_FUN_TYPE_RANKING 1
+#define TRAHRHE_FUN_TYPE_TILING_EHRHART 2
+#define TRAHRHE_FUN_TYPE_TILING_RANKING 3
 
 // Convert an isl_pw_qpolynomial into a string C function
 int isl_pw_qpolynomial_to_c_function_str(

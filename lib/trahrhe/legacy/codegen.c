@@ -6,58 +6,27 @@
 //./generateheader "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N
 // and i <= j < M and j < k < N }" -e -r
 
-#include "trahrhe/legacy/math.h"
-#include "isl/polynomial.h"
-#include "isl/printer.h"
+#include "isl/aff.h"
+#include "isl/local_space.h"
+#include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+
+#include <isl/ctx.h>
+#include <isl/polynomial.h>
+#include <isl/printer.h>
+#include <isl/printer_type.h>
+#include <isl/set.h>
+#include <isl/space_type.h>
+
 #include <trahrhe/legacy/codegen.h>
+#include <trahrhe/legacy/math.h>
 #include <trahrhe/legacy/maxima2cfloat/lexer.h>
 #include <trahrhe/legacy/maxima2cfloat/parser.h>
 
 #define STR_EXPAND(tok) #tok
 #define STR(tok) STR_EXPAND(tok)
-
-// Replace "rep" substring from "orig" string with "with" substring
-char *str_replace(char *orig, const char *rep, const char *with) {
-	char *result;  // the return string
-	char *ins;	   // the next insert point
-	char *tmp;	   // varies
-	int len_rep;   // length of rep (the string to remove)
-	int len_with;  // length of with (the string to replace rep with)
-	int len_front; // distance between rep and end of last rep
-	int count;	   // number of replacements
-
-	// sanity checks and initialization
-	if (!orig || !rep || !with)
-		return nullptr;
-	len_rep = strlen(rep);
-	if (len_rep == 0)
-		return nullptr; // empty rep causes infinite loop during count
-	len_with = strlen(with);
-
-	// count the number of replacements needed
-	ins = orig;
-	for (count = 0; (tmp = strstr(ins, rep)); ++count) {
-		ins = tmp + len_rep;
-	}
-
-	tmp = result =
-		(char *)malloc(strlen(orig) + (len_with - len_rep) * count + 1);
-
-	if (!result)
-		return nullptr;
-
-	while (count--) {
-		ins = strstr(orig, rep);
-		len_front = ins - orig;
-		tmp = strncpy(tmp, orig, len_front) + len_front;
-		tmp = strcpy(tmp, with) + len_with;
-		orig += len_front + len_rep; // move to next "end of rep"
-	}
-	strcpy(tmp, orig);
-	return result;
-}
 
 // YY_BUFFER_STATE buf = dom2cond__scan_string(input_isl_str_condition);
 // int rv = dom2cond_parse();
@@ -87,21 +56,31 @@ int isl_pw_qpolynomial_to_c_function_str(
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
-	char *function_name = (char *)malloc(16 * sizeof(char));
+	const char *dim_name = isl_set_get_dim_name(input_set, isl_dim_out, 0);
+	if (dim_name == nullptr) {
+		fprintf(stderr, "Error: Failed to get dimension name\n");
+		exit(EXIT_FAILURE);
+	}
+	size_t function_name_len =
+		strlen(dim_name) + 16; // is an arbitrary size that is superior to
+							   // "Ehrhart" or "Ranking" so it should be ok
+	char *function_name = calloc(function_name_len, sizeof(char));
+	if (function_name == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate memory for function name\n");
+		exit(EXIT_FAILURE);
+	}
 
-	if (function_type == 0) {
-		sprintf(function_name, "Ehrhart");
+	if (function_type == TRAHRHE_FUN_TYPE_EHRHART) {
+		snprintf(function_name, function_name_len, "Ehrhart");
 	}
-	if (function_type == 1) {
-		sprintf(function_name, "Ranking");
+	if (function_type == TRAHRHE_FUN_TYPE_RANKING) {
+		snprintf(function_name, function_name_len, "Ranking");
 	}
-	if (function_type == 2) {
-		sprintf(function_name, "%s_Ehrhart",
-				isl_set_get_dim_name(input_set, isl_dim_out, 0));
+	if (function_type == TRAHRHE_FUN_TYPE_TILING_EHRHART) {
+		snprintf(function_name, function_name_len, "%s_Ehrhart", dim_name);
 	}
-	if (function_type == 3) {
-		sprintf(function_name, "%s_Ranking",
-				isl_set_get_dim_name(input_set, isl_dim_out, 0));
+	if (function_type == TRAHRHE_FUN_TYPE_TILING_RANKING) {
+		snprintf(function_name, function_name_len, "%s_Ranking", dim_name);
 	}
 
 	int nb_case = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
@@ -115,7 +94,8 @@ int isl_pw_qpolynomial_to_c_function_str(
 	int nb_var = isl_set_dim(input_set, isl_dim_out);
 	int nb_param = isl_set_dim(input_set, isl_dim_param);
 
-	if (function_type == 1 || function_type == 3) {
+	if (function_type == TRAHRHE_FUN_TYPE_RANKING ||
+		function_type == TRAHRHE_FUN_TYPE_TILING_RANKING) {
 		if (nb_var > 0) {
 			for (int i = 0; i < nb_var - 1; i++) {
 				fprintf(input_header_file, "long int %s,",
@@ -126,7 +106,8 @@ int isl_pw_qpolynomial_to_c_function_str(
 		}
 	}
 
-	if (function_type == 0 || function_type == 2) {
+	if (function_type == TRAHRHE_FUN_TYPE_EHRHART ||
+		function_type == TRAHRHE_FUN_TYPE_TILING_EHRHART) {
 		if (nb_param > 0) {
 			for (int i = 0; i < nb_param - 1; i++) {
 				fprintf(input_header_file, "long int %s,",
@@ -146,11 +127,10 @@ int isl_pw_qpolynomial_to_c_function_str(
 	}
 	fprintf(input_header_file, ")\n{\n");
 
-	p = isl_printer_print_pw_qpolynomial(p, input_pw_qpolynomial);
-
 	// Copy the input string to a modifiable buffer
+	p = isl_printer_flush(p);
+	p = isl_printer_print_pw_qpolynomial(p, input_pw_qpolynomial);
 	char *str_pw_qpolynomial_input = isl_printer_get_str(p);
-
 	p = isl_printer_flush(p);
 
 	char *start_expr;
@@ -251,6 +231,9 @@ int isl_pw_qpolynomial_to_c_function_str(
 			"}  /* end %s */\n\n",
 			function_name);
 
+	free(str_pw_qpolynomial_input);
+	free(function_name);
+
 	isl_printer_free(p);
 
 	return 0;
@@ -304,6 +287,9 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 				}
 				fprintf(input_header_file, "\n");
 
+				free(str_isl_pw_aff);
+				isl_printer_free(p);
+
 				return 0;
 			}
 
@@ -317,24 +303,34 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 			token = strtok_r(nullptr, ":", &context);
 		}
 	}
+
+	free(str_isl_pw_aff);
+
+	isl_printer_free(p);
 	return 0;
 }
 
 int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 										 FILE *input_header_file,
 										 unsigned mode) {
-	struct isl_ctx *printer_ctx = isl_ctx_alloc();
+	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
-	struct isl_printer *p = isl_printer_to_str(printer_ctx);
+	isl_printer *p = isl_printer_to_str(printer_ctx);
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
-	int nb_param = isl_set_dim(input_set, isl_dim_param);
-	int nb_var = isl_set_dim(input_set, isl_dim_out);
+	isl_size _nb_param = isl_set_dim(input_set, isl_dim_param);
+	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
+	if (_nb_param < 0 || _nb_var < 0) {
+		fprintf(stderr, "Error: Failed to get dimension number\n");
+		exit(EXIT_FAILURE);
+	}
+	size_t nb_param = _nb_param;
+	size_t nb_var = _nb_var;
 
-	const char *main_var = (char *)malloc(16 * sizeof(char));
-	char *function_name = (char *)malloc(32 * sizeof(char));
-	char *ranking_function_name = (char *)malloc(32 * sizeof(char));
+	const char *main_var = malloc(16 * sizeof(char));
+	char *function_name = malloc(32 * sizeof(char));
+	char *ranking_function_name = malloc(32 * sizeof(char));
 
 	// Tiling mode
 	if (mode == 0) {
@@ -355,14 +351,14 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			function_name, function_name);
 
 	if (mode > 1) {
-		for (int i = 0; i < mode - 1; i++) {
+		for (size_t i = 0; i < mode - 1; i++) {
 			fprintf(input_header_file, ",long int %s",
 					isl_set_get_dim_name(input_set, isl_dim_out, i));
 		}
 	}
 
 	if (nb_param > 0) {
-		for (int i = 0; i < nb_param; i++) {
+		for (size_t i = 0; i < nb_param; i++) {
 			fprintf(input_header_file, ",long int %s",
 					isl_set_get_dim_name(input_set, isl_dim_param, i));
 		}
@@ -373,7 +369,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	if (mode == 0) {
 		fprintf(input_header_file, "    long int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, 0));
-		for (int i = 1; i < nb_var; i++) {
+		for (size_t i = 1; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_set, i));
 		}
@@ -381,7 +377,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	} else {
 		fprintf(input_header_file, "    long int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, mode - 1));
-		for (int i = mode; i < nb_var; i++) {
+		for (size_t i = mode; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_set, i));
 		}
@@ -392,18 +388,16 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 							   "    long int m, rank;\n"
 							   "\n");
 
-	struct isl_pw_aff *main_var_min =
-		isl_set_dim_min(isl_set_copy(input_set), 0);
-
+	isl_pw_aff *main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
 	isl_pw_aff_to_c_if_statement(main_var_min, input_header_file, main_var);
+	isl_pw_aff_free(main_var_min);
 
 	fprintf(input_header_file, "\n");
 
-	struct isl_pw_aff *upper_bound_max =
-		isl_set_dim_max(isl_set_copy(input_set), 0);
-
+	isl_pw_aff *upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
 	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
 								 "upper_bound");
+	isl_pw_aff_free(upper_bound_max);
 
 	fprintf(input_header_file,
 			"\n"
@@ -413,7 +407,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			main_var, main_var);
 
 	// Adding constraint main_var=m
-	struct isl_set *input_set_copy = isl_set_copy(input_set);
+	isl_set *input_set_copy = isl_set_copy(input_set);
 	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
 	input_set_copy =
 		isl_set_set_dim_name(input_set_copy, isl_dim_param, nb_param, "m");
@@ -423,6 +417,8 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	isl_constraint *c;
 
 	c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
+	isl_local_space_free(ls);
+
 	if (mode == 0) {
 		c = isl_constraint_set_coefficient_si(c, isl_dim_out, 0, 1);
 	} else {
@@ -432,25 +428,23 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 
 	input_set_copy = isl_set_add_constraint(input_set_copy, c);
 
-	struct isl_pw_aff *var_min;
-
 	if (mode == 0) {
-		for (int j = 1; j < nb_var; j++) {
-			var_min = isl_set_dim_min(isl_set_copy(input_set_copy), j);
+		for (size_t j = 1; j < nb_var; j++) {
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(input_set_copy), j);
 			isl_pw_aff_to_c_if_statement(
-				isl_set_dim_min(isl_set_copy(input_set_copy), j),
-				input_header_file,
-				isl_set_get_dim_name(isl_set_copy(input_set_copy), isl_dim_out,
-									 j));
+				dim_min, input_header_file,
+				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
+			isl_pw_aff_free(dim_min);
 		}
 	} else {
-		for (int k = mode; k < nb_var; k++) {
-			var_min = isl_set_dim_min(isl_set_copy(input_set_copy), k);
+		for (size_t k = mode; k < nb_var; k++) {
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(input_set_copy), k);
 			isl_pw_aff_to_c_if_statement(
-				isl_set_dim_min(isl_set_copy(input_set_copy), k),
-				input_header_file,
-				isl_set_get_dim_name(isl_set_copy(input_set_copy), isl_dim_out,
-									 k));
+				dim_min, input_header_file,
+				isl_set_get_dim_name(input_set_copy, isl_dim_out, k));
+			isl_pw_aff_free(dim_min);
 		}
 	}
 
@@ -462,10 +456,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	if (mode < 2) {
 		fprintf(input_header_file, "m");
 
-		for (int l = 1; l < nb_var; l++) {
-			fprintf(
-				input_header_file, ", %s",
-				isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_out, l));
+		for (size_t l = 1; l < nb_var; l++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, l));
 		}
 		// if(mode == 0)
 		// {
@@ -477,21 +470,19 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		//     }
 		// }
 	} else {
-		for (int n = 0; n < mode - 1; n++) {
-			fprintf(
-				input_header_file, "%s, ",
-				isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_out, n));
+		for (size_t n = 0; n < mode - 1; n++) {
+			fprintf(input_header_file, "%s, ",
+					isl_set_get_dim_name(input_set, isl_dim_out, n));
 		}
 		fprintf(input_header_file, "m");
-		for (int o = mode; o < nb_var; o++) {
-			fprintf(
-				input_header_file, ", %s",
-				isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_out, o));
+		for (size_t o = mode; o < nb_var; o++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, o));
 		}
 	}
 
 	if (nb_param > 0) {
-		for (int i = 0; i < nb_param; i++) {
+		for (size_t i = 0; i < nb_param; i++) {
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_param, i));
 		}
@@ -510,6 +501,13 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"}\n",
 			main_var, main_var);
 
+	isl_printer_free(p);
+
+	isl_set_free(input_set_copy);
+
+	free(function_name);
+	free(ranking_function_name);
+
 	return 0;
 }
 
@@ -517,27 +515,41 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 													  char *trahrhe_expressions,
 													  FILE *input_header_file,
 													  unsigned mode) {
-	struct isl_ctx *printer_ctx = isl_ctx_alloc();
+	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
-	struct isl_printer *p = isl_printer_to_str(printer_ctx);
+	isl_printer *p = isl_printer_to_str(printer_ctx);
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
-	int nb_param = isl_set_dim(input_set, isl_dim_param);
-	int nb_var = isl_set_dim(input_set, isl_dim_out);
+	isl_size _nb_param = isl_set_dim(input_set, isl_dim_param);
+	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
+	if (_nb_param < 0 || _nb_var < 0) {
+		fprintf(stderr, "Error: Failed to get dimension number\n");
+		exit(EXIT_FAILURE);
+	}
+	size_t nb_param = _nb_param;
+	size_t nb_var = _nb_var;
 
-	const char *main_var = (char *)malloc(16 * sizeof(char));
-	char *function_name = (char *)malloc(32 * sizeof(char));
-	char *ranking_function_name = (char *)malloc(32 * sizeof(char));
+	const char *main_var =
+		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
+	char *function_name = calloc(strlen(main_var) + 32, sizeof(char));
+	if (function_name == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate memory for function name\n");
+		exit(EXIT_FAILURE);
+	}
+	char *ranking_function_name = calloc(strlen(main_var) + 32, sizeof(char));
+	if (ranking_function_name == nullptr) {
+		fprintf(stderr,
+				"Error: Failed to allocate memory for ranking function name\n");
+		exit(EXIT_FAILURE);
+	}
 
 	// Tiling mode
 	if (mode == 0) {
-		main_var = isl_set_get_dim_name(input_set, isl_dim_out, 0);
 		sprintf(function_name, "%s_trahrhe_%s", main_var, main_var);
 		sprintf(ranking_function_name, "%s_Ranking", main_var);
 	} else {
 		// Non tiling mode, indicate the rank of the var to consider
-		main_var = isl_set_get_dim_name(input_set, isl_dim_out, mode - 1);
 		sprintf(function_name, "trahrhe_%s", main_var);
 		sprintf(ranking_function_name, "Ranking");
 	}
@@ -549,14 +561,14 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			function_name, function_name);
 
 	if (mode > 1) {
-		for (int i = 0; i < mode - 1; i++) {
+		for (size_t i = 0; i < mode - 1; i++) {
 			fprintf(input_header_file, ",long int %s",
 					isl_set_get_dim_name(input_set, isl_dim_out, i));
 		}
 	}
 
 	if (nb_param > 0) {
-		for (int i = 0; i < nb_param; i++) {
+		for (size_t i = 0; i < nb_param; i++) {
 			fprintf(input_header_file, ",long int %s",
 					isl_set_get_dim_name(input_set, isl_dim_param, i));
 		}
@@ -567,7 +579,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	if (mode == 0) {
 		fprintf(input_header_file, "    long int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, 0));
-		for (int i = 1; i < nb_var; i++) {
+		for (size_t i = 1; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_set, i));
 		}
@@ -575,7 +587,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	} else {
 		fprintf(input_header_file, "    long int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, mode - 1));
-		for (int i = mode; i < nb_var; i++) {
+		for (size_t i = mode; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_set, i));
 		}
@@ -660,6 +672,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						start_cond, buffer);
 
 				maxima2cfloat__delete_buffer(buf);
+				maxima2cfloat_lex_destroy();
+
+				free(input_str);
+				free(buffer);
 			}
 
 			// Get the next token for the loop
@@ -673,23 +689,30 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			"}\n",
 			function_name);
 
+	free(function_name);
+	free(ranking_function_name);
+
+	isl_printer_free(p);
+
 	return 0;
 }
 
 // Generate the trahrhe_header.h file from the domain, Ehrhart polynomial and
 // ranking polynomial
-int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
-					isl_pw_qpolynomial *input_ranking,
-					isl_pw_qpolynomial *input_pcmin,
-					isl_pw_qpolynomial *input_pcmax, char **trahrhe_expressions,
-					FILE *header_file) {
+int generate_header(__isl_keep isl_set *input_set,
+					__isl_keep isl_pw_qpolynomial *input_ehrhart,
+					__isl_keep isl_pw_qpolynomial *input_ranking,
+					[[maybe_unused]] isl_pw_qpolynomial *input_pcmin,
+					[[maybe_unused]] isl_pw_qpolynomial *input_pcmax,
+					char **trahrhe_expressions, FILE *header_file) {
 	// printf("### Printing header ###\n\n");
 
-	int nb_var = isl_set_dim(input_set, isl_dim_out);
-
-	// Get the number of cases for the Ehrhart and ranking polynomials
-	int nb_ehrhart_case = isl_pw_qpolynomial_n_piece(input_ehrhart);
-	int nb_ranking_case = isl_pw_qpolynomial_n_piece(input_ranking);
+	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
+	if (_nb_var < 0) {
+		fprintf(stderr, "Error: Failed to get dimension number\n");
+		exit(EXIT_FAILURE);
+	}
+	size_t nb_var = _nb_var;
 
 	fprintf(header_file,
 			"#include <stdio.h>\n"
@@ -712,10 +735,10 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 	isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 0,
 										 header_file);
 
-	isl_pw_qpolynomial_to_c_function_str(isl_pw_qpolynomial_copy(input_ranking),
-										 input_set, 1, header_file);
+	isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 1,
+										 header_file);
 
-	for (int i = 1; i < nb_var + 1; i++) {
+	for (size_t i = 1; i < nb_var + 1; i++) {
 		if (trahrhe_expressions[i - 1] != nullptr) {
 			isl_set_and_trahrhe_expressions_to_c_function_str(
 				input_set, trahrhe_expressions[i - 1], header_file, i);
@@ -730,19 +753,16 @@ int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 // Generate the trahrhe_tiling_header.h file from the domains, Ehrhart
 // polynomials and ranking polynomials
 int generate_tiling_header(
-	isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
-	isl_pw_qpolynomial *input_ranking, isl_pw_qpolynomial *input_pcmin,
-	isl_pw_qpolynomial *input_pcmax, isl_set **input_tiling_set,
-	isl_pw_qpolynomial **input_tiling_ehrhart,
+	__isl_keep isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
+	isl_pw_qpolynomial *input_ranking,
+	[[maybe_unused]] isl_pw_qpolynomial *input_pcmin,
+	[[maybe_unused]] isl_pw_qpolynomial *input_pcmax,
+	isl_set **input_tiling_set, isl_pw_qpolynomial **input_tiling_ehrhart,
 	isl_pw_qpolynomial **input_tiling_ranking,
-	isl_pw_qpolynomial **input_tiling_pcmin,
-	isl_pw_qpolynomial **input_tiling_pcmax, int input_tiling_level,
-	char **trahrhe_expressions, FILE *header_file) {
+	[[maybe_unused]] isl_pw_qpolynomial **input_tiling_pcmin,
+	[[maybe_unused]] isl_pw_qpolynomial **input_tiling_pcmax,
+	int input_tiling_level, char **trahrhe_expressions, FILE *header_file) {
 	// printf("### Printing tiling header ###\n\n");
-
-	// Get the number of cases for the Ehrhart and ranking polynomials
-	int nb_ehrhart_case = isl_pw_qpolynomial_n_piece(input_ehrhart);
-	int nb_ranking_case = isl_pw_qpolynomial_n_piece(input_ranking);
 
 	fprintf(header_file,
 			"#include <stdio.h>\n"
@@ -812,6 +832,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 	// Copy the input string to a modifiable buffer
 	char *str_input_pw_qpolynomial =
 		isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
+	char *str_input_pw_qpolynomial_ptr = str_input_pw_qpolynomial;
 	char *start_expr;
 	char *start_cond;
 	char *context = nullptr; // For strtok_r
@@ -865,6 +886,7 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 			token = strtok_r(nullptr, ";", &context);
 		}
 	}
+	free(str_input_pw_qpolynomial_ptr);
 }
 
 // Proper print to display the Trahrhe expressions
