@@ -1,11 +1,4 @@
 #include <stddef.h>
-#ifndef __STDC_WANT_LIB_EXT1__
-#define __STDC_WANT_LIB_EXT1__ 1
-#else
-#undef __STDC_WANT_LIB_EXT1__
-#define __STDC_WANT_LIB_EXT1__ 1
-#endif
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -75,16 +68,8 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 			fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
 			continue;
 		}
-		if (tiling_level < 1) {
-			for (size_t j = 0; j < trahrhe_expressions_len; j++) {
-				fprintf(fp, "%s\n", trahrhe_expressions[j]);
-			}
-		} else {
-			if (i >= trahrhe_expressions_len) {
-				continue;
-			}
-			fprintf(fp, "%s\n", trahrhe_expressions[i]);
-		}
+		trahrhe_legacy_print_inverted_expr(fp, trahrhe_expressions,
+										   trahrhe_expressions_len, domain);
 	}
 
 	isl_set_free(domain);
@@ -95,6 +80,10 @@ int main(int argc, char **argv) {
 	trahrhe_options_t *options = trahrhe_options_alloc();
 	trahrhe_options_parse(options, argc, argv);
 
+	// TODO: version
+	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli %s\n",
+				TRAHRHE_VERSION_STR);
+
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();
 	if (options->quiet) {
@@ -102,13 +91,10 @@ int main(int argc, char **argv) {
 	}
 
 	trahrhe_context_set_tile_level(context, options->tile_level);
-	trahrhe_context_set_use_dichotomy(context, options->use_dichotomy);
+	trahrhe_context_use_dichotomy(context, options->use_dichotomy);
 
 	/* Parse input domain */
 	trahrhe_context_parse_input_domain(context, options->domain);
-
-	// TODO: version
-	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli v0.1\n");
 
 	size_t npolynomials = 0;
 	isl_pw_qpolynomial **ehrhart_polynomials;
@@ -118,9 +104,10 @@ int main(int argc, char **argv) {
 	char **trahrhe_expressions = nullptr;
 	size_t trahrhe_expressions_len = 0;
 
-	clock_t start_time;
-	clock_t end_time;
-	start_time = clock();
+	struct timespec start_time_spec = {0};
+	struct timespec end_time_spec = {0};
+
+	clock_gettime(CLOCK_MONOTONIC, &start_time_spec);
 
 	TRAHRHE_LOG(options, "computing Ehrhart polynomial...\n");
 	ehrhart_polynomials =
@@ -149,8 +136,11 @@ int main(int argc, char **argv) {
 		return EXIT_FAILURE;
 	}
 
-	end_time = clock();
-	double computation_time = (double)(end_time - start_time) / CLOCKS_PER_SEC;
+	clock_gettime(CLOCK_MONOTONIC, &end_time_spec);
+	double computation_time =
+		(end_time_spec.tv_sec - start_time_spec.tv_sec) +
+		(end_time_spec.tv_nsec - start_time_spec.tv_nsec) / 1e9;
+
 	double codegen_time = 0.0;
 
 	if (options->header_path) {
@@ -160,16 +150,16 @@ int main(int argc, char **argv) {
 			TRAHRHE_LOG(options, "error: Failed to open header file\n");
 			goto _trahrhe_gen_end;
 		}
-		// TODO codegen
-		start_time = clock();
+		clock_gettime(CLOCK_MONOTONIC, &start_time_spec);
 		trahrhe_generate_header(context, header_file, trahrhe_expressions_len,
 								trahrhe_expressions);
-		end_time = clock();
-		codegen_time = (double)(end_time - start_time) / CLOCKS_PER_SEC;
+		clock_gettime(CLOCK_MONOTONIC, &end_time_spec);
+		codegen_time = (end_time_spec.tv_sec - start_time_spec.tv_sec) +
+					   (end_time_spec.tv_nsec - start_time_spec.tv_nsec) / 1e9;
+
 		fclose(header_file);
 	}
 _trahrhe_gen_end:
-
 	if (options->print_results) {
 		trahrhe_print(options, context, TRAHRHE_OUTPUT_FILE,
 					  trahrhe_expressions_len, trahrhe_expressions);

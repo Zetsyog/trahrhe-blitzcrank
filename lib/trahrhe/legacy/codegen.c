@@ -6,15 +6,19 @@
 //./generateheader "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N
 // and i <= j < M and j < k < N }" -e -r
 
-#include "isl/aff.h"
-#include "isl/local_space.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include <isl/aff.h>
+#include <isl/aff_type.h>
+#include <isl/constraint.h>
 #include <isl/ctx.h>
+#include <isl/local_space.h>
+#include <isl/map_type.h>
 #include <isl/polynomial.h>
+#include <isl/polynomial_type.h>
 #include <isl/printer.h>
 #include <isl/printer_type.h>
 #include <isl/set.h>
@@ -328,7 +332,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	size_t nb_param = _nb_param;
 	size_t nb_var = _nb_var;
 
-	const char *main_var = malloc(16 * sizeof(char));
+	const char *main_var;
 	char *function_name = malloc(32 * sizeof(char));
 	char *ranking_function_name = malloc(32 * sizeof(char));
 

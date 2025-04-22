@@ -10,17 +10,13 @@
 // valgrind --leak-check=yes test "[N, M] -> { [i, j, k] : N >= 11 and M >= 101
 // and 0 <= i < N and i <= j < M and 0 < k < N }"
 
-#include "barvinok/src/barvinok-src/isl/include/isl/aff_type.h"
-#include "barvinok/src/barvinok-src/isl/include/isl/polynomial.h"
-#include "barvinok/src/barvinok-src/isl/include/isl/printer.h"
-#include "barvinok/src/barvinok-src/isl/include/isl/set.h"
-#include "isl/aff.h"
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include <isl/aff.h>
 #include <isl/constraint.h>
 #include <isl/ctx.h>
 #include <isl/local_space.h>
@@ -749,7 +745,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	if (pclose(pipe) != 0)
 		fprintf(stderr, " Error: Failed to close command stream \n");
-
 	free(bash_full_maxima_cmd);
 
 	buf_len = strlen(buffer) + 1;

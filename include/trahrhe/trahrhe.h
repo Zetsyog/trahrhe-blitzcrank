@@ -9,7 +9,9 @@
 extern "C" {
 #endif
 
-#define TRAHRHE_VERSION "6.0"
+#define TRAHRHE_VERSION_MAJOR 6
+#define TRAHRHE_VERSION_MINOR 0
+#define TRAHRHE_VERSION_STR "6.0"
 
 typedef enum {
 	TRAHRHE_VERBOSITY_NONE = 0,
@@ -73,8 +75,8 @@ size_t trahrhe_context_get_tile_level(trahrhe_context_t *context);
  * @param context Pointer to the context.
  * @param use_dichotomy Boolean flag to enable or disable dichotomy.
  */
-void trahrhe_context_set_use_dichotomy(trahrhe_context_t *context,
-									   bool use_dichotomy);
+void trahrhe_context_use_dichotomy(trahrhe_context_t *context,
+								   bool use_dichotomy);
 
 /**
  * @brief Check if dichotomy is enabled in the context.
@@ -174,8 +176,11 @@ void trahrhe_generate_header(
  ************************************************************************ */
 #define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART 0
 #define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING 1
-void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
+void trahrhe_legacy_print_pw_qpolynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
 										 int polynomial_type);
+
+void trahrhe_legacy_print_inverted_expr(FILE *fp, char **trahrhe_expressions,
+										size_t nexpr, __isl_keep isl_set *set);
 
 #ifdef __cplusplus
 }

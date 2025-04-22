@@ -1,11 +1,3 @@
-#include "barvinok/src/barvinok-src/isl/include/isl/polynomial.h"
-#ifndef __STDC_WANT_LIB_EXT1__
-#define __STDC_WANT_LIB_EXT1__ 1
-#else
-#undef __STDC_WANT_LIB_EXT1__
-#define __STDC_WANT_LIB_EXT1__ 1
-#endif
-
 #include <assert.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -96,8 +88,8 @@ void trahrhe_context_set_tile_level(trahrhe_context_t *context, size_t level) {
 	}
 }
 
-void trahrhe_context_set_use_dichotomy(trahrhe_context_t *context,
-									   bool use_dichotomy) {
+void trahrhe_context_use_dichotomy(trahrhe_context_t *context,
+								   bool use_dichotomy) {
 	if (context) {
 		context->use_dichotomy = use_dichotomy;
 	}
@@ -397,4 +389,13 @@ void trahrhe_generate_header(
 							   ranking_polynomials + 1, pcmin + 1, pcmax + 1,
 							   context->tile_level, trahrhe_expresions, fp);
 	}
+}
+
+void trahrhe_legacy_print_inverted_expr(FILE *fd, char **trahrhe_expressions,
+										size_t nexpr, __isl_keep isl_set *set) {
+	if (fd == nullptr || trahrhe_expressions == nullptr || set == nullptr) {
+		return;
+	}
+
+	print_trahrhe_expressions(fd, trahrhe_expressions, set, nexpr);
 }
