@@ -12,10 +12,10 @@ Requirements:
 ```bash
 mkdir build
 cd build
-cmake .. -DCMAKE_INSTALL_PREFIX="/install/path"
+cmake ..
 cmake --build . -j
 # to install
-cmake --build . --target install
+cmake --install . --prefix /your/install/path
 ```
 
 ## CLI usage

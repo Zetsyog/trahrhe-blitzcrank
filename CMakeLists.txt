@@ -70,3 +70,30 @@ add_subdirectory(lib)
 
 # Add the CLI program add_subdirectory(cli)
 add_subdirectory(cli)
+
+# Install the library
+install(
+  TARGETS trahrhe
+  EXPORT trahrheTargets
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  INCLUDES
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+install(
+  DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  FILES_MATCHING
+  PATTERN "*.h")
+
+install(
+  EXPORT trahrheTargets
+  FILE trahrheTargets.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)
+
+export(EXPORT trahrheTargets
+       FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/trahrheTargets.cmake")
+
+# Install the CLI executable
+install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)
