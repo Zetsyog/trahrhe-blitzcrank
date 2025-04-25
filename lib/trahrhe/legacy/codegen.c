@@ -32,23 +32,6 @@
 #define STR_EXPAND(tok) #tok
 #define STR(tok) STR_EXPAND(tok)
 
-// YY_BUFFER_STATE buf = dom2cond__scan_string(input_isl_str_condition);
-// int rv = dom2cond_parse();
-// if (rv == 1) {
-// 	fprintf(stderr, "Error parsing input string: syntax error\n%s\n",
-// 			input_isl_str_condition);
-// 	exit(EXIT_FAILURE);
-// } else if (rv == 2) {
-// 	fprintf(stderr, "Error parsing input string: memory exhaustion\n%s\n",
-// 			input_isl_str_condition);
-// 	exit(EXIT_FAILURE);
-// } else if (rv != 0) {
-// 	fprintf(stderr, "Error parsing input string: unknown error\n%s\n",
-// 			input_isl_str_condition);
-// 	exit(EXIT_FAILURE);
-// }
-// dom2cond__delete_buffer(buf);
-
 // Convert an isl_pw_qpolynomial into a string C function, function_type is 1
 // when Ehrhart and 2 when ranking
 int isl_pw_qpolynomial_to_c_function_str(
@@ -141,6 +124,7 @@ int isl_pw_qpolynomial_to_c_function_str(
 	char *start_cond;
 	char *context = nullptr; // For strtok_r
 	char *token;
+	char *token_ctx = nullptr;
 
 	token = strtok_r(str_pw_qpolynomial_input, ":", &context);
 
@@ -149,13 +133,13 @@ int isl_pw_qpolynomial_to_c_function_str(
 				"    return %s;\n"
 				"}\n",
 				token);
-		return 0;
+		goto _isl_pw_qpolynomial_to_c_fun_exit;
 	} else {
 		// Loop through the polynomials
 		for (int i = 0; i < nb_case; i++) {
 			// Split the token into expression and condition based on '?'
-			start_cond = strtok_r(token, "?", &token);
-			start_expr = strtok_r(nullptr, "?", &token);
+			start_cond = strtok_r(token, "?", &token_ctx);
+			start_expr = strtok_r(nullptr, "?", &token_ctx);
 
 			// Trim spaces
 			while (*start_expr == ' ')
@@ -234,7 +218,7 @@ int isl_pw_qpolynomial_to_c_function_str(
 			"    exit(1);\n"
 			"}  /* end %s */\n\n",
 			function_name);
-
+_isl_pw_qpolynomial_to_c_fun_exit:
 	free(str_pw_qpolynomial_input);
 	free(function_name);
 
