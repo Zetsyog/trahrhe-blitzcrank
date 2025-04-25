@@ -21,12 +21,13 @@ cmake --build . --target install
 ## CLI usage
 
 ```bash
-Usage: ./cli/trahrhe-cli --domain <domain> [options]
+Usage: trahrhe --domain <domain> [options]
     -d, --domain <domain>         Specify the domain using isl format (see isl documentation) (required)
 Options:
     -t, --tile <level>            Specify the number of dimension to tile
     -p, --print-results           Print the results in the standard output
-    -g, --gen-header <path>       Generate a C header file at the given path
+    -g, --gen-header              Generate a C header file
+    -o, --output <file>           Specify the output file for the header
     -n, --no-dichotomy            Do not use dichotomy search for inversed ranking computation
     -q, --quiet, --silent         Do not print anything
     -h, --help                    Display this help message
