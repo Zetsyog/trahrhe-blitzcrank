@@ -45,11 +45,13 @@ target_compile_features(trahrhe PUBLIC c_std_23)
 
 # Ensure include directories are set correctly
 target_include_directories(
-  trahrhe PUBLIC ${CMAKE_SOURCE_DIR}/include ${BARVINOK_INCLUDE_DIRS}
-                 ${NTL_INCLUDE_DIR})
+  trahrhe PUBLIC $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
+                 $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+target_include_directories(trahrhe PUBLIC ${BARVINOK_INCLUDE_DIRS}
+                                          ${NTL_INCLUDE_DIR})
 
 # Link the Barvinok and NTL libraries
-target_link_libraries(trahrhe PUBLIC c++ m ${BARVINOK_LIBRARIES}
+target_link_libraries(trahrhe PUBLIC stdc++ m ${BARVINOK_LIBRARIES}
                                      ${NTL_LIBRARIES})
 target_compile_options(trahrhe PRIVATE ${BARVINOK_CFLAGS})
 
@@ -64,14 +66,19 @@ target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 install(
   TARGETS trahrhe
   EXPORT trahrheTargets
-  LIBRARY DESTINATION lib
-  ARCHIVE DESTINATION lib
-  RUNTIME DESTINATION bin
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
   INCLUDES
-  DESTINATION include)
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
 install(
-  DIRECTORY ${CMAKE_SOURCE_DIR}/include/trahrhe
-  DESTINATION include
+  DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   FILES_MATCHING
   PATTERN "*.h")
+
+install(
+  EXPORT trahrheTargets
+  FILE trahrheTargets.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)

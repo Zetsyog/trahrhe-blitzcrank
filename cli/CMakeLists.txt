@@ -9,7 +9,7 @@ target_include_directories(trahrhe-cli PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/)
 target_include_directories(trahrhe-cli PUBLIC ${CMAKE_SOURCE_DIR}/include)
 
 # Link the library to the CLI
-target_link_libraries(trahrhe-cli trahrhe ${BARVINOK_LIBRARIES} stdc++ m)
+target_link_libraries(trahrhe-cli trahrhe ${BARVINOK_LIBRARIES})
 target_compile_options(trahrhe-cli PRIVATE ${BARVINOK_CFLAGS})
 
 # Install the CLI executable

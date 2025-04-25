@@ -4,6 +4,8 @@ cmake_minimum_required(VERSION 3.10)
 # Project name and language
 project(trahrhe)
 
+include(GNUInstallDirs)
+
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
