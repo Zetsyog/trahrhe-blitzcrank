@@ -82,3 +82,6 @@ install(
   EXPORT trahrheTargets
   FILE trahrheTargets.cmake
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)
+
+export(EXPORT trahrheTargets
+       FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/trahrheTargets.cmake")
