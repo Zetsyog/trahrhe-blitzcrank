@@ -1,11 +1,9 @@
-include(barvinok)
+# ##############################################################################
+# Trahrhe library CMake configuration
+# ##############################################################################
 
-# Bison & Flex dependencies
-find_package(BISON REQUIRED)
-find_package(FLEX REQUIRED)
-
+# Flex/Bison targets for Maxima2Cfloat parser
 set(TRAHRHE_PARSER_DIR ${CMAKE_CURRENT_BINARY_DIR}/trahrhe/legacy)
-# Flex/Bison targets for Maxima2Cfloat
 set(MAXIMA2CFLOAT_DIR ${TRAHRHE_PARSER_DIR}/maxima2cfloat)
 if(NOT EXISTS ${MAXIMA2CFLOAT_DIR})
   file(MAKE_DIRECTORY ${MAXIMA2CFLOAT_DIR})
@@ -43,17 +41,37 @@ set(TRAHRHE_SOURCES
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})
-add_dependencies(trahrhe barvinok-src)
 target_compile_features(trahrhe PUBLIC c_std_23)
 
-target_include_directories(trahrhe PUBLIC ${CMAKE_SOURCE_DIR}/include)
+# Ensure include directories are set correctly
+target_include_directories(
+  trahrhe PUBLIC ${CMAKE_SOURCE_DIR}/include ${BARVINOK_INCLUDE_DIRS}
+                 ${NTL_INCLUDE_DIR})
 
-if(NOT BARVINOK_LIBRARY)
-  message(FATAL_ERROR "Barvinok library not found")
-endif()
-target_include_directories(trahrhe PUBLIC ${BARVINOK_INCLUDE_DIR}
-                                          ${NTL_INCLUDE_DIR})
-target_link_libraries(trahrhe ${BARVINOK_LIBRARIES} c++ m)
+# Link the Barvinok and NTL libraries
+target_link_libraries(trahrhe PUBLIC c++ m ${BARVINOK_LIBRARIES}
+                                     ${NTL_LIBRARIES})
+target_compile_options(trahrhe PRIVATE ${BARVINOK_CFLAGS})
+
+# Debug messages to verify include paths
+message(STATUS "BARVINOK_INCLUDE_DIRS: ${BARVINOK_CFLAGS}")
+message(STATUS "NTL_INCLUDE_DIR: ${NTL_INCLUDE_DIR}")
 
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+
+# Install the library
+install(
+  TARGETS trahrhe
+  EXPORT trahrheTargets
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION bin
+  INCLUDES
+  DESTINATION include)
+
+install(
+  DIRECTORY ${CMAKE_SOURCE_DIR}/include/trahrhe
+  DESTINATION include
+  FILES_MATCHING
+  PATTERN "*.h")

@@ -11,6 +11,7 @@ Checks: >
   -clang-analyzer-security.insecureAPI.bcmp,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
   -modernize-use-trailing-return-type,
+  -misc-include-cleaner,
 WarningsAsErrors: true
 HeaderFilterRegex: ""
 FormatStyle: google

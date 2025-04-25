@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "bits/getopt_core.h"
+#include "bits/getopt_ext.h"
 #include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
@@ -18,8 +20,9 @@ void usage(const char *binary_name) {
 						 "Specify the number of dimension to tile\n");
 	TRAHRHE_USAGE_OPTION("-p, --print-results",
 						 "Print the results in the standard output\n");
-	TRAHRHE_USAGE_OPTION("-g, --gen-header <path>",
-						 "Generate a C header file at the given path\n");
+	TRAHRHE_USAGE_OPTION("-g, --gen-header", "Generate a C header file\n");
+	TRAHRHE_USAGE_OPTION("-o, --output <file>",
+						 "Specify the output file for the header\n");
 	TRAHRHE_USAGE_OPTION(
 		"-n, --no-dichotomy",
 		"Do not use dichotomy search for inversed ranking computation\n");
@@ -36,7 +39,8 @@ trahrhe_options_t *trahrhe_options_alloc() {
 		exit(EXIT_FAILURE);
 	}
 	options->domain = nullptr;
-	options->header_path = nullptr;
+	options->header_path = strdup("trahrhe-header.h");
+	options->gen_header = false;
 	options->print_results = false;
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
@@ -57,9 +61,11 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 }
 
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
-	const char *optstring = "d:ht:pnqg:";
+	const char *optstring = "d:ht:pnqgo:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
 								{"gen-header", required_argument, nullptr, 'g'},
+								{"output", required_argument, nullptr, 'o'},
+								{"tile-level", required_argument, nullptr, 't'},
 								{"tile", required_argument, nullptr, 't'},
 								{"print-results", no_argument, nullptr, 'p'},
 								{"no-dichotomy", no_argument, nullptr, 'n'},
@@ -83,6 +89,9 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			options->domain = strdup(optarg); // Duplicate the string
 			break;
 		case 'g':
+			options->gen_header = true;
+			break;
+		case 'o':
 			if (options->header_path) {
 				free(options->header_path); // Free previously allocated memory
 			}

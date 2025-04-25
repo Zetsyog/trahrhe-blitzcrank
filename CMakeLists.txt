@@ -54,6 +54,15 @@ else()
   message(WARNING "clang-tidy not found. Skipping clang-tidy checks.")
 endif()
 
+# Bison & Flex dependencies
+find_package(BISON REQUIRED)
+find_package(FLEX REQUIRED)
+
+find_package(NTL REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GMP REQUIRED gmp)
+pkg_check_modules(BARVINOK REQUIRED barvinok)
+
 # Add the library
 add_subdirectory(lib)
 

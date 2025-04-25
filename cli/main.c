@@ -144,7 +144,8 @@ int main(int argc, char **argv) {
 	double codegen_time = 0.0;
 
 	if (options->header_path) {
-		TRAHRHE_LOG(options, "generating header file...\n");
+		TRAHRHE_LOG(options, "generating header file \"%s\"...\n",
+					options->header_path);
 		FILE *header_file = fopen(options->header_path, "w");
 		if (header_file == nullptr) {
 			TRAHRHE_LOG(options, "error: Failed to open header file\n");
