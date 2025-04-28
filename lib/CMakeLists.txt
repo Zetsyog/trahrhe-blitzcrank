@@ -60,4 +60,7 @@ message(STATUS "BARVINOK_INCLUDE_DIRS: ${BARVINOK_CFLAGS}")
 message(STATUS "NTL_INCLUDE_DIR: ${NTL_INCLUDE_DIR}")
 
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(
+  trahrhe PRIVATE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
+                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_BINARY_DIR})

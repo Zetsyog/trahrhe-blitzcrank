@@ -6,6 +6,13 @@ project(trahrhe)
 
 include(GNUInstallDirs)
 
+# Trahrhe version
+set(TRAHRHE_VERSION_MAJOR 6)
+set(TRAHRHE_VERSION_MINOR 0)
+set(TRAHRHE_VERSION_PATCH 0-dev)
+set(TRAHRHE_VERSION
+    ${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.${TRAHRHE_VERSION_PATCH})
+
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -91,6 +98,21 @@ install(
   EXPORT trahrheTargets
   FILE trahrheTargets.cmake
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)
+
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+  VERSION "${TRAHRHE_VERSION}"
+  COMPATIBILITY AnyNewerVersion)
+
+configure_package_config_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/trahrheConfig.cmake.in
+  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
+
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
+              "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
 
 export(EXPORT trahrheTargets
        FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/trahrheTargets.cmake")
