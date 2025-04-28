@@ -47,7 +47,7 @@
   #include <string.h>
   #include <math.h>
 
-  char* concat(char*, char*);
+  char* maxima2cfloat_concat(char*, char*);
   int yylex();
   void yyerror(char **, char const *);
 %}
@@ -75,41 +75,41 @@
 
 axiom:
   E ';' { //printf("\n/**** C CODE ****/\n");
- 	  // printf("%s",concat(concat("floorl(creall(",$1),")+0.00000001)"));
-    *output_str = concat(concat(strdup("floorl(creall("),$1),strdup(")+0.00000001)"));
+ 	  // printf("%s",maxima2cfloat_concat(maxima2cfloat_concat("floorl(creall(",$1),")+0.00000001)"));
+    *output_str = maxima2cfloat_concat(maxima2cfloat_concat(strdup("floorl(creall("),$1),strdup(")+0.00000001)"));
 	  // printf("/**** END OF C CODE ****/\n");
 	  // exit(0);
         }
   ;
 
-E:  E '+' T 	  { $$=concat(concat($1,strdup("+")),$3); }
-  | E '-' T 	  { $$=concat(concat($1,strdup("-")),$3); }
+E:  E '+' T 	  { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("+")),$3); }
+  | E '-' T 	  { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("-")),$3); }
   | T		  { $$=$1; }
   ;
-T:  T '*' F       { $$=concat(concat($1,strdup("*")),$3); }
-  | T '/' F       { $$=concat(concat($1,strdup("/")),$3); }
+T:  T '*' F       { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("*")),$3); }
+  | T '/' F       { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("/")),$3); }
   | F		  { $$=$1; }
   ;
-F:  F '^' G 	  { $$=concat(concat(concat( concat(strdup("cpowl("),$1) ,strdup(",")),$3),strdup(")")); }
+F:  F '^' G 	  { $$=maxima2cfloat_concat(maxima2cfloat_concat(maxima2cfloat_concat( maxima2cfloat_concat(strdup("cpowl("),$1) ,strdup(",")),$3),strdup(")")); }
   | G		  { $$=$1; }
   ;
-G:  G '%' NUMBER  { $$=concat(concat(concat(concat(strdup("fmodl("),$1),strdup(",")),$3),strdup(")")); }
-  | MOD '(' E ',' NUMBER ')' { $$=concat(concat(concat(concat(strdup("fmodl("),$3),strdup(",")),$5),strdup(")")); }
+G:  G '%' NUMBER  { $$=maxima2cfloat_concat(maxima2cfloat_concat(maxima2cfloat_concat(maxima2cfloat_concat(strdup("fmodl("),$1),strdup(",")),$3),strdup(")")); }
+  | MOD '(' E ',' NUMBER ')' { $$=maxima2cfloat_concat(maxima2cfloat_concat(maxima2cfloat_concat(maxima2cfloat_concat(strdup("fmodl("),$3),strdup(",")),$5),strdup(")")); }
   | H             { $$=$1; }
   ;  
-H:  '-' E         { $$=concat(strdup("-"),$2); } %prec UMOINS
-  | SQRT '(' E ')' {$$=concat(concat(strdup("csqrtl("),$3),strdup(")")); } %prec UMOINS
-  | FLOOR '(' E ')' {$$=concat(concat(strdup("floorl("),$3),strdup(")")); } %prec UMOINS
-  | CEILING '(' E ')' {$$=concat(concat(strdup("ceill("),$3),strdup(")")); } %prec UMOINS
-  | '(' E ')'  { $$ = concat(concat(strdup("("),$2),strdup(")")); }
-  | ID            { $$=concat(strdup("(long double)"),$1); }
-  | NUMBER        { $$=concat($1, strdup(".L")); }
+H:  '-' E         { $$=maxima2cfloat_concat(strdup("-"),$2); } %prec UMOINS
+  | SQRT '(' E ')' {$$=maxima2cfloat_concat(maxima2cfloat_concat(strdup("csqrtl("),$3),strdup(")")); } %prec UMOINS
+  | FLOOR '(' E ')' {$$=maxima2cfloat_concat(maxima2cfloat_concat(strdup("floorl("),$3),strdup(")")); } %prec UMOINS
+  | CEILING '(' E ')' {$$=maxima2cfloat_concat(maxima2cfloat_concat(strdup("ceill("),$3),strdup(")")); } %prec UMOINS
+  | '(' E ')'  { $$ = maxima2cfloat_concat(maxima2cfloat_concat(strdup("("),$2),strdup(")")); }
+  | ID            { $$=maxima2cfloat_concat(strdup("(long double)"),$1); }
+  | NUMBER        { $$=maxima2cfloat_concat($1, strdup(".L")); }
   | IMAG          { $$=strdup("I");}
   ;
 
 %%
 
-char *concat(char *s1, char *s2) {
+char *maxima2cfloat_concat(char *s1, char *s2) {
     char *res = calloc(strlen(s1) + strlen(s2) + 1, sizeof(char));
     if (res) {
         strcpy(res, s1);
