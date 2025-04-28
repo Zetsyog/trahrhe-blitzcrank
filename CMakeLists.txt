@@ -70,7 +70,10 @@ find_package(FLEX REQUIRED)
 find_package(NTL REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GMP REQUIRED gmp)
-pkg_check_modules(BARVINOK REQUIRED barvinok)
+
+find_package(barvinok REQUIRED)
+
+set(TRAHRHE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # Add the library
 add_subdirectory(lib)
@@ -89,15 +92,13 @@ install(
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
 install(
-  DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   FILES_MATCHING
   PATTERN "*.h")
 
-install(
-  EXPORT trahrheTargets
-  FILE trahrheTargets.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)
+export(EXPORT trahrheTargets
+       FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
@@ -114,8 +115,10 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
               "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
 
-export(EXPORT trahrheTargets
-       FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/trahrheTargets.cmake")
+install(
+  EXPORT trahrheTargets
+  FILE trahrhe-targets.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
 
 # Install the CLI executable
 install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)
