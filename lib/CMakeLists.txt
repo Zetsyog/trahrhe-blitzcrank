@@ -41,7 +41,6 @@ set(TRAHRHE_SOURCES
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})
-target_compile_features(trahrhe PUBLIC c_std_23)
 
 # Ensure include directories are set correctly
 target_include_directories(

@@ -1,9 +1,21 @@
 #ifndef TRAHRHE_H
 #define TRAHRHE_H
 
-#include "isl/ctx.h"
+#include <isl/ctx.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
+
+/* C2x/C23 or later? */
+#if (defined(__STDC__) && defined(__STDC_VERSION__) &&                         \
+	 (__STDC_VERSION__ >= 202300L))
+#include <stddef.h> /* nullptr_t */
+
+/* pre C23, pre C++11 or non-standard */
+#else
+#ifndef nullptr
+#define nullptr NULL
+#endif // nullptr
+#endif // __STDC_VERSION__
 
 #ifdef __cplusplus
 extern "C" {
@@ -170,6 +182,11 @@ void trahrhe_generate_header(
 	trahrhe_context_t *context, FILE *const output_path,
 	size_t ntrahrhe_expressions,
 	char *trahrhe_expressions[static ntrahrhe_expressions]);
+
+void trahrhe_generate_header(trahrhe_context_t *context,
+							 FILE *const output_path,
+							 size_t ntrahrhe_expressions,
+							 char **trahrhe_expressions);
 
 /**************************************************************************
  *                        Printing functions

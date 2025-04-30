@@ -16,6 +16,7 @@ set(TRAHRHE_VERSION
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
 # Print the chosen C compiler
 message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
@@ -25,7 +26,6 @@ message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
 message(STATUS "C Linker: ${CMAKE_LINKER}")
 
 # Set the CFLAGS
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
 # Set the C++ standard
 set(CMAKE_CXX_STANDARD 17)

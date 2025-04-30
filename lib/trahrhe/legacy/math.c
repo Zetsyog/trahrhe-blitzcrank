@@ -9,6 +9,17 @@
 
 // valgrind --leak-check=yes test "[N, M] -> { [i, j, k] : N >= 11 and M >= 101
 // and 0 <= i < N and i <= j < M and 0 < k < N }"
+/* C2x/C23 or later? */
+#if (defined(__STDC__) && defined(__STDC_VERSION__) &&                         \
+	 (__STDC_VERSION__ >= 202300L))
+#include <stddef.h> /* nullptr_t */
+
+/* pre C23, pre C++11 or non-standard */
+#else
+#ifndef nullptr
+#define nullptr NULL
+#endif // nullptr
+#endif // __STDC_VERSION__
 
 #include <assert.h>
 #include <stddef.h>
