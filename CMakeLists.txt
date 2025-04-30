@@ -24,15 +24,6 @@ message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
 # Print linker path
 message(STATUS "C Linker: ${CMAKE_LINKER}")
 
-include(CheckCCompilerFlag)
-# check for gcc analyser flag
-check_c_compiler_flag("-fanalyzer" HAVE_FANALYZER)
-if(HAVE_FANALYZER)
-  message(STATUS "C compiler supports -fanalyzer")
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fanalyzer")
-else()
-  message(STATUS "C compiler does not support -fanalyzer")
-endif()
 # Set the CFLAGS
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
