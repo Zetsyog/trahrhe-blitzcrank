@@ -19,6 +19,10 @@
 #define TRAHRHE_FUN_TYPE_TILING_EHRHART 2
 #define TRAHRHE_FUN_TYPE_TILING_RANKING 3
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Convert an isl_pw_qpolynomial into a string C function
 int isl_pw_qpolynomial_to_c_function_str(
 	__isl_keep isl_pw_qpolynomial *input_pw_qpolynomial,
@@ -81,5 +85,9 @@ typedef struct {
 	isl_qpolynomial *qp;
 	FILE *input_header_file;
 } pcminmax_or_data;
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
 
 #endif

@@ -17,6 +17,10 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 char *trahrhe_legacy_strcat(char *str1, char *str2);
 
 int count_chars(char *s, char c);
@@ -116,5 +120,9 @@ typedef struct {
 	isl_pw_qpolynomial *pcmax;
 	char *trahrhe_expressions;
 } trahrhe_solve_data;
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
 
 #endif

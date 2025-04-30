@@ -1,8 +1,9 @@
+#if (defined(__cplusplus) && __cplusplus >= 201103L)
+#include <cstddef>
 /* C2x/C23 or later? */
-#if (defined(__STDC__) && defined(__STDC_VERSION__) &&                         \
-	 (__STDC_VERSION__ >= 202300L))
+#elif (defined(__STDC__) && defined(__STDC_VERSION__) &&                       \
+	   (__STDC_VERSION__ >= 202300L))
 #include <stddef.h> /* nullptr_t */
-
 /* pre C23, pre C++11 or non-standard */
 #else
 #ifndef nullptr

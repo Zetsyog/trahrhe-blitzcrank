@@ -9,6 +9,10 @@
 #include <isl/polynomial.h>
 #include <isl/set.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define TRAHRHE_LOG_FILE stderr
 
 #define TRAHRHE_LOG_ERROR(context, ...)                                        \
@@ -123,5 +127,9 @@ trahrhe_get_pcmin_polynomials(trahrhe_context_t *context, size_t *len);
 
 __isl_keep isl_pw_qpolynomial **
 trahrhe_get_pcmax_polynomials(trahrhe_context_t *context, size_t *len);
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
 
 #endif // TRAHRHE_INTERNAL_H
