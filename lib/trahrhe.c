@@ -323,9 +323,9 @@ void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
 	print_pw_qpolynomial(fd, pwqp, polynomial_type);
 }
 
-void trahrhe_generate_header(
-	trahrhe_context_t *context, FILE *const fp, size_t ntrahrhe_expressions,
-	char *trahrhe_expresions[static ntrahrhe_expressions]) {
+void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
+							 [[maybe_unused]] size_t ntrahrhe_expressions,
+							 char **trahrhe_expresions) {
 	assert(context && "Context is null");
 	assert(fp && "Output path is null");
 
