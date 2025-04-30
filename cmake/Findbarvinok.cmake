@@ -69,6 +69,8 @@ if(BARVINOK_PATH)
     message(WARNING "ISL library not found in Barvinok path.")
   endif()
 
+  set(BARVINOK_FOUND TRUE)
+  message(STATUS "Barvinok found at: ${BARVINOK_PATH}")
 else()
   # Use pkg-config to locate Barvinok
   find_package(PkgConfig REQUIRED)
@@ -102,17 +104,6 @@ if(ISL_INSTALL_PATH)
 endif()
 
 # Check if both the library and include directory were found
-if(BARVINOK_LIBRARIES AND BARVINOK_INCLUDE_DIRS)
-  set(BARVINOK_FOUND TRUE)
-  message(STATUS "Found Barvinok library: ${BARVINOK_LIBRARIES}")
-  message(STATUS "Found Barvinok include directory: ${BARVINOK_INCLUDE_DIRS}")
-else()
-  set(BARVINOK_FOUND FALSE)
-  message(
-    WARNING
-      "Barvinok library not found. Please install it or provide a custom path using BARVINOK_PATH."
-  )
-endif()
 
 # Mark the variables as advanced to hide them in GUIs
 mark_as_advanced(BARVINOK_LIBRARY BARVINOK_INCLUDE_DIR)
