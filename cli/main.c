@@ -156,7 +156,7 @@ int main(int argc, char **argv) {
 
 	double codegen_time = 0.0;
 
-	if (options->header_path) {
+	if (options->gen_header) {
 		TRAHRHE_LOG(options, "generating header file \"%s\"...\n",
 					options->header_path);
 		FILE *header_file = fopen(options->header_path, "w");
@@ -180,7 +180,7 @@ _trahrhe_gen_end:
 	}
 
 	TRAHRHE_LOG(options, "computation time: %.5f seconds\n", computation_time);
-	if (options->header_path) {
+	if (options->gen_header) {
 		TRAHRHE_LOG(options, "codegen time: %.5f seconds\n", codegen_time);
 	}
 
