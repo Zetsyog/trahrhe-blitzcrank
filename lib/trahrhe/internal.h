@@ -44,6 +44,14 @@ extern "C" {
 #define TRAHRHE_MODE_MIN 0
 #define TRAHRHE_MODE_MAX 1
 
+#define DEBUG 0
+
+#define _LOG_DEBUG(...)                                                        \
+	do {                                                                       \
+		if (DEBUG)                                                             \
+			fprintf(stderr, __VA_ARGS__);                                      \
+	} while (0)
+
 struct trahrhe_context {
 	// Input parameters
 	int verbosity;

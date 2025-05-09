@@ -21,9 +21,11 @@
 extern "C" {
 #endif
 
+#define TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE 4096
+
 char *trahrhe_legacy_strcat(char *str1, char *str2);
 
-int count_chars(char *s, char c);
+int trahrhe_count_chars(char *s, char c);
 
 // Cardinality - iscc card equivalent, returns Ehrhart polynomials
 isl_pw_qpolynomial *card(isl_set *input_set);

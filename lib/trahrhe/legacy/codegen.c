@@ -36,6 +36,7 @@
 #include <isl/set.h>
 #include <isl/space_type.h>
 
+#include <trahrhe/internal.h>
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
 #include <trahrhe/legacy/maxima2cfloat/lexer.h>
@@ -594,8 +595,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 		fprintf(input_header_file, ";\n\n");
 	}
 
+	_LOG_DEBUG("trahrhe_expressions: %s\n", trahrhe_expressions);
+
 	// get the lenght of the list to iterate through it
-	int nb_expression = count_chars(trahrhe_expressions, ';');
+	int nb_expression = trahrhe_count_chars(trahrhe_expressions, ';');
 
 	char *start_expr;
 	char *start_cond;
@@ -637,7 +640,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						"    }\n",
 						start_cond, start_expr);
 			} else {
-				// Use Maxima2Cifloat parser to convert Maxima syntax to C
+				// Use Maxima2Cfloat parser to convert Maxima syntax to C
 				// syntax
 				char *input_str = trahrhe_legacy_strcat(start_expr, ";");
 				char *buffer = nullptr;
@@ -899,11 +902,12 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 				isl_set_get_dim_name(set, isl_dim_set, i));
 
 		if (trahrhe_expressions[i] != nullptr) {
-			char *local_copy = (char *)malloc(
-				(strlen(trahrhe_expressions[i]) + 16) * sizeof(char));
-			strcpy(local_copy, trahrhe_expressions[i]);
+			size_t local_copy_len = strlen(trahrhe_expressions[i]) + 1;
+			char *local_copy = calloc(local_copy_len, sizeof(char));
+			strncpy(local_copy, trahrhe_expressions[i], local_copy_len - 1);
+			local_copy[local_copy_len - 1] = '\0'; // Ensure null-termination
 
-			int nb_expression = count_chars(local_copy, ';');
+			int nb_expression = trahrhe_count_chars(local_copy, ';');
 
 			char *start_expr;
 			char *start_cond;
@@ -947,6 +951,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 					token = strtok_r(nullptr, ";", &context);
 				}
 			}
+			free(local_copy);
 		}
 	}
 }
