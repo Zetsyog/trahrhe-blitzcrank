@@ -386,6 +386,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	}
 
 	fprintf(input_header_file, "    long int upper_bound;\n"
+							   "    long int fixed_upper_bound;\n"
 							   "    long int m, rank;\n"
 							   "\n");
 
@@ -398,6 +399,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	isl_pw_aff *upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
 	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
 								 "upper_bound");
+
+	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
+								 "fixed_upper_bound");
 	isl_pw_aff_free(upper_bound_max);
 
 	fprintf(input_header_file,
@@ -496,11 +500,55 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"            %s = m;\n"
 			"        else\n"
 			"            upper_bound = m;\n"
+			"\n"
+			"        if (%s+1==fixed_upper_bound) {\n",
+			main_var, main_var);
+
+	fprintf(input_header_file, "          rank = %s(", ranking_function_name);
+	if (mode < 2) {
+		fprintf(input_header_file, "%s+1", main_var);
+
+		for (size_t l = 1; l < nb_var; l++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, l));
+		}
+		// if(mode == 0)
+		// {
+		//     for(int m = 0; m < nb_param; m++)
+		//     {
+		//         fprintf(input_header_file, ", %s",
+		//         isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_param,
+		//         m));
+		//     }
+		// }
+	} else {
+		for (size_t n = 0; n < mode - 1; n++) {
+			fprintf(input_header_file, "%s, ",
+					isl_set_get_dim_name(input_set, isl_dim_out, n));
+		}
+		fprintf(input_header_file, "%s+1", main_var);
+		for (size_t o = mode; o < nb_var; o++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, o));
+		}
+	}
+
+	if (nb_param > 0) {
+		for (size_t i = 0; i < nb_param; i++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_param, i));
+		}
+	}
+	fprintf(input_header_file, ");\n");
+	fprintf(input_header_file, "          if (rank<=pc) %s++;\n", main_var);
+
+	fprintf(input_header_file,
+			"        }\n"
 			"    }\n"
 			"\n"
 			"    return %s;\n"
 			"}\n",
-			main_var, main_var);
+			main_var);
 
 	isl_printer_free(p);
 
