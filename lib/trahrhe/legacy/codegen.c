@@ -5,6 +5,18 @@
 
 //./generateheader "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N
 // and i <= j < M and j < k < N }" -e -r
+#if (defined(__cplusplus) && __cplusplus >= 201103L)
+#include <cstddef>
+/* C2x/C23 or later? */
+#elif (defined(__STDC__) && defined(__STDC_VERSION__) &&                       \
+	   (__STDC_VERSION__ >= 202300L))
+#include <stddef.h> /* nullptr_t */
+/* pre C23, pre C++11 or non-standard */
+#else
+#ifndef nullptr
+#define nullptr NULL
+#endif // nullptr
+#endif // __STDC_VERSION__
 
 #include <stddef.h>
 #include <stdio.h>
@@ -24,6 +36,7 @@
 #include <isl/set.h>
 #include <isl/space_type.h>
 
+#include <trahrhe/internal.h>
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
 #include <trahrhe/legacy/maxima2cfloat/lexer.h>
@@ -373,6 +386,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	}
 
 	fprintf(input_header_file, "    long int upper_bound;\n"
+							   "    long int fixed_upper_bound;\n"
 							   "    long int m, rank;\n"
 							   "\n");
 
@@ -385,6 +399,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	isl_pw_aff *upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
 	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
 								 "upper_bound");
+
+	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
+								 "fixed_upper_bound");
 	isl_pw_aff_free(upper_bound_max);
 
 	fprintf(input_header_file,
@@ -483,11 +500,55 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"            %s = m;\n"
 			"        else\n"
 			"            upper_bound = m;\n"
+			"\n"
+			"        if (%s+1==fixed_upper_bound) {\n",
+			main_var, main_var);
+
+	fprintf(input_header_file, "          rank = %s(", ranking_function_name);
+	if (mode < 2) {
+		fprintf(input_header_file, "%s+1", main_var);
+
+		for (size_t l = 1; l < nb_var; l++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, l));
+		}
+		// if(mode == 0)
+		// {
+		//     for(int m = 0; m < nb_param; m++)
+		//     {
+		//         fprintf(input_header_file, ", %s",
+		//         isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_param,
+		//         m));
+		//     }
+		// }
+	} else {
+		for (size_t n = 0; n < mode - 1; n++) {
+			fprintf(input_header_file, "%s, ",
+					isl_set_get_dim_name(input_set, isl_dim_out, n));
+		}
+		fprintf(input_header_file, "%s+1", main_var);
+		for (size_t o = mode; o < nb_var; o++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_out, o));
+		}
+	}
+
+	if (nb_param > 0) {
+		for (size_t i = 0; i < nb_param; i++) {
+			fprintf(input_header_file, ", %s",
+					isl_set_get_dim_name(input_set, isl_dim_param, i));
+		}
+	}
+	fprintf(input_header_file, ");\n");
+	fprintf(input_header_file, "          if (rank<=pc) %s++;\n", main_var);
+
+	fprintf(input_header_file,
+			"        }\n"
 			"    }\n"
 			"\n"
 			"    return %s;\n"
 			"}\n",
-			main_var, main_var);
+			main_var);
 
 	isl_printer_free(p);
 
@@ -582,8 +643,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 		fprintf(input_header_file, ";\n\n");
 	}
 
+	_LOG_DEBUG("trahrhe_expressions: %s\n", trahrhe_expressions);
+
 	// get the lenght of the list to iterate through it
-	int nb_expression = count_chars(trahrhe_expressions, ';');
+	int nb_expression = trahrhe_count_chars(trahrhe_expressions, ';');
 
 	char *start_expr;
 	char *start_cond;
@@ -625,7 +688,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						"    }\n",
 						start_cond, start_expr);
 			} else {
-				// Use Maxima2Cifloat parser to convert Maxima syntax to C
+				// Use Maxima2Cfloat parser to convert Maxima syntax to C
 				// syntax
 				char *input_str = trahrhe_legacy_strcat(start_expr, ";");
 				char *buffer = nullptr;
@@ -887,11 +950,12 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 				isl_set_get_dim_name(set, isl_dim_set, i));
 
 		if (trahrhe_expressions[i] != nullptr) {
-			char *local_copy = (char *)malloc(
-				(strlen(trahrhe_expressions[i]) + 16) * sizeof(char));
-			strcpy(local_copy, trahrhe_expressions[i]);
+			size_t local_copy_len = strlen(trahrhe_expressions[i]) + 1;
+			char *local_copy = calloc(local_copy_len, sizeof(char));
+			strncpy(local_copy, trahrhe_expressions[i], local_copy_len - 1);
+			local_copy[local_copy_len - 1] = '\0'; // Ensure null-termination
 
-			int nb_expression = count_chars(local_copy, ';');
+			int nb_expression = trahrhe_count_chars(local_copy, ';');
 
 			char *start_expr;
 			char *start_cond;
@@ -935,6 +999,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 					token = strtok_r(nullptr, ";", &context);
 				}
 			}
+			free(local_copy);
 		}
 	}
 }

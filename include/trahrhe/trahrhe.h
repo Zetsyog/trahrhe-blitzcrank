@@ -1,7 +1,7 @@
 #ifndef TRAHRHE_H
 #define TRAHRHE_H
 
-#include "isl/ctx.h"
+#include <isl/ctx.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
 
@@ -166,10 +166,10 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 /**
  * @brief Generate a C header file that contains all the trahrhe computations
  */
-void trahrhe_generate_header(
-	trahrhe_context_t *context, FILE *const output_path,
-	size_t ntrahrhe_expressions,
-	char *trahrhe_expressions[static ntrahrhe_expressions]);
+void trahrhe_generate_header(trahrhe_context_t *context,
+							 FILE *const output_path,
+							 size_t ntrahrhe_expressions,
+							 char **trahrhe_expressions);
 
 /**************************************************************************
  *                        Printing functions

@@ -17,9 +17,15 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE 4096
+
 char *trahrhe_legacy_strcat(char *str1, char *str2);
 
-int count_chars(char *s, char c);
+int trahrhe_count_chars(char *s, char c);
 
 // Cardinality - iscc card equivalent, returns Ehrhart polynomials
 isl_pw_qpolynomial *card(isl_set *input_set);
@@ -116,5 +122,9 @@ typedef struct {
 	isl_pw_qpolynomial *pcmax;
 	char *trahrhe_expressions;
 } trahrhe_solve_data;
+
+#ifdef __cplusplus
+} // extern "C"
+#endif
 
 #endif

@@ -16,6 +16,7 @@ set(TRAHRHE_VERSION
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
 # Print the chosen C compiler
 message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
@@ -24,17 +25,7 @@ message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
 # Print linker path
 message(STATUS "C Linker: ${CMAKE_LINKER}")
 
-include(CheckCCompilerFlag)
-# check for gcc analyser flag
-check_c_compiler_flag("-fanalyzer" HAVE_FANALYZER)
-if(HAVE_FANALYZER)
-  message(STATUS "C compiler supports -fanalyzer")
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fanalyzer")
-else()
-  message(STATUS "C compiler does not support -fanalyzer")
-endif()
 # Set the CFLAGS
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
 # Set the C++ standard
 set(CMAKE_CXX_STANDARD 17)
@@ -60,7 +51,7 @@ find_program(CLANG_TIDY_EXE NAMES clang-tidy)
 if(CLANG_TIDY_EXE)
   set(CMAKE_C_CLANG_TIDY ${CLANG_TIDY_EXE})
 else()
-  message(WARNING "clang-tidy not found. Skipping clang-tidy checks.")
+  message(STATUS "clang-tidy not found. Skipping clang-tidy checks.")
 endif()
 
 # Bison & Flex dependencies
@@ -70,7 +61,10 @@ find_package(FLEX REQUIRED)
 find_package(NTL REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GMP REQUIRED gmp)
-pkg_check_modules(BARVINOK REQUIRED barvinok)
+
+find_package(barvinok REQUIRED)
+
+set(TRAHRHE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # Add the library
 add_subdirectory(lib)
@@ -89,15 +83,13 @@ install(
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
 install(
-  DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   FILES_MATCHING
   PATTERN "*.h")
 
-install(
-  EXPORT trahrheTargets
-  FILE trahrheTargets.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrheTargets)
+export(EXPORT trahrheTargets
+       FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
@@ -114,8 +106,10 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
               "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
 
-export(EXPORT trahrheTargets
-       FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake/trahrheTargets.cmake")
+install(
+  EXPORT trahrheTargets
+  FILE trahrhe-targets.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
 
 # Install the CLI executable
 install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)

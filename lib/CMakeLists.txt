@@ -41,23 +41,18 @@ set(TRAHRHE_SOURCES
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})
-target_compile_features(trahrhe PUBLIC c_std_23)
 
 # Ensure include directories are set correctly
 target_include_directories(
-  trahrhe PUBLIC $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
-                 $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
-target_include_directories(trahrhe PUBLIC ${BARVINOK_INCLUDE_DIRS}
-                                          ${NTL_INCLUDE_DIR})
+  trahrhe PUBLIC $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
+                 $<INSTALL_INTERFACE:include>)
+target_include_directories(trahrhe PRIVATE ${BARVINOK_INCLUDE_DIRS}
+                                           ${NTL_INCLUDE_DIR})
 
 # Link the Barvinok and NTL libraries
 target_link_libraries(trahrhe PUBLIC stdc++ m ${BARVINOK_LIBRARIES}
                                      ${NTL_LIBRARIES})
 target_compile_options(trahrhe PRIVATE ${BARVINOK_CFLAGS})
-
-# Debug messages to verify include paths
-message(STATUS "BARVINOK_INCLUDE_DIRS: ${BARVINOK_CFLAGS}")
-message(STATUS "NTL_INCLUDE_DIR: ${NTL_INCLUDE_DIR}")
 
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(
