@@ -950,10 +950,7 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 				isl_set_get_dim_name(set, isl_dim_set, i));
 
 		if (trahrhe_expressions[i] != nullptr) {
-			size_t local_copy_len = strlen(trahrhe_expressions[i]) + 1;
-			char *local_copy = calloc(local_copy_len, sizeof(char));
-			strncpy(local_copy, trahrhe_expressions[i], local_copy_len - 1);
-			local_copy[local_copy_len - 1] = '\0'; // Ensure null-termination
+			char *local_copy = strdup(trahrhe_expressions[i]);
 
 			int nb_expression = trahrhe_count_chars(local_copy, ';');
 

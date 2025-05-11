@@ -689,10 +689,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	p = isl_printer_flush(p);
 
 	// get the local lexmin
-	char *dim_set_values = calloc((strlen(data->main_vars) + 1), sizeof(char));
-	strncpy(dim_set_values, data->main_vars, strlen(data->main_vars) + 1);
-	dim_set_values[strlen(data->main_vars)] = '\0'; // add the \0 at the end
-
+	char *dim_set_values = strdup(data->main_vars);
 	isl_set *lexmin_set = isl_set_move_dims(
 		isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
 		rank_main_var_has_param + 1,
@@ -732,7 +729,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	_LOG_DEBUG("dim_set_values: %s\n", dim_set_values);
 
 	// printf("=dim_set_values=> %s\n", dim_set_values);
-	size_t buf_len;
 	char *buffer = calloc(TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE, sizeof(char));
 	FILE *pipe;
 
@@ -765,7 +761,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (ret == nullptr) {
 		fprintf(stderr, "failed to read command output \n");
 		fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-		fprintf(stderr, "output: %s\n", ret);
 		exit(EXIT_FAILURE);
 	}
 
@@ -773,10 +768,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		fprintf(stderr, " Error: Failed to close command stream \n");
 	free(bash_full_maxima_cmd);
 
-	buf_len = strlen(buffer) + 1;
-	char *root_list = calloc(buf_len, sizeof(char));
-	strncpy(root_list, buffer, buf_len);
-	root_list[buf_len - 1] = '\0'; // ensure null termination
+	char *root_list = strdup(buffer);
 	if (root_list[strlen(root_list) - 1] == '\n') {
 		root_list[strlen(root_list) - 1] = '\0'; // remove the \n
 	}
@@ -819,7 +811,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		if (ret == nullptr) {
 			fprintf(stderr, "failed to read command output \n");
 			fprintf(stderr, "command: %s\n", bash_eval_maxima_cmd);
-			fprintf(stderr, "output: %s\n", ret);
 			exit(EXIT_FAILURE);
 		}
 
@@ -828,14 +819,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		free(bash_eval_maxima_cmd);
 
-		buf_len = strlen(buffer) + 1;
-		char *const_sol = calloc(buf_len, sizeof(char));
+		char *const_sol = strdup(buffer);
 		if (const_sol == nullptr) {
 			fprintf(stderr, "Error: Failed to allocate memory for const_sol\n");
 			exit(EXIT_FAILURE);
 		}
-		strncpy(const_sol, buffer, buf_len);
-		const_sol[strlen(const_sol) - 1] = '\0'; // remove the \n
 		// printf("=const_sol=> %s\n", const_sol);
 
 		size_t trahrhe_piece_len = (data->trahrhe_expressions != nullptr
@@ -963,7 +951,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (ret == nullptr) {
 		fprintf(stderr, "failed to read command output \n");
 		fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-		fprintf(stderr, "output: %s\n", ret);
 		exit(EXIT_FAILURE);
 	}
 
@@ -972,9 +959,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	}
 	free(bash_maxima_eval_cmd);
 
-	size_t val_list_len = strlen(buffer) + 1;
-	char *val_list = calloc(val_list_len, sizeof(char));
-	strncpy(val_list, buffer, val_list_len);
+	char *val_list = strdup(buffer);
+	size_t val_list_len = strlen(val_list);
 	if (val_list[val_list_len - 2] == '\n') {
 		val_list[val_list_len - 2] = '\0'; // remove the \n
 	}
@@ -1026,7 +1012,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		if (ret == nullptr) {
 			fprintf(stderr, "failed to read command output \n");
 			fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
-			fprintf(stderr, "output: %s\n", ret);
 			exit(EXIT_FAILURE);
 		}
 
