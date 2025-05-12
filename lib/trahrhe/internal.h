@@ -136,6 +136,14 @@ trahrhe_get_pcmin_polynomials(trahrhe_context_t *context, size_t *len);
 __isl_keep isl_pw_qpolynomial **
 trahrhe_get_pcmax_polynomials(trahrhe_context_t *context, size_t *len);
 
+/**
+ * @brief return whether the string contains only blank characters
+ * @param str The string to check
+ * @return true if the string is blank, false otherwise
+ * @note empty string or null string are considered blank
+ */
+bool trahrhe_is_str_blank(const char *str);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif

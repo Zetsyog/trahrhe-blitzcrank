@@ -12,9 +12,11 @@
 #endif // __STDC_VERSION__
 
 #include <assert.h>
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <barvinok/isl.h>
 #include <isl/ctx.h>
@@ -341,4 +343,17 @@ void trahrhe_generate_c_header(trahrhe_context_t *context,
 	}
 
 	fclose(header_file);
+}
+
+bool trahrhe_is_str_blank(const char *str) {
+	if (str == nullptr || *str == '\0') {
+		return true;
+	}
+	while (*str != '\0') {
+		if (!isspace((unsigned char)*str)) {
+			return false;
+		}
+		str++;
+	}
+	return true;
 }

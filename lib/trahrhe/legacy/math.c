@@ -756,16 +756,22 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	// TODO: better debug
 	char *ret;
 	memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-	ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-				pipe); // get the first \n
-	if (ret == nullptr) {
-		fprintf(stderr, "failed to read command output \n");
+	do {
+		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+					pipe); // get the first \n
+		if (ret == nullptr) {
+			fprintf(stderr, "failed to read command output \n");
+			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+			exit(EXIT_FAILURE);
+		}
+	} while (trahrhe_is_str_blank(buffer));
+
+	if (pclose(pipe) != 0) {
+		fprintf(stderr, "Error: maxima call went wrong\n");
 		fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+		fprintf(stderr, "output: %s\n", buffer);
 		exit(EXIT_FAILURE);
 	}
-
-	if (pclose(pipe) != 0)
-		fprintf(stderr, " Error: Failed to close command stream \n");
 	free(bash_full_maxima_cmd);
 
 	char *root_list = strdup(buffer);
@@ -806,17 +812,22 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		}
 		// TODO: better error handling
 		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-					pipe); // get the first \n
-		if (ret == nullptr) {
-			fprintf(stderr, "failed to read command output \n");
+		do {
+			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+						pipe); // get the first \n
+			if (ret == nullptr) {
+				fprintf(stderr, "failed to read command output \n");
+				fprintf(stderr, "command: %s\n", bash_eval_maxima_cmd);
+				exit(EXIT_FAILURE);
+			}
+		} while (trahrhe_is_str_blank(buffer));
+
+		if (pclose(pipe) != 0) {
+			fprintf(stderr, "Error: maxima call went wrong \n");
 			fprintf(stderr, "command: %s\n", bash_eval_maxima_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
 			exit(EXIT_FAILURE);
 		}
-
-		if (pclose(pipe) != 0)
-			fprintf(stderr, " Error: Failed to close command stream \n");
-
 		free(bash_eval_maxima_cmd);
 
 		char *const_sol = strdup(buffer);
@@ -946,16 +957,21 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	}
 	// TODO: better error handling
 	memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-	ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-				pipe); // get the first \n
-	if (ret == nullptr) {
-		fprintf(stderr, "failed to read command output \n");
-		fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-		exit(EXIT_FAILURE);
-	}
+	do {
+		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+					pipe); // get the first \n
+		if (ret == nullptr) {
+			fprintf(stderr, "failed to read command output \n");
+			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+			exit(EXIT_FAILURE);
+		}
+	} while (trahrhe_is_str_blank(buffer));
 
 	if (pclose(pipe) != 0) {
-		fprintf(stderr, " Error: Failed to close command stream \n");
+		fprintf(stderr, "Error: maxima call went wrong \n");
+		fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+		fprintf(stderr, "output: %s\n", buffer);
+		exit(EXIT_FAILURE);
 	}
 	free(bash_maxima_eval_cmd);
 
@@ -1007,17 +1023,21 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		}
 		// TODO: better error handling
 		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-					pipe); // get the first \n
-		if (ret == nullptr) {
-			fprintf(stderr, "failed to read command output \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
-			exit(EXIT_FAILURE);
+		do {
+			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+						pipe); // get the first \n
+			if (ret == nullptr) {
+				fprintf(stderr, "failed to read command output \n");
+				fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
+				exit(EXIT_FAILURE);
+			}
+		} while (trahrhe_is_str_blank(buffer));
+
+		if (pclose(pipe) != 0) {
+			fprintf(stderr, "Error: maxima call went wrong \n");
+			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
 		}
-
-		if (pclose(pipe) != 0)
-			fprintf(stderr, " Error: Failed to close command stream \n");
-
 		if (strstr(buffer, "true") != nullptr) {
 			correct_root_rank = i;
 			break;
