@@ -366,7 +366,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 							   "{\n");
 
 	if (mode == 0) {
-		fprintf(input_header_file, "    long int %s",
+		fprintf(input_header_file, "\tlong int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, 0));
 		for (size_t i = 1; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
@@ -374,7 +374,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		}
 		fprintf(input_header_file, ";\n");
 	} else {
-		fprintf(input_header_file, "    long int %s",
+		fprintf(input_header_file, "\tlong int %s",
 				isl_set_get_dim_name(input_set, isl_dim_set, mode - 1));
 		for (size_t i = mode; i < nb_var; i++) {
 			fprintf(input_header_file, ", %s",
@@ -383,9 +383,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		fprintf(input_header_file, ";\n");
 	}
 
-	fprintf(input_header_file, "    long int upper_bound;\n"
-							   "    long int fixed_upper_bound;\n"
-							   "    long int m, rank;\n"
+	fprintf(input_header_file, "\tlong int upper_bound;\n"
+							   "\tlong int fixed_upper_bound;\n"
+							   "\tlong int m, rank;\n"
 							   "\n");
 
 	isl_pw_aff *main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
@@ -404,9 +404,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 
 	fprintf(input_header_file,
 			"\n"
-			"    while (%s+1 < upper_bound)\n"
-			"    {\n"
-			"        m = (%s + upper_bound)/2;\n\n",
+			"\twhile (%s+1 < upper_bound)\n"
+			"\t{\n"
+			"\t\tm = (%s + upper_bound)/2;\n\n",
 			main_var, main_var);
 
 	// Adding constraint main_var=m
@@ -451,10 +451,8 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		}
 	}
 
-	fprintf(input_header_file,
-			"\n"
-			"        rank = %s(",
-			ranking_function_name);
+	fprintf(input_header_file, "\n");
+	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 
 	if (mode < 2) {
 		fprintf(input_header_file, "m");
@@ -463,15 +461,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_out, l));
 		}
-		// if(mode == 0)
-		// {
-		//     for(int m = 0; m < nb_param; m++)
-		//     {
-		//         fprintf(input_header_file, ", %s",
-		//         isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_param,
-		//         m));
-		//     }
-		// }
 	} else {
 		for (size_t n = 0; n < mode - 1; n++) {
 			fprintf(input_header_file, "%s, ",
@@ -494,13 +483,13 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 
 	fprintf(input_header_file,
 			"\n"
-			"        if (rank <= pc)\n"
-			"            %s = m;\n"
-			"        else\n"
-			"            upper_bound = m;\n"
-			"\n"
-			"        if (%s+1==fixed_upper_bound) {\n"
-			"          m=%s+1;\n\n",
+			"\tif (rank <= pc) {\n"
+			"\t\t%s = m;\n"
+			"\t} else {\n"
+			"\t\tupper_bound = m;\n"
+			"}\n"
+			"\t\tif (%s+1==fixed_upper_bound) {\n"
+			"\t\t\tm=%s+1;\n\n",
 			main_var, main_var, main_var);
 	isl_set_free(input_set_copy);
 	/////ICI1
@@ -553,15 +542,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			fprintf(input_header_file, ", %s",
 					isl_set_get_dim_name(input_set, isl_dim_out, l));
 		}
-		// if(mode == 0)
-		// {
-		//     for(int m = 0; m < nb_param; m++)
-		//     {
-		//         fprintf(input_header_file, ", %s",
-		//         isl_set_get_dim_name(isl_set_copy(input_set), isl_dim_param,
-		//         m));
-		//     }
-		// }
 	} else {
 		for (size_t n = 0; n < mode - 1; n++) {
 			fprintf(input_header_file, "%s, ",
@@ -581,13 +561,13 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		}
 	}
 	fprintf(input_header_file, ");\n");
-	fprintf(input_header_file, "          if (rank<=pc) %s++;\n", main_var);
+	fprintf(input_header_file, "\t\tif (rank<=pc) %s++;\n", main_var);
 
 	fprintf(input_header_file,
-			"        }\n"
-			"    }\n"
+			"\t\t}\n"
+			"\t}\n"
 			"\n"
-			"    return %s;\n"
+			"\treturn %s;\n"
 			"}\n",
 			main_var);
 
