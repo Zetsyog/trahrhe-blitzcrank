@@ -50,6 +50,8 @@ trahrhe -d "[_PB_TSTEPS,_PB_N]->{[x,y]: 0<=x<=4*_PB_TSTEPS-2 and ceild(x+2,2)<=y
 
 trahrhe -d "[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}" -g -p -t2 -n
 
+# syr2k example
+trahrhe -d "[_PB_N, _PB_M] -> { [n0_g1_t4, n0_g1_t5] : _PB_M > 0 and n0_g1_t4 < _PB_N and 0 <= n0_g1_t5 <= n0_g1_t4 }" -g -t2 -n
 
 ```
 
