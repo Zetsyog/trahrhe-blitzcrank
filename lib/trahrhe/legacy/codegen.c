@@ -236,7 +236,6 @@ _isl_pw_qpolynomial_to_c_fun_exit:
 	free(function_name);
 
 	isl_printer_free(p);
-
 	return 0;
 }
 
@@ -290,7 +289,6 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 
 				free(str_isl_pw_aff);
 				isl_printer_free(p);
-
 				return 0;
 			}
 
@@ -501,12 +499,55 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"        else\n"
 			"            upper_bound = m;\n"
 			"\n"
-			"        if (%s+1==fixed_upper_bound) {\n",
-			main_var, main_var);
+			"        if (%s+1==fixed_upper_bound) {\n"
+			"          m=%s+1;\n\n",
+			main_var, main_var, main_var);
+	isl_set_free(input_set_copy);
+	/////ICI1
+	// Adding constraint main_var=m
+	input_set_copy = isl_set_copy(input_set);
+	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
+	input_set_copy =
+		isl_set_set_dim_name(input_set_copy, isl_dim_param, nb_param, "m");
 
+	space = isl_set_get_space(input_set_copy);
+	ls = isl_local_space_from_space(space);
+
+	c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
+	isl_local_space_free(ls);
+
+	if (mode == 0) {
+		c = isl_constraint_set_coefficient_si(c, isl_dim_out, 0, 1);
+	} else {
+		c = isl_constraint_set_coefficient_si(c, isl_dim_out, mode - 1, 1);
+	}
+	c = isl_constraint_set_coefficient_si(c, isl_dim_param, nb_param, -1);
+
+	input_set_copy = isl_set_add_constraint(input_set_copy, c);
+
+	if (mode == 0) {
+		for (size_t j = 1; j < nb_var; j++) {
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(input_set_copy), j);
+			isl_pw_aff_to_c_if_statement(
+				dim_min, input_header_file,
+				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
+			isl_pw_aff_free(dim_min);
+		}
+	} else {
+		for (size_t k = mode; k < nb_var; k++) {
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(input_set_copy), k);
+			isl_pw_aff_to_c_if_statement(
+				dim_min, input_header_file,
+				isl_set_get_dim_name(input_set_copy, isl_dim_out, k));
+			isl_pw_aff_free(dim_min);
+		}
+	}
+	/////ICI2
 	fprintf(input_header_file, "          rank = %s(", ranking_function_name);
 	if (mode < 2) {
-		fprintf(input_header_file, "%s+1", main_var);
+		fprintf(input_header_file, "m");
 
 		for (size_t l = 1; l < nb_var; l++) {
 			fprintf(input_header_file, ", %s",
@@ -551,7 +592,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			main_var);
 
 	isl_printer_free(p);
-
 	isl_set_free(input_set_copy);
 
 	free(function_name);
@@ -744,7 +784,6 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	free(ranking_function_name);
 
 	isl_printer_free(p);
-
 	return 0;
 }
 
