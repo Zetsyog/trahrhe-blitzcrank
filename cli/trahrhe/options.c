@@ -11,13 +11,13 @@
 #endif // nullptr
 #endif // __STDC_VERSION__
 
+#include <errno.h>
 #include <getopt.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "bits/getopt_core.h"
-#include "bits/getopt_ext.h"
 #include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
@@ -29,7 +29,7 @@ void usage(const char *binary_name) {
 						 "Specify the domain using isl format (see isl "
 						 "documentation) (required)\n");
 	fprintf(stderr, "Options:\n");
-	TRAHRHE_USAGE_OPTION("-t, --tile <level>",
+	TRAHRHE_USAGE_OPTION("-t, --tile, --tile-level <level>",
 						 "Specify the number of dimension to tile\n");
 	TRAHRHE_USAGE_OPTION("-p, --print-results",
 						 "Print the results in the standard output\n");
@@ -74,12 +74,12 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 }
 
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
-	const char *optstring = "d:ht:pnqgo:";
+	const char *optstring = "hpnqgo:d:t:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
 								{"gen-header", required_argument, nullptr, 'g'},
 								{"output", required_argument, nullptr, 'o'},
-								{"tile-level", required_argument, nullptr, 't'},
 								{"tile", required_argument, nullptr, 't'},
+								{"tile-level", required_argument, nullptr, 't'},
 								{"print-results", no_argument, nullptr, 'p'},
 								{"no-dichotomy", no_argument, nullptr, 'n'},
 								{"quiet", no_argument, nullptr, 'q'},
@@ -111,8 +111,29 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			options->header_path = strdup(optarg); // Duplicate the string
 			break;
 		case 't':
-			// TODO: don't use atoi, check for errors
-			options->tile_level = atoi(optarg);
+			char *endptr;
+			options->tile_level = strtol(optarg, &endptr, 10);
+			if (errno != 0) {
+				if (errno == ERANGE) {
+					fprintf(stderr, "Error: Tile level %s\n",
+							options->tile_level == LONG_MIN ? "underflow"
+															: "overflow");
+				} else if (errno == EINVAL) {
+					fprintf(stderr,
+							"Error: Tile level must be a valid number\n");
+				}
+				usage(argv[0]);
+				exit(EXIT_FAILURE);
+			}
+			if (*endptr != '\0') {
+				fprintf(stderr,
+						"Error: could not parse tile level. '%s' is not a "
+						"valid number\n",
+						optarg);
+				usage(argv[0]);
+				exit(EXIT_FAILURE);
+			}
+
 			break;
 		case 'p':
 			options->print_results = true;
@@ -127,10 +148,12 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			usage(argv[0]);
 			exit(EXIT_SUCCESS);
 		case '?':
-			fprintf(stderr, "Unknown option: %c\n", opt);
-			break;
+			/* getopt_long already printed an error message. */
+			usage(argv[0]);
+			exit(EXIT_FAILURE);
 		default:
-			fprintf(stderr, "Unknown option: %c %s\n", opt, optarg);
+			usage(argv[0]);
+			exit(EXIT_FAILURE);
 		}
 	}
 
@@ -139,8 +162,19 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		usage(argv[0]);
 		exit(EXIT_FAILURE);
 	}
+	if (options->header_path == nullptr) {
+		fprintf(stderr, "Error: Header path is required\n");
+		usage(argv[0]);
+		exit(EXIT_FAILURE);
+	}
+
 	if (options->tile_level < 0) {
 		fprintf(stderr, "Error: Tile level must be a non-negative integer\n");
+		usage(argv[0]);
+		exit(EXIT_FAILURE);
+	}
+	if (optind != argc) {
+		fprintf(stderr, "Error: Extra arguments provided\n");
 		usage(argv[0]);
 		exit(EXIT_FAILURE);
 	}

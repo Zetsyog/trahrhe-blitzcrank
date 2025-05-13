@@ -22,6 +22,7 @@
 #include <isl/printer.h>
 #include <isl/printer_type.h>
 #include <isl/set.h>
+#include <isl/version.h>
 
 #include <trahrhe/options.h>
 #include <trahrhe/trahrhe.h>
@@ -96,6 +97,19 @@ int main(int argc, char **argv) {
 	// TODO: version
 	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli %s\n",
 				TRAHRHE_VERSION_STR);
+
+	const char *isl_version_str = isl_version();
+	TRAHRHE_LOG(options, "Using isl %s", isl_version_str);
+	TRAHRHE_LOG(options, "Domain: %s\n", options->domain);
+	TRAHRHE_LOG(options, "Print results: %s\n",
+				options->print_results ? "enabled" : "disabled");
+	TRAHRHE_LOG(options, "Dichotomy search: %s\n",
+				options->use_dichotomy ? "enabled" : "disabled");
+	TRAHRHE_LOG(options, "Tiling level: %ld\n", options->tile_level);
+	TRAHRHE_LOG(options, "Header generation: %s\n",
+				options->gen_header ? options->header_path : "disabled");
+	TRAHRHE_LOG(options, "Verbose mode: %s\n",
+				options->quiet ? "disabled" : "enabled");
 
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();

@@ -10,7 +10,7 @@ extern "C" {
 struct trahrhe_options {
 	char *domain;
 	char *header_path;
-	int tile_level;
+	long tile_level;
 	bool gen_header;
 	bool use_dichotomy;
 	bool quiet;
