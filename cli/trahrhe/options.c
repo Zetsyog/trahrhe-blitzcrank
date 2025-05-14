@@ -21,7 +21,7 @@
 #include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
-	fprintf(stderr, "\t%-30s%s", option, description)
+	fprintf(stderr, "\t%-35s%s", option, description)
 
 void usage(const char *binary_name) {
 	fprintf(stderr, "Usage: %s --domain <domain> [options]\n", binary_name);
@@ -36,9 +36,9 @@ void usage(const char *binary_name) {
 	TRAHRHE_USAGE_OPTION("-g, --gen-header", "Generate a C header file\n");
 	TRAHRHE_USAGE_OPTION("-o, --output <file>",
 						 "Specify the output file for the header\n");
-	TRAHRHE_USAGE_OPTION(
-		"-n, --no-dichotomy",
-		"Do not use dichotomy search for inversed ranking computation\n");
+	TRAHRHE_USAGE_OPTION("-n, --no-dichotomy",
+						 "Use exact inversed ranking polynomials for trahrhe "
+						 "expressions. Requires maxima\n");
 	TRAHRHE_USAGE_OPTION("-q, --quiet, --silent", "Do not print anything\n");
 	// TRAHRHE_USAGE_OPTION("-v, --version",
 	// 					 "Display the version of the program\n");
