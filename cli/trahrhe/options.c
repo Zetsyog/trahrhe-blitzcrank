@@ -76,11 +76,11 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 	const char *optstring = "hpnqgo:d:t:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
-								{"gen-header", required_argument, nullptr, 'g'},
 								{"output", required_argument, nullptr, 'o'},
 								{"tile", required_argument, nullptr, 't'},
 								{"tile-level", required_argument, nullptr, 't'},
 								{"print-results", no_argument, nullptr, 'p'},
+								{"gen-header", no_argument, nullptr, 'g'},
 								{"no-dichotomy", no_argument, nullptr, 'n'},
 								{"quiet", no_argument, nullptr, 'q'},
 								{"silent", no_argument, nullptr, 'q'},
