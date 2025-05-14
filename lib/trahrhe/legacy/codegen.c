@@ -1,10 +1,3 @@
-// g++ -o generateheader trahrhe_generate_header.c trahrhe_math.c
-// -I/usr/local/include -L/usr/local/lib -lbarvinok -lisl -lgmp -lpolylibgmp
-// -lntl -lpthread
-//  -lglpk
-
-//./generateheader "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N
-// and i <= j < M and j < k < N }" -e -r
 #if (defined(__cplusplus) && __cplusplus >= 201103L)
 #include <cstddef>
 /* C2x/C23 or later? */
@@ -483,16 +476,17 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 
 	fprintf(input_header_file,
 			"\n"
-			"\tif (rank <= pc) {\n"
-			"\t\t%s = m;\n"
-			"\t} else {\n"
-			"\t\tupper_bound = m;\n"
-			"}\n"
-			"\t\tif (%s+1==fixed_upper_bound) {\n"
-			"\t\t\tm=%s+1;\n\n",
+			"\t\tif (rank <= pc) {\n"
+			"\t\t\t%s = m;\n"
+			"\t\t} else {\n"
+			"\t\t\tupper_bound = m;\n"
+			"\t\t}\n"
+			"\t}\n"
+			"\tif (%s+1==fixed_upper_bound) {\n"
+			"\t\tm=%s+1;\n\n",
 			main_var, main_var, main_var);
 	isl_set_free(input_set_copy);
-	/////ICI1
+
 	// Adding constraint main_var=m
 	input_set_copy = isl_set_copy(input_set);
 	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
@@ -533,8 +527,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			isl_pw_aff_free(dim_min);
 		}
 	}
-	/////ICI2
-	fprintf(input_header_file, "          rank = %s(", ranking_function_name);
+	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 	if (mode < 2) {
 		fprintf(input_header_file, "m");
 
@@ -562,11 +555,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	}
 	fprintf(input_header_file, ");\n");
 	fprintf(input_header_file, "\t\tif (rank<=pc) %s++;\n", main_var);
+	fprintf(input_header_file, "\t}\n");
 
 	fprintf(input_header_file,
-			"\t\t}\n"
-			"\t}\n"
-			"\n"
 			"\treturn %s;\n"
 			"}\n",
 			main_var);
@@ -1019,32 +1010,3 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 		}
 	}
 }
-// int main(int argc, char **argv) // int argc, char **argv
-// {
-//     const char *input_str = argv[1];
-
-//     isl_ctx *test_ctx = isl_ctx_alloc();
-//     struct isl_set *my_set = isl_set_read_from_str(test_ctx, input_str);
-//     struct isl_set *temp_set = isl_set_read_from_str(test_ctx, input_str);
-
-//     struct isl_set *my_transformed_set =
-//     transform_domain_for_ranking_polynomials(my_set);
-
-//     struct isl_pw_qpolynomial *ehrhart_polynomials =
-//     card(isl_set_to_set(temp_set));
-
-//     struct isl_pw_qpolynomial *ranking_polynomials =
-//     card(my_transformed_set);
-
-//     printf("----Ehrhart polynomials----> %s\n\n",
-//     isl_pw_qpolynomial_to_str(ehrhart_polynomials));
-
-//     printf("----Ranking polynomials----> %s\n\n",
-//     isl_pw_qpolynomial_to_str(ranking_polynomials));
-
-//     print_pw_qpolynomial(ranking_polynomials, 2);
-
-//     generate_header(my_set, ehrhart_polynomials, ranking_polynomials);
-
-//     return 0;
-// }

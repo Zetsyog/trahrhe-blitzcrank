@@ -1,15 +1,3 @@
-// g++ -o test trahrhe_math.c -I/usr/local/include -L/usr/local/lib -lbarvinok
-// -lisl -lgmp -lpolylibgmp -lntl -lpthread
-
-// g++ -g -O0 -o test trahrhe_math.c -I/usr/local/include -L/usr/local/lib
-// -lbarvinok -lisl -lgmp -lpolylibgmp -lntl -lpthread
-
-//./test "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j
-//< M and 0 < k < N }"
-
-// valgrind --leak-check=yes test "[N, M] -> { [i, j, k] : N >= 11 and M >= 101
-// and 0 <= i < N and i <= j < M and 0 < k < N }"
-
 #if (defined(__cplusplus) && __cplusplus >= 201103L)
 #include <cstddef>
 /* C2x/C23 or later? */
