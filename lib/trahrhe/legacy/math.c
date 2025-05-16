@@ -726,6 +726,16 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 				strlen(dim_set_values) + strlen(data->main_var)) *
 			   sizeof(char));
 
+	if ((strstr(ranking_polynomial, "floord") != nullptr) ||
+		(strstr(ranking_polynomial, "ceild") != nullptr) ||
+		(strstr(ranking_polynomial, "%") != nullptr)) {
+		fprintf(stderr, "Warning: Trahrhe expressions cannot be computed with "
+						"periodic coefficients in ranking polynomials (not yet "
+						"implemented). Please relaunch with dichotomous search "
+						"instead of trahrhe expressions. Program exited.\n");
+		exit(EXIT_FAILURE);
+	}
+
 	sprintf(bash_full_maxima_cmd,
 			"echo \"linel:4096\\$ display2d:false\\$ solveradcan:true\\$ "
 			"declare(%s, pc, integer)\\$ r(%s):=%s\\$ "
