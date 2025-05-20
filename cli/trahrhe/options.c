@@ -99,6 +99,17 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			if (options->domain) {
 				free(options->domain); // Free previously allocated memory
 			}
+			if (strstr(optarg, "%") != NULL) {
+				fprintf(
+					stderr,
+					"Error: modulo constraints yielding non unitary lattices "
+					"of integer points are not (yet) handled. Depending on "
+					"your target usage of the trahrhe-generated functions, "
+					"such modulo constraints may be useless. In this case, "
+					"please remove the modulo constraints and relaunch the "
+					"program. Program exited.\n");
+				exit(EXIT_FAILURE);
+			}
 			options->domain = strdup(optarg); // Duplicate the string
 			break;
 		case 'g':
