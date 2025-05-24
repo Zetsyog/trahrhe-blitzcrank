@@ -1,3 +1,5 @@
+#include "isl/id.h"
+#include "isl/space.h"
 #if (defined(__cplusplus) && __cplusplus >= 201103L)
 #include <cstddef>
 /* C2x/C23 or later? */
@@ -20,6 +22,7 @@
 #include <isl/aff.h>
 #include <isl/constraint.h>
 #include <isl/ctx.h>
+#include <isl/ilp.h>
 #include <isl/local_space.h>
 #include <isl/map_type.h>
 #include <isl/polynomial.h>
@@ -385,34 +388,178 @@ isl_stat duplicate_moved_var_constraint_set(__isl_take isl_basic_set *bset,
 }
 
 isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
+
 	bound_data *data = (bound_data *)user;
 
-	isl_local_space *ls =
-		isl_local_space_from_space(isl_set_get_space(data->input_set));
+	isl_local_space *ls;
+
+	isl_ctx *ctx = isl_set_get_ctx(data->input_set);
+	isl_printer *p = isl_printer_to_str(ctx);
+	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
 	for (int i = 0; i < data->tiling_level; i++) {
-		isl_constraint *c, *c1, *c2;
+		isl_constraint *c;
 
+		ls = isl_local_space_from_space(isl_set_get_space(data->input_set));
+
+		// x >= lbx
 		c = isl_constraint_alloc_inequality(isl_local_space_copy(ls));
 		c = isl_constraint_set_coefficient_si(c, isl_dim_param,
 											  data->nb_param + i * 2, -1);
 		c = isl_constraint_set_coefficient_si(c, isl_dim_out, i, 1);
 		data->input_set = isl_set_add_constraint(data->input_set, c);
 
-		c1 = isl_constraint_alloc_inequality(isl_local_space_copy(ls));
-		c1 = isl_constraint_set_coefficient_si(c1, isl_dim_out, i, -1);
-		c1 = isl_constraint_set_coefficient_si(c1, isl_dim_param,
-											   data->nb_param + 1 + i * 2, 1);
-		data->input_set = isl_set_add_constraint(data->input_set, c1);
+		// x <= ubx
+		c = isl_constraint_alloc_inequality(isl_local_space_copy(ls));
+		c = isl_constraint_set_coefficient_si(c, isl_dim_out, i, -1);
+		c = isl_constraint_set_coefficient_si(c, isl_dim_param,
+											  data->nb_param + 1 + i * 2, 1);
+		data->input_set = isl_set_add_constraint(data->input_set, c);
 
-		c2 = isl_constraint_alloc_inequality(isl_local_space_copy(ls));
-		c2 = isl_constraint_set_coefficient_si(c2, isl_dim_param,
-											   data->nb_param + i * 2, -1);
-		c2 = isl_constraint_set_coefficient_si(c2, isl_dim_param,
-											   data->nb_param + 1 + i * 2, 1);
-		data->input_set = isl_set_add_constraint(data->input_set, c2);
+		// lbx <= ubx
+		c = isl_constraint_alloc_inequality(isl_local_space_copy(ls));
+		c = isl_constraint_set_coefficient_si(c, isl_dim_param,
+											  data->nb_param + i * 2, -1);
+		c = isl_constraint_set_coefficient_si(c, isl_dim_param,
+											  data->nb_param + 1 + i * 2, 1);
+		data->input_set = isl_set_add_constraint(data->input_set, c);
+
+		isl_local_space_free(ls);
+
+		// RECUP du min et max de la dim externe
+		isl_pw_aff *_dimmin = isl_set_dim_min(isl_set_copy(data->orig_set), i);
+		p = isl_printer_print_pw_aff(p, _dimmin);
+		char *min = isl_printer_get_str(p);
+		p = isl_printer_flush(p);
+		isl_pw_aff_free(_dimmin);
+		// printf("min=%s\n",min);
+
+		/************************************/
+		char *buffer = calloc(TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE, sizeof(char));
+		FILE *pipe;
+		char *input_set_str = isl_set_to_str(data->input_set);
+
+		char *bash_full_maxima_cmd =
+			malloc((256 + strlen(input_set_str) + strlen(min)) * sizeof(char));
+
+		isl_space *input_set_space = isl_set_get_space(data->input_set);
+		isl_id *P_id = isl_space_get_dim_id(input_set_space, isl_dim_param,
+											data->nb_param + i * 2);
+
+		char *P_id_str = isl_id_to_str(P_id);
+
+		isl_id_free(P_id);
+
+		sprintf(bash_full_maxima_cmd, "echo \"%s\" | sed 's/}/and %s >= %s}/'",
+				input_set_str, P_id_str, min);
+
+		free(input_set_str);
+		input_set_str = nullptr;
+
+		free(P_id_str);
+		P_id_str = nullptr;
+
+		free(min);
+
+		// printf("==> %s\n\n", bash_full_maxima_cmd);
+		pipe = popen(bash_full_maxima_cmd, "r");
+
+		if (!pipe) {
+			perror("pipe");
+			exit(EXIT_FAILURE);
+		}
+
+		// TODO: better debug
+		char *ret;
+		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
+		do {
+			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+						pipe); // get the first \n
+			if (ret == nullptr) {
+				fprintf(stderr, "failed to read command output \n");
+				fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+				exit(EXIT_FAILURE);
+			}
+		} while (trahrhe_is_str_blank(buffer));
+
+		if (pclose(pipe) != 0) {
+			fprintf(stderr, "Error: maxima call went wrong\n");
+			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
+		}
+		// free(bash_full_maxima_cmd);
+
+		isl_set_free(data->input_set);
+		data->input_set = isl_set_read_from_str(ctx, buffer);
+
+		// printf("resultat min=%s\n",isl_set_to_str(data->input_set));
+
+		/*************************************/
+
+		isl_pw_aff *_dimmax = isl_set_dim_max(isl_set_copy(data->orig_set), i);
+		p = isl_printer_print_pw_aff(p, _dimmax);
+		char *max = isl_printer_get_str(p);
+		p = isl_printer_flush(p);
+		isl_pw_aff_free(_dimmax);
+		// printf("max=%s\n",max);
+
+		/************************************/
+		input_set_str = isl_set_to_str(data->input_set);
+
+		P_id = isl_space_get_dim_id(input_set_space, isl_dim_param,
+									data->nb_param + i * 2 + 1);
+		P_id_str = isl_id_to_str(P_id);
+		isl_id_free(P_id);
+
+		sprintf(bash_full_maxima_cmd, "echo \"%s\" | sed 's/}/and %s <= %s}/'",
+				input_set_str, P_id_str, max);
+		free(P_id_str);
+		P_id_str = nullptr;
+
+		free(input_set_str);
+		input_set_str = nullptr;
+
+		free(max);
+
+		// printf("==> %s\n\n", bash_full_maxima_cmd);
+		pipe = popen(bash_full_maxima_cmd, "r");
+
+		if (!pipe) {
+			perror("pipe");
+			exit(EXIT_FAILURE);
+		}
+
+		// TODO: better debug
+		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
+		do {
+			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+						pipe); // get the first \n
+			if (ret == nullptr) {
+				fprintf(stderr, "failed to read command output \n");
+				fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+				exit(EXIT_FAILURE);
+			}
+		} while (trahrhe_is_str_blank(buffer));
+
+		if (pclose(pipe) != 0) {
+			fprintf(stderr, "Error: maxima call went wrong\n");
+			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
+		}
+
+		isl_set_free(data->input_set);
+		data->input_set = isl_set_read_from_str(ctx, buffer);
+
+		/*************************************/
+		isl_space_free(input_set_space);
+		free(bash_full_maxima_cmd);
+		free(input_set_str);
+		free(buffer);
 	}
-	isl_local_space_free(ls);
+
+	isl_printer_free(p);
 	isl_basic_set_free(bset);
 
 	return isl_stat_ok;
@@ -442,8 +589,8 @@ transform_domain_for_tiling_level(__isl_take isl_set *input_set,
 	// Name the added bounding params
 	for (int i = 0; i < tiling_level; i++) {
 		// TODO: do not use fixed size for lbx and ubx
-		char lbx[16];
-		char ubx[16];
+		char lbx[32];
+		char ubx[32];
 
 		sprintf(lbx, "lb%s",
 				isl_set_get_dim_name(transformed_set, isl_dim_out, i));
@@ -457,24 +604,15 @@ transform_domain_for_tiling_level(__isl_take isl_set *input_set,
 											   (i * 2 + 1 + nb_param), ubx);
 	}
 
-	// Duplicate the isl_dim_out constraints for lbx and ubx
-	constraint_data_set data = {
-		tiling_level - 1, nb_param,
-		isl_set_empty(isl_set_get_space(transformed_set))};
-
-	isl_set_foreach_basic_set(
-		transformed_set, process_constraint_for_bound_set,
-		&data); // add the modulo constraint and loop through the bounded var
-
-	isl_set_free(transformed_set);
-	transformed_set = data.input_set;
-
-	// Bound the isl_dim_out variables and add lbx <= ubx
-	bound_data data3 = {tiling_level, nb_param, isl_set_copy(transformed_set)};
+	//  Bound the isl_dim_out variables and add lbx <= ubx and min <=
+	//  lbx <= max and min <= ubx <= max
+	bound_data data3 = {tiling_level, nb_param, isl_set_copy(transformed_set),
+						isl_set_copy(input_set)};
 
 	isl_set_foreach_basic_set(transformed_set, add_bound_constraint,
 							  &data3); // loop through the bounded var
 	isl_set_free(transformed_set);
+	isl_set_free(data3.orig_set);
 	transformed_set = data3.input_set;
 
 	// Change the position of the wanted dimension
@@ -491,6 +629,7 @@ transform_domain_for_tiling_level(__isl_take isl_set *input_set,
 	isl_set_foreach_basic_set(transformed_set,
 							  duplicate_moved_var_constraint_set, &data2);
 	isl_set_free(transformed_set);
+
 	transformed_set = data2.input_set;
 
 	// transformed_set = isl_set_project_out(transformed_set, isl_dim_set,

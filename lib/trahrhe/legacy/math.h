@@ -104,6 +104,7 @@ typedef struct {
 	int tiling_level;
 	int nb_param;
 	isl_set *input_set;
+	isl_set *orig_set;
 } bound_data;
 
 typedef struct {
@@ -127,4 +128,4 @@ typedef struct {
 } // extern "C"
 #endif
 
-#endif
+#endif // TRAHRHE_MATH_H
