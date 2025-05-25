@@ -426,137 +426,48 @@ isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
 
 		isl_local_space_free(ls);
 
-		// RECUP du min et max de la dim externe
+		// add min and max bounds in the input set
+
+		// retrieve min bound
 		isl_pw_aff *_dimmin = isl_set_dim_min(isl_set_copy(data->orig_set), i);
 		p = isl_printer_print_pw_aff(p, _dimmin);
 		char *min = isl_printer_get_str(p);
 		p = isl_printer_flush(p);
 		isl_pw_aff_free(_dimmin);
-		// printf("min=%s\n",min);
 
-		/************************************/
-		char *buffer = calloc(TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE, sizeof(char));
-		FILE *pipe;
-		char *input_set_str = isl_set_to_str(data->input_set);
-
-		char *bash_full_maxima_cmd =
-			malloc((256 + strlen(input_set_str) + strlen(min)) * sizeof(char));
-
-		isl_space *input_set_space = isl_set_get_space(data->input_set);
-		isl_id *P_id = isl_space_get_dim_id(input_set_space, isl_dim_param,
-											data->nb_param + i * 2);
-
-		char *P_id_str = isl_id_to_str(P_id);
-
-		isl_id_free(P_id);
-
-		sprintf(bash_full_maxima_cmd, "echo \"%s\" | sed 's/}/and %s >= %s}/'",
-				input_set_str, P_id_str, min);
-
-		free(input_set_str);
-		input_set_str = nullptr;
-
-		free(P_id_str);
-		P_id_str = nullptr;
-
-		free(min);
-
-		// printf("==> %s\n\n", bash_full_maxima_cmd);
-		pipe = popen(bash_full_maxima_cmd, "r");
-
-		if (!pipe) {
-			perror("pipe");
-			exit(EXIT_FAILURE);
-		}
-
-		// TODO: better debug
-		char *ret;
-		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		do {
-			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-						pipe); // get the first \n
-			if (ret == nullptr) {
-				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-				exit(EXIT_FAILURE);
-			}
-		} while (trahrhe_is_str_blank(buffer));
-
-		if (pclose(pipe) != 0) {
-			fprintf(stderr, "Error: maxima call went wrong\n");
-			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
-			exit(EXIT_FAILURE);
-		}
-		// free(bash_full_maxima_cmd);
-
-		isl_set_free(data->input_set);
-		data->input_set = isl_set_read_from_str(ctx, buffer);
-
-		// printf("resultat min=%s\n",isl_set_to_str(data->input_set));
-
-		/*************************************/
-
+		// retrieve max bound
 		isl_pw_aff *_dimmax = isl_set_dim_max(isl_set_copy(data->orig_set), i);
 		p = isl_printer_print_pw_aff(p, _dimmax);
 		char *max = isl_printer_get_str(p);
 		p = isl_printer_flush(p);
 		isl_pw_aff_free(_dimmax);
-		// printf("max=%s\n",max);
 
-		/************************************/
-		input_set_str = isl_set_to_str(data->input_set);
+		char *input_set_str = isl_set_to_str(data->input_set);
 
-		P_id = isl_space_get_dim_id(input_set_space, isl_dim_param,
-									data->nb_param + i * 2 + 1);
-		P_id_str = isl_id_to_str(P_id);
-		isl_id_free(P_id);
+		const char *lbx_str = isl_set_get_dim_name(
+			data->input_set, isl_dim_param, data->nb_param + i * 2);
+		const char *ubx_str = isl_set_get_dim_name(
+			data->input_set, isl_dim_param, data->nb_param + i * 2 + 1);
 
-		sprintf(bash_full_maxima_cmd, "echo \"%s\" | sed 's/}/and %s <= %s}/'",
-				input_set_str, P_id_str, max);
-		free(P_id_str);
-		P_id_str = nullptr;
+		size_t set_str_len = strlen(input_set_str) + strlen(lbx_str) +
+							 strlen(ubx_str) + strlen(min) + 64;
+		char *set_str = calloc(set_str_len, sizeof(char));
 
-		free(input_set_str);
-		input_set_str = nullptr;
-
-		free(max);
-
-		// printf("==> %s\n\n", bash_full_maxima_cmd);
-		pipe = popen(bash_full_maxima_cmd, "r");
-
-		if (!pipe) {
-			perror("pipe");
-			exit(EXIT_FAILURE);
-		}
-
-		// TODO: better debug
-		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		do {
-			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-						pipe); // get the first \n
-			if (ret == nullptr) {
-				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-				exit(EXIT_FAILURE);
-			}
-		} while (trahrhe_is_str_blank(buffer));
-
-		if (pclose(pipe) != 0) {
-			fprintf(stderr, "Error: maxima call went wrong\n");
-			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
-			exit(EXIT_FAILURE);
-		}
+		char *brace = strchr(input_set_str, '}');
+		*brace = 0; // remove the last '}' of the string
+		snprintf(set_str, set_str_len, "%s and %s >= %s and %s <= %s }",
+				 input_set_str, lbx_str, min, ubx_str, max);
 
 		isl_set_free(data->input_set);
-		data->input_set = isl_set_read_from_str(ctx, buffer);
+		data->input_set = isl_set_read_from_str(ctx, set_str);
 
-		/*************************************/
-		isl_space_free(input_set_space);
-		free(bash_full_maxima_cmd);
+		isl_set_dump(data->input_set);
+
+		free(min);
+		free(max);
+		free(set_str);
+
 		free(input_set_str);
-		free(buffer);
 	}
 
 	isl_printer_free(p);
@@ -588,20 +499,21 @@ transform_domain_for_tiling_level(__isl_take isl_set *input_set,
 
 	// Name the added bounding params
 	for (int i = 0; i < tiling_level; i++) {
-		// TODO: do not use fixed size for lbx and ubx
-		char lbx[32];
-		char ubx[32];
+		const char *dim_name =
+			isl_set_get_dim_name(transformed_set, isl_dim_out, i);
+		char *lbx_str = calloc(4 + strlen(dim_name), sizeof(char));
+		char *ubx_str = calloc(4 + strlen(dim_name), sizeof(char));
 
-		sprintf(lbx, "lb%s",
-				isl_set_get_dim_name(transformed_set, isl_dim_out, i));
-		sprintf(ubx, "ub%s",
-				isl_set_get_dim_name(transformed_set, isl_dim_out, i));
-
-		transformed_set = isl_set_set_dim_name(transformed_set, isl_dim_param,
-											   (i * 2 + nb_param), lbx);
+		sprintf(lbx_str, "lb%s", dim_name);
+		sprintf(ubx_str, "ub%s", dim_name);
 
 		transformed_set = isl_set_set_dim_name(transformed_set, isl_dim_param,
-											   (i * 2 + 1 + nb_param), ubx);
+											   (i * 2 + nb_param), lbx_str);
+
+		transformed_set = isl_set_set_dim_name(transformed_set, isl_dim_param,
+											   (i * 2 + 1 + nb_param), ubx_str);
+		free(lbx_str);
+		free(ubx_str);
 	}
 
 	//  Bound the isl_dim_out variables and add lbx <= ubx and min <=
