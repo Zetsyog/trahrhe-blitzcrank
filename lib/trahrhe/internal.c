@@ -202,6 +202,10 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 			free(ranking_polynomials);
 			return;
 		}
+
+		if (context->use_dichotomy == false) {
+			p = trahrhe_pw_qp_chamber_decomposition(context, p, i);
+		}
 		ranking_polynomials[i] = p;
 	}
 
@@ -356,4 +360,111 @@ bool trahrhe_is_str_blank(const char *str) {
 		str++;
 	}
 	return true;
+}
+
+static isl_stat trahrhe_chamber_decompose(__isl_take isl_set *chamber,
+										  __isl_take isl_qpolynomial *nullcard,
+										  void *user) {
+	DataForChamberDecomposition *data = user;
+	isl_set *set_chambered = isl_set_intersect_params(
+		isl_set_copy(data->domain), __isl_take chamber);
+
+	isl_pw_qpolynomial *piece = isl_pw_qpolynomial_alloc(
+		set_chambered, isl_qpolynomial_copy(data->original_qp));
+
+	if (data->result == nullptr) {
+		data->result = piece;
+	} else {
+		data->result = isl_pw_qpolynomial_add(data->result, piece);
+	}
+
+	isl_qpolynomial_free(nullcard);
+
+	return isl_stat_ok;
+}
+
+static isl_stat trahrhe_bset_decomposition(__isl_take isl_set *domain,
+										   __isl_take isl_qpolynomial *piece,
+										   void *user) {
+	DataForRankingPolOnChambers *data = user;
+
+	/* iterate through all basic of domain */
+
+	isl_basic_set_list *bset_list = isl_set_get_basic_set_list(domain);
+	isl_size n_bset = isl_basic_set_list_n_basic_set(bset_list);
+
+	isl_pw_qpolynomial *result = nullptr;
+
+	for (isl_size i = 0; i < n_bset; ++i) {
+		isl_set *set = isl_set_from_basic_set(
+			__isl_take isl_basic_set_list_get_at(bset_list, i));
+
+		isl_set *trans_set = isl_set_move_dims(
+			isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
+			data->orig_nb_param + 2 * data->tiling_level,
+			isl_set_dim(set, isl_dim_param) -
+				(data->orig_nb_param + 2 * data->tiling_level));
+
+		isl_pw_qpolynomial *card_trans_set = isl_set_card(trans_set);
+
+		DataForChamberDecomposition decompose_data = {
+			.domain = set, piece, nullptr};
+		isl_pw_qpolynomial_foreach_piece(
+			card_trans_set, trahrhe_chamber_decompose, &decompose_data);
+
+		if (decompose_data.result != nullptr) {
+			if (result == nullptr) {
+				result = isl_pw_qpolynomial_copy(decompose_data.result);
+			} else {
+				result = isl_pw_qpolynomial_add(
+					result, isl_pw_qpolynomial_copy(decompose_data.result));
+			}
+			isl_pw_qpolynomial_free(decompose_data.result);
+		}
+
+		isl_pw_qpolynomial_free(card_trans_set);
+		isl_set_free(set);
+	}
+
+	if (data->decomposed_qp == nullptr) {
+		data->decomposed_qp = isl_pw_qpolynomial_copy(result);
+	} else {
+		data->decomposed_qp = isl_pw_qpolynomial_add(
+			data->decomposed_qp, isl_pw_qpolynomial_copy(result));
+	}
+
+	isl_pw_qpolynomial_free(result);
+
+	isl_basic_set_list_free(bset_list);
+
+	isl_set_free(domain);
+	isl_qpolynomial_free(piece);
+	return isl_stat_ok;
+}
+
+__isl_give isl_pw_qpolynomial *
+trahrhe_pw_qp_chamber_decomposition(trahrhe_context_t *context,
+									__isl_take isl_pw_qpolynomial *pwqp,
+									isl_size tiling_level) {
+	assert(context != nullptr && "Context is nullptr");
+	assert(pwqp != nullptr && "Piecewise quasi polynomial is nullptr");
+
+	isl_pw_qpolynomial *qp = isl_pw_qpolynomial_copy(pwqp);
+	isl_pw_qpolynomial_free(pwqp);
+
+	isl_size nb_dim_param = isl_set_dim(context->input_domain, isl_dim_param);
+
+	DataForRankingPolOnChambers data = {.decomposed_qp = nullptr,
+										.orig_nb_param = nb_dim_param,
+										.tiling_level = tiling_level};
+	isl_pw_qpolynomial_foreach_piece(qp, trahrhe_bset_decomposition, &data);
+
+	if (data.decomposed_qp == nullptr) {
+		TRAHRHE_LOG_WARN(
+			context,
+			"Chamber decomposition failed. Returning original polynomial\n");
+		return qp;
+	}
+	isl_pw_qpolynomial_free(qp);
+	return data.decomposed_qp;
 }

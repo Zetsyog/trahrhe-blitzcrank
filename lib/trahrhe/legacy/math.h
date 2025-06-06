@@ -1,6 +1,7 @@
 #ifndef TRAHRHE_MATH_H
 #define TRAHRHE_MATH_H
 
+#include "isl/polynomial_type.h"
 #include <barvinok/barvinok.h> // For Barvinok functions and types
 #include <barvinok/isl.h>
 #include <isl/aff.h>
@@ -123,6 +124,18 @@ typedef struct {
 	isl_pw_qpolynomial *pcmax;
 	char *trahrhe_expressions;
 } trahrhe_solve_data;
+
+typedef struct {
+	size_t tiling_level;
+	isl_size orig_nb_param;
+	isl_pw_qpolynomial *decomposed_qp;
+} DataForRankingPolOnChambers;
+
+typedef struct {
+	isl_set *domain;
+	isl_qpolynomial *original_qp;
+	isl_pw_qpolynomial *result;
+} DataForChamberDecomposition;
 
 #ifdef __cplusplus
 } // extern "C"

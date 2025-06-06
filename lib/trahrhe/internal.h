@@ -1,6 +1,7 @@
 #ifndef TRAHRHE_INTERNAL_H
 #define TRAHRHE_INTERNAL_H
 
+#include "isl/polynomial_type.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -143,6 +144,20 @@ trahrhe_get_pcmax_polynomials(trahrhe_context_t *context, size_t *len);
  * @note empty string or null string are considered blank
  */
 bool trahrhe_is_str_blank(const char *str);
+
+/**
+ * @brief decompose a piecewise quasi polynomial into its chambers
+ * TODO: more details about the decomposition
+ *
+ * @param context Pointer to the trahrhe context
+ * @param pwqp The piecewise quasi polynomial to decompose
+ * @param tiling_level The tiling level to consider for the decomposition
+ * @return A new piecewise quasi polynomial representing the decomposition
+ */
+__isl_give isl_pw_qpolynomial *
+trahrhe_pw_qp_chamber_decomposition(trahrhe_context_t *context,
+									__isl_take isl_pw_qpolynomial *pwqp,
+									isl_size tiling_level);
 
 #ifdef __cplusplus
 } // extern "C"

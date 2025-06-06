@@ -1,3 +1,4 @@
+#include "barvinok/isl.h"
 #include "isl/id.h"
 #include "isl/space.h"
 #if (defined(__cplusplus) && __cplusplus >= 201103L)
@@ -33,6 +34,7 @@
 #include <isl/space_type.h>
 #include <isl/val.h>
 #include <isl/val_type.h>
+#include <isl/vertices.h>
 
 #include <trahrhe/internal.h>
 #include <trahrhe/legacy/math.h>
@@ -636,6 +638,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	} else {
 		rank_main_var_has_param = data->orig_nb_param + data->tiling_level - 1;
 	}
+
+	isl_qpolynomial *qp_moved = isl_qpolynomial_move_dims(
+		isl_qpolynomial_copy(qp), isl_dim_in, 0, isl_dim_param,
+		data->orig_nb_param,
+		isl_set_dim(set, isl_dim_param) - data->orig_nb_param);
+
 	// intersect the current Ranking domain with the pcmin piecewise polynomials
 	// to get the adequate pcmin polynomial
 	isl_set *trans_set = isl_set_move_dims(
@@ -648,7 +656,10 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
 
 	isl_pw_qpolynomial *_pcmin = isl_pw_qpolynomial_intersect_domain(
-		isl_pw_qpolynomial_copy(data->pcmin), isl_set_copy(trans_set));
+		isl_pw_qpolynomial_alloc(isl_set_copy(trans_set),
+								 isl_qpolynomial_copy(qp_moved)),
+		isl_set_lexmin(isl_set_copy(trans_set)));
+
 	p = isl_printer_print_pw_qpolynomial(p, _pcmin);
 	char *local_pcmin_str = isl_printer_get_str(p);
 	char *local_pcmin_str_ptr = local_pcmin_str;
@@ -666,7 +677,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	// pcmax
 	isl_pw_qpolynomial *_pcmax = isl_pw_qpolynomial_intersect_domain(
-		isl_pw_qpolynomial_copy(data->pcmax), isl_set_copy(trans_set));
+		isl_pw_qpolynomial_alloc(isl_set_copy(trans_set),
+								 isl_qpolynomial_copy(qp_moved)),
+		isl_set_lexmax(isl_set_copy(trans_set)));
+
+	isl_qpolynomial_free(qp_moved);
+
 	p = isl_printer_print_pw_qpolynomial(p, _pcmax);
 	char *local_pcmax_str = isl_printer_get_str(p);
 	p = isl_printer_flush(p);
@@ -684,6 +700,24 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	local_pcmax_str = strtok_r(nullptr, "?", &local_pcmax_ctx);
 	_LOG_DEBUG("local_pcmax_str: %s\n", local_pcmax_str);
 
+	// Extract the parameter constraints from the set of the ranking
+	// polynomial in order to add them to the guards of the trahrhe
+	// expression
+	isl_set *param_set = isl_set_project_out(
+		isl_set_copy(set), isl_dim_param, data->orig_nb_param,
+		isl_set_dim(set, isl_dim_param) - data->orig_nb_param);
+	// transform the set as a fake piecewise polynomial (=1) in order to
+	// transform the constraints in C syntax
+	isl_pw_qpolynomial *param_set_card = isl_set_card(param_set);
+	p = isl_printer_print_pw_qpolynomial(p, param_set_card);
+	char *param_set_str = isl_printer_get_str(p);
+	p = isl_printer_flush(p);
+
+	isl_pw_qpolynomial_free(param_set_card);
+
+	char *param_set_ctx = nullptr;
+	char *param_set_tok = strtok_r(param_set_str, "?", &param_set_ctx);
+
 	// if the main_var is fixed for this ranking domain then just return its
 	// value
 	isl_val *main_var_val = isl_set_plain_get_val_if_fixed(
@@ -693,13 +727,13 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		size_t trahrhe_expr_len =
 			(strlen(local_pcmin_str) + strlen(local_pcmax_str) +
-			 strlen(main_var_val_str) +
+			 strlen(main_var_val_str) + strlen(param_set_tok) +
 			 32); // (%s <= pc) && (pc <= %s) ? %s; is 30 chars long
 
 		char *trahrhe_piece = calloc(trahrhe_expr_len, sizeof(char));
 		snprintf(trahrhe_piece, trahrhe_expr_len,
-				 "(%s <= pc) && (pc <= %s) ? %s;", local_pcmin_str,
-				 local_pcmax_str, main_var_val_str);
+				 "(%s <= pc) && (pc <= %s) && (%s) ? %s;", local_pcmin_str,
+				 local_pcmax_str, param_set_tok, main_var_val_str);
 		char *trahrhe_expr =
 			trahrhe_legacy_strcat(data->trahrhe_expressions, trahrhe_piece);
 		if (data->trahrhe_expressions != nullptr) {
@@ -712,6 +746,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		free(local_pcmin_str_ptr);
 		free(local_pcmax_str_ptr);
+
+		free(param_set_str);
 
 		isl_val_free(main_var_val);
 		isl_set_free(set);
@@ -829,6 +865,10 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	}
 	_LOG_DEBUG("root_list: %s\n", root_list);
 
+	int nb_root = trahrhe_count_chars(root_list, ',') + 1;
+
+	_LOG_DEBUG("nb_root: %d\n", nb_root);
+
 	if (strstr(root_list, "incorrect syntax")) {
 		fprintf(stderr, "Warning: Trahrhe expressions cannot be computed with "
 						"periodic coefficients in ranking polynomials (not yet "
@@ -930,141 +970,80 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	// evaluate the roots to determine the correct one
 	// find valid values for the parameters
-	isl_set *moved_dim_set = isl_set_move_dims(
-		isl_set_copy(set), isl_dim_set, isl_set_dim(set, isl_dim_set),
-		isl_dim_param, 0, isl_set_dim(set, isl_dim_param));
 
-	isl_pw_aff *_dimmin = isl_set_dim_min(isl_set_copy(moved_dim_set), 0);
-	p = isl_printer_print_pw_aff(p, _dimmin);
-	char *min = isl_printer_get_str(p);
-	p = isl_printer_flush(p);
-	isl_pw_aff_free(_dimmin);
+	int correct_root_rank = 1;
 
-	const char *_dim_name = isl_set_get_dim_name(moved_dim_set, isl_dim_set, 0);
-	size_t dim_param_fixed_value_len = strlen(min) + strlen(_dim_name) + 16;
-	char *dim_param_fixed_value =
-		calloc(dim_param_fixed_value_len, sizeof(char));
-	sprintf(dim_param_fixed_value, ",%s = %s", _dim_name, min);
-	free(min);
+	if (nb_root > 1) {
+		isl_set *moved_dim_set = isl_set_move_dims(
+			isl_set_copy(set), isl_dim_set, isl_set_dim(set, isl_dim_set),
+			isl_dim_param, 0, isl_set_dim(set, isl_dim_param));
 
-	for (int i = 1; i < data->orig_nb_param; i++) {
-		if (isl_set_dim_has_lower_bound(moved_dim_set, isl_dim_set, i)) {
-			isl_pw_aff *min_pw_aff =
-				isl_set_dim_min(isl_set_copy(moved_dim_set), i);
-			p = isl_printer_print_pw_aff(p, min_pw_aff);
-			min = isl_printer_get_str(p);
-			isl_pw_aff_free(min_pw_aff);
-			p = isl_printer_flush(p);
+		isl_pw_aff *_dimmin = isl_set_dim_min(isl_set_copy(moved_dim_set), 0);
+		p = isl_printer_print_pw_aff(p, _dimmin);
+		char *min = isl_printer_get_str(p);
+		p = isl_printer_flush(p);
+		isl_pw_aff_free(_dimmin);
 
-			const char *dim_name =
-				isl_set_get_dim_name(moved_dim_set, isl_dim_set, i);
-			size_t dim_min_len = strlen(min) + 16 + strlen(dim_name) +
-								 strlen(dim_param_fixed_value);
-			char *dim_min = calloc(dim_min_len, sizeof(char));
+		const char *_dim_name =
+			isl_set_get_dim_name(moved_dim_set, isl_dim_set, 0);
+		size_t dim_param_fixed_value_len = strlen(min) + strlen(_dim_name) + 16;
+		char *dim_param_fixed_value =
+			calloc(dim_param_fixed_value_len, sizeof(char));
+		sprintf(dim_param_fixed_value, ",%s = %s", _dim_name, min);
+		free(min);
 
-			sprintf(dim_min, "%s,%s = %s", dim_param_fixed_value,
-					isl_set_get_dim_name(moved_dim_set, isl_dim_set, i), min);
-			free(min);
-			free(dim_param_fixed_value);
-			dim_param_fixed_value = dim_min;
-		} else {
-			const char *dim_name =
-				isl_set_get_dim_name(moved_dim_set, isl_dim_set, i);
-			size_t dim_min_len =
-				16 + strlen(dim_name) + strlen(dim_param_fixed_value);
-			char *dim_min = calloc(dim_min_len, sizeof(char));
-			sprintf(dim_min, "%s,%s = 0", dim_param_fixed_value,
-					isl_set_get_dim_name(moved_dim_set, isl_dim_set, i));
+		for (int i = 1; i < data->orig_nb_param; i++) {
+			if (isl_set_dim_has_lower_bound(moved_dim_set, isl_dim_set, i)) {
+				isl_pw_aff *min_pw_aff =
+					isl_set_dim_min(isl_set_copy(moved_dim_set), i);
+				p = isl_printer_print_pw_aff(p, min_pw_aff);
+				min = isl_printer_get_str(p);
+				isl_pw_aff_free(min_pw_aff);
+				p = isl_printer_flush(p);
 
-			free(dim_param_fixed_value);
-			dim_param_fixed_value = dim_min;
+				const char *dim_name =
+					isl_set_get_dim_name(moved_dim_set, isl_dim_set, i);
+				size_t dim_min_len = strlen(min) + 16 + strlen(dim_name) +
+									 strlen(dim_param_fixed_value);
+				char *dim_min = calloc(dim_min_len, sizeof(char));
+
+				sprintf(dim_min, "%s,%s = %s", dim_param_fixed_value,
+						isl_set_get_dim_name(moved_dim_set, isl_dim_set, i),
+						min);
+				free(min);
+				free(dim_param_fixed_value);
+				dim_param_fixed_value = dim_min;
+			} else {
+				const char *dim_name =
+					isl_set_get_dim_name(moved_dim_set, isl_dim_set, i);
+				size_t dim_min_len =
+					16 + strlen(dim_name) + strlen(dim_param_fixed_value);
+				char *dim_min = calloc(dim_min_len, sizeof(char));
+				sprintf(dim_min, "%s,%s = 0", dim_param_fixed_value,
+						isl_set_get_dim_name(moved_dim_set, isl_dim_set, i));
+
+				free(dim_param_fixed_value);
+				dim_param_fixed_value = dim_min;
+			}
 		}
-	}
-	isl_set_free(moved_dim_set);
+		isl_set_free(moved_dim_set);
 
-	_LOG_DEBUG("dim_param_fixed_value: %s\n", dim_param_fixed_value);
+		_LOG_DEBUG("dim_param_fixed_value: %s\n", dim_param_fixed_value);
 
-	size_t bash_maxima_eval_cmd_len =
-		256 + strlen(data->dim_declare_list) + strlen(root_list) +
-		strlen(local_pcmin_str) + strlen(dim_param_fixed_value);
-	char *bash_maxima_eval_cmd = calloc(bash_maxima_eval_cmd_len, sizeof(char));
+		size_t bash_maxima_eval_cmd_len =
+			256 + strlen(data->dim_declare_list) + strlen(root_list) +
+			strlen(local_pcmin_str) + strlen(dim_param_fixed_value);
+		char *bash_maxima_eval_cmd =
+			calloc(bash_maxima_eval_cmd_len, sizeof(char));
 
-	snprintf(
-		bash_maxima_eval_cmd, bash_maxima_eval_cmd_len,
-		"echo \"linel:4096\\$ display2d:false\\$ declare(%s, pc, integer)\\$ "
-		"ev(%s, eval, pc = %s %s, eval);\" | maxima --very-quiet",
-		data->dim_declare_list, root_list, local_pcmin_str,
-		dim_param_fixed_value);
+		snprintf(bash_maxima_eval_cmd, bash_maxima_eval_cmd_len,
+				 "echo \"linel:4096\\$ display2d:false\\$ declare(%s, pc, "
+				 "integer)\\$ "
+				 "ev(%s, eval, pc = %s %s, eval);\" | maxima --very-quiet",
+				 data->dim_declare_list, root_list, local_pcmin_str,
+				 dim_param_fixed_value);
 
-	free(dim_param_fixed_value);
-
-	pipe = popen(bash_maxima_eval_cmd, "r");
-
-	if (!pipe) {
-		perror("pipe");
-		exit(EXIT_FAILURE);
-	}
-	// TODO: better error handling
-	memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-	do {
-		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-					pipe); // get the first \n
-		if (ret == nullptr) {
-			fprintf(stderr, "failed to read command output \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-			exit(EXIT_FAILURE);
-		}
-	} while (trahrhe_is_str_blank(buffer));
-
-	if (pclose(pipe) != 0) {
-		fprintf(stderr, "Error: maxima call went wrong \n");
-		fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-		fprintf(stderr, "output: %s\n", buffer);
-		exit(EXIT_FAILURE);
-	}
-	free(bash_maxima_eval_cmd);
-
-	char *val_list = strdup(buffer);
-	size_t val_list_len = strlen(val_list);
-	if (val_list[val_list_len - 2] == '\n') {
-		val_list[val_list_len - 2] = '\0'; // remove the \n
-	}
-	_LOG_DEBUG("val_list: %s\n", val_list);
-
-	// get the lenght of the list to iterate through it
-	int nb_root = trahrhe_count_chars(val_list, ',') + 1;
-
-	// check wich root gave the correct result
-
-	// get the main var back has a isl_dim_set to get its min value
-	isl_set *main_var_min =
-		isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
-						  rank_main_var_has_param, 1);
-	main_var_min = isl_set_lexmin(main_var_min);
-
-	isl_pw_aff *main_var_min_pw_aff = isl_set_dim_min(main_var_min, 0);
-	p = isl_printer_print_pw_aff(p, main_var_min_pw_aff);
-	char *var_min = isl_printer_get_str(p);
-	p = isl_printer_flush(p);
-	isl_pw_aff_free(main_var_min_pw_aff);
-
-	int correct_root_rank = 0; // meh if none is true
-
-	// TODO: be careful with fixed size string allocation
-	size_t maxima_cmd_max_len =
-		strlen(val_list) + strlen(data->main_var) + strlen(var_min) + 256;
-	char *bash_maxima_is_equal_cmd = calloc(
-		maxima_cmd_max_len, sizeof(char)); // var name shouldnt be 64+ char long
-
-	// maxima list start at rank 1
-	for (int i = 1; i < nb_root + 1; i++) {
-		memset(bash_maxima_is_equal_cmd, 0, maxima_cmd_max_len);
-		snprintf(bash_maxima_is_equal_cmd, maxima_cmd_max_len,
-				 "echo \"linel:4096\\$ display2d:false\\$ is (equal(%s[%d], "
-				 "%s=%s));\" | maxima --very-quiet",
-				 val_list, i, data->main_var, var_min);
-
-		pipe = popen(bash_maxima_is_equal_cmd, "r");
+		pipe = popen(bash_maxima_eval_cmd, "r");
 
 		if (!pipe) {
 			perror("pipe");
@@ -1077,7 +1056,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 						pipe); // get the first \n
 			if (ret == nullptr) {
 				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
+				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
 				exit(EXIT_FAILURE);
 			}
 		} while (trahrhe_is_str_blank(buffer));
@@ -1086,15 +1065,135 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			fprintf(stderr, "Error: maxima call went wrong \n");
 			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
 			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
 		}
-		if (strstr(buffer, "true") != nullptr) {
-			correct_root_rank = i;
-			break;
+		free(bash_maxima_eval_cmd);
+
+		if (strstr(buffer, "expt: undefined: 0 to a negative exponent.") !=
+			nullptr) {
+			fprintf(stderr, "Error: maxima division by zero \n");
+			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
 		}
+
+		char *val_list = strdup(buffer);
+		size_t val_list_len = strlen(val_list);
+		if (val_list[val_list_len - 2] == '\n') {
+			val_list[val_list_len - 2] = '\0'; // remove the \n
+		}
+		_LOG_DEBUG("val_list: %s\n", val_list);
+
+		// check wich root gave the correct result
+
+		// get the main var back has a isl_dim_set to get its min value
+		isl_set *main_var_min = isl_set_move_dims(
+			isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
+			rank_main_var_has_param,
+			isl_set_dim(set, isl_dim_param) - data->orig_nb_param);
+
+		isl_pw_aff *main_var_min_pw_aff = isl_set_dim_min(main_var_min, 0);
+		p = isl_printer_print_pw_aff(p, main_var_min_pw_aff);
+		char *var_min = isl_printer_get_str(p);
+		p = isl_printer_flush(p);
+		isl_pw_aff_free(main_var_min_pw_aff);
+
+		bash_maxima_eval_cmd_len =
+			256 + strlen(var_min) + strlen(dim_param_fixed_value);
+		bash_maxima_eval_cmd = calloc(bash_maxima_eval_cmd_len, sizeof(char));
+
+		snprintf(bash_maxima_eval_cmd, bash_maxima_eval_cmd_len,
+				 "echo \"linel:4096\\$ display2d:false\\$ "
+				 "ev(%s, eval %s, eval);\" | maxima --very-quiet",
+				 var_min, dim_param_fixed_value);
+
+		free(dim_param_fixed_value);
+
+		free(var_min);
+
+		pipe = popen(bash_maxima_eval_cmd, "r");
+
+		if (!pipe) {
+			perror("pipe");
+			exit(EXIT_FAILURE);
+		}
+		// TODO: better error handling
+		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
+		do {
+			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+						pipe); // get the first \n
+			if (ret == nullptr) {
+				fprintf(stderr, "failed to read command output \n");
+				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+				exit(EXIT_FAILURE);
+			}
+		} while (trahrhe_is_str_blank(buffer));
+
+		if (strstr(buffer, "expt: undefined: 0 to a negative exponent.") !=
+			nullptr) {
+			fprintf(stderr, "Error: maxima division by zero \n");
+			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
+		}
+
+		if (pclose(pipe) != 0) {
+			fprintf(stderr, "Error: maxima call went wrong \n");
+			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+			fprintf(stderr, "output: %s\n", buffer);
+			exit(EXIT_FAILURE);
+		}
+		free(bash_maxima_eval_cmd);
+		var_min = strdup(buffer);
+
+		// TODO: be careful with fixed size string allocation
+		size_t maxima_cmd_max_len =
+			strlen(val_list) + strlen(data->main_var) + strlen(var_min) + 256;
+		char *bash_maxima_is_equal_cmd =
+			calloc(maxima_cmd_max_len,
+				   sizeof(char)); // var name shouldnt be 64+ char long
+
+		// maxima list start at rank 1
+		for (int i = 1; i < nb_root + 1; i++) {
+			memset(bash_maxima_is_equal_cmd, 0, maxima_cmd_max_len);
+			snprintf(
+				bash_maxima_is_equal_cmd, maxima_cmd_max_len,
+				"echo \"linel:4096\\$ display2d:false\\$ is (equal(%s[%d], "
+				"%s=%s));\" | maxima --very-quiet",
+				val_list, i, data->main_var, var_min);
+
+			pipe = popen(bash_maxima_is_equal_cmd, "r");
+
+			if (!pipe) {
+				perror("pipe");
+				exit(EXIT_FAILURE);
+			}
+			// TODO: better error handling
+			memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
+			do {
+				ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
+							pipe); // get the first \n
+				if (ret == nullptr) {
+					fprintf(stderr, "failed to read command output \n");
+					fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
+					exit(EXIT_FAILURE);
+				}
+			} while (trahrhe_is_str_blank(buffer));
+
+			if (pclose(pipe) != 0) {
+				fprintf(stderr, "Error: maxima call went wrong \n");
+				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
+				fprintf(stderr, "output: %s\n", buffer);
+			}
+			if (strstr(buffer, "true") != nullptr) {
+				correct_root_rank = i;
+				break;
+			}
+		}
+		free(val_list);
+		free(bash_maxima_is_equal_cmd);
+		free(var_min);
 	}
-	free(val_list);
-	free(bash_maxima_is_equal_cmd);
-	free(var_min);
 
 	/* root_list is a string of the form
 		[val0=expr0,val1=expr1,...,valn=exprn]
@@ -1118,19 +1217,19 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	_LOG_DEBUG("trahrhe_expression: %s\n", trahrhe_expression_rval);
 
 	if (data->trahrhe_expressions == nullptr) {
-		size_t trahrhe_expression_len = strlen(local_pcmin_str) +
-										strlen(local_pcmax_str) +
-										strlen(trahrhe_expression_rval) + 64;
+		size_t trahrhe_expression_len =
+			strlen(local_pcmin_str) + strlen(local_pcmax_str) +
+			strlen(param_set_tok) + strlen(trahrhe_expression_rval) + 64;
 		data->trahrhe_expressions =
 			calloc(trahrhe_expression_len, sizeof(char));
 		snprintf(data->trahrhe_expressions, trahrhe_expression_len,
-				 "(%s <= pc) && (pc <= %s) ? %s;", local_pcmin_str,
-				 local_pcmax_str, trahrhe_expression_rval);
+				 "(%s <= pc) && (pc <= %s) && (%s) ? %s;", local_pcmin_str,
+				 local_pcmax_str, param_set_tok, trahrhe_expression_rval);
 	} else {
 		size_t trahrhe_piece_len =
-			strlen(data->trahrhe_expressions) +
-			(strlen(data->trahrhe_expressions) + strlen(local_pcmin_str) +
-			 strlen(local_pcmax_str) + strlen(trahrhe_expression) + 64);
+			strlen(data->trahrhe_expressions) + strlen(local_pcmin_str) +
+			strlen(local_pcmax_str) + strlen(param_set_str) +
+			strlen(trahrhe_expression_rval) + 64;
 		char *trahrhe_piece = calloc(trahrhe_piece_len, sizeof(char));
 		snprintf(trahrhe_piece, trahrhe_piece_len,
 				 "%s(%s <= pc) && (pc <= %s) ? %s;", data->trahrhe_expressions,
@@ -1143,6 +1242,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	isl_printer_free(p);
 	isl_qpolynomial_free(qp);
 
+	free(param_set_str);
 	free(local_pcmax_str_ptr);
 	free(local_pcmin_str_ptr);
 	free(ranking_polynomial);
