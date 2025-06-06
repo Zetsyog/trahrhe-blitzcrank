@@ -1147,6 +1147,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	free(local_pcmin_str_ptr);
 	free(ranking_polynomial);
 	free(root_list);
+	free(buffer);
 
 	// printf("=oui=> %s\n", data->trahrhe_expressions);
 
