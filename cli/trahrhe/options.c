@@ -99,7 +99,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			if (options->domain) {
 				free(options->domain); // Free previously allocated memory
 			}
-			if (strstr(optarg, "%") != NULL) {
+			if (strstr(optarg, "%") != nullptr) {
 				fprintf(
 					stderr,
 					"Error: modulo constraints yielding non unitary lattices "
