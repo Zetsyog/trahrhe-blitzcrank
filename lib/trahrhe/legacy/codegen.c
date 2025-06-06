@@ -588,7 +588,6 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 		exit(EXIT_FAILURE);
 	}
 	size_t nb_param = _nb_param;
-	size_t nb_var = _nb_var;
 
 	const char *main_var =
 		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
@@ -635,24 +634,6 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	}
 	fprintf(input_header_file, ")\n"
 							   "{\n");
-
-	if (mode == 0) {
-		fprintf(input_header_file, "    long int %s",
-				isl_set_get_dim_name(input_set, isl_dim_set, 0));
-		for (size_t i = 1; i < nb_var; i++) {
-			fprintf(input_header_file, ", %s",
-					isl_set_get_dim_name(input_set, isl_dim_set, i));
-		}
-		fprintf(input_header_file, ";\n\n");
-	} else {
-		fprintf(input_header_file, "    long int %s",
-				isl_set_get_dim_name(input_set, isl_dim_set, mode - 1));
-		for (size_t i = mode; i < nb_var; i++) {
-			fprintf(input_header_file, ", %s",
-					isl_set_get_dim_name(input_set, isl_dim_set, i));
-		}
-		fprintf(input_header_file, ";\n\n");
-	}
 
 	_LOG_DEBUG("trahrhe_expressions: %s\n", trahrhe_expressions);
 
