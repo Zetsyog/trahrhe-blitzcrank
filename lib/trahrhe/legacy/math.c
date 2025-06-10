@@ -815,12 +815,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		exit(EXIT_FAILURE);
 	}
 
-	maxima_add_input_expr(maxima_ctx, "linel:4096");
-	maxima_add_input_expr(maxima_ctx, "display2d:false");
-	maxima_add_input_expr(maxima_ctx, "solveradcan:true");
-	maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+	maxima_add_input_expr(maxima_ctx, "linel:4096$");
+	maxima_add_input_expr(maxima_ctx, "display2d:false$");
+	maxima_add_input_expr(maxima_ctx, "solveradcan:true$");
+	maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)$",
 						  data->dim_declare_list);
-	maxima_add_input_expr(maxima_ctx, "r(%s):=%s", data->dim_set_list,
+	maxima_add_input_expr(maxima_ctx, "r(%s):=%s$", data->dim_set_list,
 						  ranking_polynomial);
 	maxima_add_input_expr(maxima_ctx, "sols:solve(r(%s)-pc,%s);",
 						  dim_set_values, data->main_var);
@@ -836,8 +836,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		maxima_ctx_free(maxima_ctx);
 		exit(EXIT_FAILURE);
 	}
-
-	maxima_ctx_free(maxima_ctx);
 
 	// clean the output
 	if (root_list[strlen(root_list) - 1] == '\n') {
@@ -861,19 +859,14 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (strstr(root_list, "[]") !=
 		nullptr) // if they are no roots then just evaluate the function
 	{
-		maxima_ctx = maxima_ctx_alloc();
-		if (maxima_ctx == nullptr) {
-			fprintf(stderr, "Error: Failed to allocate maxima options\n");
-			exit(EXIT_FAILURE);
-		}
-
-		maxima_add_input_expr(maxima_ctx, "linel:4096");
-		maxima_add_input_expr(maxima_ctx, "display2d:false");
-		maxima_add_input_expr(maxima_ctx, "solveradcan:true");
-		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+		maxima_ctx_reset(maxima_ctx);
+		maxima_add_input_expr(maxima_ctx, "linel:4096$");
+		maxima_add_input_expr(maxima_ctx, "display2d:false$");
+		maxima_add_input_expr(maxima_ctx, "solveradcan:true$");
+		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)$",
 							  data->dim_declare_list);
 
-		maxima_add_input_expr(maxima_ctx, "r(%s):=%s", data->dim_set_list,
+		maxima_add_input_expr(maxima_ctx, "r(%s):=%s$", data->dim_set_list,
 							  ranking_polynomial);
 		maxima_add_input_expr(maxima_ctx, "ev(r(%s), expand);", dim_set_values);
 
@@ -888,8 +881,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			maxima_ctx_free(maxima_ctx);
 			exit(EXIT_FAILURE);
 		}
-
-		maxima_ctx_free(maxima_ctx);
 
 		assert(const_sol != nullptr);
 
@@ -929,6 +920,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		isl_set_free(set);
 		isl_printer_free(p);
 		isl_qpolynomial_free(qp);
+
+		maxima_ctx_free(maxima_ctx);
 
 		return isl_stat_ok;
 	}
@@ -997,14 +990,10 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		_LOG_DEBUG("dim_param_fixed_value: %s\n", dim_param_fixed_value);
 
-		maxima_ctx_t *maxima_ctx = maxima_ctx_alloc();
-		if (maxima_ctx == nullptr) {
-			fprintf(stderr, "Error: Failed to allocate maxima options\n");
-			exit(EXIT_FAILURE);
-		}
-		maxima_add_input_expr(maxima_ctx, "linel:4096");
-		maxima_add_input_expr(maxima_ctx, "display2d:false");
-		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+		maxima_ctx_reset(maxima_ctx);
+		maxima_add_input_expr(maxima_ctx, "linel:4096$");
+		maxima_add_input_expr(maxima_ctx, "display2d:false$");
+		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)$",
 							  data->dim_declare_list);
 		maxima_add_input_expr(maxima_ctx, "ev(%s, eval, pc = %s %s, eval);",
 							  root_list, local_pcmin_str,
@@ -1020,8 +1009,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			fprintf(stderr, "Output: %s\n", val_list);
 			exit(EXIT_FAILURE);
 		}
-
-		maxima_ctx_free(maxima_ctx);
 
 		if (strstr(val_list, "expt: undefined: 0 to a negative exponent.") !=
 			nullptr) {
@@ -1050,14 +1037,9 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		p = isl_printer_flush(p);
 		isl_pw_aff_free(main_var_min_pw_aff);
 
-		maxima_ctx = maxima_ctx_alloc();
-		if (maxima_ctx == nullptr) {
-			fprintf(stderr, "Error: Failed to allocate maxima options\n");
-			exit(EXIT_FAILURE);
-		}
-
-		maxima_add_input_expr(maxima_ctx, "linel:4096");
-		maxima_add_input_expr(maxima_ctx, "display2d:false");
+		maxima_ctx_reset(maxima_ctx);
+		maxima_add_input_expr(maxima_ctx, "linel:4096$");
+		maxima_add_input_expr(maxima_ctx, "display2d:false$");
 		maxima_add_input_expr(maxima_ctx, "ev(%s, eval %s, eval);", var_min,
 							  dim_param_fixed_value);
 
@@ -1075,7 +1057,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			exit(EXIT_FAILURE);
 		}
 
-		maxima_ctx_free(maxima_ctx);
+		maxima_ctx_reset(maxima_ctx);
 
 		if (strstr(var_min, "expt: undefined: 0 to a negative exponent.") !=
 			nullptr) {
@@ -1086,14 +1068,9 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		// maxima list start at rank 1
 		for (int i = 1; i < nb_root + 1; i++) {
-			maxima_ctx = maxima_ctx_alloc();
-			if (maxima_ctx == nullptr) {
-				fprintf(stderr, "Error: Failed to allocate maxima options\n");
-				exit(EXIT_FAILURE);
-			}
-
-			maxima_add_input_expr(maxima_ctx, "linel:4096");
-			maxima_add_input_expr(maxima_ctx, "display2d:false");
+			maxima_ctx_reset(maxima_ctx);
+			maxima_add_input_expr(maxima_ctx, "linel:4096$");
+			maxima_add_input_expr(maxima_ctx, "display2d:false$");
 			maxima_add_input_expr(maxima_ctx, "is (equal(%s[%d], %s=%s));",
 								  val_list, i, data->main_var, var_min);
 
@@ -1104,15 +1081,15 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			if (strstr(command_output, "true") != nullptr) {
 				correct_root_rank = i;
 				free(command_output);
-				maxima_ctx_free(maxima_ctx);
 				break;
 			}
 			free(command_output);
-			maxima_ctx_free(maxima_ctx);
 		}
 		free(val_list);
 		free(var_min);
 	}
+
+	maxima_ctx_free(maxima_ctx);
 
 	/* root_list is a string with the following format:
 		[val0=expr0,val1=expr1,...,valn=exprn]

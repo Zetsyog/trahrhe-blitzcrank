@@ -10,19 +10,14 @@
  */
 typedef enum { MAXIMA_STATUS_OK = 0, MAXIMA_STATUS_ERROR = 1 } maxima_status_t;
 
-/**
- * @def MAXIMA_TERMINATOR
- * @brief String used to terminate Maxima input expressions.
- */
-#define MAXIMA_TERMINATOR "$"
+/* Initial size of the buffer containing the bash command to run Maxima. */
+#define MAXIMA_CMD_BUFFER_SIZE 4096
 
-/**
- * @def MAXIMA_TERMINATOR_DISPLAY
- * @brief String used to terminate Maxima input expressions for display.
- */
-#define MAXIMA_TERMINATOR_DISPLAY ";"
+/* Initital size of the string that will hold the maxima command output */
+#define MAXIMA_OUTPUT_STRING_SIZE 4096
 
-#define MAXIMA_OUTPUT_BUFFER_SIZE 1024
+/* Size of the buffer used to retrieve the maxima command output */
+#define MAXIMA_OUTPUT_BUFFER_SIZE 2048
 
 /**
  * @struct maxima_ctx
@@ -48,15 +43,14 @@ void maxima_ctx_free(maxima_ctx_t *ctx);
 
 /**
  * @brief Add an input expression to the Maxima context.
- * If the expression does not end with a maxima terminator ('$' or ';'),
- * a '$' terminator will be added automatically.
+ * @warning The input expression should end with an '$' or ';' character.
  *
  * @param ctx Pointer to the Maxima context.
  * @param expr Format string for the expression.
  * @param ... Additional arguments for the format string.
  * @return Pointer to the added maxima_expr_t structure, or NULL on error.
  */
-maxima_expr_t *maxima_add_input_expr(maxima_ctx_t *ctx, const char *expr, ...);
+void maxima_add_input_expr(maxima_ctx_t *ctx, const char *expr, ...);
 
 /**
  * @brief Get the exit code from the last Maxima run.
@@ -84,5 +78,14 @@ char *maxima_get_output(maxima_ctx_t *ctx);
  * @param ctx Pointer to the Maxima context.
  */
 void maxima_run(maxima_ctx_t *ctx);
+
+/**
+ * @brief Reset the Maxima context to its initial state.
+ * This clears the bash command buffer and output buffer.
+ * This will also reset the maxima status. Any previous unhandled errors will be
+ * cleared.
+ * @param ctx Pointer to the Maxima context.
+ */
+void maxima_ctx_reset(maxima_ctx_t *ctx);
 
 #endif // TRAHRHE_UTIL_H
