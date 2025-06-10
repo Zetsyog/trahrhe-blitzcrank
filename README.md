@@ -53,6 +53,8 @@ trahrhe -d "[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and
 # syr2k example
 trahrhe -d "[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }" -g -t2 -n
 
+trahrhe -d "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}" -g -t3 -n
+
 ```
 
 ## API documentation

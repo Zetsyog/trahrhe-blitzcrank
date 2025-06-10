@@ -1,7 +1,6 @@
 #ifndef TRAHRHE_MATH_H
 #define TRAHRHE_MATH_H
 
-#include "isl/polynomial_type.h"
 #include <barvinok/barvinok.h> // For Barvinok functions and types
 #include <barvinok/isl.h>
 #include <isl/aff.h>
@@ -21,8 +20,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE 4096
 
 char *trahrhe_legacy_strcat(char *str1, char *str2);
 

@@ -1,0 +1,88 @@
+#ifndef TRAHRHE_UTIL_H
+#define TRAHRHE_UTIL_H
+
+#include <stddef.h>
+
+/**
+ * status codes for Maxima context operations.
+ * MAXIMA_STATUS_OK indicates success
+ * MAXIMA_STATUS_ERROR indicates an error.
+ */
+typedef enum { MAXIMA_STATUS_OK = 0, MAXIMA_STATUS_ERROR = 1 } maxima_status_t;
+
+/**
+ * @def MAXIMA_TERMINATOR
+ * @brief String used to terminate Maxima input expressions.
+ */
+#define MAXIMA_TERMINATOR "$"
+
+/**
+ * @def MAXIMA_TERMINATOR_DISPLAY
+ * @brief String used to terminate Maxima input expressions for display.
+ */
+#define MAXIMA_TERMINATOR_DISPLAY ";"
+
+#define MAXIMA_OUTPUT_BUFFER_SIZE 1024
+
+/**
+ * @struct maxima_ctx
+ * @brief Opaque context structure for managing a Maxima session.
+ */
+struct maxima_ctx;
+typedef struct maxima_ctx maxima_ctx_t;
+
+struct maxima_expr;
+typedef struct maxima_expr maxima_expr_t;
+
+/**
+ * @brief Allocate and initialize a new Maxima context.
+ * @return Pointer to the allocated Maxima context.
+ */
+maxima_ctx_t *maxima_ctx_alloc();
+
+/**
+ * @brief Free the memory associated with a Maxima context.
+ * @param ctx Pointer to the Maxima context to free.
+ */
+void maxima_ctx_free(maxima_ctx_t *ctx);
+
+/**
+ * @brief Add an input expression to the Maxima context.
+ * If the expression does not end with a maxima terminator ('$' or ';'),
+ * a '$' terminator will be added automatically.
+ *
+ * @param ctx Pointer to the Maxima context.
+ * @param expr Format string for the expression.
+ * @param ... Additional arguments for the format string.
+ * @return Pointer to the added maxima_expr_t structure, or NULL on error.
+ */
+maxima_expr_t *maxima_add_input_expr(maxima_ctx_t *ctx, const char *expr, ...);
+
+/**
+ * @brief Get the exit code from the last Maxima run.
+ * @param ctx Pointer to the Maxima context.
+ * @return Exit code.
+ */
+int maxima_get_exitcode(maxima_ctx_t *ctx);
+
+/**
+ * @brief Get the status of the Maxima context.
+ * @param ctx Pointer to the Maxima context.
+ * @return Status code (MAXIMA_STATUS_OK or MAXIMA_STATUS_ERROR).
+ */
+maxima_status_t maxima_get_status(maxima_ctx_t *ctx);
+
+/**
+ * @brief Get the output from the last Maxima run.
+ * @param ctx Pointer to the Maxima context.
+ * @return Pointer to the output string.
+ */
+char *maxima_get_output(maxima_ctx_t *ctx);
+
+/**
+ * @brief Run the Maxima process with the current context.
+ * @param ctx Pointer to the Maxima context.
+ */
+void maxima_run(maxima_ctx_t *ctx);
+
+#endif // TRAHRHE_UTIL_H

@@ -1,6 +1,3 @@
-#include "barvinok/isl.h"
-#include "isl/id.h"
-#include "isl/space.h"
 #if (defined(__cplusplus) && __cplusplus >= 201103L)
 #include <cstddef>
 /* C2x/C23 or later? */
@@ -38,6 +35,7 @@
 
 #include <trahrhe/internal.h>
 #include <trahrhe/legacy/math.h>
+#include <trahrhe/util.h>
 
 int trahrhe_count_chars(char *s, char c) {
 	size_t len = strlen(s);
@@ -463,8 +461,6 @@ isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
 		isl_set_free(data->input_set);
 		data->input_set = isl_set_read_from_str(ctx, set_str);
 
-		isl_set_dump(data->input_set);
-
 		free(min);
 		free(max);
 		free(set_str);
@@ -803,16 +799,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	_LOG_DEBUG("dim_set_values: %s\n", dim_set_values);
 
-	// printf("=dim_set_values=> %s\n", dim_set_values);
-	char *buffer = calloc(TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE, sizeof(char));
-	FILE *pipe;
-
-	char *bash_full_maxima_cmd =
-		malloc((256 + strlen(data->dim_declare_list) +
-				strlen(data->dim_set_list) + strlen(ranking_polynomial) +
-				strlen(dim_set_values) + strlen(data->main_var)) *
-			   sizeof(char));
-
 	if ((strstr(ranking_polynomial, "floord") != nullptr) ||
 		(strstr(ranking_polynomial, "ceild") != nullptr) ||
 		(strstr(ranking_polynomial, "%") != nullptr)) {
@@ -823,46 +809,41 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		exit(EXIT_FAILURE);
 	}
 
-	sprintf(bash_full_maxima_cmd,
-			"echo \"linel:4096\\$ display2d:false\\$ solveradcan:true\\$ "
-			"declare(%s, pc, integer)\\$ r(%s):=%s\\$ "
-			"sols:solve(r(%s)-pc,%s);\" | maxima --very-quiet",
-			data->dim_declare_list, data->dim_set_list, ranking_polynomial,
-			dim_set_values, data->main_var);
-
-	// printf("==> %s\n\n", bash_full_maxima_cmd);
-	pipe = popen(bash_full_maxima_cmd, "r");
-
-	if (!pipe) {
-		perror("pipe");
+	maxima_ctx_t *maxima_ctx = maxima_ctx_alloc();
+	if (maxima_ctx == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate maxima options\n");
 		exit(EXIT_FAILURE);
 	}
 
-	// TODO: better debug
-	char *ret;
-	memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-	do {
-		ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-					pipe); // get the first \n
-		if (ret == nullptr) {
-			fprintf(stderr, "failed to read command output \n");
-			fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-			exit(EXIT_FAILURE);
-		}
-	} while (trahrhe_is_str_blank(buffer));
+	maxima_add_input_expr(maxima_ctx, "linel:4096");
+	maxima_add_input_expr(maxima_ctx, "display2d:false");
+	maxima_add_input_expr(maxima_ctx, "solveradcan:true");
+	maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+						  data->dim_declare_list);
+	maxima_add_input_expr(maxima_ctx, "r(%s):=%s", data->dim_set_list,
+						  ranking_polynomial);
+	maxima_add_input_expr(maxima_ctx, "sols:solve(r(%s)-pc,%s);",
+						  dim_set_values, data->main_var);
 
-	if (pclose(pipe) != 0) {
-		fprintf(stderr, "Error: maxima call went wrong\n");
-		fprintf(stderr, "command: %s\n", bash_full_maxima_cmd);
-		fprintf(stderr, "output: %s\n", buffer);
+	maxima_run(maxima_ctx);
+
+	char *root_list = maxima_get_output(maxima_ctx);
+
+	if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
+		fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+				maxima_get_exitcode(maxima_ctx));
+		fprintf(stderr, "Output: %s\n", root_list);
+		maxima_ctx_free(maxima_ctx);
 		exit(EXIT_FAILURE);
 	}
-	free(bash_full_maxima_cmd);
 
-	char *root_list = strdup(buffer);
+	maxima_ctx_free(maxima_ctx);
+
+	// clean the output
 	if (root_list[strlen(root_list) - 1] == '\n') {
 		root_list[strlen(root_list) - 1] = '\0'; // remove the \n
 	}
+
 	_LOG_DEBUG("root_list: %s\n", root_list);
 
 	int nb_root = trahrhe_count_chars(root_list, ',') + 1;
@@ -880,58 +861,44 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (strstr(root_list, "[]") !=
 		nullptr) // if they are no roots then just evaluate the function
 	{
-		char *bash_eval_maxima_cmd = malloc(
-			(256 + strlen(data->dim_declare_list) + strlen(data->dim_set_list) +
-			 strlen(ranking_polynomial) + strlen(dim_set_values)) *
-			sizeof(char));
-
-		sprintf(bash_eval_maxima_cmd,
-				"echo \"linel:4096\\$ display2d:false\\$ solveradcan:true\\$ "
-				"declare(%s, pc, integer)\\$ r(%s):=%s\\$ ev(r(%s), expand);\" "
-				"| maxima --very-quiet",
-				data->dim_declare_list, data->dim_set_list, ranking_polynomial,
-				dim_set_values);
-
-		// printf("==> %s\n\n", bash_eval_maxima_cmd);
-		pipe = popen(bash_eval_maxima_cmd, "r");
-
-		if (!pipe) {
-			perror("pipe");
+		maxima_ctx = maxima_ctx_alloc();
+		if (maxima_ctx == nullptr) {
+			fprintf(stderr, "Error: Failed to allocate maxima options\n");
 			exit(EXIT_FAILURE);
 		}
-		// TODO: better error handling
-		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		do {
-			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-						pipe); // get the first \n
-			if (ret == nullptr) {
-				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_eval_maxima_cmd);
-				exit(EXIT_FAILURE);
-			}
-		} while (trahrhe_is_str_blank(buffer));
 
-		if (pclose(pipe) != 0) {
-			fprintf(stderr, "Error: maxima call went wrong \n");
-			fprintf(stderr, "command: %s\n", bash_eval_maxima_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
+		maxima_add_input_expr(maxima_ctx, "linel:4096");
+		maxima_add_input_expr(maxima_ctx, "display2d:false");
+		maxima_add_input_expr(maxima_ctx, "solveradcan:true");
+		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+							  data->dim_declare_list);
+
+		maxima_add_input_expr(maxima_ctx, "r(%s):=%s", data->dim_set_list,
+							  ranking_polynomial);
+		maxima_add_input_expr(maxima_ctx, "ev(r(%s), expand);", dim_set_values);
+
+		maxima_run(maxima_ctx);
+
+		char *const_sol = maxima_get_output(maxima_ctx);
+
+		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
+			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+					maxima_get_exitcode(maxima_ctx));
+			fprintf(stderr, "Output: %s\n", const_sol);
+			maxima_ctx_free(maxima_ctx);
 			exit(EXIT_FAILURE);
 		}
-		free(bash_eval_maxima_cmd);
 
-		char *const_sol = strdup(buffer);
-		if (const_sol == nullptr) {
-			fprintf(stderr, "Error: Failed to allocate memory for const_sol\n");
-			exit(EXIT_FAILURE);
-		}
-		// printf("=const_sol=> %s\n", const_sol);
+		maxima_ctx_free(maxima_ctx);
 
-		size_t trahrhe_piece_len = (data->trahrhe_expressions != nullptr
-										? strlen(data->trahrhe_expressions)
-										: 0) +
-								   strlen(local_pcmin_str) +
-								   strlen(local_pcmax_str) + strlen(const_sol) +
-								   32;
+		assert(const_sol != nullptr);
+
+		size_t trahrhe_piece_len =
+			(data->trahrhe_expressions != nullptr
+				 ? strlen(data->trahrhe_expressions)
+				 : 0) +
+			strlen(local_pcmin_str) + strlen(local_pcmax_str) +
+			strlen(param_set_tok) + strlen(const_sol) + 64;
 		char *trahrhe_piece = calloc(trahrhe_piece_len, sizeof(char));
 		if (trahrhe_piece == nullptr) {
 			fprintf(stderr,
@@ -939,11 +906,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			exit(EXIT_FAILURE);
 		}
 		snprintf(trahrhe_piece, trahrhe_piece_len,
-				 "%s (%s <= pc) && (pc <= %s) ? %s;",
+				 "%s (%s <= pc) && (pc <= %s) && (%s) ? %s;",
 				 data->trahrhe_expressions != nullptr
 					 ? data->trahrhe_expressions
 					 : "",
-				 local_pcmin_str, local_pcmax_str, const_sol);
+				 local_pcmin_str, local_pcmax_str, param_set_tok, const_sol);
 
 		if (data->trahrhe_expressions != nullptr) {
 			free(data->trahrhe_expressions);
@@ -952,12 +919,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		free(const_sol);
 		free(dim_set_values);
+		free(param_set_str);
 
 		free(ranking_polynomial);
 		free(root_list);
 		free(local_pcmax_str_ptr);
 		free(local_pcmin_str_ptr);
-		free(buffer);
 
 		isl_set_free(set);
 		isl_printer_free(p);
@@ -1030,54 +997,39 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		_LOG_DEBUG("dim_param_fixed_value: %s\n", dim_param_fixed_value);
 
-		size_t bash_maxima_eval_cmd_len =
-			256 + strlen(data->dim_declare_list) + strlen(root_list) +
-			strlen(local_pcmin_str) + strlen(dim_param_fixed_value);
-		char *bash_maxima_eval_cmd =
-			calloc(bash_maxima_eval_cmd_len, sizeof(char));
-
-		snprintf(bash_maxima_eval_cmd, bash_maxima_eval_cmd_len,
-				 "echo \"linel:4096\\$ display2d:false\\$ declare(%s, pc, "
-				 "integer)\\$ "
-				 "ev(%s, eval, pc = %s %s, eval);\" | maxima --very-quiet",
-				 data->dim_declare_list, root_list, local_pcmin_str,
-				 dim_param_fixed_value);
-
-		pipe = popen(bash_maxima_eval_cmd, "r");
-
-		if (!pipe) {
-			perror("pipe");
+		maxima_ctx_t *maxima_ctx = maxima_ctx_alloc();
+		if (maxima_ctx == nullptr) {
+			fprintf(stderr, "Error: Failed to allocate maxima options\n");
 			exit(EXIT_FAILURE);
 		}
-		// TODO: better error handling
-		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		do {
-			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-						pipe); // get the first \n
-			if (ret == nullptr) {
-				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-				exit(EXIT_FAILURE);
-			}
-		} while (trahrhe_is_str_blank(buffer));
+		maxima_add_input_expr(maxima_ctx, "linel:4096");
+		maxima_add_input_expr(maxima_ctx, "display2d:false");
+		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)",
+							  data->dim_declare_list);
+		maxima_add_input_expr(maxima_ctx, "ev(%s, eval, pc = %s %s, eval);",
+							  root_list, local_pcmin_str,
+							  dim_param_fixed_value);
 
-		if (pclose(pipe) != 0) {
-			fprintf(stderr, "Error: maxima call went wrong \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
+		maxima_run(maxima_ctx);
+
+		char *val_list = maxima_get_output(maxima_ctx);
+
+		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
+			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+					maxima_get_exitcode(maxima_ctx));
+			fprintf(stderr, "Output: %s\n", val_list);
 			exit(EXIT_FAILURE);
 		}
-		free(bash_maxima_eval_cmd);
 
-		if (strstr(buffer, "expt: undefined: 0 to a negative exponent.") !=
+		maxima_ctx_free(maxima_ctx);
+
+		if (strstr(val_list, "expt: undefined: 0 to a negative exponent.") !=
 			nullptr) {
 			fprintf(stderr, "Error: maxima division by zero \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
+			fprintf(stderr, "output: %s\n", val_list);
 			exit(EXIT_FAILURE);
 		}
 
-		char *val_list = strdup(buffer);
 		size_t val_list_len = strlen(val_list);
 		if (val_list[val_list_len - 2] == '\n') {
 			val_list[val_list_len - 2] = '\0'; // remove the \n
@@ -1098,104 +1050,71 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		p = isl_printer_flush(p);
 		isl_pw_aff_free(main_var_min_pw_aff);
 
-		bash_maxima_eval_cmd_len =
-			256 + strlen(var_min) + strlen(dim_param_fixed_value);
-		bash_maxima_eval_cmd = calloc(bash_maxima_eval_cmd_len, sizeof(char));
+		maxima_ctx = maxima_ctx_alloc();
+		if (maxima_ctx == nullptr) {
+			fprintf(stderr, "Error: Failed to allocate maxima options\n");
+			exit(EXIT_FAILURE);
+		}
 
-		snprintf(bash_maxima_eval_cmd, bash_maxima_eval_cmd_len,
-				 "echo \"linel:4096\\$ display2d:false\\$ "
-				 "ev(%s, eval %s, eval);\" | maxima --very-quiet",
-				 var_min, dim_param_fixed_value);
+		maxima_add_input_expr(maxima_ctx, "linel:4096");
+		maxima_add_input_expr(maxima_ctx, "display2d:false");
+		maxima_add_input_expr(maxima_ctx, "ev(%s, eval %s, eval);", var_min,
+							  dim_param_fixed_value);
 
 		free(dim_param_fixed_value);
-
 		free(var_min);
 
-		pipe = popen(bash_maxima_eval_cmd, "r");
+		maxima_run(maxima_ctx);
 
-		if (!pipe) {
-			perror("pipe");
+		var_min = maxima_get_output(maxima_ctx);
+
+		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
+			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+					maxima_get_exitcode(maxima_ctx));
+			fprintf(stderr, "Output: %s\n", var_min);
 			exit(EXIT_FAILURE);
 		}
-		// TODO: better error handling
-		memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-		do {
-			ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-						pipe); // get the first \n
-			if (ret == nullptr) {
-				fprintf(stderr, "failed to read command output \n");
-				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-				exit(EXIT_FAILURE);
-			}
-		} while (trahrhe_is_str_blank(buffer));
 
-		if (strstr(buffer, "expt: undefined: 0 to a negative exponent.") !=
+		maxima_ctx_free(maxima_ctx);
+
+		if (strstr(var_min, "expt: undefined: 0 to a negative exponent.") !=
 			nullptr) {
 			fprintf(stderr, "Error: maxima division by zero \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
+			fprintf(stderr, "output: %s\n", var_min);
 			exit(EXIT_FAILURE);
 		}
-
-		if (pclose(pipe) != 0) {
-			fprintf(stderr, "Error: maxima call went wrong \n");
-			fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-			fprintf(stderr, "output: %s\n", buffer);
-			exit(EXIT_FAILURE);
-		}
-		free(bash_maxima_eval_cmd);
-		var_min = strdup(buffer);
-
-		// TODO: be careful with fixed size string allocation
-		size_t maxima_cmd_max_len =
-			strlen(val_list) + strlen(data->main_var) + strlen(var_min) + 256;
-		char *bash_maxima_is_equal_cmd =
-			calloc(maxima_cmd_max_len,
-				   sizeof(char)); // var name shouldnt be 64+ char long
 
 		// maxima list start at rank 1
 		for (int i = 1; i < nb_root + 1; i++) {
-			memset(bash_maxima_is_equal_cmd, 0, maxima_cmd_max_len);
-			snprintf(
-				bash_maxima_is_equal_cmd, maxima_cmd_max_len,
-				"echo \"linel:4096\\$ display2d:false\\$ is (equal(%s[%d], "
-				"%s=%s));\" | maxima --very-quiet",
-				val_list, i, data->main_var, var_min);
-
-			pipe = popen(bash_maxima_is_equal_cmd, "r");
-
-			if (!pipe) {
-				perror("pipe");
+			maxima_ctx = maxima_ctx_alloc();
+			if (maxima_ctx == nullptr) {
+				fprintf(stderr, "Error: Failed to allocate maxima options\n");
 				exit(EXIT_FAILURE);
 			}
-			// TODO: better error handling
-			memset(buffer, 0, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE);
-			do {
-				ret = fgets(buffer, TRAHRHE_POPEN_BUFFER_OUTPUT_SIZE,
-							pipe); // get the first \n
-				if (ret == nullptr) {
-					fprintf(stderr, "failed to read command output \n");
-					fprintf(stderr, "command: %s\n", bash_maxima_is_equal_cmd);
-					exit(EXIT_FAILURE);
-				}
-			} while (trahrhe_is_str_blank(buffer));
 
-			if (pclose(pipe) != 0) {
-				fprintf(stderr, "Error: maxima call went wrong \n");
-				fprintf(stderr, "command: %s\n", bash_maxima_eval_cmd);
-				fprintf(stderr, "output: %s\n", buffer);
-			}
-			if (strstr(buffer, "true") != nullptr) {
+			maxima_add_input_expr(maxima_ctx, "linel:4096");
+			maxima_add_input_expr(maxima_ctx, "display2d:false");
+			maxima_add_input_expr(maxima_ctx, "is (equal(%s[%d], %s=%s));",
+								  val_list, i, data->main_var, var_min);
+
+			maxima_run(maxima_ctx);
+
+			char *command_output = maxima_get_output(maxima_ctx);
+
+			if (strstr(command_output, "true") != nullptr) {
 				correct_root_rank = i;
+				free(command_output);
+				maxima_ctx_free(maxima_ctx);
 				break;
 			}
+			free(command_output);
+			maxima_ctx_free(maxima_ctx);
 		}
 		free(val_list);
-		free(bash_maxima_is_equal_cmd);
 		free(var_min);
 	}
 
-	/* root_list is a string of the form
+	/* root_list is a string with the following format:
 		[val0=expr0,val1=expr1,...,valn=exprn]
 		we need want the expression at correct_root_rank and append it to the
 		previously computed trahrhe expressions in data->trahrhe_expressions
@@ -1228,12 +1147,13 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	} else {
 		size_t trahrhe_piece_len =
 			strlen(data->trahrhe_expressions) + strlen(local_pcmin_str) +
-			strlen(local_pcmax_str) + strlen(param_set_str) +
+			strlen(local_pcmax_str) + strlen(param_set_tok) +
 			strlen(trahrhe_expression_rval) + 64;
 		char *trahrhe_piece = calloc(trahrhe_piece_len, sizeof(char));
 		snprintf(trahrhe_piece, trahrhe_piece_len,
-				 "%s(%s <= pc) && (pc <= %s) ? %s;", data->trahrhe_expressions,
-				 local_pcmin_str, local_pcmax_str, trahrhe_expression_rval);
+				 "%s(%s <= pc) && (pc <= %s)  && (%s) ? %s;",
+				 data->trahrhe_expressions, local_pcmin_str, local_pcmax_str,
+				 param_set_tok, trahrhe_expression_rval);
 
 		free(data->trahrhe_expressions);
 		data->trahrhe_expressions = trahrhe_piece;
@@ -1247,7 +1167,6 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	free(local_pcmin_str_ptr);
 	free(ranking_polynomial);
 	free(root_list);
-	free(buffer);
 
 	// printf("=oui=> %s\n", data->trahrhe_expressions);
 

@@ -32,6 +32,7 @@ set(TRAHRHE_SOURCES
     trahrhe/legacy/math.c
     trahrhe/legacy/codegen.c
     trahrhe/internal.c
+    trahrhe/util.c
     ${BISON_Dom2CondParser_OUTPUTS}
     ${FLEX_Dom2CondLexer_OUTPUTS}
     ${BISON_Maxima2CfloatParser_OUTPUTS}
