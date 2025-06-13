@@ -53,6 +53,13 @@ void maxima_ctx_free(maxima_ctx_t *ctx);
 void maxima_add_input_expr(maxima_ctx_t *ctx, const char *expr, ...);
 
 /**
+ * @brief get the built maxima command from the Maxima context.
+ * @param ctx Pointer to the Maxima context.
+ * @return newly allocated command string.
+ */
+char *maxima_get_command(maxima_ctx_t *ctx);
+
+/**
  * @brief Get the exit code from the last Maxima run.
  * @param ctx Pointer to the Maxima context.
  * @return Exit code.

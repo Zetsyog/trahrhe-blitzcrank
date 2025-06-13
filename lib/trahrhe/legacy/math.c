@@ -934,6 +934,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	int correct_root_rank = 1;
 
 	if (nb_root > 1) {
+		correct_root_rank = 0;
 		isl_set *moved_dim_set = isl_set_move_dims(
 			isl_set_copy(set), isl_dim_set, isl_set_dim(set, isl_dim_set),
 			isl_dim_param, 0, isl_set_dim(set, isl_dim_param));
@@ -1066,13 +1067,25 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			exit(EXIT_FAILURE);
 		}
 
+		// extract evaluations of the roots' realparts :
+		// float(realpart(val_list))
+		maxima_ctx_reset(maxima_ctx);
+		maxima_add_input_expr(maxima_ctx, "linel:4096$");
+		maxima_add_input_expr(maxima_ctx, "display2d:false$");
+		maxima_add_input_expr(maxima_ctx, "fpprintprec:3$");
+		maxima_add_input_expr(maxima_ctx, "float(realpart(%s));", val_list);
+
+		maxima_run(maxima_ctx);
+
+		char *real_val_list = maxima_get_output(maxima_ctx);
+
 		// maxima list start at rank 1
 		for (int i = 1; i < nb_root + 1; i++) {
 			maxima_ctx_reset(maxima_ctx);
 			maxima_add_input_expr(maxima_ctx, "linel:4096$");
 			maxima_add_input_expr(maxima_ctx, "display2d:false$");
 			maxima_add_input_expr(maxima_ctx, "is (equal(%s[%d], %s=%s));",
-								  val_list, i, data->main_var, var_min);
+								  real_val_list, i, data->main_var, var_min);
 
 			maxima_run(maxima_ctx);
 
@@ -1087,6 +1100,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		}
 		free(val_list);
 		free(var_min);
+		if (correct_root_rank == 0) {
+			fprintf(stderr, "The trahrhe expression could not be found\n");
+			fprintf(stderr, "possible trahrhe expressions: %s\n", root_list);
+			exit(EXIT_FAILURE);
+		}
 	}
 
 	maxima_ctx_free(maxima_ctx);

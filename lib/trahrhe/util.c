@@ -53,8 +53,9 @@ struct maxima_ctx {
 	size_t output_size;
 
 	int exitcode;
-	int status; // 0 for success, 1 for error
-	bool debug; // 0 for no debug, 1 for debug mode
+	int status;			// 0 for success, 1 for error
+	bool debug;			// 0 for no debug, 1 for debug mode
+	bool command_built; // true if the command is built
 };
 
 maxima_ctx_t *maxima_ctx_alloc() {
@@ -90,6 +91,7 @@ maxima_ctx_t *maxima_ctx_alloc() {
 	}
 
 	ctx->debug = false; // default quiet mode
+	ctx->command_built = false;
 
 	maxima_ctx_reset(ctx);
 	return ctx;
@@ -108,6 +110,11 @@ static char *maxima_build_bash_cmd(maxima_ctx_t *ctx) {
 	assert(ctx != nullptr && "maxima_ctx is nullptr");
 	assert(ctx->bash_cmd != nullptr && "maxima_ctx bash command is nullptr");
 
+	if (ctx->command_built) {
+		// Command already built, no need to rebuild
+		return ctx->bash_cmd;
+	}
+
 	size_t cmd_len = strlen(ctx->bash_cmd);
 
 	int ret = snprintf(ctx->bash_cmd + cmd_len, ctx->bash_cmd_size - cmd_len,
@@ -121,6 +128,7 @@ static char *maxima_build_bash_cmd(maxima_ctx_t *ctx) {
 		fprintf(stderr, "Error: Maxima bash command buffer overflow\n");
 		return nullptr;
 	}
+	ctx->command_built = true; // Mark command as built
 
 	return ctx->bash_cmd;
 }
@@ -275,4 +283,12 @@ void maxima_ctx_reset(maxima_ctx_t *ctx) {
 
 	ctx->exitcode = 0;
 	ctx->status = MAXIMA_STATUS_OK; // Reset status to OK
+	ctx->command_built = false;
+}
+
+char *maxima_get_command(maxima_ctx_t *ctx) {
+	assert(ctx != nullptr && "maxima_ctx is nullptr");
+	assert(ctx->bash_cmd != nullptr && "maxima_ctx bash command is nullptr");
+
+	return strdup(maxima_build_bash_cmd(ctx));
 }
