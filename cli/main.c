@@ -82,8 +82,8 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 			fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
 			continue;
 		}
-		trahrhe_legacy_print_inverted_expr(fp, trahrhe_expressions,
-										   trahrhe_expressions_len, domain);
+		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions,
+										   trahrhe_expressions_len);
 	}
 
 	isl_set_free(domain);

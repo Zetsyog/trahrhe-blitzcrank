@@ -21,8 +21,6 @@
 extern "C" {
 #endif
 
-char *trahrhe_legacy_strcat(char *str1, char *str2);
-
 int trahrhe_count_chars(char *s, char c);
 
 // Cardinality - iscc card equivalent, returns Ehrhart polynomials
@@ -70,9 +68,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 char *transform_ranking_polynomials_into_trahrhe_expressions(
 	__isl_take isl_set *input_set,
-	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial,
-	__isl_keep isl_pw_qpolynomial *pcmin_pw_qpolynomial,
-	__isl_keep isl_pw_qpolynomial *pcmax_pw_qpolynomial, int tiling_level);
+	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int tiling_level);
 
 typedef struct {
 	int out_pos; // Position of the isl_dim_out
@@ -106,19 +102,12 @@ typedef struct {
 } bound_data;
 
 typedef struct {
-	int mode;
-	isl_pw_qpolynomial *qp_list;
-} pcminmax_data;
-
-typedef struct {
 	char *dim_declare_list;
 	char *dim_set_list;
 	char *main_var;
 	char *main_vars;
 	int orig_nb_param;
-	int tiling_level;
-	isl_pw_qpolynomial *pcmin;
-	isl_pw_qpolynomial *pcmax;
+	int dimension;
 	char *trahrhe_expressions;
 } trahrhe_solve_data;
 

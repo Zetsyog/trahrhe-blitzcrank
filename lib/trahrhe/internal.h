@@ -47,10 +47,11 @@ extern "C" {
 
 #define DEBUG 0
 
-#define _LOG_DEBUG(...)                                                        \
+#define _IF_DEBUG(fn)                                                          \
 	do {                                                                       \
-		if (DEBUG)                                                             \
-			fprintf(stderr, __VA_ARGS__);                                      \
+		if (DEBUG) {                                                           \
+			fn;                                                                \
+		}                                                                      \
 	} while (0)
 
 struct trahrhe_context {
@@ -92,8 +93,6 @@ struct trahrhe_context {
 	 * The following polynomials will take into account the tiling parameters
 	 */
 	isl_pw_qpolynomial **ranking_polynomials;
-	isl_pw_qpolynomial **pcmin;
-	isl_pw_qpolynomial **pcmax;
 
 	/**
 	 * @brief Number of Ehrhart polynomials.
@@ -122,20 +121,6 @@ void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context);
  * @param context Pointer to the context.
  */
 void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context);
-
-/**
- * @brief Compute the piecewise minimum and maximum for the context.
- * @param context Pointer to the context.
- * @param pcmin Pointer to store the piecewise minimum polynomial.
- * @param pcmax Pointer to store the piecewise maximum polynomial.
- */
-void trahrhe_compute_pcminmax_polynomials(trahrhe_context_t *context);
-
-__isl_keep isl_pw_qpolynomial **
-trahrhe_get_pcmin_polynomials(trahrhe_context_t *context, size_t *len);
-
-__isl_keep isl_pw_qpolynomial **
-trahrhe_get_pcmax_polynomials(trahrhe_context_t *context, size_t *len);
 
 /**
  * @brief return whether the string contains only blank characters

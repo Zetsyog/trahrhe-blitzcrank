@@ -95,4 +95,21 @@ void maxima_run(maxima_ctx_t *ctx);
  */
 void maxima_ctx_reset(maxima_ctx_t *ctx);
 
+/* Other utilities */
+
+/**
+ * @brief Convert a c string representation of a bound to an isl compliant
+ * string
+ * @param bound The c string representation of the bound
+ * @return A newly allocated isl string representation of the bound.
+ */
+char **isl_c_bound_str_to_isl_str(const char *input, int *count);
+
+/**
+ * @brief concatenate two strings  but checks not to overflow the destination
+ * @param dest The destination string
+ * @param src The source string to concatenate
+ * @param max_size The maximum size of the destination string
+ */
+void trahrhe_safe_strcat(char *dest, const char *src, size_t max_size);
 #endif // TRAHRHE_UTIL_H

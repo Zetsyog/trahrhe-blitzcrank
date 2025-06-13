@@ -12,6 +12,7 @@
 #endif // __STDC_VERSION__
 
 #include <assert.h>
+#include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -291,4 +292,122 @@ char *maxima_get_command(maxima_ctx_t *ctx) {
 	assert(ctx->bash_cmd != nullptr && "maxima_ctx bash command is nullptr");
 
 	return strdup(maxima_build_bash_cmd(ctx));
+}
+
+static char *str_trim(const char *start, const char *end) {
+	while (start < end && isspace(*start))
+		start++;
+	while (end > start && isspace(*(end - 1)))
+		end--;
+	size_t len = end - start;
+	char *res = (char *)malloc(len + 1);
+	strncpy(res, start, len);
+	res[len] = '\0';
+	return res;
+}
+
+static void add_expr(char *expr, char ***out_list, int *count, int *capacity) {
+	if (*count >= *capacity) {
+		*capacity = (*capacity == 0) ? 4 : (*capacity * 2);
+		*out_list = realloc(*out_list, *capacity * sizeof(char *));
+	}
+	(*out_list)[(*count)++] = expr;
+}
+
+static void extract_expressions(const char *expr, char ***out_list, int *count,
+								int *capacity);
+
+static void extract_ternary_recursive(const char *expr, char ***out_list,
+									  int *count, int *capacity) {
+	const char *qmark = nullptr;
+	int depth = 0;
+
+	// Find first '?'
+	for (const char *p = expr; *p; ++p) {
+		if (*p == '?') {
+			qmark = p;
+			break;
+		} else if (*p == '(') {
+			depth++;
+		} else if (*p == ')') {
+			depth--;
+		}
+	}
+
+	if (!qmark) {
+		// No more ternary: treat as leaf expression
+		add_expr(str_trim(expr, expr + strlen(expr)), out_list, count,
+				 capacity);
+		return;
+	}
+
+	// Find matching ':'
+	const char *colon = nullptr;
+	depth = 0;
+	for (const char *p = qmark + 1; *p; ++p) {
+		if (*p == '?') {
+			depth++;
+		} else if (*p == ':') {
+			if (depth == 0) {
+				colon = p;
+				break;
+			} else {
+				depth--;
+			}
+		}
+	}
+
+	if (!colon) {
+		fprintf(stderr, "Malformed ternary: missing ':'\n");
+		return;
+	}
+
+	// Recursively process true and false branches
+	char *true_expr = str_trim(qmark + 1, colon);
+	extract_expressions(true_expr, out_list, count, capacity);
+	free(true_expr);
+
+	char *false_expr = str_trim(colon + 1, expr + strlen(expr));
+	extract_expressions(false_expr, out_list, count, capacity);
+	free(false_expr);
+}
+
+static void extract_expressions(const char *expr, char ***out_list, int *count,
+								int *capacity) {
+	extract_ternary_recursive(expr, out_list, count, capacity);
+}
+
+char **isl_c_bound_str_to_isl_str(const char *input, int *out_count) {
+	char **list = nullptr;
+	int count = 0;
+	int capacity = 0;
+
+	if (strstr(input, "?") == nullptr) {
+		// No ternary expressions, treat as single expression
+		char *single_expr = str_trim(input, input + strlen(input));
+		add_expr(single_expr, &list, &count, &capacity);
+		*out_count = count;
+		return list;
+	}
+
+	extract_expressions(input, &list, &count, &capacity);
+
+	*out_count = count;
+	return list;
+}
+
+void trahrhe_safe_strcat(char *dest, const char *src, size_t dest_size) {
+	assert(dest != nullptr && "Destination string is nullptr");
+	assert(src != nullptr && "Source string is nullptr");
+
+	size_t dest_len = strlen(dest);
+	size_t src_len = strlen(src);
+
+	if (dest_len + src_len + 1 > dest_size) {
+		fprintf(stderr,
+				"Error: Destination buffer overflow in trahrhe_safe_strcat\n");
+		exit(EXIT_FAILURE);
+	}
+
+	strncat(dest, src, dest_size - dest_len - 1);
 }

@@ -72,6 +72,10 @@ add_subdirectory(lib)
 # Add the CLI program add_subdirectory(cli)
 add_subdirectory(cli)
 
+# Add the tests
+enable_testing()
+add_subdirectory(test)
+
 # Install the library
 install(
   TARGETS trahrhe

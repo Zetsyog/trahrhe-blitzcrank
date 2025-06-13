@@ -635,7 +635,8 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	fprintf(input_header_file, ")\n"
 							   "{\n");
 
-	_LOG_DEBUG("trahrhe_expressions: %s\n", trahrhe_expressions);
+	_IF_DEBUG(
+		fprintf(stderr, "trahrhe_expressions: %s\n", trahrhe_expressions));
 
 	// get the lenght of the list to iterate through it
 	int nb_expression = trahrhe_count_chars(trahrhe_expressions, ';');
@@ -682,7 +683,9 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			} else {
 				// Use Maxima2Cfloat parser to convert Maxima syntax to C
 				// syntax
-				char *input_str = trahrhe_legacy_strcat(start_expr, ";");
+				char *input_str = calloc(strlen(start_expr) + 2, sizeof(char));
+				snprintf(input_str, strlen(start_expr) + 2, "%s;", start_expr);
+
 				char *buffer = nullptr;
 
 				YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
@@ -744,8 +747,6 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 int generate_header(__isl_keep isl_set *input_set,
 					__isl_keep isl_pw_qpolynomial *input_ehrhart,
 					__isl_keep isl_pw_qpolynomial *input_ranking,
-					[[maybe_unused]] isl_pw_qpolynomial *input_pcmin,
-					[[maybe_unused]] isl_pw_qpolynomial *input_pcmax,
 					char **trahrhe_expressions, FILE *header_file) {
 	// printf("### Printing header ###\n\n");
 
@@ -794,16 +795,14 @@ int generate_header(__isl_keep isl_set *input_set,
 
 // Generate the trahrhe_tiling_header.h file from the domains, Ehrhart
 // polynomials and ranking polynomials
-int generate_tiling_header(
-	__isl_keep isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
-	isl_pw_qpolynomial *input_ranking,
-	[[maybe_unused]] isl_pw_qpolynomial *input_pcmin,
-	[[maybe_unused]] isl_pw_qpolynomial *input_pcmax,
-	isl_set **input_tiling_set, isl_pw_qpolynomial **input_tiling_ehrhart,
-	isl_pw_qpolynomial **input_tiling_ranking,
-	[[maybe_unused]] isl_pw_qpolynomial **input_tiling_pcmin,
-	[[maybe_unused]] isl_pw_qpolynomial **input_tiling_pcmax,
-	int input_tiling_level, char **trahrhe_expressions, FILE *header_file) {
+int generate_tiling_header(__isl_keep isl_set *input_set,
+						   isl_pw_qpolynomial *input_ehrhart,
+						   isl_pw_qpolynomial *input_ranking,
+						   isl_set **input_tiling_set,
+						   isl_pw_qpolynomial **input_tiling_ehrhart,
+						   isl_pw_qpolynomial **input_tiling_ranking,
+						   int input_tiling_level, char **trahrhe_expressions,
+						   FILE *header_file) {
 	// printf("### Printing tiling header ###\n\n");
 
 	fprintf(header_file,
@@ -947,10 +946,10 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 
 			char *start_expr;
 			char *start_cond;
-			char *context = nullptr; // For strtok_r
+			char *token_ctx = nullptr; // For strtok_r
 			char *token;
 
-			token = strtok_r(local_copy, ";", &context);
+			token = strtok_r(local_copy, ";", &token_ctx);
 			// printf("===> local_copy : %s === token %s\n", local_copy, token);
 
 			if (!strchr(token, '?')) {
@@ -962,18 +961,20 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 						i, token);
 			} else {
 				// Loop through the polynomials
-				for (int i = 0; i < nb_expression; i++) {
+				for (int j = 0; j < nb_expression; j++) {
 					// Split the token into expression and condition based on
 					// '?'
-					start_cond = strtok_r(token, "?", &token);
-					start_expr = strtok_r(nullptr, "?", &token);
+					char *cond_ctx = nullptr;
+					start_cond = strtok_r(token, "?", &cond_ctx);
+					start_expr = strtok_r(nullptr, "?", &cond_ctx);
 
 					// Trim spaces
-					while (*start_expr == ' ')
+					while (*start_expr == ' ') {
 						start_expr++;
-					while (*start_cond == ' ')
+					}
+					while (*start_cond == ' ') {
 						start_cond++;
-
+					}
 					fprintf(fd,
 							"Case no. %d\n"
 							"----------\n"
@@ -981,10 +982,10 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 							"    %s\n"
 							"Trahrhe Expression :\n"
 							"    %s\n\n",
-							i, start_cond, start_expr);
+							j, start_cond, start_expr);
 
 					// Get the next token for the loop
-					token = strtok_r(nullptr, ";", &context);
+					token = strtok_r(nullptr, ";", &token_ctx);
 				}
 			}
 			free(local_copy);

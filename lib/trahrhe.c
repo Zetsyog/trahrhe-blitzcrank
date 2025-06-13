@@ -44,8 +44,6 @@ trahrhe_context_t *trahrhe_context_alloc() {
 	context->ehrhart_polynomials = nullptr;
 	context->ranking_polynomials = nullptr;
 	context->tiling_set_list = nullptr;
-	context->pcmin = nullptr;
-	context->pcmax = nullptr;
 	context->npolynomials = 0;
 	return context;
 }
@@ -72,18 +70,6 @@ void trahrhe_context_free(trahrhe_context_t *context) {
 				isl_set_free(context->tiling_set_list[i]);
 			}
 			free(context->tiling_set_list);
-		}
-		if (context->pcmin != nullptr) {
-			for (size_t i = 0; i < context->npolynomials; i++) {
-				isl_pw_qpolynomial_free(context->pcmin[i]);
-			}
-			free(context->pcmin);
-		}
-		if (context->pcmax != nullptr) {
-			for (size_t i = 0; i < context->npolynomials; i++) {
-				isl_pw_qpolynomial_free(context->pcmax[i]);
-			}
-			free(context->pcmax);
 		}
 		isl_ctx_free(context->isl_context);
 		free(context);
@@ -138,20 +124,6 @@ void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 		free(context->tiling_set_list);
 		context->tiling_set_list = nullptr;
 		context->npolynomials = 0;
-	}
-	if (context->pcmin != nullptr) {
-		for (size_t i = 0; i < context->npolynomials; i++) {
-			isl_pw_qpolynomial_free(context->pcmin[i]);
-		}
-		free(context->pcmin);
-		context->pcmin = nullptr;
-	}
-	if (context->pcmax != nullptr) {
-		for (size_t i = 0; i < context->npolynomials; i++) {
-			isl_pw_qpolynomial_free(context->pcmax[i]);
-		}
-		free(context->pcmax);
-		context->pcmax = nullptr;
 	}
 	context->input_domain = isl_set_copy(domain);
 	isl_set_free(domain);
@@ -273,21 +245,6 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		return nullptr;
 	}
 
-	size_t npcmin = 0;
-	size_t npcmax = 0;
-	isl_pw_qpolynomial **pcmin =
-		trahrhe_get_pcmin_polynomials(context, &npcmin);
-	if (pcmin == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "failed to compute pcmin");
-		return nullptr;
-	}
-	isl_pw_qpolynomial **pcmax =
-		trahrhe_get_pcmax_polynomials(context, &npcmax);
-	if (pcmax == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "failed to compute pcmax");
-		return nullptr;
-	}
-
 	assert(context->tile_level <= ndim &&
 		   "Tiling level is greater than the number of dimensions");
 
@@ -306,21 +263,21 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 	if (context->tile_level == 0) {
 		assert(ndim > 0 && "There is no dimension in the input domain");
 		assert(nranking == 1 && "There is no ranking polynomial");
-		assert(npcmin == nranking && npcmax == nranking &&
-			   "There is no pcmin/pcmax polynomial");
+		// assert(npcmin == nranking && npcmax == nranking && "There is no
+		// pcmin/pcmax polynomial");
+
 		for (size_t i = 0; i < ndim; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(context->input_domain), ranking_polynomials[0],
-					pcmin[0], pcmax[0], i);
+					i);
 		}
 		*len = ndim;
 	} else {
 		for (size_t i = 0; i < context->tile_level; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(tiling_set[i]), ranking_polynomials[i],
-					pcmin[i], pcmax[i], 0);
+					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0);
 		}
 	}
 
@@ -338,7 +295,7 @@ void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
 
 void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							 [[maybe_unused]] size_t ntrahrhe_expressions,
-							 char **trahrhe_expresions) {
+							 char **trahrhe_expressions) {
 	assert(context && "Context is null");
 	assert(fp && "Output path is null");
 
@@ -365,50 +322,36 @@ void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 		return;
 	}
 
-	size_t npcmin = 0;
-	isl_pw_qpolynomial **pcmin =
-		trahrhe_get_pcmin_polynomials(context, &npcmin);
-	if (pcmin == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute pcmin\n");
-		return;
-	}
-
-	size_t npcmax = 0;
-	isl_pw_qpolynomial **pcmax =
-		trahrhe_get_pcmax_polynomials(context, &npcmax);
-	if (pcmax == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute pcmax\n");
-		return;
-	}
-
 	if (context->tile_level == 0) {
 		TRAHRHE_LOG_DEBUG(context, "Generating header for tile level 0\n");
 		generate_header(context->input_domain, ehrhart_polynomials[0],
-						ranking_polynomials[0], pcmin[0], pcmax[0],
-						trahrhe_expresions, fp);
+						ranking_polynomials[0], trahrhe_expressions, fp);
 	}
 
 	if (context->tile_level == 1) {
 		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
-							   ranking_polynomials[0], pcmin[0], pcmax[0],
-							   nullptr, nullptr, nullptr, nullptr, nullptr, 1,
-							   trahrhe_expresions, fp);
+							   ranking_polynomials[0], nullptr, nullptr,
+							   nullptr, 1, trahrhe_expressions, fp);
 	}
 
 	if (context->tile_level > 1) {
+
 		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
-							   ranking_polynomials[0], pcmin[0], pcmax[0],
-							   tiling_set + 1, ehrhart_polynomials + 1,
-							   ranking_polynomials + 1, pcmin + 1, pcmax + 1,
-							   context->tile_level, trahrhe_expresions, fp);
+							   ranking_polynomials[0], tiling_set + 1,
+							   ehrhart_polynomials + 1, ranking_polynomials + 1,
+							   context->tile_level, trahrhe_expressions, fp);
 	}
 }
 
-void trahrhe_legacy_print_inverted_expr(FILE *fd, char **trahrhe_expressions,
-										size_t nexpr, __isl_keep isl_set *set) {
-	if (fd == nullptr || trahrhe_expressions == nullptr || set == nullptr) {
-		return;
-	}
+void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
+										char **trahrhe_expressions,
+										size_t nexpr) {
+	assert(ctx != nullptr && "Context is null");
+	assert(fp != nullptr && "File pointer is null");
+	assert(trahrhe_expressions != nullptr && "Expressions are null");
 
-	print_trahrhe_expressions(fd, trahrhe_expressions, set, nexpr);
+	isl_set *input_domain = trahrhe_context_get_input_domain(ctx);
+	assert(input_domain != nullptr && "Input domain is null");
+
+	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain, nexpr);
 }

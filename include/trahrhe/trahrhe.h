@@ -179,8 +179,9 @@ void trahrhe_generate_header(trahrhe_context_t *context,
 void trahrhe_legacy_print_pw_qpolynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
 										 int polynomial_type);
 
-void trahrhe_legacy_print_inverted_expr(FILE *fp, char **trahrhe_expressions,
-										size_t nexpr, __isl_keep isl_set *set);
+void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
+										char **trahrhe_expressions,
+										size_t nexpr);
 
 #ifdef __cplusplus
 }
