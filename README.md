@@ -57,6 +57,14 @@ trahrhe -d "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}" -g -t3 -n
 
 ```
 
+## Run tests
+
+Use the following command to run the tests:
+
+```bash
+ctest --output-on-failure
+```
+
 ## API documentation
 
 // *TODO*
