@@ -393,6 +393,73 @@ isl_stat duplicate_moved_var_constraint_set(__isl_take isl_basic_set *bset,
 	return isl_stat_ok;
 }
 
+isl_stat add_union(isl_set *set, isl_aff *aff, void *user) {
+	DataForUnion *data = user;
+	isl_ctx *ctx = isl_set_get_ctx(data->input_set);
+
+	char *input_set_str = isl_set_to_str(data->input_set);
+	char *aff_str = isl_aff_to_str(aff);
+	char *aff_str_tok = aff_str;
+
+	char *aff_str_ctx = nullptr;
+	strtok_r(aff_str_tok, "[(", &aff_str_ctx);
+	aff_str_tok = strtok_r(nullptr, "[(", &aff_str_ctx);
+	aff_str_tok = strtok_r(aff_str_tok, ")]", &aff_str_ctx);
+
+	size_t set_str_len =
+		strlen(input_set_str) + strlen(data->param) + strlen(aff_str_tok) + 64;
+	char *set_str = calloc(set_str_len, sizeof(char));
+
+	char *brace = strchr(input_set_str, '}');
+	*brace = 0; // remove the last '}' of the string
+	if (data->MODE == 0) {
+		snprintf(set_str, set_str_len, "%s and %s >= %s", input_set_str,
+				 data->param, aff_str_tok);
+	} else {
+		snprintf(set_str, set_str_len, "%s and %s <= %s", input_set_str,
+				 data->param, aff_str_tok);
+	}
+
+	free(aff_str);
+	free(input_set_str);
+
+	isl_set *universal_set_ref = isl_set_read_from_str(ctx, "{  :  }");
+
+	int is_empty_universal = isl_set_is_equal(set, universal_set_ref);
+	isl_set_free(universal_set_ref);
+
+	char *set_str_final;
+
+	if (is_empty_universal) {
+		set_str_len = strlen(set_str) + 64;
+		set_str_final = calloc(set_str_len, sizeof(char));
+		snprintf(set_str_final, set_str_len, "%s }", set_str);
+	} else {
+		char *add_constraints_ctx = nullptr;
+		char *tmp_set_str = isl_set_to_str(set);
+		strtok_r(tmp_set_str, ":", &add_constraints_ctx);
+		char *add_constraints = strtok_r(nullptr, ":", &add_constraints_ctx);
+		set_str_len = strlen(set_str) + strlen(add_constraints) + 64;
+		set_str_final = calloc(set_str_len, sizeof(char));
+		snprintf(set_str_final, set_str_len, "%s and %s", set_str,
+				 add_constraints);
+		free(tmp_set_str);
+	}
+
+	free(set_str);
+
+	if (data->output_set == nullptr) {
+		data->output_set = isl_set_read_from_str(ctx, set_str_final);
+	} else {
+		data->output_set = isl_set_union(
+			data->output_set, isl_set_read_from_str(ctx, set_str_final));
+	}
+	free(set_str_final);
+	isl_set_free(set);
+	isl_aff_free(aff);
+	return isl_stat_ok;
+}
+
 isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
 
 	bound_data *data = (bound_data *)user;
@@ -436,89 +503,28 @@ isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
 
 		// retrieve min bound
 		isl_pw_aff *_dimmin = isl_set_dim_min(isl_set_copy(data->orig_set), i);
-		p = isl_printer_print_pw_aff(p, _dimmin);
-		char *min = isl_printer_get_str(p);
-		p = isl_printer_flush(p);
-		isl_pw_aff_free(_dimmin);
 
 		// retrieve max bound
 		isl_pw_aff *_dimmax = isl_set_dim_max(isl_set_copy(data->orig_set), i);
-		p = isl_printer_print_pw_aff(p, _dimmax);
-		char *max = isl_printer_get_str(p);
-		p = isl_printer_flush(p);
-		isl_pw_aff_free(_dimmax);
 
-		char *input_set_str = isl_set_to_str(data->input_set);
-
-		const char *lbx_str = isl_set_get_dim_name(
+		char const *lbx_str = isl_set_get_dim_name(
 			data->input_set, isl_dim_param, data->nb_param + i * 2);
-		const char *ubx_str = isl_set_get_dim_name(
+		char const *ubx_str = isl_set_get_dim_name(
 			data->input_set, isl_dim_param, data->nb_param + i * 2 + 1);
 
-		size_t set_str_len = strlen(input_set_str) + strlen(lbx_str) +
-							 strlen(ubx_str) + strlen(min) + 64;
-		char *set_str = calloc(set_str_len, sizeof(char));
+		DataForUnion data_for_union = {0, lbx_str, data->input_set, nullptr};
+		isl_pw_aff_foreach_piece(_dimmin, add_union, &data_for_union);
+		data->input_set = isl_set_copy(data_for_union.output_set);
+		isl_set_free(data_for_union.output_set);
+		isl_set_free(data_for_union.input_set);
+		isl_pw_aff_free(_dimmin);
 
-		// sanitize the min and max strings
-		int min_exprs_len = -1;
-		int max_exprs_len = -1;
-		char **min_exprs = isl_c_bound_str_to_isl_str(min, &min_exprs_len);
-		char **max_exprs = isl_c_bound_str_to_isl_str(max, &max_exprs_len);
-		free(min);
-		free(max);
-
-		char *min_sanitized = calloc(1, sizeof(char));
-		char *max_sanitized = calloc(1, sizeof(char));
-		for (int i = 0; i < min_exprs_len; i++) {
-			size_t len = strlen(lbx_str) + strlen(min_exprs[i]) + 32;
-			min_sanitized = realloc(
-				min_sanitized,
-				(min_sanitized != nullptr ? strlen(min_sanitized) : 0) + len);
-			snprintf(min_sanitized + strlen(min_sanitized), len,
-					 " and %s >= %s", lbx_str, min_exprs[i]);
-			free(min_exprs[i]);
-		}
-		for (int i = 0; i < max_exprs_len; i++) {
-			size_t len = strlen(lbx_str) + strlen(max_exprs[i]) + 32;
-
-			max_sanitized = realloc(
-				max_sanitized,
-				(max_sanitized != nullptr ? strlen(max_sanitized) : 0) + len);
-
-			snprintf(max_sanitized + strlen(max_sanitized), len,
-					 " and %s >= %s", lbx_str, max_exprs[i]);
-			free(max_exprs[i]);
-		}
-		free(min_exprs);
-		free(max_exprs);
-
-		_IF_DEBUG(fprintf(stderr, "%s\n%s\n", min_sanitized, max_sanitized));
-
-		char *brace = strchr(input_set_str, '}');
-		*brace = 0; // remove the last '}' of the string
-		snprintf(set_str, set_str_len, "%s %s %s }", input_set_str,
-				 min_sanitized, max_sanitized);
-
-		isl_set_free(data->input_set);
-		_IF_DEBUG(fprintf(stderr, "%s\n", set_str));
-		// read the set from the string
-		data->input_set = isl_set_read_from_str(ctx, set_str);
-		if (data->input_set == nullptr) {
-			fprintf(stderr, "Error: Failed to read set from string: %s\n",
-					set_str);
-			isl_printer_free(p);
-			isl_basic_set_free(bset);
-			free(set_str);
-			free(min_sanitized);
-			free(max_sanitized);
-			return isl_stat_error;
-		}
-
-		free(min_sanitized);
-		free(max_sanitized);
-		free(set_str);
-
-		free(input_set_str);
+		DataForUnion data_for_union2 = {1, ubx_str, data->input_set, nullptr};
+		isl_pw_aff_foreach_piece(_dimmax, add_union, &data_for_union2);
+		data->input_set = isl_set_copy(data_for_union2.output_set);
+		isl_set_free(data_for_union2.output_set);
+		isl_set_free(data_for_union2.input_set);
+		isl_pw_aff_free(_dimmax);
 	}
 
 	isl_printer_free(p);
@@ -616,7 +622,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (data->dimension == 0) {
 		rank_main_var_has_param = data->orig_nb_param;
 	} else {
-		rank_main_var_has_param = data->orig_nb_param + data->dimension - 1;
+		rank_main_var_has_param = data->orig_nb_param + data->dimension;
 	}
 
 	isl_qpolynomial *qp_moved = isl_qpolynomial_move_dims(
@@ -647,9 +653,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	isl_pw_qpolynomial_free(_pcmin);
 
 	char *local_pcmin_ctx = nullptr;
-	local_pcmin_str =
-		strtok_r(local_pcmin_str, ":",
-				 &local_pcmin_ctx); // --> si plusieurs pcmin valid ?
+	local_pcmin_str = strtok_r(local_pcmin_str, ":", &local_pcmin_ctx);
 	local_pcmin_ctx = nullptr;
 	strtok_r(local_pcmin_str, "?", &local_pcmin_ctx);
 	local_pcmin_str = strtok_r(nullptr, "?", &local_pcmin_ctx);
@@ -757,12 +761,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	isl_set *lexmin_set;
 
-	if (data->dimension == 0)
+	if (data->dimension == 0) {
 		lexmin_set = isl_set_move_dims(
 			isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
 			rank_main_var_has_param + 1,
 			isl_set_dim(set, isl_dim_param) - rank_main_var_has_param - 1);
-	else {
+	} else {
 		lexmin_set =
 			isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
 							  data->orig_nb_param + data->dimension + 1,
@@ -1026,13 +1030,14 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		// check wich root gave the correct result
 
-		// get the main var back has a isl_dim_set to get its min value
+		// get the main var back as a isl_dim_set to get its min value
 		isl_set *main_var_min = isl_set_move_dims(
 			isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
-			rank_main_var_has_param,
+			data->orig_nb_param,
 			isl_set_dim(set, isl_dim_param) - data->orig_nb_param);
 
-		isl_pw_aff *main_var_min_pw_aff = isl_set_dim_min(main_var_min, 0);
+		isl_pw_aff *main_var_min_pw_aff =
+			isl_set_dim_min(main_var_min, data->dimension);
 		p = isl_printer_print_pw_aff(p, main_var_min_pw_aff);
 		char *var_min = isl_printer_get_str(p);
 		p = isl_printer_flush(p);

@@ -123,6 +123,13 @@ typedef struct {
 	isl_pw_qpolynomial *result;
 } DataForChamberDecomposition;
 
+typedef struct {
+	char MODE; // 0=min, 1=max
+	char const *param;
+	isl_set *input_set;
+	isl_set *output_set;
+} DataForUnion;
+
 #ifdef __cplusplus
 } // extern "C"
 #endif
