@@ -463,7 +463,6 @@ isl_stat add_union(isl_set *set, isl_aff *aff, void *user) {
 isl_stat add_bound_constraint(__isl_take isl_basic_set *bset, void *user) {
 
 	bound_data *data = (bound_data *)user;
-
 	isl_local_space *ls;
 
 	isl_ctx *ctx = isl_set_get_ctx(data->input_set);
@@ -605,7 +604,6 @@ transform_domain_for_tiling_level(__isl_take isl_set *input_set,
 	// tiling_level+1, 1);
 	transformed_set =
 		isl_set_remove_dims(transformed_set, isl_dim_set, tiling_level + 1, 1);
-
 	return transformed_set;
 }
 
@@ -687,29 +685,48 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	// Extract the parameter constraints from the set of the ranking
 	// polynomial in order to add them to the guards of the trahrhe
 	// expression
-	isl_set *param_set;
-	if (data->dimension == 0)
+	isl_set *param_set, *param_set_with_main_var;
+
+	if (data->dimension == 0) {
 		param_set = isl_set_project_out(
 			isl_set_copy(set), isl_dim_param, data->orig_nb_param,
 			isl_set_dim(set, isl_dim_param) - data->orig_nb_param);
-	else
+		param_set_with_main_var = isl_set_project_out(
+			isl_set_copy(set), isl_dim_param, data->orig_nb_param + 1,
+			isl_set_dim(set, isl_dim_param) - data->orig_nb_param - 1);
+	} else {
 		param_set =
 			isl_set_project_out(isl_set_copy(set), isl_dim_param,
 								data->orig_nb_param + data->dimension,
 								isl_set_dim(set, isl_dim_param) -
 									data->orig_nb_param - data->dimension);
+		param_set_with_main_var =
+			isl_set_project_out(isl_set_copy(set), isl_dim_param,
+								data->orig_nb_param + data->dimension + 1,
+								isl_set_dim(set, isl_dim_param) -
+									data->orig_nb_param - data->dimension - 1);
+	}
 
 	// transform the set as a fake piecewise polynomial (=1) in order to
 	// transform the constraints in C syntax
 	isl_pw_qpolynomial *param_set_card = isl_set_card(param_set);
+	isl_pw_qpolynomial *param_set_card_with_main_var =
+		isl_set_card(param_set_with_main_var);
 	p = isl_printer_print_pw_qpolynomial(p, param_set_card);
 	char *param_set_str = isl_printer_get_str(p);
 	p = isl_printer_flush(p);
+	p = isl_printer_print_pw_qpolynomial(p, param_set_card_with_main_var);
+	char *param_set_str_with_main_var = isl_printer_get_str(p);
+	p = isl_printer_flush(p);
 
 	isl_pw_qpolynomial_free(param_set_card);
+	isl_pw_qpolynomial_free(param_set_card_with_main_var);
 
 	char *param_set_ctx = nullptr;
 	char *param_set_tok = strtok_r(param_set_str, "?", &param_set_ctx);
+	param_set_ctx = nullptr;
+	char *param_set_tok_with_main_var =
+		strtok_r(param_set_str_with_main_var, "?", &param_set_ctx);
 
 	// if the main_var is fixed for this ranking domain then just return its
 	// value
@@ -721,7 +738,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		size_t trahrhe_expr_len =
 			(strlen(local_pcmin_str) + strlen(local_pcmax_str) +
 			 strlen(main_var_val_str) + strlen(param_set_tok) +
-			 32); // (%s <= pc) && (pc <= %s) ? %s; is 30 chars long
+			 strlen(param_set_tok_with_main_var) +
+			 64); // (%s <= pc) && (pc <= %s) ? %s; is 30 chars long
 		size_t data_trahrhe_expressions_len =
 			(data->trahrhe_expressions != nullptr
 				 ? strlen(data->trahrhe_expressions)
@@ -731,8 +749,9 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 					data_trahrhe_expressions_len + trahrhe_expr_len + 1);
 
 		snprintf(data->trahrhe_expressions + data_trahrhe_expressions_len,
-				 trahrhe_expr_len, "(%s <= pc) && (pc <= %s) && (%s) ? %s;",
-				 local_pcmin_str, local_pcmax_str, param_set_tok,
+				 trahrhe_expr_len,
+				 "(%s <= pc) && (pc <= %s) && (%s) ? %s ! %s;", local_pcmin_str,
+				 local_pcmax_str, param_set_tok, param_set_tok_with_main_var,
 				 main_var_val_str);
 
 		free(main_var_val_str);
@@ -741,6 +760,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		free(local_pcmax_str_ptr);
 
 		free(param_set_str);
+		free(param_set_str_with_main_var);
 
 		isl_val_free(main_var_val);
 		isl_set_free(set);
@@ -860,39 +880,44 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	}
 
 	if (strstr(root_list, "[]") !=
-		nullptr) // if they are no roots then just evaluate the function
+		nullptr) // if they are no roots then evaluate the value of the targer
+				 // var in the input set: there should be an equality
 	{
-		maxima_ctx_reset(maxima_ctx);
-		maxima_add_input_expr(maxima_ctx, "linel:4096$");
-		maxima_add_input_expr(maxima_ctx, "display2d:false$");
-		maxima_add_input_expr(maxima_ctx, "solveradcan:true$");
-		maxima_add_input_expr(maxima_ctx, "declare(%s, pc, integer)$",
-							  data->dim_declare_list);
 
-		maxima_add_input_expr(maxima_ctx, "r(%s):=%s$", data->dim_set_list,
-							  ranking_polynomial);
-		maxima_add_input_expr(maxima_ctx, "ev(r(%s), expand);", dim_set_values);
+		isl_set *trans_set =
+			isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
+							  data->orig_nb_param + data->dimension, 1);
 
-		maxima_run(maxima_ctx);
+		isl_pw_aff *fixval = isl_set_dim_min(isl_set_copy(trans_set), 0);
+		char *fixval_min_str = isl_pw_aff_to_str(fixval);
+		isl_pw_aff_free(fixval);
 
-		char *const_sol = maxima_get_output(maxima_ctx);
+		char *fixval_ctx = nullptr;
+		strtok_r(fixval_min_str, "[", &fixval_ctx);
+		char *fixval_min_str_tok = strtok_r(nullptr, "]", &fixval_ctx);
 
-		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
-			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
-					maxima_get_exitcode(maxima_ctx));
-			fprintf(stderr, "Output: %s\n", const_sol);
-			maxima_ctx_free(maxima_ctx);
+		fixval = isl_set_dim_max(isl_set_copy(trans_set), 0);
+		char *fixval_max_str = isl_pw_aff_to_str(fixval);
+		isl_pw_aff_free(fixval);
+
+		fixval_ctx = nullptr;
+		strtok_r(fixval_max_str, "[", &fixval_ctx);
+		char *fixval_max_str_tok = strtok_r(nullptr, "]", &fixval_ctx);
+
+		if (strcmp(fixval_min_str_tok, fixval_max_str_tok) != 0) {
+			fprintf(stderr, "Error: Failed to find a constant value to return "
+							"for the trahrhe expression (case with no root)\n");
+			fprintf(stderr, "Alternative: Use dichotomy\n");
 			exit(EXIT_FAILURE);
 		}
-
-		assert(const_sol != nullptr);
 
 		size_t trahrhe_piece_len =
 			(data->trahrhe_expressions != nullptr
 				 ? strlen(data->trahrhe_expressions)
 				 : 0) +
 			strlen(local_pcmin_str) + strlen(local_pcmax_str) +
-			strlen(param_set_tok) + strlen(const_sol) + 64;
+			strlen(param_set_tok) + strlen(param_set_tok_with_main_var) +
+			strlen(fixval_min_str_tok) + 64;
 		char *trahrhe_piece = calloc(trahrhe_piece_len, sizeof(char));
 		if (trahrhe_piece == nullptr) {
 			fprintf(stderr, "Error: Failed to allocate memory for "
@@ -900,20 +925,25 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			exit(EXIT_FAILURE);
 		}
 		snprintf(trahrhe_piece, trahrhe_piece_len,
-				 "%s (%s <= pc) && (pc <= %s) && (%s) ? %s;",
+				 "%s (%s <= pc) && (pc <= %s) && (%s) ? %s ! %s;",
 				 data->trahrhe_expressions != nullptr
 					 ? data->trahrhe_expressions
 					 : "",
-				 local_pcmin_str, local_pcmax_str, param_set_tok, const_sol);
+				 local_pcmin_str, local_pcmax_str, param_set_tok,
+				 param_set_tok_with_main_var, fixval_min_str_tok);
+
+		free(fixval_min_str);
+		free(fixval_max_str);
 
 		if (data->trahrhe_expressions != nullptr) {
 			free(data->trahrhe_expressions);
 		}
 		data->trahrhe_expressions = trahrhe_piece;
 
-		free(const_sol);
+		// free(fixval_str);
 		free(dim_set_values);
 		free(param_set_str);
+		free(param_set_str_with_main_var);
 
 		free(ranking_polynomial);
 		free(root_list);
@@ -921,6 +951,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		free(local_pcmin_str_ptr);
 
 		isl_set_free(set);
+		isl_set_free(trans_set);
 		isl_printer_free(p);
 		isl_qpolynomial_free(qp);
 
@@ -1141,22 +1172,26 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (data->trahrhe_expressions == nullptr) {
 		size_t trahrhe_expression_len =
 			strlen(local_pcmin_str) + strlen(local_pcmax_str) +
-			strlen(param_set_tok) + strlen(trahrhe_expression_rval) + 64;
+			strlen(param_set_tok) + strlen(param_set_tok_with_main_var) +
+			strlen(trahrhe_expression_rval) + 64;
 		data->trahrhe_expressions =
 			calloc(trahrhe_expression_len, sizeof(char));
 		snprintf(data->trahrhe_expressions, trahrhe_expression_len,
-				 "(%s <= pc) && (pc <= %s) && (%s) ? %s;", local_pcmin_str,
-				 local_pcmax_str, param_set_tok, trahrhe_expression_rval);
+				 "(%s <= pc) && (pc <= %s) && (%s) ? %s ! %s;", local_pcmin_str,
+				 local_pcmax_str, param_set_tok, param_set_tok_with_main_var,
+				 trahrhe_expression_rval);
 	} else {
 		size_t trahrhe_piece_len =
 			strlen(data->trahrhe_expressions) + strlen(local_pcmin_str) +
 			strlen(local_pcmax_str) + strlen(param_set_tok) +
+			strlen(param_set_tok_with_main_var) +
 			strlen(trahrhe_expression_rval) + 64;
 		char *trahrhe_piece = calloc(trahrhe_piece_len, sizeof(char));
 		snprintf(trahrhe_piece, trahrhe_piece_len,
-				 "%s(%s <= pc) && (pc <= %s)  && (%s) ? %s;",
+				 "%s(%s <= pc) && (pc <= %s)  && (%s) ? %s ! %s;",
 				 data->trahrhe_expressions, local_pcmin_str, local_pcmax_str,
-				 param_set_tok, trahrhe_expression_rval);
+				 param_set_tok, param_set_tok_with_main_var,
+				 trahrhe_expression_rval);
 
 		free(data->trahrhe_expressions);
 		data->trahrhe_expressions = trahrhe_piece;
@@ -1166,12 +1201,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	isl_qpolynomial_free(qp);
 
 	free(param_set_str);
+	free(param_set_str_with_main_var);
 	free(local_pcmax_str_ptr);
 	free(local_pcmin_str_ptr);
 	free(ranking_polynomial);
 	free(root_list);
-
-	// printf("=oui=> %s\n", data->trahrhe_expressions);
 
 	return isl_stat_ok;
 }

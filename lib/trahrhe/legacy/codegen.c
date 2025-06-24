@@ -380,14 +380,39 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 							   "\tlong int fixed_upper_bound;\n"
 							   "\tlong int m, rank;\n"
 							   "\n");
+	isl_pw_aff *main_var_min;
+	if (mode == 0)
+		main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
+	else {
+		isl_space *space = isl_set_get_space(input_set);
+		int nbre_params = isl_space_dim(space, isl_dim_param);
+		isl_set *trans_set =
+			isl_set_move_dims(isl_set_copy(input_set), isl_dim_param,
+							  nbre_params, isl_dim_set, 0, mode - 1);
+		main_var_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
+		isl_space_free(space);
+		isl_set_free(trans_set);
+	}
 
-	isl_pw_aff *main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
 	isl_pw_aff_to_c_if_statement(main_var_min, input_header_file, main_var);
 	isl_pw_aff_free(main_var_min);
 
 	fprintf(input_header_file, "\n");
+	isl_pw_aff *upper_bound_max;
 
-	isl_pw_aff *upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
+	if (mode == 0)
+		upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
+	else {
+		isl_space *space = isl_set_get_space(input_set);
+		int nbre_params = isl_space_dim(space, isl_dim_param);
+		isl_set *trans_set =
+			isl_set_move_dims(isl_set_copy(input_set), isl_dim_param,
+							  nbre_params, isl_dim_set, 0, mode - 1);
+		upper_bound_max = isl_set_dim_max(isl_set_copy(trans_set), 0);
+		isl_space_free(space);
+		isl_set_free(trans_set);
+	}
+
 	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
 								 "upper_bound");
 
@@ -435,12 +460,19 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		}
 	} else {
 		for (size_t k = mode; k < nb_var; k++) {
-			isl_pw_aff *dim_min =
-				isl_set_dim_min(isl_set_copy(input_set_copy), k);
+
+			isl_space *space = isl_set_get_space(input_set_copy);
+			int nbre_params = isl_space_dim(space, isl_dim_param);
+			isl_set *trans_set =
+				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
+								  nbre_params, isl_dim_set, 0, k);
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
-				isl_set_get_dim_name(input_set_copy, isl_dim_out, k));
+				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
 			isl_pw_aff_free(dim_min);
+			isl_space_free(space);
+			isl_set_free(trans_set);
 		}
 	}
 
@@ -519,12 +551,19 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		}
 	} else {
 		for (size_t k = mode; k < nb_var; k++) {
-			isl_pw_aff *dim_min =
-				isl_set_dim_min(isl_set_copy(input_set_copy), k);
+
+			isl_space *space = isl_set_get_space(input_set_copy);
+			int nbre_params = isl_space_dim(space, isl_dim_param);
+			isl_set *trans_set =
+				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
+								  nbre_params, isl_dim_set, 0, k);
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
-				isl_set_get_dim_name(input_set_copy, isl_dim_out, k));
+				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
 			isl_pw_aff_free(dim_min);
+			isl_space_free(space);
+			isl_set_free(trans_set);
 		}
 	}
 	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
@@ -575,6 +614,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 													  char *trahrhe_expressions,
 													  FILE *input_header_file,
 													  unsigned mode) {
+
 	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
 	isl_printer *p = isl_printer_to_str(printer_ctx);
@@ -635,6 +675,8 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	fprintf(input_header_file, ")\n"
 							   "{\n");
 
+	fprintf(input_header_file, "    long int %s;\n\n", main_var);
+
 	_IF_DEBUG(
 		fprintf(stderr, "trahrhe_expressions: %s\n", trahrhe_expressions));
 
@@ -642,6 +684,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	int nb_expression = trahrhe_count_chars(trahrhe_expressions, ';');
 
 	char *start_expr;
+	char *start_cond_expr;
 	char *start_cond;
 	char *context = nullptr; // For strtok_r
 	char *token;
@@ -662,11 +705,14 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			char *subcontext = nullptr;
 			// Split the token into expression and condition based on '?'
 			start_cond = strtok_r(token, "?", &subcontext);
+			start_cond_expr = strtok_r(nullptr, "!", &subcontext);
 			start_expr = strtok_r(nullptr, "?", &subcontext);
 
 			// Trim spaces
 			while (*start_expr == ' ')
 				start_expr++;
+			while (*start_cond_expr == ' ')
+				start_cond_expr++;
 			while (*start_cond == ' ')
 				start_cond++;
 
@@ -677,9 +723,12 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 				fprintf(input_header_file,
 						"    if(%s)\n"
 						"    {\n"
-						"        return %s;\n"
+						"        %s = %s;\n"
+						"        if %s\n"
+						"          return %s;\n"
 						"    }\n",
-						start_cond, start_expr);
+						start_cond, main_var, start_expr, start_cond_expr,
+						main_var);
 			} else {
 				// Use Maxima2Cfloat parser to convert Maxima syntax to C
 				// syntax
@@ -713,9 +762,12 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 				fprintf(input_header_file,
 						"    if(%s)\n"
 						"    {\n"
-						"        return %s;\n"
+						"        %s = %s;\n"
+						"        if %s\n"
+						"          return %s;\n"
 						"    }\n",
-						start_cond, buffer);
+						start_cond, main_var, buffer, start_cond_expr,
+						main_var);
 
 				maxima2cfloat__delete_buffer(buf);
 				maxima2cfloat_lex_destroy();
