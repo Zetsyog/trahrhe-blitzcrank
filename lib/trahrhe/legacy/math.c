@@ -402,9 +402,9 @@ isl_stat add_union(isl_set *set, isl_aff *aff, void *user) {
 	char *aff_str_tok = aff_str;
 
 	char *aff_str_ctx = nullptr;
-	strtok_r(aff_str_tok, "[(", &aff_str_ctx);
-	aff_str_tok = strtok_r(nullptr, "[(", &aff_str_ctx);
-	aff_str_tok = strtok_r(aff_str_tok, ")]", &aff_str_ctx);
+	strtok_r(aff_str_tok, "[", &aff_str_ctx);
+	aff_str_tok = strtok_r(nullptr, "[", &aff_str_ctx);
+	aff_str_tok = strtok_r(aff_str_tok, "]", &aff_str_ctx);
 
 	size_t set_str_len =
 		strlen(input_set_str) + strlen(data->param) + strlen(aff_str_tok) + 64;

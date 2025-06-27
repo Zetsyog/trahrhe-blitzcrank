@@ -381,9 +381,13 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 							   "\tlong int m, rank;\n"
 							   "\n");
 	isl_pw_aff *main_var_min;
-	if (mode == 0)
+
+	/* TODO: the input_set may contain basic sets where card=infty, which yields
+	 * no min or max. Those bsets should be removed from the input set using
+	 * isl_set_foreach_basic_set */
+	if (mode == 0) {
 		main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
-	else {
+	} else {
 		isl_space *space = isl_set_get_space(input_set);
 		int nbre_params = isl_space_dim(space, isl_dim_param);
 		isl_set *trans_set =
@@ -400,9 +404,9 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	fprintf(input_header_file, "\n");
 	isl_pw_aff *upper_bound_max;
 
-	if (mode == 0)
+	if (mode == 0) {
 		upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
-	else {
+	} else {
 		isl_space *space = isl_set_get_space(input_set);
 		int nbre_params = isl_space_dim(space, isl_dim_param);
 		isl_set *trans_set =
