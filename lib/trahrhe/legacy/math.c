@@ -888,6 +888,16 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
 							  data->orig_nb_param + data->dimension, 1);
 
+		// for trahrhe expressions in the case of tiling (level>0), equalities
+		// must not involve variables, but only lbx, ubx bounds thus the set is
+		// projected such as variables, excepting the target variable, are
+		// eliminated from the set
+		if (data->tile_level > 0) {
+			trans_set =
+				isl_set_project_out(trans_set, isl_dim_param,
+									data->orig_nb_param, data->orig_nb_set - 1);
+		}
+
 		isl_pw_aff *fixval = isl_set_dim_min(isl_set_copy(trans_set), 0);
 		char *fixval_min_str = isl_pw_aff_to_str(fixval);
 		isl_pw_aff_free(fixval);
@@ -1213,7 +1223,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 // Get the Trahrhe expressions by using Maxima solver on ranking polynomials
 char *transform_ranking_polynomials_into_trahrhe_expressions(
 	__isl_take isl_set *input_set,
-	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension) {
+	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension,
+	size_t tile_level) {
 	isl_set *coalesced_set = isl_set_coalesce(input_set);
 	isl_size nb_dim_set = isl_set_dim(coalesced_set, isl_dim_set);
 	isl_size nb_dim_param = isl_set_dim(coalesced_set, isl_dim_param);
@@ -1281,9 +1292,10 @@ char *transform_ranking_polynomials_into_trahrhe_expressions(
 
 	char *trahrhe_expressions = nullptr;
 
-	trahrhe_solve_data data = {dim_declare_list,   dim_set_list, main_var,
-							   main_vars,		   nb_dim_param, dimension,
-							   trahrhe_expressions};
+	trahrhe_solve_data data = {
+		dim_declare_list, dim_set_list, main_var,
+		main_vars,		  nb_dim_set,	nb_dim_param,
+		dimension,		  tile_level,	trahrhe_expressions};
 
 	isl_pw_qpolynomial_foreach_piece(ranking_pw_qpolynomial, solve_qpolynomial,
 									 &data);

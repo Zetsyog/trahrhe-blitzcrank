@@ -270,14 +270,15 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(context->input_domain), ranking_polynomials[0],
-					i);
+					i, context->tile_level);
 		}
 		*len = ndim;
 	} else {
 		for (size_t i = 0; i < context->tile_level; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0);
+					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
+					context->tile_level);
 		}
 	}
 
