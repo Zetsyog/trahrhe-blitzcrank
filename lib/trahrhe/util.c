@@ -210,7 +210,7 @@ void maxima_add_input_expr(maxima_ctx_t *ctx, const char *format, ...) {
 	*/
 
 	va_list args;
-	va_start(args, expr);
+	va_start(args, format);
 	int ret = vsnprintf(nullptr, 0, format, args);
 	if (ret < 0) {
 		fprintf(stderr, "Error: Failed to format maxima expression\n");
