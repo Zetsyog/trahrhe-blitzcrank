@@ -71,7 +71,7 @@ set(LDLIBS PkgConfig::BARVINOK ${NTL_LIBRARIES} stdc++ m)
 # link libraries
 if(ISL_INSTALL_PATH)
   message(STATUS "ISL include dirs: ${ISL_INCLUDE_DIRS}")
-  list(APPEND LDLIBS PkgConfig::ISL)
+  list(APPEND LDLIBS PkgConfig::ISL ${ISL_LDFLAGS})
 endif()
 # Link the Barvinok and NTL libraries
 target_link_libraries(trahrhe PUBLIC ${LDLIBS})
