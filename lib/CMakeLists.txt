@@ -55,7 +55,8 @@ target_include_directories(trahrhe PRIVATE ${BARVINOK_INCLUDE_DIRS}
 # Link the Barvinok and NTL libraries
 target_link_libraries(trahrhe PUBLIC stdc++ m PkgConfig::BARVINOK
                                      ${NTL_LIBRARIES})
-target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                           ${BARVINOK_INCLUDE_DIRS})
 target_include_directories(
   trahrhe PRIVATE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
                   "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")

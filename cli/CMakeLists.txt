@@ -7,7 +7,7 @@ set_property(TARGET trahrhe-cli PROPERTY OUTPUT_NAME trahrhe)
 
 target_include_directories(
   trahrhe-cli PUBLIC $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
-                     $<INSTALL_INTERFACE:include>)
+                     $<INSTALL_INTERFACE:include> ${BARVINOK_INCLUDE_DIRS})
 target_include_directories(trahrhe-cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/)
 # Link the library to the CLI
 target_link_libraries(trahrhe-cli PUBLIC trahrhe ${BARVINOK_LIBRARIES})

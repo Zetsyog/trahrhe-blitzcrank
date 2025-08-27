@@ -28,11 +28,6 @@ endif()
 
 # Use pkg-config to locate Barvinok
 pkg_search_module(BARVINOK REQUIRED IMPORTED_TARGET GLOBAL barvinok)
-message(STATUS "Barvinok found via pkg-config"
-               " (version: ${BARVINOK_VERSION})")
-message(STATUS "Barvinok include dirs: ${BARVINOK_INCLUDE_DIRS}")
-message(STATUS "Barvinok libraries: ${BARVINOK_LIBRARIES}")
-# Check if both the library and include directory were found
 
 if(ISL_INSTALL_PATH)
   message(STATUS "A isl path was provided: ${ISL_INSTALL_PATH}")
@@ -46,6 +41,11 @@ if(ISL_INSTALL_PATH)
 
   set(BARVINOK_LIBRARIES ${BARVINOK_LIBRARIES} ${ISL_LIBRARIES})
 endif()
+
+message(STATUS "Barvinok found via pkg-config"
+               " (version: ${BARVINOK_VERSION})")
+message(STATUS "Barvinok include dirs: ${BARVINOK_INCLUDE_DIRS}")
+message(STATUS "Barvinok libraries: ${BARVINOK_LIBRARIES}")
 
 # Mark the variables as advanced to hide them in GUIs
 mark_as_advanced(BARVINOK_LIBRARY BARVINOK_INCLUDE_DIR)
