@@ -4,6 +4,10 @@
 
 find_package(barvinok REQUIRED)
 
+# Bison & Flex dependencies
+find_package(BISON REQUIRED)
+find_package(FLEX REQUIRED)
+
 # Flex/Bison targets for Maxima2Cfloat parser
 set(TRAHRHE_PARSER_DIR ${CMAKE_CURRENT_BINARY_DIR}/trahrhe/legacy)
 set(MAXIMA2CFLOAT_DIR ${TRAHRHE_PARSER_DIR}/maxima2cfloat)
@@ -52,12 +56,22 @@ target_include_directories(
 target_include_directories(trahrhe PRIVATE ${BARVINOK_INCLUDE_DIRS}
                                            ${NTL_INCLUDE_DIR})
 
-# Link the Barvinok and NTL libraries
-target_link_libraries(trahrhe PUBLIC stdc++ m PkgConfig::BARVINOK
-                                     ${NTL_LIBRARIES})
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
                                            ${BARVINOK_INCLUDE_DIRS})
 target_include_directories(
   trahrhe PRIVATE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
                   "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+
+if(ISL_INSTALL_PATH)
+  target_include_directories(trahrhe PRIVATE ${ISL_INCLUDE_DIRS})
+endif()
+
+set(LDLIBS PkgConfig::BARVINOK ${NTL_LIBRARIES} stdc++ m)
+# link libraries
+if(ISL_INSTALL_PATH)
+  message(STATUS "ISL include dirs: ${ISL_INCLUDE_DIRS}")
+  list(APPEND LDLIBS PkgConfig::ISL)
+endif()
+# Link the Barvinok and NTL libraries
+target_link_libraries(trahrhe PUBLIC ${LDLIBS})

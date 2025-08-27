@@ -2,6 +2,9 @@
 
 find_package(PkgConfig REQUIRED)
 
+pkg_check_modules(GMP REQUIRED gmp)
+find_package(NTL REQUIRED)
+
 # Allow the user to specify a custom root directory for Barvinok
 set(BARVINOK_PATH
     ""
