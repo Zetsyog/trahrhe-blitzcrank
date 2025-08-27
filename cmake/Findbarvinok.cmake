@@ -34,5 +34,18 @@ message(STATUS "Barvinok include dirs: ${BARVINOK_INCLUDE_DIRS}")
 message(STATUS "Barvinok libraries: ${BARVINOK_LIBRARIES}")
 # Check if both the library and include directory were found
 
+if(ISL_INSTALL_PATH)
+  message(STATUS "A isl path was provided: ${ISL_INSTALL_PATH}")
+  set(CMAKE_PREFIX_PATH ${ISL_INSTALL_PATH} ${CMAKE_PREFIX_PATH})
+  pkg_search_module(ISL REQUIRED IMPORTED_TARGET GLOBAL isl)
+  message(STATUS "isl found via pkg-config" " (version: ${ISL_VERSION})")
+  message(STATUS "isl include dirs: ${ISL_INCLUDE_DIRS}")
+  message(STATUS "isl libraries: ${ISL_LIBRARIES}")
+
+  set(BARVINOK_INCLUDE_DIRS ${BARVINOK_INCLUDE_DIRS} ${ISL_INCLUDE_DIRS})
+
+  set(BARVINOK_LIBRARIES ${BARVINOK_LIBRARIES} ${ISL_LIBRARIES})
+endif()
+
 # Mark the variables as advanced to hide them in GUIs
 mark_as_advanced(BARVINOK_LIBRARY BARVINOK_INCLUDE_DIR)
