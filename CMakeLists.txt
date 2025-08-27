@@ -62,8 +62,6 @@ find_package(NTL REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GMP REQUIRED gmp)
 
-find_package(barvinok REQUIRED)
-
 set(TRAHRHE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # Add the library

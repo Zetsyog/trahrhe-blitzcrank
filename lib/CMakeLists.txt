@@ -2,6 +2,8 @@
 # Trahrhe library CMake configuration
 # ##############################################################################
 
+find_package(barvinok REQUIRED)
+
 # Flex/Bison targets for Maxima2Cfloat parser
 set(TRAHRHE_PARSER_DIR ${CMAKE_CURRENT_BINARY_DIR}/trahrhe/legacy)
 set(MAXIMA2CFLOAT_DIR ${TRAHRHE_PARSER_DIR}/maxima2cfloat)
@@ -51,10 +53,8 @@ target_include_directories(trahrhe PRIVATE ${BARVINOK_INCLUDE_DIRS}
                                            ${NTL_INCLUDE_DIR})
 
 # Link the Barvinok and NTL libraries
-target_link_libraries(trahrhe PUBLIC stdc++ m ${BARVINOK_LIBRARIES}
+target_link_libraries(trahrhe PUBLIC stdc++ m PkgConfig::BARVINOK
                                      ${NTL_LIBRARIES})
-target_compile_options(trahrhe PRIVATE ${BARVINOK_CFLAGS})
-
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(
   trahrhe PRIVATE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
