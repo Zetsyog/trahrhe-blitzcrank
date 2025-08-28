@@ -67,11 +67,15 @@ if(ISL_INSTALL_PATH)
   target_include_directories(trahrhe PRIVATE ${ISL_INCLUDE_DIRS})
 endif()
 
-set(LDLIBS PkgConfig::BARVINOK ${NTL_LIBRARIES} stdc++ m)
 # link libraries
+set(LDLIBS ${BARVINOK_LIBRARIES} stdc++ m)
+if(BARVINOK_PATH)
+  list(APPEND LDLIBS ${BARVINOK_LDFLAGS})
+endif()
 if(ISL_INSTALL_PATH)
   message(STATUS "ISL include dirs: ${ISL_INCLUDE_DIRS}")
-  list(APPEND LDLIBS PkgConfig::ISL ${ISL_LDFLAGS})
+  list(APPEND LDLIBS ${ISL_LDFLAGS})
 endif()
+message(STATUS "LDLIBS: ${LDLIBS}")
 # Link the Barvinok and NTL libraries
 target_link_libraries(trahrhe PUBLIC ${LDLIBS})

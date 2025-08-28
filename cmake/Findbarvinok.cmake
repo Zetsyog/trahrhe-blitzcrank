@@ -30,12 +30,12 @@ if(BARVINOK_PATH)
 endif()
 
 # Use pkg-config to locate Barvinok
-pkg_search_module(BARVINOK REQUIRED IMPORTED_TARGET GLOBAL barvinok)
+pkg_check_modules(BARVINOK REQUIRED IMPORTED_TARGET GLOBAL barvinok)
 
 if(ISL_INSTALL_PATH)
   message(STATUS "A isl path was provided: ${ISL_INSTALL_PATH}")
   set(CMAKE_PREFIX_PATH ${ISL_INSTALL_PATH} ${CMAKE_PREFIX_PATH})
-  pkg_search_module(ISL REQUIRED IMPORTED_TARGET GLOBAL isl)
+  pkg_check_modules(ISL REQUIRED IMPORTED_TARGET GLOBAL isl)
   message(STATUS "isl found via pkg-config" " (version: ${ISL_VERSION})")
   message(STATUS "isl include dirs: ${ISL_INCLUDE_DIRS}")
   message(STATUS "isl libraries: ${ISL_LIBRARIES}")
