@@ -121,7 +121,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			}
 			options->header_path = strdup(optarg); // Duplicate the string
 			break;
-		case 't':
+		case 't': {
 			char *endptr;
 			options->tile_level = strtol(optarg, &endptr, 10);
 			if (errno != 0) {
@@ -144,8 +144,8 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 				usage(argv[0]);
 				exit(EXIT_FAILURE);
 			}
-
 			break;
+		}
 		case 'p':
 			options->print_results = true;
 			break;
