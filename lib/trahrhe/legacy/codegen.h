@@ -61,7 +61,7 @@ int generate_tiling_header(isl_set *input_set,
 						   isl_pw_qpolynomial **input_tiling_ehrhart,
 						   isl_pw_qpolynomial **input_tiling_ranking,
 						   int input_tiling_level, char **trahrhe_expressions,
-						   FILE *output_file);
+						   FILE *output_file, int gen_header_level);
 
 // Proper print to display every isl_pw_qpolynomial case
 void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,

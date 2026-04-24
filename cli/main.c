@@ -119,6 +119,7 @@ int main(int argc, char **argv) {
 
 	trahrhe_context_set_tile_level(context, options->tile_level);
 	trahrhe_context_use_dichotomy(context, options->use_dichotomy);
+	trahrhe_context_set_gen_header_level(context, options->gen_header_level);
 
 	/* Parse input domain */
 	trahrhe_context_parse_input_domain(context, options->domain);

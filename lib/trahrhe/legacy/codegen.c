@@ -858,7 +858,7 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 						   isl_pw_qpolynomial **input_tiling_ehrhart,
 						   isl_pw_qpolynomial **input_tiling_ranking,
 						   int input_tiling_level, char **trahrhe_expressions,
-						   FILE *header_file) {
+						   FILE *header_file, int gen_header_level) {
 	// printf("### Printing tiling header ###\n\n");
 
 	fprintf(header_file,
@@ -879,33 +879,38 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
 
-	isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
-										 header_file);
+	if (gen_header_level <= 0) {
 
-	isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
-										 header_file);
+		isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
+											 header_file);
 
-	if (trahrhe_expressions[0] != nullptr) {
-		isl_set_and_trahrhe_expressions_to_c_function_str(
-			input_set, trahrhe_expressions[0], header_file, 0);
-	} else {
-		isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
+		isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
+											 header_file);
+
+		if (trahrhe_expressions[0] != nullptr) {
+			isl_set_and_trahrhe_expressions_to_c_function_str(
+				input_set, trahrhe_expressions[0], header_file, 0);
+		} else {
+			isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
+		}
 	}
 
 	for (int i = 0; i < input_tiling_level - 1; i++) {
-		isl_pw_qpolynomial_to_c_function_str(
-			input_tiling_ehrhart[i], input_tiling_set[i], 2, header_file);
+		if (gen_header_level == -1 || gen_header_level == i + 1) {
+			isl_pw_qpolynomial_to_c_function_str(
+				input_tiling_ehrhart[i], input_tiling_set[i], 2, header_file);
 
-		isl_pw_qpolynomial_to_c_function_str(
-			input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
+			isl_pw_qpolynomial_to_c_function_str(
+				input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
 
-		if (trahrhe_expressions[i + 1] != nullptr) {
-			isl_set_and_trahrhe_expressions_to_c_function_str(
-				input_tiling_set[i], trahrhe_expressions[i + 1], header_file,
-				0);
-		} else {
-			isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
-												 header_file, 0);
+			if (trahrhe_expressions[i + 1] != nullptr) {
+				isl_set_and_trahrhe_expressions_to_c_function_str(
+					input_tiling_set[i], trahrhe_expressions[i + 1],
+					header_file, 0);
+			} else {
+				isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
+													 header_file, 0);
+			}
 		}
 	}
 
