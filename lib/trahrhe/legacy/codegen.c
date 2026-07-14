@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 #include <isl/aff.h>
 #include <isl/aff_type.h>
@@ -232,6 +233,215 @@ _isl_pw_qpolynomial_to_c_fun_exit:
 	return 0;
 }
 
+// ============================================================================
+// Generate a C function returning the MAXIMUM of a tiling Ehrhart polynomial
+// over all width-1 bands (lb<dim> == ub<dim>).
+//
+// <dim>_Ehrhart(lb<dim>, ub<dim>) is the volume of the band [lb<dim>, ub<dim>].
+// Setting lb<dim> == ub<dim> == x reduces it to the volume of the single column
+// x; maximizing over x (barvinok's `ub`, i.e. isl_pw_qpolynomial_bound with
+// isl_fold_max) yields the largest column volume, as a quasi-polynomial in the
+// remaining program parameters.
+//
+// Generated function: "<dim>_Ehrhart_max(<program params>)".
+//
+// input_pw_qpolynomial : the tiling Ehrhart pw_qpolynomial
+// input_set            : matching tiling set; its params are
+//                        [prog params ..., lb<d0>, ub<d0>, lb<d1>, ub<d1>, ...]
+// nb_prog_param        : number of ORIGINAL program params (preceding lb/ub)
+// ============================================================================
+int isl_pw_qpolynomial_max_to_c_function_str(
+	__isl_keep isl_pw_qpolynomial *input_pw_qpolynomial,
+	__isl_keep isl_set *input_set, int nb_prog_param,
+	FILE *input_header_file) {
+
+	isl_ctx *ctx = isl_pw_qpolynomial_get_ctx(input_pw_qpolynomial);
+
+	const char *dim_name = isl_set_get_dim_name(input_set, isl_dim_out, 0);
+	if (dim_name == nullptr) {
+		fprintf(stderr, "Error: Failed to get dimension name\n");
+		exit(EXIT_FAILURE);
+	}
+
+	size_t function_name_len = strlen(dim_name) + 20;
+	char *function_name = calloc(function_name_len, sizeof(char));
+	if (function_name == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate memory for function name\n");
+		exit(EXIT_FAILURE);
+	}
+	snprintf(function_name, function_name_len, "%s_Ehrhart_max", dim_name);
+
+	// lb/ub of the first tiling level sit right after the program params
+	// (see math.c: added at positions nb_param + i*2 and nb_param + i*2 + 1).
+	const int lb_pos = nb_prog_param;
+	const int ub_pos = nb_prog_param + 1;
+
+	// --- 1. Sérialiser le pw_qpolynomial ------------------------------------
+	//   format : "[p..., lb<d>, ub<d>] -> { expr : cond; expr : cond }"
+	char *src = isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
+
+	const char *lb_name = isl_set_get_dim_name(input_set, isl_dim_param, lb_pos);
+	const char *ub_name = isl_set_get_dim_name(input_set, isl_dim_param, ub_pos);
+
+	// Corps : tout ce qui suit la première '{' (accolade fermante incluse)
+	char *brace = strchr(src, '{');
+	if (brace == nullptr) {
+		fprintf(stderr, "Error %s: unexpected pw_qpolynomial format\n",
+		        function_name);
+		exit(EXIT_FAILURE);
+	}
+	char *body = brace + 1;
+
+	// --- 2. Substituer ub<d> -> lb<d> (bande de largeur 1) -------------------
+	//   lb_name et ub_name ont la MEME longueur ("lb"+d / "ub"+d) : on peut
+	//   réécrire sur place. On vérifie qu'il s'agit bien d'un token entier.
+	size_t nlen = strlen(ub_name);
+	for (char *q = body; (q = strstr(q, ub_name)) != nullptr; q += nlen) {
+		char before = (q == body) ? ' ' : *(q - 1);
+		char after = *(q + nlen);
+		int tok_before = isalnum((unsigned char)before) || before == '_';
+		int tok_after = isalnum((unsigned char)after) || after == '_';
+		if (tok_before || tok_after)
+			continue; // sous-chaîne d'un autre identifiant : ne pas toucher
+		memcpy(q, lb_name, nlen);
+	}
+
+	// --- 3. Reconstruire : lb<d> devient une dimension de DOMAINE ------------
+	//   ISL exige que CHAQUE morceau répète le tuple : "[lb] -> expr : cond"
+	int nb_piece = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
+
+	size_t cap = strlen(body) + nb_piece * (strlen(lb_name) + 10) + 128;
+	for (int i = 0; i < nb_prog_param; i++)
+		cap += strlen(isl_set_get_dim_name(input_set, isl_dim_param, i)) + 4;
+
+	char *newstr = calloc(cap, sizeof(char));
+	if (newstr == nullptr) {
+		fprintf(stderr, "Error: allocation failed\n");
+		exit(EXIT_FAILURE);
+	}
+
+	// Retirer l'accolade fermante finale du corps
+	char *end = strrchr(body, '}');
+	if (end != nullptr)
+		*end = '\0';
+
+	// Liste des paramètres du programme (lb/ub disparaissent)
+	if (nb_prog_param > 0) {
+		strcat(newstr, "[");
+		for (int i = 0; i < nb_prog_param; i++) {
+			if (i > 0)
+				strcat(newstr, ", ");
+			strcat(newstr,
+			       isl_set_get_dim_name(input_set, isl_dim_param, i));
+		}
+		strcat(newstr, "] -> ");
+	}
+
+	strcat(newstr, "{ ");
+
+	char *saveptr = nullptr;
+	char *piece = strtok_r(body, ";", &saveptr);
+	int first = 1;
+	while (piece != nullptr) {
+		if (!first)
+			strcat(newstr, "; ");
+		strcat(newstr, "[");
+		strcat(newstr, lb_name);
+		strcat(newstr, "] -> ");
+		while (*piece == ' ')
+			piece++;
+		strcat(newstr, piece);
+		first = 0;
+		piece = strtok_r(nullptr, ";", &saveptr);
+	}
+
+	strcat(newstr, " }");
+
+	isl_pw_qpolynomial *pwqp = isl_pw_qpolynomial_read_from_str(ctx, newstr);
+	if (pwqp == nullptr) {
+		fprintf(stderr, "Error %s: failed to parse:\n%s\n", function_name,
+		        newstr);
+		exit(EXIT_FAILURE);
+	}
+
+	// --- 4. `ub` de barvinok : max sur la dimension de domaine lb<d> ---------
+	isl_bool tight;
+	isl_pw_qpolynomial_fold *fold =
+		isl_pw_qpolynomial_bound(pwqp, isl_fold_max, &tight);
+
+	free(src);
+	free(newstr);
+
+	// --- 5. Emit the C function ---------------------------------------------
+	isl_printer *p = isl_printer_to_str(ctx);
+	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
+	
+	fprintf(input_header_file,
+	        "/**************** %s : max Ehrhart over width-1 bands "
+	        "(%s == %s) ****************/\n"
+	        "static inline long int %s(",
+	        function_name, lb_name, ub_name, function_name);
+
+	if (nb_prog_param > 0) {
+		for (int i = 0; i < nb_prog_param; i++) {
+			fprintf(input_header_file, "%slong int %s", (i == 0) ? "" : ",",
+			        isl_set_get_dim_name(input_set, isl_dim_param, i));
+		}
+	} else {
+		fprintf(input_header_file, "void");
+	}
+	fprintf(input_header_file, ")\n{\n");
+
+	p = isl_printer_flush(p);
+	p = isl_printer_print_pw_qpolynomial_fold(p, fold);
+	char *str_fold = isl_printer_get_str(p);
+	p = isl_printer_flush(p);
+
+	int nb_case = isl_pw_qpolynomial_fold_n_piece(fold);
+
+	char *context = nullptr;
+	char *token_ctx = nullptr;
+	char *token = strtok_r(str_fold, ":", &context);
+
+	if (token != nullptr && !strchr(token, '?')) {
+		fprintf(input_header_file, "    return %s;\n}  /* end %s */\n\n", token,
+		        function_name);
+	} else {
+		for (int i = 0; i < nb_case && token != nullptr; i++) {
+			char *start_cond = strtok_r(token, "?", &token_ctx);
+			char *start_expr = strtok_r(nullptr, "?", &token_ctx);
+			if (start_cond == nullptr || start_expr == nullptr)
+				break;
+			while (*start_expr == ' ')
+				start_expr++;
+			while (*start_cond == ' ')
+				start_cond++;
+
+			fprintf(input_header_file,
+			        "    if(%s)\n"
+			        "    {\n"
+			        "        return %s;\n"
+			        "    }\n",
+			        start_cond, start_expr);
+
+			token = strtok_r(nullptr, ":", &context);
+		}
+
+		fprintf(input_header_file,
+		        "    fprintf(stderr,\"Error %s: no corresponding domain\\n\");\n"
+		        "    exit(1);\n"
+		        "}  /* end %s */\n\n",
+		        function_name, function_name);
+	}
+
+	free(str_fold);
+	free(function_name);
+	isl_printer_free(p);
+	isl_pw_qpolynomial_fold_free(fold);
+
+	return 0;
+}
+
 int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 								 FILE *input_header_file,
 								 const char *var_name) {
@@ -253,9 +463,9 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 	char *start_cond;
 	char *context = nullptr; // For strtok_r
 	char *token;
-
+	
 	token = strtok_r(str_isl_pw_aff, ":", &context);
-
+	
 	if (!strchr(token, '?')) {
 		fprintf(input_header_file, "    %s = %s;\n", var_name, token);
 	} else {
@@ -310,7 +520,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	isl_printer *p = isl_printer_to_str(printer_ctx);
 
 	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
-
+	
 	isl_size _nb_param = isl_set_dim(input_set, isl_dim_param);
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_param < 0 || _nb_var < 0) {
@@ -335,7 +545,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 		sprintf(function_name, "trahrhe_%s", main_var);
 		sprintf(ranking_function_name, "Ranking");
 	}
-
 	fprintf(input_header_file,
 			"/************************************** %s "
 			"**************************************/\n"
@@ -382,41 +591,42 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 							   "\n");
 	isl_pw_aff *main_var_min;
 
-	/* TODO: the input_set may contain basic sets where card=infty, which yields
-	 * no min or max. Those bsets should be removed from the input set using
-	 * isl_set_foreach_basic_set */
+/* TODO: the input_set may contain basic sets where card=infty, which yields no min or max. Those bsets should be removed from the input set using isl_set_foreach_basic_set */	
 	if (mode == 0) {
 		main_var_min = isl_set_dim_min(isl_set_copy(input_set), 0);
-	} else {
-		isl_space *space = isl_set_get_space(input_set);
-		int nbre_params = isl_space_dim(space, isl_dim_param);
-		isl_set *trans_set =
-			isl_set_move_dims(isl_set_copy(input_set), isl_dim_param,
-							  nbre_params, isl_dim_set, 0, mode - 1);
+	}
+	else {
+		isl_space *space = space = isl_set_get_space(input_set);
+    		int nbre_params=isl_space_dim(space, isl_dim_param); 
+		isl_set *trans_set = isl_set_move_dims(
+		isl_set_copy(input_set), isl_dim_param, nbre_params,
+		isl_dim_set, 0,
+		mode-1);
+		
 		main_var_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
 		isl_space_free(space);
 		isl_set_free(trans_set);
 	}
-
 	isl_pw_aff_to_c_if_statement(main_var_min, input_header_file, main_var);
 	isl_pw_aff_free(main_var_min);
-
 	fprintf(input_header_file, "\n");
 	isl_pw_aff *upper_bound_max;
-
+	
 	if (mode == 0) {
 		upper_bound_max = isl_set_dim_max(isl_set_copy(input_set), 0);
-	} else {
-		isl_space *space = isl_set_get_space(input_set);
-		int nbre_params = isl_space_dim(space, isl_dim_param);
-		isl_set *trans_set =
-			isl_set_move_dims(isl_set_copy(input_set), isl_dim_param,
-							  nbre_params, isl_dim_set, 0, mode - 1);
+	}
+	else {
+		isl_space *space = space = isl_set_get_space(input_set);
+    		int nbre_params=isl_space_dim(space, isl_dim_param); 
+		isl_set *trans_set = isl_set_move_dims(
+		isl_set_copy(input_set), isl_dim_param, nbre_params,
+		isl_dim_set, 0,
+		mode-1);
 		upper_bound_max = isl_set_dim_max(isl_set_copy(trans_set), 0);
 		isl_space_free(space);
 		isl_set_free(trans_set);
 	}
-
+		
 	isl_pw_aff_to_c_if_statement(upper_bound_max, input_header_file,
 								 "upper_bound");
 
@@ -443,7 +653,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 
 	c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
 	isl_local_space_free(ls);
-
 	if (mode == 0) {
 		c = isl_constraint_set_coefficient_si(c, isl_dim_out, 0, 1);
 	} else {
@@ -452,25 +661,41 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	c = isl_constraint_set_coefficient_si(c, isl_dim_param, nb_param, -1);
 
 	input_set_copy = isl_set_add_constraint(input_set_copy, c);
-
+	
 	if (mode == 0) {
+		/* The inner dims must be instantiated at the LEXICOGRAPHICALLY FIRST
+		 * point of the domain at main_var = m -- i.e. each dim at its minimum
+		 * with the PRECEDING dims already fixed at theirs.
+		 *
+		 * isl_set_dim_min(set, j) projects the other dims out, so it minimises
+		 * dim j over their whole range. That is wrong as soon as an inner bound
+		 * carries a NEGATIVE coefficient on an outer dim: for knuth,
+		 * z >= y - x + 1 is minimised at x = ubx, while x itself is emitted
+		 * just above as x = lbx. The two instantiations then disagree and the
+		 * point handed to the Ranking polynomial is outside the domain.
+		 *
+		 * lexmin fixes each dim before the next is minimised, which is exactly
+		 * the point of rank 1 at main_var = m. */
+		isl_set *lex = isl_set_lexmin(isl_set_copy(input_set_copy));
 		for (size_t j = 1; j < nb_var; j++) {
-			isl_pw_aff *dim_min =
-				isl_set_dim_min(isl_set_copy(input_set_copy), j);
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
 				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
 			isl_pw_aff_free(dim_min);
 		}
+		isl_set_free(lex);
 	} else {
 		for (size_t k = mode; k < nb_var; k++) {
-
-			isl_space *space = isl_set_get_space(input_set_copy);
-			int nbre_params = isl_space_dim(space, isl_dim_param);
-			isl_set *trans_set =
-				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
-								  nbre_params, isl_dim_set, 0, k);
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
+		
+			isl_space *space = space = isl_set_get_space(input_set_copy);
+    			int nbre_params=isl_space_dim(space, isl_dim_param); 
+			isl_set *trans_set = isl_set_move_dims(
+			isl_set_copy(input_set_copy), isl_dim_param, nbre_params,
+			isl_dim_set, 0,
+			k);
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(trans_set), 0);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
 				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
@@ -479,7 +704,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			isl_set_free(trans_set);
 		}
 	}
-
 	fprintf(input_header_file, "\n");
 	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 
@@ -545,23 +769,39 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	input_set_copy = isl_set_add_constraint(input_set_copy, c);
 
 	if (mode == 0) {
+		/* The inner dims must be instantiated at the LEXICOGRAPHICALLY FIRST
+		 * point of the domain at main_var = m -- i.e. each dim at its minimum
+		 * with the PRECEDING dims already fixed at theirs.
+		 *
+		 * isl_set_dim_min(set, j) projects the other dims out, so it minimises
+		 * dim j over their whole range. That is wrong as soon as an inner bound
+		 * carries a NEGATIVE coefficient on an outer dim: for knuth,
+		 * z >= y - x + 1 is minimised at x = ubx, while x itself is emitted
+		 * just above as x = lbx. The two instantiations then disagree and the
+		 * point handed to the Ranking polynomial is outside the domain.
+		 *
+		 * lexmin fixes each dim before the next is minimised, which is exactly
+		 * the point of rank 1 at main_var = m. */
+		isl_set *lex = isl_set_lexmin(isl_set_copy(input_set_copy));
 		for (size_t j = 1; j < nb_var; j++) {
-			isl_pw_aff *dim_min =
-				isl_set_dim_min(isl_set_copy(input_set_copy), j);
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
 				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
 			isl_pw_aff_free(dim_min);
 		}
+		isl_set_free(lex);
 	} else {
 		for (size_t k = mode; k < nb_var; k++) {
-
-			isl_space *space = isl_set_get_space(input_set_copy);
-			int nbre_params = isl_space_dim(space, isl_dim_param);
-			isl_set *trans_set =
-				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
-								  nbre_params, isl_dim_set, 0, k);
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
+		
+			isl_space *space = space = isl_set_get_space(input_set_copy);
+    			int nbre_params=isl_space_dim(space, isl_dim_param); 
+			isl_set *trans_set = isl_set_move_dims(
+			isl_set_copy(input_set_copy), isl_dim_param, nbre_params,
+			isl_dim_set, 0,
+			k);
+			isl_pw_aff *dim_min =
+				isl_set_dim_min(isl_set_copy(trans_set), 0);
 			isl_pw_aff_to_c_if_statement(
 				dim_min, input_header_file,
 				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
@@ -570,6 +810,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			isl_set_free(trans_set);
 		}
 	}
+	
 	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 	if (mode < 2) {
 		fprintf(input_header_file, "m");
@@ -596,6 +837,8 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 					isl_set_get_dim_name(input_set, isl_dim_param, i));
 		}
 	}
+	
+	
 	fprintf(input_header_file, ");\n");
 	fprintf(input_header_file, "\t\tif (rank<=pc) %s++;\n", main_var);
 	fprintf(input_header_file, "\t}\n");
@@ -614,11 +857,8 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	return 0;
 }
 
-int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
-													  char *trahrhe_expressions,
-													  FILE *input_header_file,
-													  unsigned mode) {
-
+int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set, char *trahrhe_expressions, FILE *input_header_file, unsigned mode) {
+													  
 	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
 	isl_printer *p = isl_printer_to_str(printer_ctx);
@@ -678,8 +918,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	}
 	fprintf(input_header_file, ")\n"
 							   "{\n");
-
-	fprintf(input_header_file, "    long int %s;\n\n", main_var);
+							   
+							   
+	fprintf(input_header_file, "    long int %s;\n\n", main_var);						   
+							   
 
 	_IF_DEBUG(
 		fprintf(stderr, "trahrhe_expressions: %s\n", trahrhe_expressions));
@@ -716,10 +958,10 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			while (*start_expr == ' ')
 				start_expr++;
 			while (*start_cond_expr == ' ')
-				start_cond_expr++;
+				start_cond_expr++;	
 			while (*start_cond == ' ')
 				start_cond++;
-
+				
 			if (strlen(start_expr) ==
 				1) // test to exclude the "0" case that the parser doesnt handle
 				   // (may be too general but works fine)
@@ -731,8 +973,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						"        if %s\n"
 						"          return %s;\n"
 						"    }\n",
-						start_cond, main_var, start_expr, start_cond_expr,
-						main_var);
+						start_cond, main_var, start_expr, start_cond_expr, main_var);
 			} else {
 				// Use Maxima2Cfloat parser to convert Maxima syntax to C
 				// syntax
@@ -770,8 +1011,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 						"        if %s\n"
 						"          return %s;\n"
 						"    }\n",
-						start_cond, main_var, buffer, start_cond_expr,
-						main_var);
+						start_cond, main_var, buffer, start_cond_expr, main_var);
 
 				maxima2cfloat__delete_buffer(buf);
 				maxima2cfloat_lex_destroy();
@@ -858,7 +1098,7 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 						   isl_pw_qpolynomial **input_tiling_ehrhart,
 						   isl_pw_qpolynomial **input_tiling_ranking,
 						   int input_tiling_level, char **trahrhe_expressions,
-						   FILE *header_file, int gen_header_level) {
+						   FILE *header_file) {
 	// printf("### Printing tiling header ###\n\n");
 
 	fprintf(header_file,
@@ -879,41 +1119,36 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
 
-	if (gen_header_level <= 0) {
+	isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
+										 header_file);
 
-		isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
-											 header_file);
-
-		isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
-											 header_file);
-
-		if (trahrhe_expressions[0] != nullptr) {
-			isl_set_and_trahrhe_expressions_to_c_function_str(
-				input_set, trahrhe_expressions[0], header_file, 0);
-		} else {
-			isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
-		}
+	isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
+										 header_file);
+	if (trahrhe_expressions[0] != nullptr) {
+		isl_set_and_trahrhe_expressions_to_c_function_str(
+			input_set, trahrhe_expressions[0], header_file, 0);
+	} else {
+		isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
 	}
-
+	int nb_prog_param = isl_set_dim(input_set, isl_dim_param);
 	for (int i = 0; i < input_tiling_level - 1; i++) {
-		if (gen_header_level == -1 || gen_header_level == i + 1) {
-			isl_pw_qpolynomial_to_c_function_str(
-				input_tiling_ehrhart[i], input_tiling_set[i], 2, header_file);
-
-			isl_pw_qpolynomial_to_c_function_str(
-				input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
-
-			if (trahrhe_expressions[i + 1] != nullptr) {
-				isl_set_and_trahrhe_expressions_to_c_function_str(
-					input_tiling_set[i], trahrhe_expressions[i + 1],
-					header_file, 0);
-			} else {
-				isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
-													 header_file, 0);
-			}
+		isl_pw_qpolynomial_to_c_function_str(
+			input_tiling_ehrhart[i], input_tiling_set[i], 2, header_file);
+		isl_pw_qpolynomial_max_to_c_function_str(
+			input_tiling_ehrhart[i], input_tiling_set[i], nb_prog_param,
+			header_file);
+		isl_pw_qpolynomial_to_c_function_str(
+			input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
+		if (trahrhe_expressions[i + 1] != nullptr) {
+			isl_set_and_trahrhe_expressions_to_c_function_str(
+				input_tiling_set[i], trahrhe_expressions[i + 1], header_file,
+				0);
+		} else {
+			isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
+												 header_file, 0);
 		}
+		
 	}
-
 	return 0;
 }
 
