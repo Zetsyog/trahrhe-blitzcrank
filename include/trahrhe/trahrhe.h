@@ -116,18 +116,6 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
  */
 __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 
-/**
- * @brief Set the level for header generation.
- * The level for header generation determines which function will be generated
- * in the header file. If the level is set to -1, functions for all dimensions
- * will be generated. Else only the function for the specified dimension will be
- * generated.
- * @param context Pointer to the context.
- * @param gen_header_level The level for header generation.
- */
-void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
-										  int gen_header_level);
-
 /**************************************************************************
  *                  	   Computation functions
  ************************************************************************ */

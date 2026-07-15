@@ -87,6 +87,7 @@ E:  E '+' T 	  { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("+")),$3
   | T		  { $$=$1; }
   ;
 T:  T '*' F       { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("*")),$3); }
+  | NUMBER T    	{ $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("*")),$2); } 
   | T '/' F       { $$=maxima2cfloat_concat(maxima2cfloat_concat($1,strdup("/")),$3); }
   | F		  { $$=$1; }
   ;

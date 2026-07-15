@@ -214,7 +214,6 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 
 void trahrhe_generate_c_header(trahrhe_context_t *context,
 							   char *const output_file) {
-	// TODO
 	assert(context && "Context is nullptr");
 	FILE *header_file = fopen(output_file, "w");
 	if (!header_file) {

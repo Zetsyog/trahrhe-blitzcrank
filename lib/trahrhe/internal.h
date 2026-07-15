@@ -61,7 +61,6 @@ struct trahrhe_context {
 	bool use_dichotomy;
 	isl_ctx *isl_context;
 	isl_set *input_domain;
-	int gen_header_level;
 
 	/* Computed results */
 	/**
