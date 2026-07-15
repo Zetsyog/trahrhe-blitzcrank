@@ -45,7 +45,6 @@ trahrhe_context_t *trahrhe_context_alloc() {
 	context->ranking_polynomials = nullptr;
 	context->tiling_set_list = nullptr;
 	context->npolynomials = 0;
-	context->gen_header_level = -1;
 	return context;
 }
 
@@ -278,8 +277,7 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		for (size_t i = 0; i < context->tile_level; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
-					context->tile_level);
+					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0, context->tile_level);
 		}
 	}
 
@@ -300,13 +298,6 @@ void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							 char **trahrhe_expressions) {
 	assert(context && "Context is null");
 	assert(fp && "Output path is null");
-
-	if (context->gen_header_level > isl_set_n_dim(context->input_domain)) {
-		TRAHRHE_LOG_ERROR(context,
-						  "gen_header_level is greater than the number of "
-						  "dimensions in the input domain\n");
-		exit(1);
-	}
 
 	size_t nset = 0;
 	isl_set **tiling_set = trahrhe_get_tiling_set_list(context, &nset);
@@ -340,16 +331,15 @@ void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 	if (context->tile_level == 1) {
 		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
 							   ranking_polynomials[0], nullptr, nullptr,
-							   nullptr, 1, trahrhe_expressions, fp,
-							   context->gen_header_level);
+							   nullptr, 1, trahrhe_expressions, fp);
 	}
 
 	if (context->tile_level > 1) {
+
 		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
 							   ranking_polynomials[0], tiling_set + 1,
 							   ehrhart_polynomials + 1, ranking_polynomials + 1,
-							   context->tile_level, trahrhe_expressions, fp,
-							   context->gen_header_level);
+							   context->tile_level, trahrhe_expressions, fp);
 	}
 }
 
@@ -364,11 +354,4 @@ void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
 	assert(input_domain != nullptr && "Input domain is null");
 
 	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain, nexpr);
-}
-
-void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
-										  int gen_header_level) {
-	if (context) {
-		context->gen_header_level = gen_header_level;
-	}
 }
