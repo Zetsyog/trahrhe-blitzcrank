@@ -11,6 +11,7 @@ struct trahrhe_options {
 	char *domain;
 	char *header_path;
 	long tile_level;
+	int gen_header_level;
 	bool gen_header;
 	bool use_dichotomy;
 	bool quiet;

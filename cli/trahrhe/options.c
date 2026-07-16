@@ -58,6 +58,7 @@ trahrhe_options_t *trahrhe_options_alloc() {
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
 	options->quiet = false;
+	options->gen_header_level = -1; // default to all header generation	
 	return options;
 }
 
@@ -95,6 +96,33 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			break; // No more options
 		}
 		switch (opt) {
+		case 0:
+			if (strcmp(longopts[option_index].name, "gen-header-level") == 0) {
+				char *endptr;
+				options->gen_header_level = strtol(optarg, &endptr, 10);
+				if (errno != 0) {
+					if (errno == ERANGE) {
+						fprintf(stderr, "Error: Header generation level %s\n",
+								options->gen_header_level == INT_MIN
+									? "underflow"
+									: "overflow");
+					} else if (errno == EINVAL) {
+						fprintf(stderr, "Error: Header generation level must "
+										"be a valid number\n");
+					}
+					usage(argv[0]);
+					exit(EXIT_FAILURE);
+				}
+				if (*endptr != '\0') {
+					fprintf(stderr,
+							"Error: could not parse header generation level. "
+							"'%s' is not a valid number\n",
+							optarg);
+					usage(argv[0]);
+					exit(EXIT_FAILURE);
+				}
+			}
+			break;		
 		case 'd':
 			if (options->domain) {
 				free(options->domain); // Free previously allocated memory
