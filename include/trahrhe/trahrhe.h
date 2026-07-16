@@ -116,6 +116,9 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
  */
 __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 
+void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
+										  int gen_header_level);
+
 /**************************************************************************
  *                  	   Computation functions
  ************************************************************************ */

@@ -355,3 +355,10 @@ void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
 
 	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain, nexpr);
 }
+
+void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
+										  int gen_header_level) {
+	if (context) {
+		context->gen_header_level = gen_header_level;
+	}
+}
