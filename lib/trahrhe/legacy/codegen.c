@@ -1134,7 +1134,7 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
 		}
 	}
-
+         int nb_prog_param = isl_set_dim(input_set, isl_dim_param);
 	for (int i = 0; i < input_tiling_level - 1; i++) {
 		if (gen_header_level == -1 || gen_header_level == i + 1) {
 			isl_pw_qpolynomial_to_c_function_str(
