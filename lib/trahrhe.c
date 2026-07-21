@@ -278,7 +278,8 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		for (size_t i = 0; i < context->tile_level; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0, context->tile_level);
+					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
+					context->tile_level);
 		}
 	}
 
@@ -299,13 +300,13 @@ void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							 char **trahrhe_expressions) {
 	assert(context && "Context is null");
 	assert(fp && "Output path is null");
-	
+
 	if (context->gen_header_level > isl_set_n_dim(context->input_domain)) {
 		TRAHRHE_LOG_ERROR(context,
 						  "gen_header_level is greater than the number of "
 						  "dimensions in the input domain\n");
 		exit(1);
-	}	
+	}
 
 	size_t nset = 0;
 	isl_set **tiling_set = trahrhe_get_tiling_set_list(context, &nset);

@@ -55,7 +55,20 @@ trahrhe -d "[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 
 
 trahrhe -d "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}" -g -t3 -n
 
+# phd perf study
+trahrhe -d "[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }" -t1
+
+trahrhe -d "[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }" -g -t3 -n
+
+trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and 2 + 2t0 <= t1 < _PB_N + 2t0 and 2 + 2t0 <= t2 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0 }"
+
+
 ```
+
+## CMake options
+
+- `-DBARVINOK_PATH=<path>`: Path to the barvinok installation (default: `None`, i.e., use system installation)
+- `-DISL_INSTALL_PATH=<path>`: Path to the isl installation (default: `None`, i.e., use system installation)
 
 ## Run tests
 

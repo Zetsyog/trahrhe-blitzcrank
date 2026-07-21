@@ -68,7 +68,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 char *transform_ranking_polynomials_into_trahrhe_expressions(
 	__isl_take isl_set *input_set,
-	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension, size_t tiling_level);
+	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension,
+	size_t tiling_level);
 
 typedef struct {
 	int out_pos; // Position of the isl_dim_out

@@ -58,7 +58,7 @@ trahrhe_options_t *trahrhe_options_alloc() {
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
 	options->quiet = false;
-	options->gen_header_level = -1; // default to all header generation	
+	options->gen_header_level = -1; // default to all header generation
 	return options;
 }
 
@@ -122,7 +122,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 					exit(EXIT_FAILURE);
 				}
 			}
-			break;		
+			break;
 		case 'd':
 			if (options->domain) {
 				free(options->domain); // Free previously allocated memory
@@ -149,7 +149,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			}
 			options->header_path = strdup(optarg); // Duplicate the string
 			break;
-		case 't':
+		case 't': {
 			char *endptr;
 			options->tile_level = strtol(optarg, &endptr, 10);
 			if (errno != 0) {
@@ -174,6 +174,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			}
 
 			break;
+		}
 		case 'p':
 			options->print_results = true;
 			break;

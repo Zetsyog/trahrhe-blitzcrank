@@ -27,13 +27,12 @@ extern "C" {
 int isl_pw_qpolynomial_to_c_function_str(
 	__isl_keep isl_pw_qpolynomial *input_pw_qpolynomial,
 	__isl_keep isl_set *input_set, int function_type, FILE *input_header_file);
-	
+
 // Convert the MAXIMUM of a tiling Ehrhart pw_qpolynomial over width-1 bands
 // (lb<dim> == ub<dim>) into a C function string, using barvinok's `ub`.
 int isl_pw_qpolynomial_max_to_c_function_str(
 	__isl_keep isl_pw_qpolynomial *input_pw_qpolynomial,
-	__isl_keep isl_set *input_set, int nb_prog_param,
-	FILE *input_header_file);	
+	__isl_keep isl_set *input_set, int nb_prog_param, FILE *input_header_file);
 
 // Convert a isl_pw_multi_aff into a string C function that returns the
 // lexicographical min or max
