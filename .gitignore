@@ -14,3 +14,14 @@ trahrhe-legacy/
 barvinok_compile_commands.json
 compile_commands.json
 gen_compile_commands.py
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml

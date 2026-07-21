@@ -6,12 +6,15 @@ project(trahrhe)
 
 include(GNUInstallDirs)
 
+# Default behaviour is to build the CLI, but allow the user to disable it
+option(BUILD_CLI "Build the command line interface" ON)
+
 # Trahrhe version
 set(TRAHRHE_VERSION_MAJOR 6)
 set(TRAHRHE_VERSION_MINOR 0)
 set(TRAHRHE_VERSION_PATCH 0-dev)
 set(TRAHRHE_VERSION
-    ${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.${TRAHRHE_VERSION_PATCH})
+  ${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.${TRAHRHE_VERSION_PATCH})
 
 # Set the C standard
 set(CMAKE_C_STANDARD 23)
@@ -42,7 +45,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 
 if(CMAKE_EXPORT_COMPILE_COMMANDS)
   set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES
-      ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
+    ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
 endif()
 
 # Add clang-tidy target
@@ -89,7 +92,7 @@ install(
   PATTERN "*.h")
 
 export(EXPORT trahrheTargets
-       FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
+  FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
@@ -103,13 +106,15 @@ configure_package_config_file(
   INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
 
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
-              "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
+  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
 
 install(
   EXPORT trahrheTargets
   FILE trahrhe-targets.cmake
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
 
-# Install the CLI executable
-install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)
+if(BUILD_CLI)
+  # Install the CLI executable
+  install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)
+endif()
