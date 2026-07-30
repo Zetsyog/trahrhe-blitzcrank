@@ -1,7 +1,6 @@
 #ifndef TRAHRHE_INTERNAL_H
 #define TRAHRHE_INTERNAL_H
 
-#include "isl/polynomial_type.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
