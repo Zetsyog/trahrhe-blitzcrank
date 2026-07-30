@@ -97,7 +97,7 @@ isl_stat rename_constraint_var(__isl_take isl_constraint *c, void *user) {
 			isl_val *mod;
 			isl_val *res;
 			isl_set *set =
-				isl_basic_set_to_set(isl_basic_set_copy(data->input_basic_set));
+				isl_set_from_basic_set(isl_basic_set_copy(data->input_basic_set));
 			isl_stat is_ok =
 				isl_set_dim_residue_class_val(set, pos_dim_out_mod, &mod, &res);
 			isl_set_free(set);
@@ -357,7 +357,7 @@ isl_stat process_constraint_for_bound_set(__isl_take isl_basic_set *bset,
 
 	data_set->input_set =
 		isl_set_union(data_set->input_set,
-					  isl_basic_set_to_set(data_basic_set.input_basic_set));
+					  isl_set_from_basic_set(data_basic_set.input_basic_set));
 
 	isl_basic_set_free(bset);
 
@@ -400,7 +400,7 @@ isl_stat duplicate_moved_var_constraint_set(__isl_take isl_basic_set *bset,
 									 &data_basic_set);
 
 	data->input_set = isl_set_union(
-		data->input_set, isl_basic_set_to_set(data_basic_set.input_basic_set));
+		data->input_set, isl_set_from_basic_set(data_basic_set.input_basic_set));
 
 	isl_basic_set_free(bset);
 
