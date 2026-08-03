@@ -303,9 +303,15 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	for (int i = 0; i < nb_pairs; i++) {
 		size_t nlen = strlen(ub_names[i]);
 		for (char *q = body; (q = strstr(q, ub_names[i])) != nullptr; q += nlen) {
-			char before = (q == body) ? ' ' : *(q - 1);
+			/* isl writes coefficients glued to the parameter ("32ub..."), so a
+			 * digit run is a boundary unless it is itself the tail of an
+			 * identifier. */
+			const char *p = q;
+			while (p > body && isdigit((unsigned char)*(p - 1)))
+				p--;
+			char before = (p == body) ? ' ' : *(p - 1);
 			char after = *(q + nlen);
-			if (isalnum((unsigned char)before) || before == '_' ||
+			if (isalpha((unsigned char)before) || before == '_' ||
 				isalnum((unsigned char)after) || after == '_')
 				continue;
 			memcpy(q, lb_names[i], nlen);
