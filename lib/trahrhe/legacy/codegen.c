@@ -271,19 +271,22 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	}
 	snprintf(function_name, function_name_len, "%s_Ehrhart_max", dim_name);
 
-	// lb/ub of the first tiling level sit right after the program params
-	// (see math.c: added at positions nb_param + i*2 and nb_param + i*2 + 1).
-	const int lb_pos = nb_prog_param;
-	const int ub_pos = nb_prog_param + 1;
+	// One lb/ub pair per enclosing tiling level (math.c adds them at
+	// nb_prog_param + 2i and +1). Level 1 has none: the polynomial is already a
+	// function of the program parameters, and there is nothing to maximise over.
+	const int nb_param = isl_set_dim(input_set, isl_dim_param);
+	const int nb_pairs = (nb_param - nb_prog_param) / 2;
+
+	const char **lb_names = calloc(nb_pairs ? nb_pairs : 1, sizeof(char *));
+	const char **ub_names = calloc(nb_pairs ? nb_pairs : 1, sizeof(char *));
+	for (int i = 0; i < nb_pairs; i++) {
+		lb_names[i] = isl_set_get_dim_name(input_set, isl_dim_param, nb_prog_param + 2 * i);
+		ub_names[i] = isl_set_get_dim_name(input_set, isl_dim_param, nb_prog_param + 2 * i + 1);
+	}
 
 	// --- 1. Sérialiser le pw_qpolynomial ------------------------------------
 	//   format : "[p..., lb<d>, ub<d>] -> { expr : cond; expr : cond }"
 	char *src = isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
-
-	const char *lb_name =
-		isl_set_get_dim_name(input_set, isl_dim_param, lb_pos);
-	const char *ub_name =
-		isl_set_get_dim_name(input_set, isl_dim_param, ub_pos);
 
 	// Corps : tout ce qui suit la première '{' (accolade fermante incluse)
 	char *brace = strchr(src, '{');
@@ -297,22 +300,28 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	// --- 2. Substituer ub<d> -> lb<d> (bande de largeur 1) -------------------
 	//   lb_name et ub_name ont la MEME longueur ("lb"+d / "ub"+d) : on peut
 	//   réécrire sur place. On vérifie qu'il s'agit bien d'un token entier.
-	size_t nlen = strlen(ub_name);
-	for (char *q = body; (q = strstr(q, ub_name)) != nullptr; q += nlen) {
-		char before = (q == body) ? ' ' : *(q - 1);
-		char after = *(q + nlen);
-		int tok_before = isalnum((unsigned char)before) || before == '_';
-		int tok_after = isalnum((unsigned char)after) || after == '_';
-		if (tok_before || tok_after)
-			continue; // sous-chaîne d'un autre identifiant : ne pas toucher
-		memcpy(q, lb_name, nlen);
+	for (int i = 0; i < nb_pairs; i++) {
+		size_t nlen = strlen(ub_names[i]);
+		for (char *q = body; (q = strstr(q, ub_names[i])) != nullptr; q += nlen) {
+			char before = (q == body) ? ' ' : *(q - 1);
+			char after = *(q + nlen);
+			if (isalnum((unsigned char)before) || before == '_' ||
+				isalnum((unsigned char)after) || after == '_')
+				continue;
+			memcpy(q, lb_names[i], nlen);
+		}
 	}
 
 	// --- 3. Reconstruire : lb<d> devient une dimension de DOMAINE ------------
 	//   ISL exige que CHAQUE morceau répète le tuple : "[lb] -> expr : cond"
 	int nb_piece = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
 
-	size_t cap = strlen(body) + nb_piece * (strlen(lb_name) + 10) + 128;
+	// Each piece now repeats the whole tuple, so every lb name counts once per
+	// piece, plus its separator.
+	size_t cap = strlen(body) + 128;
+	for (int i = 0; i < nb_pairs; i++)
+		cap += (size_t)nb_piece * (strlen(lb_names[i]) + 4);
+	cap += (size_t)nb_piece * 8;   // les "[", "] -> " et "; " de chaque morceau
 	for (int i = 0; i < nb_prog_param; i++)
 		cap += strlen(isl_set_get_dim_name(input_set, isl_dim_param, i)) + 4;
 
@@ -349,7 +358,11 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 			trahrhe_safe_strcat(newstr, "; ", cap);
 		}
 		trahrhe_safe_strcat(newstr, "[", cap);
-		trahrhe_safe_strcat(newstr, lb_name, cap);
+		for (int i = 0; i < nb_pairs; i++) {
+			if (i > 0)
+				trahrhe_safe_strcat(newstr, ", ", cap);
+			trahrhe_safe_strcat(newstr, lb_names[i], cap);
+		}
 		trahrhe_safe_strcat(newstr, "] -> ", cap);
 		while (*piece == ' ')
 			piece++;
@@ -381,9 +394,11 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 
 	fprintf(input_header_file,
 			"/**************** %s : max Ehrhart over width-1 bands "
-			"(%s == %s) ****************/\n"
+			"(%s) ****************/\n"
 			"static inline long int %s(",
-			function_name, lb_name, ub_name, function_name);
+			function_name,
+			nb_pairs > 0 ? "lb == ub at every enclosing level" : "no enclosing level",
+			function_name);
 
 	if (nb_prog_param > 0) {
 		for (int i = 0; i < nb_prog_param; i++) {
