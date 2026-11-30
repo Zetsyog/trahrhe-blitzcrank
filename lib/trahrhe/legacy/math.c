@@ -450,10 +450,12 @@ isl_stat add_union(isl_set *set, isl_aff *aff, void *user) {
 		set_str_final = calloc(set_str_len, sizeof(char));
 		snprintf(set_str_final, set_str_len, "%s }", set_str);
 	} else {
-		char *add_constraints_ctx = nullptr;
+		// Everything after the first ':' (constraints and the closing '}'):
+		// the constraints may contain ':' themselves, e.g. exists (e0 : ...),
+		// so splitting on every ':' truncated them.
 		char *tmp_set_str = isl_set_to_str(set);
-		strtok_r(tmp_set_str, ":", &add_constraints_ctx);
-		char *add_constraints = strtok_r(nullptr, ":", &add_constraints_ctx);
+		char *add_constraints = strchr(tmp_set_str, ':');
+		add_constraints = add_constraints ? add_constraints + 1 : tmp_set_str + strlen(tmp_set_str);
 		set_str_len = strlen(set_str) + strlen(add_constraints) + 64;
 		set_str_final = calloc(set_str_len, sizeof(char));
 		snprintf(set_str_final, set_str_len, "%s and %s", set_str,
