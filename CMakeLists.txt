@@ -1,15 +1,32 @@
 # C23 support needs CMake 3.21
 cmake_minimum_required(VERSION 3.21)
 
+# The version comes from the VERSION file: X.Y.Z, plus a suffix such as -dev
+# between releases. flake.nix and scripts/release.sh read the same file.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" _trahrhe_version_line
+     LIMIT_COUNT 1)
+if(NOT _trahrhe_version_line MATCHES
+   "^([0-9]+\\.[0-9]+\\.[0-9]+)(-[0-9A-Za-z.-]+)?$")
+  message(
+    FATAL_ERROR
+      "VERSION: expected X.Y.Z or X.Y.Z-suffix, got '${_trahrhe_version_line}'")
+endif()
+set(_trahrhe_version_number "${CMAKE_MATCH_1}")
+# appended to the version string (empty for a release)
+set(TRAHRHE_VERSION_SUFFIX "${CMAKE_MATCH_2}")
+# re-run configure when VERSION changes
+set_property(
+  DIRECTORY
+  APPEND
+  PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+
 # barvinok is C++ but only linked (static archive + libstdc++): C is enough
 project(
   trahrhe
-  VERSION 6.0.0
+  VERSION ${_trahrhe_version_number}
   DESCRIPTION "Inverted ranking Ehrhart polynomial calculator"
   LANGUAGES C)
 
-# appended to the version string (empty for a release)
-set(TRAHRHE_VERSION_SUFFIX "-dev")
 set(TRAHRHE_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
 set(TRAHRHE_VERSION_MINOR ${PROJECT_VERSION_MINOR})
 set(TRAHRHE_VERSION_PATCH ${PROJECT_VERSION_PATCH})

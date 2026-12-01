@@ -36,7 +36,7 @@
 
         trahrhe = pkgs.stdenv.mkDerivation {
           pname = "trahrhe";
-          version = "6.0.0-dev";
+          version = pkgs.lib.fileContents ./VERSION;
           src = self;
           buildInputs = buildDeps;
           nativeBuildInputs = nativeDeps ++ [ pkgs.makeWrapper ];
@@ -84,6 +84,7 @@
             gdb
             clang-tools # clang-format / clang-tidy / clangd
             cmake-format
+            git-cliff # CHANGELOG.md and release notes (cliff.toml)
           ];
         };
       }

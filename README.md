@@ -132,6 +132,11 @@ from the `RANK_KNOWN_BUGS` list of its domain.
 To add a domain, write its loop nest in `test/rank/<name>.c` (copy an existing
 file), declare it with `trahrhe_test_domain()` and record its golden files.
 
+## Releases
+
+The version is in the `VERSION` file and changes are listed in `CHANGELOG.md`.
+To make a release, follow [RELEASING.md](RELEASING.md).
+
 ## API documentation
 
 // *TODO*

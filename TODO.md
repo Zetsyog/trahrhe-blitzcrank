@@ -67,3 +67,8 @@ pipeline, check:
   checked by the `memcheck` job
 - that the local nix cache keeps barvinok between pipelines (it is built from
   source)
+
+The release jobs (`release-tarball`, `release`, see `RELEASING.md`) only run
+on `vX.Y.Z` tags and have never run. On the first release, check that the
+generic package registry is enabled on gitlab.inria.fr. If it is not, link the
+`dist/` job artifacts from the release (`expire_in: never`) instead.
