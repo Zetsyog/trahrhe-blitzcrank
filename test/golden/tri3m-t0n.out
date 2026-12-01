@@ -1,0 +1,61 @@
+Trahrhe computations:
+Domain:
+[N, M] -> { [i, j, k] : i < N and 0 <= j <= i and 0 <= k <= M }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N > 0 and M >= 0 
+Ehrhart Expression :
+    ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    i < N and 0 < j <= i and 0 <= k <= M
+Ranking Expression :
+    (((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + (1 + M) * j) + k) 
+
+Case no. 1
+----------
+Validity domain :
+    j = 0 and 0 < i < N and 0 <= k <= M
+Ranking Expression :
+    ((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + k) 
+
+Case no. 2
+----------
+Validity domain :
+    i = 0 and j = 0 and N > 0 and 0 <= k <= M 
+Ranking Expression :
+    (1 + k) 
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((3 + 2 * M))  <= pc) && (pc <=  ((((N + N*N) + (N + N*N) * M))/2) ) && ((-2 + N >= 0 && M >= 0) ) 
+
+==== j Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( ((3 + 2 * M))  <= pc) && (pc <=  ((((N + N*N) + (N + N*N) * M))/2) ) && ((M >= 0 && -1 + i >= 0 && -1 + N - i >= 0) ) 
+
+==== k Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( ((3 + 2 * M))  <= pc) && (pc <=  ((((N + N*N) + (N + N*N) * M))/2) ) && ((M >= 0 && -1 + N - i >= 0 && -1 + j >= 0 && i - j >= 0) ) 
+

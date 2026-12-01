@@ -1,0 +1,2671 @@
+Trahrhe computations:
+Domain:
+{ [x, y, z] : 2x - y <= 2z <= 39 + 2x - y and ((x <= 11 and y <= 1 + 2x and 3y >= 2x) or (x >= 15 and y >= -18 + 2x and 3y <= 51 + 2x) or (12 <= x <= 14 and 2x <= 3y <= 51 + 2x)); [x, y = -19 + 2x, z] : 15 <= x <= 26 and 10 <= z <= 28 }
+
+Tiling level 0:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 1
+----------
+Validity domain :
+    Whole domain
+Ehrhart Expression :
+     5428 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    x >= 16 and y >= -17 + 2x and 3y <= 51 + 2x and 2x - y <= 2z <= 39 + 2x - y
+Ranking Expression :
+    ((((((-4605 + 698 * x) + 20 * y) + z) + (61/6 - 40 * x) * floor((x)/3) + 30 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((59/6 - 40 * x) + 60 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (30 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) + floor((y)/2)) 
+
+Case no. 1
+----------
+Validity domain :
+    y = -18 + 2x and 16 <= x <= 26 and 9 <= z <= 28
+Ranking Expression :
+    ((((-4974 + 739 * x) + z) + (61/6 - 40 * x) * floor((x)/3) + 30 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((59/6 - 40 * x) + 60 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (30 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) 
+
+Case no. 2
+----------
+Validity domain :
+    x = 15 and 13 <= y <= 27 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((2965 + 20 * y) + z) + floor((y)/2)) 
+
+Case no. 3
+----------
+Validity domain :
+    x = 15 and y = 12 and 9 <= z <= 28
+Ranking Expression :
+    (3211 + z) 
+
+Case no. 4
+----------
+Validity domain :
+    0 < x <= 11 and y <= 1 + 2x and 3y >= 3 + 2x and 2x - y <= 2z <= 39 + 2x - y
+Ranking Expression :
+    ((((((1 + 113/6 * x - 1/2 * x^2 + 2/3 * x^3) + 20 * y) + z) + (-55/6 + 81/2 * x - 3 * x^2) * floor((x)/3) + (-59/2 + 9/2 * x) * floor((x)/3)^2 - 7/3 * floor((x)/3)^3) + ((-91/3 + 85/2 * x - 3 * x^2) + (-125/2 + 9 * x) * floor((x)/3) - 13/2 * floor((x)/3)^2) * floor((1 + x)/3) + ((-65/2 + 9/2 * x) - 7 * floor((x)/3)) * floor((1 + x)/3)^2 - 13/6 * floor((1 + x)/3)^3) + floor((y)/2)) 
+
+Case no. 5
+----------
+Validity domain :
+    0 < x <= 11 and 2x <= 3y <= 2 + 2x and 2x - y <= 2z <= 39 + 2x - y
+Ranking Expression :
+    ((((1 + 26/3 * x + 19/2 * x^2 - 1/6 * x^3) + (11/6 + 3/2 * x + 1/2 * x^2) * y + (-3/2 - x) * y^2 + 2/3 * y^3) + z) + ((85/3 + 20 * x + 1/2 * x^2) + (3/2 + x) * y - y^2) * floor((2 + x)/3) + ((-63/2 - 5/2 * x) + 1/2 * y) * floor((2 + x)/3)^2 + 13/6 * floor((2 + x)/3)^3) 
+
+Case no. 6
+----------
+Validity domain :
+    13 <= x <= 14 and 3 + 2x <= 3y <= 51 + 2x and 2x - y <= 2z <= 39 + 2x - y
+Ranking Expression :
+    ((((-3002 + 1171/2 * x - 20 * x^2 + 1/2 * x^3) + 20 * y) + z) + floor((y)/2)) 
+
+Case no. 7
+----------
+Validity domain :
+    13 <= x <= 14 and 2x <= 3y <= 2 + 2x and 2x - y <= 2z <= 39 + 2x - y
+Ranking Expression :
+    ((-3273 + 1267/2 * x - 21 * x^2 + 1/2 * x^3) + z) 
+
+Case no. 8
+----------
+Validity domain :
+    x = 12 and 9 <= y <= 25 and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((1989 + 20 * y) + z) + floor((y)/2)) 
+
+Case no. 9
+----------
+Validity domain :
+    x = 12 and y = 8 and 8 <= z <= 27
+Ranking Expression :
+    (2153 + z) 
+
+Case no. 10
+----------
+Validity domain :
+    x = 0 and y = 1 and 0 <= z <= 19
+Ranking Expression :
+    (21 + z) 
+
+Case no. 11
+----------
+Validity domain :
+    y = -19 + 2x and 16 <= x <= 26 and 10 <= z <= 28
+Ranking Expression :
+    ((((-4994 + 739 * x) + z) + (61/6 - 40 * x) * floor((x)/3) + 30 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((59/6 - 40 * x) + 60 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (30 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) 
+
+Case no. 12
+----------
+Validity domain :
+    x = 15 and y = 11 and 10 <= z <= 28
+Ranking Expression :
+    (3191 + z) 
+
+Case no. 13
+----------
+Validity domain :
+    x = 0 and y = 0 and 0 <= z <= 19 
+Ranking Expression :
+    (((1 - x) + z) + floor((y)/2)) 
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)
+
+Tiling level 1:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbx >= 16 and lbx <= ubx <= 26
+Ehrhart Expression :
+    ((((((739 - 739 * lbx) + 699 * ubx) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (91/3 - 40 * ubx) * floor((ubx)/3) + 61/2 * floor((ubx)/3)^2 + 1/6 * floor((ubx)/3)^3) + ((89/3 - 40 * ubx) + 59 * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + (61/2 + 1/2 * floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 1/6 * floor((1 + ubx)/3)^3) 
+
+Case no. 1
+----------
+Validity domain :
+    lbx = 15 and 15 <= ubx <= 26
+Ehrhart Expression :
+    (((-7446 + 699 * ubx) + (91/3 - 40 * ubx) * floor((ubx)/3) + 61/2 * floor((ubx)/3)^2 + 1/6 * floor((ubx)/3)^3) + ((89/3 - 40 * ubx) + 59 * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + (61/2 + 1/2 * floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 1/6 * floor((1 + ubx)/3)^3) 
+
+Case no. 2
+----------
+Validity domain :
+    lbx < 0 and 15 <= ubx <= 26
+Ehrhart Expression :
+    (((-3980 + 680 * ubx) + (91/3 - 40 * ubx) * floor((ubx)/3) + 61/2 * floor((ubx)/3)^2 + 1/6 * floor((ubx)/3)^3) + ((89/3 - 40 * ubx) + 59 * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + (61/2 + 1/2 * floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 1/6 * floor((1 + ubx)/3)^3) 
+
+Case no. 3
+----------
+Validity domain :
+    0 <= lbx <= 11 and 15 <= ubx <= 26
+Ehrhart Expression :
+    ((((((-4246 - 40 * lbx) + 699 * ubx) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (91/3 - 40 * ubx) * floor((ubx)/3) + 61/2 * floor((ubx)/3)^2 + 1/6 * floor((ubx)/3)^3) + ((89/3 - 40 * ubx) + 59 * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + (61/2 + 1/2 * floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 1/6 * floor((1 + ubx)/3)^3) 
+
+Case no. 4
+----------
+Validity domain :
+    12 <= lbx <= 14 and 15 <= ubx <= 26
+Ehrhart Expression :
+    (((((-1912 - 873/2 * lbx + 9/2 * lbx^2) + 699 * ubx) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) + (91/3 - 40 * ubx) * floor((ubx)/3) + 61/2 * floor((ubx)/3)^2 + 1/6 * floor((ubx)/3)^3) + ((89/3 - 40 * ubx) + 59 * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + (61/2 + 1/2 * floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 1/6 * floor((1 + ubx)/3)^3) 
+
+Case no. 5
+----------
+Validity domain :
+    lbx < 0 and ubx >= 27
+Ehrhart Expression :
+    5200 
+
+Case no. 6
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx >= 27
+Ehrhart Expression :
+    (((5200 - 40 * lbx) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 7
+----------
+Validity domain :
+    12 <= lbx <= 14 and ubx >= 27
+Ehrhart Expression :
+    ((7534 - 873/2 * lbx + 9/2 * lbx^2) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 8
+----------
+Validity domain :
+    15 <= lbx <= 26 and ubx >= 27
+Ehrhart Expression :
+    ((((9900 - 1461/2 * lbx + 19/2 * lbx^2) + (1/6 + 1/2 * lbx - 1/2 * lbx^2) * floor((lbx)/3) + (-1/2 + lbx) * floor((lbx)/3)^2 - 2/3 * floor((lbx)/3)^3) + (5/6 + 3/2 * lbx + 1/2 * lbx^2) * floor((1 + lbx)/3) + (-3/2 - lbx) * floor((1 + lbx)/3)^2 + 2/3 * floor((1 + lbx)/3)^3) + (((21/2 + 21 * lbx) + (-1/2 + lbx) * floor((lbx)/3) - floor((lbx)/3)^2) + (-3/2 - lbx) * floor((1 + lbx)/3) + floor((1 + lbx)/3)^2) * floor((2 + lbx)/3) + ((-61/2 - 1/2 * floor((lbx)/3)) + 1/2 * floor((1 + lbx)/3)) * floor((2 + lbx)/3)^2) 
+
+Case no. 9
+----------
+Validity domain :
+    ubx = 14 and lbx < 0
+Ehrhart Expression :
+    3200 
+
+Case no. 10
+----------
+Validity domain :
+    lbx < 0 and 12 <= ubx <= 13
+Ehrhart Expression :
+    (-4758 + 1705/2 * ubx - 41/2 * ubx^2) 
+
+Case no. 11
+----------
+Validity domain :
+    ubx = 14 and 0 <= lbx <= 11
+Ehrhart Expression :
+    (((3200 - 40 * lbx) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 12
+----------
+Validity domain :
+    0 <= lbx <= 11 and 12 <= ubx <= 13
+Ehrhart Expression :
+    ((((-4758 - 40 * lbx) + 1705/2 * ubx - 41/2 * ubx^2) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 13
+----------
+Validity domain :
+    lbx < 0 and 0 <= ubx <= 11
+Ehrhart Expression :
+    (((40 + 50 * ubx + 10 * ubx^2) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) 
+
+Case no. 14
+----------
+Validity domain :
+    lbx >= 0 and lbx <= ubx <= 11
+Ehrhart Expression :
+    (((((((40 - 10 * lbx - 10 * lbx^2) + 50 * ubx + 10 * ubx^2) + (1/6 - 1/2 * lbx - 1/2 * lbx^2) * floor((lbx)/3) + (1/2 + lbx) * floor((lbx)/3)^2 - 2/3 * floor((lbx)/3)^3) + (-1/6 + 1/2 * lbx + 1/2 * lbx^2) * floor((1 + lbx)/3) + (-1/2 - lbx) * floor((1 + lbx)/3)^2 + 2/3 * floor((1 + lbx)/3)^3) + (((-30 - 20 * lbx) + (1/2 + lbx) * floor((lbx)/3) - floor((lbx)/3)^2) + (-1/2 - lbx) * floor((1 + lbx)/3) + floor((1 + lbx)/3)^2) * floor((2 + lbx)/3) + ((30 - 1/2 * floor((lbx)/3)) + 1/2 * floor((1 + lbx)/3)) * floor((2 + lbx)/3)^2) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) 
+
+Case no. 15
+----------
+Validity domain :
+    ubx = 14 and 12 <= lbx <= 14
+Ehrhart Expression :
+    (((5006 - 537/2 * lbx - 9/2 * lbx^2) + (44 - 16 * lbx + lbx^2) * floor((1 + lbx)/3)) + ((-132 + 9 * lbx) + (25 - 2 * lbx) * floor((1 + lbx)/3)) * floor((2 + lbx)/3)) 
+
+Case no. 16
+----------
+Validity domain :
+    lbx >= 12 and lbx <= ubx <= 13 
+Ehrhart Expression :
+    ((((-752 - 665/2 * lbx - 1/2 * lbx^2) + 863/2 * ubx + 1/2 * ubx^2) + (-32 + lbx) * floor((2 + lbx)/3)) + (253 - 21 * ubx) * floor((2 + ubx)/3)) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and y >= -17 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-2339 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 1
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and y >= -17 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((((-2339 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) 
+
+Case no. 2
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 15 and y >= 3 + 2lbx and y >= -17 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2605 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 3
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 15 and y >= 3 + 2lbx and y >= -17 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    (((((((-2605 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 4
+----------
+Validity domain :
+    y = 2 + 2lbx and 15 <= ubx <= 9 + lbx and 2 + lbx <= x <= 11 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    ((((((-2584 - 39 * lbx - 20 * lbx^2) + (399 + 40 * lbx) * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 5
+----------
+Validity domain :
+    ubx >= 15 and -17 + 2ubx <= y <= 1 + 2lbx and lbx < x <= 11 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2605 - 40 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 6
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 15 and ((x = lbx and -17 + 2ubx <= y <= 1 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and lbx <= 10 and ubx <= 9 + lbx and 0 <= z <= 19))
+Ranking Expression :
+    ((((((((-2605 - 20 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 7
+----------
+Validity domain :
+    lbx < 0 and 13 <= y <= -18 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-899 + 200 * y) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 8
+----------
+Validity domain :
+    lbx < 0 and 13 <= y <= -18 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((-899 + 200 * y) + z) 
+
+Case no. 9
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 26 and y >= 3 + 2lbx and 13 <= y <= -18 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-994 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 10
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 27 and y >= 3 + 2lbx and y >= 13 and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-899 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 11
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 26 and y >= 3 + 2lbx and 13 <= y <= -18 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((((((-994 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 12
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 27 and y >= 3 + 2lbx and y >= 13 and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    (((((-899 - 40 * lbx) + 200 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 13
+----------
+Validity domain :
+    y = 2 + 2lbx and lbx >= 6 and 10 + lbx <= ubx <= 26 and 2 + lbx <= x <= 11 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((-594 + 360 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 14
+----------
+Validity domain :
+    y = 2 + 2lbx and lbx >= 6 and ubx >= 27 and 2 + lbx <= x <= 11 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((-518 + 341 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 15
+----------
+Validity domain :
+    ubx <= 26 and 13 <= y <= -18 + 2ubx and y <= 1 + 2lbx and lbx < x <= 11 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-994 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 16
+----------
+Validity domain :
+    ubx >= 27 and 13 <= y <= 1 + 2lbx and lbx < x <= 11 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-899 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 17
+----------
+Validity domain :
+    lbx <= 11 and ubx <= 26 and ((x = lbx and 13 <= y <= -18 + 2ubx and y <= 1 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and 6 <= lbx <= 10 and ubx >= 10 + lbx and 0 <= z <= 19))
+Ranking Expression :
+    (((((((-994 - 20 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 18
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 27 and ((x = lbx and 13 <= y <= 1 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and 6 <= lbx <= 10 and 0 <= z <= 19))
+Ranking Expression :
+    (((((((-899 - 20 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 19
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and -17 + 2ubx <= y <= 23 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-2339 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 20
+----------
+Validity domain :
+    x = 12 and lbx < 0 and ubx >= 15 and -17 + 2ubx <= y <= 23 and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((-2111 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) - 9 * floor((y)/2)) 
+
+Case no. 21
+----------
+Validity domain :
+    y = 24 and lbx < 0 and 15 <= ubx <= 20 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-4727 + 820 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 22
+----------
+Validity domain :
+    y = 24 and x = 12 and lbx < 0 and 15 <= ubx <= 20 and 0 <= z <= 19
+Ranking Expression :
+    ((-4499 + 820 * ubx - 20 * ubx^2) + z) 
+
+Case no. 23
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 15 and y >= 3 + 2lbx and -17 + 2ubx <= y <= 23 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2605 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 24
+----------
+Validity domain :
+    x = 12 and lbx >= 0 and ubx >= 15 and y >= 3 + 2lbx and -17 + 2ubx <= y <= 23 and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((((((-2377 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 25
+----------
+Validity domain :
+    y = 24 and 0 <= lbx <= 10 and 15 <= ubx <= 20 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((-4993 - 40 * lbx) + 839 * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 26
+----------
+Validity domain :
+    y = 24 and x = 12 and 0 <= lbx <= 10 and 15 <= ubx <= 20 and 0 <= z <= 19
+Ranking Expression :
+    (((((-4765 - 40 * lbx) + 839 * ubx - 20 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 27
+----------
+Validity domain :
+    y = 2 + 2lbx and lbx <= 10 and 15 <= ubx <= 9 + lbx and 13 <= x <= 14 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    ((((((-2584 - 39 * lbx - 20 * lbx^2) + (399 + 40 * lbx) * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 28
+----------
+Validity domain :
+    y = 2 + 2lbx and x = 12 and lbx <= 10 and 15 <= ubx <= 9 + lbx and 11 - lbx <= z <= 30 - lbx
+Ranking Expression :
+    (((((-2356 - 39 * lbx - 20 * lbx^2) + (399 + 40 * lbx) * ubx - 20 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 29
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 15 and -17 + 2ubx <= y <= 1 + 2lbx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2605 - 40 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 30
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and ubx >= 15 and -17 + 2ubx <= y <= 1 + 2lbx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((((((-2377 - 40 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 31
+----------
+Validity domain :
+    lbx = 11 and y = 24 and 15 <= ubx <= 20 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-6833 + 839 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 32
+----------
+Validity domain :
+    lbx = 11 and y = 24 and x = 12 and 15 <= ubx <= 20 and 0 <= z <= 19
+Ranking Expression :
+    ((-6605 + 839 * ubx - 20 * ubx^2) + z) 
+
+Case no. 33
+----------
+Validity domain :
+    y = 25 and lbx < 0 and 15 <= ubx <= 21 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-4947 + 840 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 34
+----------
+Validity domain :
+    lbx < 0 and 15 <= ubx <= 21 and 0 <= z <= 20 and ((y = 26 and x = 14 and z > 0) or (y = 25 and x = 12 and z <= 19))
+Ranking Expression :
+    (((806 + 340 * ubx - 20 * ubx^2) + (-221 + 20 * ubx) * y) + z) 
+
+Case no. 35
+----------
+Validity domain :
+    y = 25 and 0 <= lbx <= 11 and 15 <= ubx <= 21 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((-5213 - 40 * lbx) + 859 * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 36
+----------
+Validity domain :
+    0 <= lbx <= 11 and 15 <= ubx <= 21 and 0 <= z <= 20 and ((y = 26 and x = 14 and z > 0) or (y = 25 and x = 12 and z <= 19))
+Ranking Expression :
+    ((((((540 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (-221 + 20 * ubx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 37
+----------
+Validity domain :
+    lbx = 13 and x = 14 and ubx >= 15 and -17 + 2ubx <= y <= 25 and 28 - y <= 2z <= 67 - y
+Ranking Expression :
+    ((((-1479 + 359 * ubx - 20 * ubx^2) + (-240 + 20 * ubx) * y) + z) + floor((y)/2)) 
+
+Case no. 38
+----------
+Validity domain :
+    lbx = 12 and ubx >= 15 and -17 + 2ubx <= y <= 25 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-1885 + 359 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 39
+----------
+Validity domain :
+    ubx >= 15 and ((lbx = 14 and x = 14 and -17 + 2ubx <= y <= 26 and 28 - y <= 2z <= 67 - y) or (lbx = 13 and x = 13 and -17 + 2ubx <= y <= 25 and 26 - y <= 2z <= 65 - y) or (lbx = 12 and x = 12 and -17 + 2ubx <= y <= 25 and 24 - y <= 2z <= 63 - y) or (lbx = 13 and y = 26 and x = 14 and ubx <= 21 and 0 < z <= 20) or (lbx = 12 and y = 26 and x = 14 and ubx <= 21 and 0 < z <= 20))
+Ranking Expression :
+    (((((((-4061 + 296 * lbx - 8 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) + floor((y)/2)) 
+
+Case no. 40
+----------
+Validity domain :
+    lbx < 0 and 13 <= y <= 23 and y <= -18 + 2ubx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-899 + 200 * y) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 41
+----------
+Validity domain :
+    x = 12 and lbx < 0 and 13 <= y <= 23 and y <= -18 + 2ubx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((-671 + 200 * y) + z) - 19 * floor((y)/2)) 
+
+Case no. 42
+----------
+Validity domain :
+    y = 24 and lbx < 0 and ubx >= 21 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((3673 + 19 * x) + z) 
+
+Case no. 43
+----------
+Validity domain :
+    y = 24 and x = 12 and lbx < 0 and ubx >= 21 and 0 <= z <= 19
+Ranking Expression :
+    (3901 + z) 
+
+Case no. 44
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 26 and y >= 3 + 2lbx and 13 <= y <= 23 and y <= -18 + 2ubx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-994 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 45
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 27 and y >= 3 + 2lbx and 13 <= y <= 23 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-899 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 46
+----------
+Validity domain :
+    x = 12 and lbx >= 0 and ubx <= 26 and y >= 3 + 2lbx and 13 <= y <= 23 and y <= -18 + 2ubx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((((-766 - 40 * lbx) + 200 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 47
+----------
+Validity domain :
+    x = 12 and lbx >= 0 and ubx >= 27 and y >= 3 + 2lbx and 13 <= y <= 23 and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((((-671 - 40 * lbx) + 200 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 48
+----------
+Validity domain :
+    y = 24 and 0 <= lbx <= 10 and 21 <= ubx <= 26 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((((3806 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 49
+----------
+Validity domain :
+    y = 24 and 0 <= lbx <= 10 and ubx >= 27 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((((3673 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 50
+----------
+Validity domain :
+    y = 24 and x = 12 and 0 <= lbx <= 10 and 21 <= ubx <= 26 and 0 <= z <= 19
+Ranking Expression :
+    ((((4034 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 51
+----------
+Validity domain :
+    y = 24 and x = 12 and 0 <= lbx <= 10 and ubx >= 27 and 0 <= z <= 19
+Ranking Expression :
+    ((((3901 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 52
+----------
+Validity domain :
+    y = 2 + 2lbx and 6 <= lbx <= 10 and 10 + lbx <= ubx <= 26 and 13 <= x <= 14 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((-594 + 360 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 53
+----------
+Validity domain :
+    y = 2 + 2lbx and 6 <= lbx <= 10 and ubx >= 27 and 13 <= x <= 14 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((-518 + 341 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 54
+----------
+Validity domain :
+    y = 2 + 2lbx and x = 12 and 6 <= lbx <= 10 and 10 + lbx <= ubx <= 26 and 11 - lbx <= z <= 30 - lbx
+Ranking Expression :
+    ((((-366 + 360 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 55
+----------
+Validity domain :
+    y = 2 + 2lbx and x = 12 and 6 <= lbx <= 10 and ubx >= 27 and 11 - lbx <= z <= 30 - lbx
+Ranking Expression :
+    ((((-290 + 341 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 56
+----------
+Validity domain :
+    lbx <= 11 and ubx <= 26 and 13 <= y <= -18 + 2ubx and y <= 1 + 2lbx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-994 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 57
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 27 and 13 <= y <= 1 + 2lbx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-899 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 58
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and ubx <= 26 and 13 <= y <= -18 + 2ubx and y <= 1 + 2lbx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((((-766 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 59
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and ubx >= 27 and 13 <= y <= 1 + 2lbx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((((-671 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 60
+----------
+Validity domain :
+    lbx = 11 and y = 24 and 21 <= ubx <= 26 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((1966 + 19 * x) + z) 
+
+Case no. 61
+----------
+Validity domain :
+    lbx = 11 and y = 24 and ubx >= 27 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((1833 + 19 * x) + z) 
+
+Case no. 62
+----------
+Validity domain :
+    lbx = 11 and y = 24 and x = 12 and 21 <= ubx <= 26 and 0 <= z <= 19
+Ranking Expression :
+    (2194 + z) 
+
+Case no. 63
+----------
+Validity domain :
+    lbx = 11 and y = 24 and x = 12 and ubx >= 27 and 0 <= z <= 19
+Ranking Expression :
+    (2061 + z) 
+
+Case no. 64
+----------
+Validity domain :
+    y = 25 and lbx < 0 and ubx >= 22 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((3873 + 19 * x) + z) 
+
+Case no. 65
+----------
+Validity domain :
+    lbx < 0 and ubx >= 22 and 0 <= z <= 20 and ((y = 26 and x = 14 and z > 0) or (y = 25 and x = 12 and z <= 19))
+Ranking Expression :
+    ((2376 - 56 * y + 5 * y^2) + z) 
+
+Case no. 66
+----------
+Validity domain :
+    y = 25 and 0 <= lbx <= 11 and 22 <= ubx <= 26 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((((4006 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 67
+----------
+Validity domain :
+    y = 25 and 0 <= lbx <= 11 and ubx >= 27 and 13 <= x <= 14 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((((3873 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 68
+----------
+Validity domain :
+    0 <= lbx <= 11 and 22 <= ubx <= 26 and 0 <= z <= 20 and ((y = 26 and x = 14 and z > 0) or (y = 25 and x = 12 and z <= 19))
+Ranking Expression :
+    (((((2034 - 40 * lbx) - 37 * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 69
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx >= 27 and 0 <= z <= 20 and ((y = 26 and x = 14 and z > 0) or (y = 25 and x = 12 and z <= 19))
+Ranking Expression :
+    (((((2376 - 40 * lbx) - 56 * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 70
+----------
+Validity domain :
+    lbx = 13 and x = 14 and ubx <= 26 and 13 <= y <= 25 and y <= -18 + 2ubx and 28 - y <= 2z <= 67 - y
+Ranking Expression :
+    (((132 - 65 * y + 5 * y^2) + z) + 10 * floor((y)/2)) 
+
+Case no. 71
+----------
+Validity domain :
+    lbx = 13 and x = 14 and ubx >= 27 and 13 <= y <= 25 and 28 - y <= 2z <= 67 - y
+Ranking Expression :
+    (((227 - 65 * y + 5 * y^2) + z) - 9 * floor((y)/2)) 
+
+Case no. 72
+----------
+Validity domain :
+    lbx = 12 and ubx <= 26 and 13 <= y <= 25 and y <= -18 + 2ubx and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-274 - 45 * y + 5 * y^2) + 19 * x) + z) + 10 * floor((y)/2)) 
+
+Case no. 73
+----------
+Validity domain :
+    lbx = 12 and ubx >= 27 and 13 <= y <= 25 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-179 - 45 * y + 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 74
+----------
+Validity domain :
+    ubx <= 26 and ((lbx = 14 and x = 14 and 13 <= y <= 26 and y <= -18 + 2ubx and 28 - y <= 2z <= 67 - y) or (lbx = 13 and x = 13 and 13 <= y <= 25 and y <= -18 + 2ubx and 26 - y <= 2z <= 65 - y) or (lbx = 12 and x = 12 and 13 <= y <= 25 and y <= -18 + 2ubx and 24 - y <= 2z <= 63 - y) or (lbx = 13 and y = 26 and x = 14 and ubx >= 22 and 0 < z <= 20) or (lbx = 12 and y = 26 and x = 14 and ubx >= 22 and 0 < z <= 20))
+Ranking Expression :
+    ((((((-2450 + 296 * lbx - 8 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) + 10 * floor((y)/2)) 
+
+Case no. 75
+----------
+Validity domain :
+    ubx >= 27 and ((lbx = 14 and x = 14 and 13 <= y <= 26 and 28 - y <= 2z <= 67 - y) or (lbx = 13 and x = 13 and 13 <= y <= 25 and 26 - y <= 2z <= 65 - y) or (lbx = 12 and x = 12 and 13 <= y <= 25 and 24 - y <= 2z <= 63 - y) or (lbx = 13 and y = 26 and x = 14 and 0 < z <= 20) or (lbx = 12 and y = 26 and x = 14 and 0 < z <= 20))
+Ranking Expression :
+    ((((((-2355 + 296 * lbx - 8 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) - 9 * floor((y)/2)) 
+
+Case no. 76
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and 11 <= y <= 12 and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((-1445 + 296 * y - 5 * y^2) + 19 * x) + z) 
+
+Case no. 77
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and 11 <= y <= 12 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((-1559 + 315 * y - 5 * y^2) + z) 
+
+Case no. 78
+----------
+Validity domain :
+    y = 12 and 0 <= lbx <= 4 and 15 <= ubx <= 26 and 7 <= x <= 11 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    (((((1406 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 79
+----------
+Validity domain :
+    0 <= lbx <= 4 and ubx >= 15 and x <= 11 and ((ubx >= 27 and 11 <= y <= 12 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x) or (y = 11 and ubx <= 26 and x >= 6 and -5 + x <= z <= 14 + x))
+Ranking Expression :
+    ((((((-1445 - 40 * lbx) + 296 * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 80
+----------
+Validity domain :
+    y = 12 and x = 6 and 0 <= lbx <= 4 and 15 <= ubx <= 26 and 0 <= z <= 19
+Ranking Expression :
+    ((((1520 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 81
+----------
+Validity domain :
+    0 <= lbx <= 4 and ubx >= 15 and 0 <= z <= 19 and ((ubx >= 27 and 11 <= y <= 12 and -1 + y <= 2x <= y) or (y = 11 and x = 5 and ubx <= 26))
+Ranking Expression :
+    (((((-1559 - 40 * lbx) + 315 * y - 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 82
+----------
+Validity domain :
+    lbx = 5 and y = 12 and 15 <= ubx <= 26 and 7 <= x <= 11 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    ((966 + 19 * x) + z) 
+
+Case no. 83
+----------
+Validity domain :
+    lbx = 5 and y = 12 and ubx >= 27 and 7 <= x <= 11 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    ((947 + 19 * x) + z) 
+
+Case no. 84
+----------
+Validity domain :
+    y = 12 and lbx >= 6 and 15 <= ubx <= 26 and lbx < x <= 11 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    (((((2126 - 280 * lbx + 20 * lbx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 85
+----------
+Validity domain :
+    ubx >= 15 and lbx < x <= 11 and ((ubx >= 27 and 11 <= y <= 12 and y <= 1 + 2lbx and -y + 2x <= 2z <= 39 - y + 2x) or (y = 11 and lbx >= 5 and ubx <= 26 and -5 + x <= z <= 14 + x))
+Ranking Expression :
+    ((((((-1505 - 40 * lbx + 20 * lbx^2) + (301 - 20 * lbx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 86
+----------
+Validity domain :
+    y = 12 and 15 <= ubx <= 26 and ((x = lbx and 6 <= lbx <= 11 and -6 + lbx <= z <= 13 + lbx) or (lbx = 5 and x = 6 and 0 <= z <= 19))
+Ranking Expression :
+    (((((2126 - 260 * lbx + 20 * lbx^2) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 87
+----------
+Validity domain :
+    ubx >= 15 and ((x = lbx and lbx <= 11 and ubx >= 27 and 11 <= y <= 12 and y <= 1 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 11 and x = lbx and 5 <= lbx <= 11 and ubx <= 26 and -5 + lbx <= z <= 14 + lbx) or (lbx = 5 and y = 12 and x = 6 and ubx >= 27 and 0 <= z <= 19))
+Ranking Expression :
+    ((((((-1505 - 20 * lbx + 20 * lbx^2) + (301 - 20 * lbx) * y) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 88
+----------
+Validity domain :
+    lbx < 0 and 12 <= ubx <= 14 and 3y >= 3 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-99 + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) - 9 * floor((y)/2)) 
+
+Case no. 89
+----------
+Validity domain :
+    lbx < 0 and 12 <= ubx <= 14 and 3y >= 3 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    (((((-99 + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 90
+----------
+Validity domain :
+    lbx >= 0 and 12 <= ubx <= 14 and y >= 3 + 2lbx and 3y >= 3 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((((-99 - 40 * lbx) + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) - 9 * floor((y)/2)) 
+
+Case no. 91
+----------
+Validity domain :
+    lbx >= 0 and 12 <= ubx <= 14 and y >= 3 + 2lbx and 3y >= 3 + 2ubx and x <= 11 and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((((((((-99 - 40 * lbx) + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 92
+----------
+Validity domain :
+    y = 2 + 2lbx and 12 <= ubx <= 14 and ubx <= 1 + 3lbx and 2 + lbx <= x <= 11 and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((((-78 - 39 * lbx - 20 * lbx^2) + (52 + 40 * lbx) * ubx - 8 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 93
+----------
+Validity domain :
+    12 <= ubx <= 14 and y <= 1 + 2lbx and 3y >= 3 + 2ubx and lbx < x <= 11 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((((-99 - 40 * lbx + 20 * lbx^2) + 12 * ubx - 8 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) + floor((y)/2)) 
+
+Case no. 94
+----------
+Validity domain :
+    lbx <= 11 and 12 <= ubx <= 14 and ((x = lbx and y <= 1 + 2lbx and 3y >= 3 + 2ubx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and lbx <= 10 and ubx <= 1 + 3lbx and 0 <= z <= 19))
+Ranking Expression :
+    (((((((((-99 - 20 * lbx + 20 * lbx^2) + 12 * ubx - 8 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) + floor((y)/2)) 
+
+Case no. 95
+----------
+Validity domain :
+    lbx < 0 and 9 <= y <= 10 and 3y <= 2 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((96 - 9 * y + 10 * y^2) + 19 * x) + z) 
+
+Case no. 96
+----------
+Validity domain :
+    lbx < 0 and 9 <= y <= 10 and 3y <= 2 + 2ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((1 + 10 * y + 10 * y^2) + z) 
+
+Case no. 97
+----------
+Validity domain :
+    0 <= lbx <= 3 and 9 <= y <= 10 and 3y <= 2 + 2ubx and x <= 11 and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((96 - 40 * lbx) - 9 * y + 10 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 98
+----------
+Validity domain :
+    0 <= lbx <= 3 and 9 <= y <= 10 and 3y <= 2 + 2ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    (((((1 - 40 * lbx) + 10 * y + 10 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 99
+----------
+Validity domain :
+    lbx = 4 and y = 10 and ubx >= 14 and 6 <= x <= 11 and -5 + x <= z <= 14 + x
+Ranking Expression :
+    ((706 + 19 * x) + z) 
+
+Case no. 100
+----------
+Validity domain :
+    9 <= y <= 10 and y <= 1 + 2lbx and 3y <= 2 + 2ubx and lbx < x <= 11 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((46 - 40 * lbx + 20 * lbx^2) + (-4 - 20 * lbx) * y + 15 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 101
+----------
+Validity domain :
+    (x = lbx and lbx <= 11 and 9 <= y <= 10 and y <= 1 + 2lbx and 3y <= 2 + 2ubx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (lbx = 4 and y = 10 and x = 5 and ubx >= 14 and 0 <= z <= 19)
+Ranking Expression :
+    ((((((46 - 20 * lbx + 20 * lbx^2) + (-4 - 20 * lbx) * y + 15 * y^2) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 102
+----------
+Validity domain :
+    lbx < 0 and -17 + 2ubx <= y <= 23 and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-2339 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 103
+----------
+Validity domain :
+    x = 15 and lbx < 0 and ubx >= 15 and -17 + 2ubx <= y <= 23 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((-2054 + 340 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) - 9 * floor((y)/2)) 
+
+Case no. 104
+----------
+Validity domain :
+    lbx < 0 and y <= 23 and y <= -18 + 2ubx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-899 + 200 * y) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 105
+----------
+Validity domain :
+    x = 15 and lbx < 0 and 13 <= y <= 23 and y <= -18 + 2ubx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((-614 + 200 * y) + z) - 19 * floor((y)/2)) 
+
+Case no. 106
+----------
+Validity domain :
+    y = 12 and x = 15 and lbx < 0 and ubx >= 15 and 9 <= z <= 28
+Ranking Expression :
+    (1672 + z) 
+
+Case no. 107
+----------
+Validity domain :
+    lbx >= 0 and y >= 2 + 2lbx and -17 + 2ubx <= y <= 23 and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2605 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 108
+----------
+Validity domain :
+    x = 15 and lbx >= 0 and ubx >= 15 and y >= 2 + 2lbx and -17 + 2ubx <= y <= 23 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((((((-2320 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 109
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 26 and 2 + 2lbx <= y <= 23 and y <= -18 + 2ubx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-994 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 110
+----------
+Validity domain :
+    lbx >= 0 and ubx >= 27 and 2 + 2lbx <= y <= 23 and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-899 - 40 * lbx) + 200 * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 111
+----------
+Validity domain :
+    x = 15 and lbx >= 0 and ubx <= 26 and y >= 2 + 2lbx and 13 <= y <= 23 and y <= -18 + 2ubx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((((-709 - 40 * lbx) + 200 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 112
+----------
+Validity domain :
+    x = 15 and lbx >= 0 and ubx >= 27 and y >= 2 + 2lbx and 13 <= y <= 23 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((((-614 - 40 * lbx) + 200 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 113
+----------
+Validity domain :
+    y = 12 and x = 15 and 0 <= lbx <= 5 and 15 <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    ((((1691 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 114
+----------
+Validity domain :
+    y = 12 and x = 15 and 0 <= lbx <= 5 and ubx >= 27 and 9 <= z <= 28
+Ranking Expression :
+    ((((1672 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 115
+----------
+Validity domain :
+    lbx <= 11 and -17 + 2ubx <= y <= 1 + 2lbx and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-2588 - 40 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 116
+----------
+Validity domain :
+    x = 15 and lbx <= 11 and ubx >= 15 and -17 + 2ubx <= y <= 1 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((((((-2303 - 40 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 117
+----------
+Validity domain :
+    lbx <= 11 and ubx <= 26 and y <= -18 + 2ubx and y <= 1 + 2lbx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-977 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 118
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 27 and y <= 1 + 2lbx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-882 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 119
+----------
+Validity domain :
+    x = 15 and lbx <= 11 and ubx <= 26 and 13 <= y <= -18 + 2ubx and y <= 1 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((((-692 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + 10 * floor((y)/2)) 
+
+Case no. 120
+----------
+Validity domain :
+    x = 15 and lbx <= 11 and ubx >= 27 and 13 <= y <= 1 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((((-597 - 40 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 121
+----------
+Validity domain :
+    y = 12 and x = 15 and 6 <= lbx <= 11 and 15 <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    ((((2428 - 280 * lbx + 20 * lbx^2) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 122
+----------
+Validity domain :
+    y = 12 and x = 15 and 6 <= lbx <= 11 and ubx >= 27 and 9 <= z <= 28
+Ranking Expression :
+    ((((2409 - 280 * lbx + 20 * lbx^2) + z) + (14 - 40 * lbx) * floor((lbx)/3) + 69/2 * floor((lbx)/3)^2 - 1/2 * floor((lbx)/3)^3) + ((143/6 - 40 * lbx) + 65 * floor((lbx)/3) - 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 123
+----------
+Validity domain :
+    y = 27 and lbx < 0 and ubx <= 22 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((-5486 + 880 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 124
+----------
+Validity domain :
+    y = 27 and x = 15 and lbx < 0 and 15 <= ubx <= 22 and 2 <= z <= 21
+Ranking Expression :
+    ((-5201 + 880 * ubx - 20 * ubx^2) + z) 
+
+Case no. 125
+----------
+Validity domain :
+    y = 27 and lbx < 0 and ubx >= 23 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((4194 + 19 * x) + z) 
+
+Case no. 126
+----------
+Validity domain :
+    y = 27 and x = 15 and lbx < 0 and ubx >= 23 and 2 <= z <= 21
+Ranking Expression :
+    (4479 + z) 
+
+Case no. 127
+----------
+Validity domain :
+    y = 26 and lbx < 0 and ubx <= 21 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((-5206 + 860 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 128
+----------
+Validity domain :
+    lbx < 0 and y >= -17 + 2ubx and 24 <= y <= 25 and 16 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((553 + 340 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + 19 * x) + z) 
+
+Case no. 129
+----------
+Validity domain :
+    y = 26 and x = 15 and lbx < 0 and 15 <= ubx <= 21 and 2 <= z <= 21
+Ranking Expression :
+    ((-4921 + 860 * ubx - 20 * ubx^2) + z) 
+
+Case no. 130
+----------
+Validity domain :
+    x = 15 and lbx < 0 and ubx >= 15 and y >= -17 + 2ubx and 24 <= y <= 25 and 3 <= z <= 22
+Ranking Expression :
+    (((838 + 340 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + z) 
+
+Case no. 131
+----------
+Validity domain :
+    y = 26 and lbx < 0 and ubx >= 22 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((4034 + 19 * x) + z) 
+
+Case no. 132
+----------
+Validity domain :
+    lbx < 0 and 24 <= y <= 25 and y <= -18 + 2ubx and 16 <= x <= 21 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((1873 - 45 * y + 5 * y^2) + 19 * x) + z) 
+
+Case no. 133
+----------
+Validity domain :
+    y = 26 and x = 15 and lbx < 0 and ubx >= 22 and 2 <= z <= 21
+Ranking Expression :
+    (4319 + z) 
+
+Case no. 134
+----------
+Validity domain :
+    x = 15 and lbx < 0 and 24 <= y <= 25 and y <= -18 + 2ubx and 3 <= z <= 22
+Ranking Expression :
+    ((2158 - 45 * y + 5 * y^2) + z) 
+
+Case no. 135
+----------
+Validity domain :
+    lbx < 0 and y >= -17 + 2ubx and y >= 29 and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-8339 + 340 * ubx - 20 * ubx^2) + (515 + 20 * ubx) * y - 15 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 136
+----------
+Validity domain :
+    lbx < 0 and y >= -17 + 2ubx and y >= 29 and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-8564 + 340 * ubx - 20 * ubx^2) + (524 + 20 * ubx) * y - 15 * y^2) + 10 * x) + z) 
+
+Case no. 137
+----------
+Validity domain :
+    y = 28 and lbx < 0 and ubx <= 22 and 18 <= x <= ubx and -14 + x <= z <= 5 + x
+Ranking Expression :
+    (((-5805 + 900 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 138
+----------
+Validity domain :
+    y = 28 and x = 17 and lbx < 0 and 17 <= ubx <= 22 and 3 <= z <= 22
+Ranking Expression :
+    ((-5482 + 900 * ubx - 20 * ubx^2) + z) 
+
+Case no. 139
+----------
+Validity domain :
+    y = 28 and lbx < 0 and ubx >= 23 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    ((4315 + 19 * x) + z) 
+
+Case no. 140
+----------
+Validity domain :
+    y = 28 and x = 17 and lbx < 0 and ubx >= 23 and 3 <= z <= 22
+Ranking Expression :
+    (4638 + z) 
+
+Case no. 141
+----------
+Validity domain :
+    lbx < 0 and 29 <= y <= -18 + 2ubx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-6899 + 690 * y - 10 * y^2) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 142
+----------
+Validity domain :
+    lbx < 0 and 29 <= y <= -18 + 2ubx and -51 + 3y <= 2x <= 18 + y and 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((-7374 + 709 * y - 10 * y^2) + z) 
+
+Case no. 143
+----------
+Validity domain :
+    y = 27 and 0 <= lbx <= 11 and ubx <= 22 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((((((-5752 - 40 * lbx) + 899 * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 144
+----------
+Validity domain :
+    y = 27 and x = 15 and 0 <= lbx <= 11 and 15 <= ubx <= 22 and 2 <= z <= 21
+Ranking Expression :
+    (((((-5467 - 40 * lbx) + 899 * ubx - 20 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 145
+----------
+Validity domain :
+    y = 27 and 0 <= lbx <= 11 and 23 <= ubx <= 26 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((((4346 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 146
+----------
+Validity domain :
+    y = 27 and 0 <= lbx <= 11 and ubx >= 27 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((((4194 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 147
+----------
+Validity domain :
+    y = 27 and x = 15 and 0 <= lbx <= 11 and 23 <= ubx <= 26 and 2 <= z <= 21
+Ranking Expression :
+    ((((4631 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 148
+----------
+Validity domain :
+    y = 27 and x = 15 and 0 <= lbx <= 11 and ubx >= 27 and 2 <= z <= 21
+Ranking Expression :
+    ((((4479 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 149
+----------
+Validity domain :
+    y = 26 and 0 <= lbx <= 11 and ubx <= 21 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((((((-5472 - 40 * lbx) + 879 * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 150
+----------
+Validity domain :
+    0 <= lbx <= 11 and y >= -17 + 2ubx and 24 <= y <= 25 and 16 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((((((287 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 151
+----------
+Validity domain :
+    y = 26 and x = 15 and 0 <= lbx <= 11 and 15 <= ubx <= 21 and 2 <= z <= 21
+Ranking Expression :
+    (((((-5187 - 40 * lbx) + 879 * ubx - 20 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 152
+----------
+Validity domain :
+    x = 15 and 0 <= lbx <= 11 and ubx >= 15 and y >= -17 + 2ubx and 24 <= y <= 25 and 3 <= z <= 22
+Ranking Expression :
+    ((((((572 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 153
+----------
+Validity domain :
+    y = 26 and 0 <= lbx <= 11 and 22 <= ubx <= 26 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((((4186 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 154
+----------
+Validity domain :
+    y = 26 and 0 <= lbx <= 11 and ubx >= 27 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((((4034 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 155
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx <= 26 and 24 <= y <= 25 and y <= -18 + 2ubx and 16 <= x <= 21 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((2006 - 40 * lbx) - 45 * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 156
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx >= 27 and 24 <= y <= 25 and 16 <= x <= 21 and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((1873 - 40 * lbx) - 45 * y + 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 157
+----------
+Validity domain :
+    y = 26 and x = 15 and 0 <= lbx <= 11 and 22 <= ubx <= 26 and 2 <= z <= 21
+Ranking Expression :
+    ((((4471 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 158
+----------
+Validity domain :
+    y = 26 and x = 15 and 0 <= lbx <= 11 and ubx >= 27 and 2 <= z <= 21
+Ranking Expression :
+    ((((4319 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 159
+----------
+Validity domain :
+    x = 15 and 0 <= lbx <= 11 and ubx <= 26 and 24 <= y <= 25 and y <= -18 + 2ubx and 3 <= z <= 22
+Ranking Expression :
+    (((((2291 - 40 * lbx) - 45 * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 160
+----------
+Validity domain :
+    x = 15 and 0 <= lbx <= 11 and ubx >= 27 and 24 <= y <= 25 and 3 <= z <= 22
+Ranking Expression :
+    (((((2158 - 40 * lbx) - 45 * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 161
+----------
+Validity domain :
+    0 <= lbx <= 11 and y >= -17 + 2ubx and y >= 29 and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-8605 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (515 + 20 * ubx) * y - 15 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 162
+----------
+Validity domain :
+    0 <= lbx <= 11 and y >= -17 + 2ubx and y >= 29 and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-8830 - 40 * lbx) + 359 * ubx - 20 * ubx^2) + (524 + 20 * ubx) * y - 15 * y^2) + 10 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 163
+----------
+Validity domain :
+    y = 28 and 0 <= lbx <= 11 and ubx <= 22 and 18 <= x <= ubx and -14 + x <= z <= 5 + x
+Ranking Expression :
+    ((((((-6071 - 40 * lbx) + 919 * ubx - 20 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 164
+----------
+Validity domain :
+    y = 28 and x = 17 and 0 <= lbx <= 11 and 17 <= ubx <= 22 and 3 <= z <= 22
+Ranking Expression :
+    (((((-5748 - 40 * lbx) + 919 * ubx - 20 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 165
+----------
+Validity domain :
+    y = 28 and 0 <= lbx <= 11 and 23 <= ubx <= 26 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    (((((4486 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 166
+----------
+Validity domain :
+    y = 28 and 0 <= lbx <= 11 and ubx >= 27 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    (((((4315 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 167
+----------
+Validity domain :
+    y = 28 and x = 17 and 0 <= lbx <= 11 and 23 <= ubx <= 26 and 3 <= z <= 22
+Ranking Expression :
+    ((((4809 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 168
+----------
+Validity domain :
+    y = 28 and x = 17 and 0 <= lbx <= 11 and ubx >= 27 and 3 <= z <= 22
+Ranking Expression :
+    ((((4638 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 169
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-6994 - 40 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 170
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx >= 27 and y >= 29 and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-6899 - 40 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 171
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-6994 - 40 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 172
+----------
+Validity domain :
+    0 <= lbx <= 11 and ubx >= 27 and y >= 29 and -51 + 3y <= 2x <= 18 + y and 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-7374 - 40 * lbx) + 709 * y - 10 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 173
+----------
+Validity domain :
+    y = 27 and 12 <= lbx <= 13 and ubx <= 22 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((((-3514 - 745/2 * lbx + 1/2 * lbx^2) + 899 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 174
+----------
+Validity domain :
+    y = 27 and x = 15 and 12 <= lbx <= 13 and 15 <= ubx <= 22 and 2 <= z <= 21
+Ranking Expression :
+    (((-3229 - 745/2 * lbx + 1/2 * lbx^2) + 899 * ubx - 20 * ubx^2) + z) 
+
+Case no. 175
+----------
+Validity domain :
+    y = 27 and 12 <= lbx <= 13 and 23 <= ubx <= 26 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((6584 - 745/2 * lbx + 1/2 * lbx^2) + 19 * x) + z) 
+
+Case no. 176
+----------
+Validity domain :
+    y = 27 and 12 <= lbx <= 13 and ubx >= 27 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((6432 - 745/2 * lbx + 1/2 * lbx^2) + 19 * x) + z) 
+
+Case no. 177
+----------
+Validity domain :
+    y = 27 and x = 15 and 12 <= lbx <= 13 and 23 <= ubx <= 26 and 2 <= z <= 21
+Ranking Expression :
+    ((6869 - 745/2 * lbx + 1/2 * lbx^2) + z) 
+
+Case no. 178
+----------
+Validity domain :
+    y = 27 and x = 15 and 12 <= lbx <= 13 and ubx >= 27 and 2 <= z <= 21
+Ranking Expression :
+    ((6717 - 745/2 * lbx + 1/2 * lbx^2) + z) 
+
+Case no. 179
+----------
+Validity domain :
+    y = 26 and 12 <= lbx <= 13 and ubx <= 21 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((((-4872 - 110 * lbx - 10 * lbx^2) + 879 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 180
+----------
+Validity domain :
+    13 <= lbx <= 14 and y >= -17 + 2ubx and 3y <= 51 + 2lbx and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-3188 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 181
+----------
+Validity domain :
+    lbx = 12 and -17 + 2ubx <= y <= 25 and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-1885 + 359 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 182
+----------
+Validity domain :
+    lbx = 14 and y = 27 and ubx <= 22 and 16 <= x <= ubx and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((-8612 + 899 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 183
+----------
+Validity domain :
+    y = 26 and x = 15 and 12 <= lbx <= 13 and 15 <= ubx <= 21 and 2 <= z <= 21
+Ranking Expression :
+    (((-4587 - 110 * lbx - 10 * lbx^2) + 879 * ubx - 20 * ubx^2) + z) 
+
+Case no. 184
+----------
+Validity domain :
+    x = 15 and 13 <= lbx <= 14 and ubx >= 15 and y >= -17 + 2ubx and 3y <= 51 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((((-2903 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + z) + floor((y)/2)) 
+
+Case no. 185
+----------
+Validity domain :
+    lbx = 12 and x = 15 and ubx >= 15 and -17 + 2ubx <= y <= 25 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((-1600 + 359 * ubx - 20 * ubx^2) + (-220 + 20 * ubx) * y) + z) + floor((y)/2)) 
+
+Case no. 186
+----------
+Validity domain :
+    lbx = 14 and y = 27 and x = 15 and 15 <= ubx <= 22 and 2 <= z <= 21
+Ranking Expression :
+    ((-8327 + 899 * ubx - 20 * ubx^2) + z) 
+
+Case no. 187
+----------
+Validity domain :
+    y = 26 and 12 <= lbx <= 13 and 22 <= ubx <= 26 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((4786 - 110 * lbx - 10 * lbx^2) + 19 * x) + z) 
+
+Case no. 188
+----------
+Validity domain :
+    y = 26 and 12 <= lbx <= 13 and ubx >= 27 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    (((4634 - 110 * lbx - 10 * lbx^2) + 19 * x) + z) 
+
+Case no. 189
+----------
+Validity domain :
+    13 <= lbx <= 14 and ubx <= 26 and y <= -18 + 2ubx and 3y <= 51 + 2lbx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-1577 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + 10 * floor((y)/2)) 
+
+Case no. 190
+----------
+Validity domain :
+    13 <= lbx <= 14 and ubx >= 27 and 3y <= 51 + 2lbx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-1482 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 191
+----------
+Validity domain :
+    lbx = 12 and ubx <= 26 and y <= 25 and y <= -18 + 2ubx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-274 - 45 * y + 5 * y^2) + 19 * x) + z) + 10 * floor((y)/2)) 
+
+Case no. 192
+----------
+Validity domain :
+    lbx = 12 and ubx >= 27 and y <= 25 and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-179 - 45 * y + 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 193
+----------
+Validity domain :
+    lbx = 14 and y = 27 and 23 <= ubx <= 26 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((1486 + 19 * x) + z) 
+
+Case no. 194
+----------
+Validity domain :
+    lbx = 14 and y = 27 and ubx >= 27 and 16 <= x <= 22 and -13 + x <= z <= 6 + x
+Ranking Expression :
+    ((1334 + 19 * x) + z) 
+
+Case no. 195
+----------
+Validity domain :
+    y = 26 and x = 15 and 12 <= lbx <= 13 and 22 <= ubx <= 26 and 2 <= z <= 21
+Ranking Expression :
+    ((5071 - 110 * lbx - 10 * lbx^2) + z) 
+
+Case no. 196
+----------
+Validity domain :
+    y = 26 and x = 15 and 12 <= lbx <= 13 and ubx >= 27 and 2 <= z <= 21
+Ranking Expression :
+    ((4919 - 110 * lbx - 10 * lbx^2) + z) 
+
+Case no. 197
+----------
+Validity domain :
+    x = 15 and 13 <= lbx <= 14 and ubx <= 26 and 13 <= y <= -18 + 2ubx and 3y <= 51 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((-1292 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + (195 - 20 * lbx) * y + 5 * y^2) + z) + 10 * floor((y)/2)) 
+
+Case no. 198
+----------
+Validity domain :
+    x = 15 and 13 <= lbx <= 14 and ubx >= 27 and y >= 13 and 3y <= 51 + 2lbx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    ((((-1197 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + (195 - 20 * lbx) * y + 5 * y^2) + z) - 9 * floor((y)/2)) 
+
+Case no. 199
+----------
+Validity domain :
+    lbx = 12 and x = 15 and ubx <= 26 and 13 <= y <= 25 and y <= -18 + 2ubx and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((11 - 45 * y + 5 * y^2) + z) + 10 * floor((y)/2)) 
+
+Case no. 200
+----------
+Validity domain :
+    lbx = 12 and x = 15 and ubx >= 27 and 13 <= y <= 25 and 30 - y <= 2z <= 69 - y
+Ranking Expression :
+    (((106 - 45 * y + 5 * y^2) + z) - 9 * floor((y)/2)) 
+
+Case no. 201
+----------
+Validity domain :
+    lbx = 14 and y = 27 and x = 15 and 23 <= ubx <= 26 and 2 <= z <= 21
+Ranking Expression :
+    (1771 + z) 
+
+Case no. 202
+----------
+Validity domain :
+    lbx = 14 and y = 27 and x = 15 and ubx >= 27 and 2 <= z <= 21
+Ranking Expression :
+    (1619 + z) 
+
+Case no. 203
+----------
+Validity domain :
+    y = 12 and x = 15 and 13 <= lbx <= 14 and 15 <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    ((1828 - 167/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + z) 
+
+Case no. 204
+----------
+Validity domain :
+    y = 12 and x = 15 and 13 <= lbx <= 14 and ubx >= 27 and 9 <= z <= 28
+Ranking Expression :
+    ((1809 - 167/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + z) 
+
+Case no. 205
+----------
+Validity domain :
+    lbx = 12 and y = 12 and x = 15 and 15 <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    (251 + z) 
+
+Case no. 206
+----------
+Validity domain :
+    lbx = 12 and y = 12 and x = 15 and ubx >= 27 and 9 <= z <= 28
+Ranking Expression :
+    (232 + z) 
+
+Case no. 207
+----------
+Validity domain :
+    12 <= lbx <= 14 and y >= -17 + 2ubx and y >= 29 and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-6271 - 873/2 * lbx + 9/2 * lbx^2) + 359 * ubx - 20 * ubx^2) + (515 + 20 * ubx) * y - 15 * y^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) - 9 * floor((y)/2)) 
+
+Case no. 208
+----------
+Validity domain :
+    12 <= lbx <= 14 and y >= -17 + 2ubx and y >= 29 and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-6496 - 873/2 * lbx + 9/2 * lbx^2) + 359 * ubx - 20 * ubx^2) + (524 + 20 * ubx) * y - 15 * y^2) + 10 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 209
+----------
+Validity domain :
+    y = 28 and 12 <= lbx <= 14 and ubx <= 22 and 18 <= x <= ubx and -14 + x <= z <= 5 + x
+Ranking Expression :
+    (((((-3737 - 873/2 * lbx + 9/2 * lbx^2) + 919 * ubx - 20 * ubx^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 210
+----------
+Validity domain :
+    y = 28 and x = 17 and 12 <= lbx <= 14 and 17 <= ubx <= 22 and 3 <= z <= 22
+Ranking Expression :
+    ((((-3414 - 873/2 * lbx + 9/2 * lbx^2) + 919 * ubx - 20 * ubx^2) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 211
+----------
+Validity domain :
+    y = 28 and 12 <= lbx <= 14 and 23 <= ubx <= 26 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    ((((6820 - 873/2 * lbx + 9/2 * lbx^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 212
+----------
+Validity domain :
+    y = 28 and 12 <= lbx <= 14 and ubx >= 27 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    ((((6649 - 873/2 * lbx + 9/2 * lbx^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 213
+----------
+Validity domain :
+    y = 28 and x = 17 and 12 <= lbx <= 14 and 23 <= ubx <= 26 and 3 <= z <= 22
+Ranking Expression :
+    (((7143 - 873/2 * lbx + 9/2 * lbx^2) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 214
+----------
+Validity domain :
+    y = 28 and x = 17 and 12 <= lbx <= 14 and ubx >= 27 and 3 <= z <= 22
+Ranking Expression :
+    (((6972 - 873/2 * lbx + 9/2 * lbx^2) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 215
+----------
+Validity domain :
+    12 <= lbx <= 14 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-4660 - 873/2 * lbx + 9/2 * lbx^2) + 690 * y - 10 * y^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 216
+----------
+Validity domain :
+    12 <= lbx <= 14 and ubx >= 27 and y >= 29 and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-4565 - 873/2 * lbx + 9/2 * lbx^2) + 690 * y - 10 * y^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) - 19 * floor((y)/2)) 
+
+Case no. 217
+----------
+Validity domain :
+    12 <= lbx <= 14 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-4660 - 873/2 * lbx + 9/2 * lbx^2) + 690 * y - 10 * y^2) + 19 * x) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 218
+----------
+Validity domain :
+    12 <= lbx <= 14 and ubx >= 27 and y >= 29 and -51 + 3y <= 2x <= 18 + y and 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-5040 - 873/2 * lbx + 9/2 * lbx^2) + 709 * y - 10 * y^2) + z) + (76 + 8 * lbx - lbx^2) * floor((1 + lbx)/3) + (-25 + 2 * lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 219
+----------
+Validity domain :
+    lbx < 0 and ubx >= 15 and 11 <= y <= 12 and 13 <= x <= 14 and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((-1445 + 296 * y - 5 * y^2) + 19 * x) + z) 
+
+Case no. 220
+----------
+Validity domain :
+    x = 12 and lbx < 0 and ubx >= 15 and 11 <= y <= 12 and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((-1217 + 296 * y - 5 * y^2) + z) 
+
+Case no. 221
+----------
+Validity domain :
+    lbx < 0 and ubx <= 14 and y <= 23 and 3y >= 3 + 2ubx and 13 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((846 - 447/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 222
+----------
+Validity domain :
+    x = 12 and lbx < 0 and 12 <= ubx <= 14 and y <= 23 and 3y >= 3 + 2ubx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    (((((129 + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) - 9 * floor((y)/2)) 
+
+Case no. 223
+----------
+Validity domain :
+    y = 24 and lbx < 0 and ubx <= 14 and 13 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-1542 + 513/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) 
+
+Case no. 224
+----------
+Validity domain :
+    y = 24 and x = 12 and lbx < 0 and 12 <= ubx <= 14 and 0 <= z <= 19
+Ranking Expression :
+    (((-2259 + 492 * ubx - 8 * ubx^2) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 225
+----------
+Validity domain :
+    lbx < 0 and x >= 13 and 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x and ((ubx >= 15 and y <= 10 and x <= 14) or (ubx <= 14 and 3y <= 2 + 2ubx and x <= ubx))
+Ranking Expression :
+    (((96 - 9 * y + 10 * y^2) + 19 * x) + z) 
+
+Case no. 226
+----------
+Validity domain :
+    x = 12 and lbx < 0 and y >= 9 and 24 - y <= 2z <= 63 - y and ((ubx >= 15 and y <= 10) or (ubx <= 14 and 3y <= 2 + 2ubx))
+Ranking Expression :
+    ((324 - 9 * y + 10 * y^2) + z) 
+
+Case no. 227
+----------
+Validity domain :
+    y = 12 and 0 <= lbx <= 4 and 15 <= ubx <= 26 and 13 <= x <= 14 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    (((((1406 - 40 * lbx) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 228
+----------
+Validity domain :
+    0 <= lbx <= 4 and ubx >= 15 and 13 <= x <= 14 and ((ubx >= 27 and 11 <= y <= 12 and -y + 2x <= 2z <= 39 - y + 2x) or (y = 11 and ubx <= 26 and -5 + x <= z <= 14 + x))
+Ranking Expression :
+    ((((((-1445 - 40 * lbx) + 296 * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 229
+----------
+Validity domain :
+    y = 12 and x = 12 and 0 <= lbx <= 4 and 15 <= ubx <= 26 and 6 <= z <= 25
+Ranking Expression :
+    ((((1634 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 230
+----------
+Validity domain :
+    x = 12 and 0 <= lbx <= 4 and ubx >= 15 and ((ubx >= 27 and 11 <= y <= 12 and 24 - y <= 2z <= 63 - y) or (y = 11 and ubx <= 26 and 7 <= z <= 26))
+Ranking Expression :
+    (((((-1217 - 40 * lbx) + 296 * y - 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 231
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 14 and 3 + 2lbx <= y <= 23 and 3y >= 3 + 2ubx and 13 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((846 - 40 * lbx) - 447/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 232
+----------
+Validity domain :
+    x = 12 and lbx >= 0 and 12 <= ubx <= 14 and 3 + 2lbx <= y <= 23 and 3y >= 3 + 2ubx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((((((129 - 40 * lbx) + 12 * ubx - 8 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) - 9 * floor((y)/2)) 
+
+Case no. 233
+----------
+Validity domain :
+    y = 24 and 0 <= lbx <= 10 and ubx <= 14 and 13 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((-1542 - 40 * lbx) + 513/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 234
+----------
+Validity domain :
+    y = 24 and x = 12 and 0 <= lbx <= 10 and 12 <= ubx <= 14 and 0 <= z <= 19
+Ranking Expression :
+    ((((((-2259 - 40 * lbx) + 492 * ubx - 8 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 235
+----------
+Validity domain :
+    0 <= lbx <= 3 and x >= 13 and 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x and ((ubx >= 15 and y <= 10 and x <= 14) or (ubx <= 14 and 3y <= 2 + 2ubx and x <= ubx))
+Ranking Expression :
+    ((((((96 - 40 * lbx) - 9 * y + 10 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 236
+----------
+Validity domain :
+    x = 12 and 0 <= lbx <= 3 and y >= 9 and 24 - y <= 2z <= 63 - y and ((ubx >= 15 and y <= 10) or (ubx <= 14 and 3y <= 2 + 2ubx))
+Ranking Expression :
+    (((((324 - 40 * lbx) - 9 * y + 10 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 237
+----------
+Validity domain :
+    lbx = 5 and y = 12 and 15 <= ubx <= 26 and 13 <= x <= 14 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    ((966 + 19 * x) + z) 
+
+Case no. 238
+----------
+Validity domain :
+    lbx = 5 and y = 12 and ubx >= 27 and 13 <= x <= 14 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    ((947 + 19 * x) + z) 
+
+Case no. 239
+----------
+Validity domain :
+    lbx = 5 and y = 12 and x = 12 and 15 <= ubx <= 26 and 6 <= z <= 25
+Ranking Expression :
+    (1194 + z) 
+
+Case no. 240
+----------
+Validity domain :
+    lbx = 5 and y = 12 and x = 12 and ubx >= 27 and 6 <= z <= 25
+Ranking Expression :
+    (1175 + z) 
+
+Case no. 241
+----------
+Validity domain :
+    y = 12 and 6 <= lbx <= 11 and 15 <= ubx <= 26 and 13 <= x <= 14 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    (((((2126 - 280 * lbx + 20 * lbx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 242
+----------
+Validity domain :
+    lbx <= 11 and ubx >= 15 and 13 <= x <= 14 and ((ubx >= 27 and 11 <= y <= 12 and y <= 1 + 2lbx and -y + 2x <= 2z <= 39 - y + 2x) or (y = 11 and lbx >= 5 and ubx <= 26 and -5 + x <= z <= 14 + x))
+Ranking Expression :
+    ((((((-1505 - 40 * lbx + 20 * lbx^2) + (301 - 20 * lbx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 243
+----------
+Validity domain :
+    y = 12 and x = 12 and 6 <= lbx <= 11 and 15 <= ubx <= 26 and 6 <= z <= 25
+Ranking Expression :
+    ((((2354 - 280 * lbx + 20 * lbx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 244
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and ubx >= 15 and ((ubx >= 27 and 11 <= y <= 12 and y <= 1 + 2lbx and 24 - y <= 2z <= 63 - y) or (y = 11 and lbx >= 5 and ubx <= 26 and 7 <= z <= 26))
+Ranking Expression :
+    (((((-1277 - 40 * lbx + 20 * lbx^2) + (301 - 20 * lbx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 245
+----------
+Validity domain :
+    y = 2 + 2lbx and lbx <= 10 and ubx <= 14 and ubx <= 1 + 3lbx and 13 <= x <= ubx and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    ((((((867 - 39 * lbx - 20 * lbx^2) + (-367/2 + 40 * lbx) * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 246
+----------
+Validity domain :
+    y = 2 + 2lbx and x = 12 and lbx <= 10 and 12 <= ubx <= 14 and ubx <= 1 + 3lbx and 11 - lbx <= z <= 30 - lbx
+Ranking Expression :
+    ((((((150 - 39 * lbx - 20 * lbx^2) + (52 + 40 * lbx) * ubx - 8 * ubx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 247
+----------
+Validity domain :
+    lbx <= 11 and ubx <= 14 and y <= 1 + 2lbx and 3y >= 3 + 2ubx and 13 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((846 - 40 * lbx + 20 * lbx^2) - 447/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + floor((y)/2)) 
+
+Case no. 248
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and 12 <= ubx <= 14 and y <= 1 + 2lbx and 3y >= 3 + 2ubx and 24 - y <= 2z <= 63 - y
+Ranking Expression :
+    ((((((((129 - 40 * lbx + 20 * lbx^2) + 12 * ubx - 8 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) + floor((y)/2)) 
+
+Case no. 249
+----------
+Validity domain :
+    lbx = 11 and y = 24 and ubx <= 14 and 13 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-3382 + 513/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) 
+
+Case no. 250
+----------
+Validity domain :
+    lbx = 11 and y = 24 and x = 12 and 12 <= ubx <= 14 and 0 <= z <= 19
+Ranking Expression :
+    (((-4099 + 492 * ubx - 8 * ubx^2) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 251
+----------
+Validity domain :
+    lbx = 4 and y = 10 and 13 <= x <= 14 and -5 + x <= z <= 14 + x and (ubx >= 15 or ubx = 14)
+Ranking Expression :
+    ((706 + 19 * x) + z) 
+
+Case no. 252
+----------
+Validity domain :
+    lbx = 4 and y = 10 and x = 12 and 7 <= z <= 26 and (ubx >= 15 or ubx = 14)
+Ranking Expression :
+    (934 + z) 
+
+Case no. 253
+----------
+Validity domain :
+    lbx <= 11 and y <= 1 + 2lbx and x >= 13 and 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x and ((ubx >= 15 and y <= 10 and x <= 14) or (ubx <= 14 and 3y <= 2 + 2ubx and x <= ubx))
+Ranking Expression :
+    ((((((46 - 40 * lbx + 20 * lbx^2) + (-4 - 20 * lbx) * y + 15 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 254
+----------
+Validity domain :
+    x = 12 and lbx <= 11 and 9 <= y <= 1 + 2lbx and 24 - y <= 2z <= 63 - y and ((ubx >= 15 and y <= 10) or (ubx <= 14 and 3y <= 2 + 2ubx))
+Ranking Expression :
+    (((((274 - 40 * lbx + 20 * lbx^2) + (-4 - 20 * lbx) * y + 15 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 255
+----------
+Validity domain :
+    lbx = 3 and y = 8 and x = 12 and ubx >= 12 and 8 <= z <= 27
+Ranking Expression :
+    (693 + z) 
+
+Case no. 256
+----------
+Validity domain :
+    y = 8 and x = 12 and 4 <= lbx <= 10 and ubx >= 12 and 8 <= z <= 27
+Ranking Expression :
+    ((((1193 - 200 * lbx + 20 * lbx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 257
+----------
+Validity domain :
+    y = 25 and lbx < 0 and ubx <= 14 and 13 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    (((-1762 + 553/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) 
+
+Case no. 258
+----------
+Validity domain :
+    lbx < 0 and 0 <= z <= 20 and ((y = 25 and x = 12 and 12 <= ubx <= 14 and z <= 19) or (ubx = 14 and y = 26 and x = 14 and z > 0))
+Ranking Expression :
+    ((((3046 + 12 * ubx - 8 * ubx^2) + (-221 + 20 * ubx) * y) + z) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 259
+----------
+Validity domain :
+    y = 25 and 0 <= lbx <= 11 and ubx <= 14 and 13 <= x <= ubx and -12 + x <= z <= 7 + x
+Ranking Expression :
+    ((((((-1762 - 40 * lbx) + 553/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 260
+----------
+Validity domain :
+    0 <= lbx <= 11 and 0 <= z <= 20 and ((y = 25 and x = 12 and 12 <= ubx <= 14 and z <= 19) or (ubx = 14 and y = 26 and x = 14 and z > 0))
+Ranking Expression :
+    (((((((3046 - 40 * lbx) + 12 * ubx - 8 * ubx^2) + (-221 + 20 * ubx) * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) 
+
+Case no. 261
+----------
+Validity domain :
+    y = 8 and x = 12 and 0 <= lbx <= 2 and ubx >= 12 and 8 <= z <= 27
+Ranking Expression :
+    (((873 - 10 * lbx - 30 * lbx^2) + z) + (41/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-1 + lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 262
+----------
+Validity domain :
+    y = 8 and x = 12 and lbx < 0 and ubx >= 12 and 8 <= z <= 27
+Ranking Expression :
+    (873 + z) 
+
+Case no. 263
+----------
+Validity domain :
+    lbx >= 16 and y >= -17 + 2ubx and 3y >= 55 + 2lbx and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((-3620 - 739 * lbx) + 359 * ubx - 20 * ubx^2) + (515 + 20 * ubx) * y - 15 * y^2) + 19 * x) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 264
+----------
+Validity domain :
+    lbx = 15 and y >= -17 + 2ubx and y >= 29 and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-11805 + 359 * ubx - 20 * ubx^2) + (515 + 20 * ubx) * y - 15 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 265
+----------
+Validity domain :
+    lbx >= 16 and y >= -17 + 2ubx and 3y >= 55 + 2lbx and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((-3845 - 739 * lbx) + 359 * ubx - 20 * ubx^2) + (524 + 20 * ubx) * y - 15 * y^2) + 10 * x) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 266
+----------
+Validity domain :
+    lbx = 15 and y >= -17 + 2ubx and y >= 29 and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((-12030 + 359 * ubx - 20 * ubx^2) + (524 + 20 * ubx) * y - 15 * y^2) + 10 * x) + z) 
+
+Case no. 267
+----------
+Validity domain :
+    lbx >= 16 and y >= -17 + 2ubx and 52 + 2lbx <= 3y <= 54 + 2lbx and x <= ubx and 2x >= -49 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((880 - 399 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + (-20 * lbx + 20 * ubx) * y) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 268
+----------
+Validity domain :
+    lbx = 15 and y = 28 and ubx <= 22 and 18 <= x <= ubx and -14 + x <= z <= 5 + x
+Ranking Expression :
+    (((-9271 + 919 * ubx - 20 * ubx^2) + 19 * x) + z) 
+
+Case no. 269
+----------
+Validity domain :
+    lbx >= 16 and y >= -17 + 2ubx and 3y <= 51 + 2lbx and lbx < x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((380 - 419 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 270
+----------
+Validity domain :
+    lbx = 15 and -17 + 2ubx <= y <= 27 and 16 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((-1405 + 359 * ubx - 20 * ubx^2) + (-280 + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 271
+----------
+Validity domain :
+    lbx >= 16 and y >= -17 + 2ubx and 3y <= 54 + 2lbx and ((3y >= 52 + 2lbx and x <= ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x) or (x = lbx and ubx >= lbx and 3y <= 51 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y))
+Ranking Expression :
+    ((((((380 - 399 * lbx + 20 * lbx^2) + 359 * ubx - 20 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + floor((y)/2)) 
+
+Case no. 272
+----------
+Validity domain :
+    lbx = 15 and ubx >= 15 and ((x = 15 and -17 + 2ubx <= y <= 27 and 30 - y <= 2z <= 69 - y) or (y = 28 and x = 17 and 17 <= ubx <= 22 and 3 <= z <= 22))
+Ranking Expression :
+    (((((-1105 + 359 * ubx - 20 * ubx^2) + (-280 + 20 * ubx) * y) - x) + z) + floor((y)/2)) 
+
+Case no. 273
+----------
+Validity domain :
+    lbx >= 16 and ubx <= 26 and y <= -18 + 2ubx and 52 + 2lbx <= 3y <= 54 + 2lbx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((2491 - 399 * lbx + 20 * lbx^2) + (175 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) - 10 * floor((y)/2)) 
+
+Case no. 274
+----------
+Validity domain :
+    lbx = 15 and y = 28 and 23 <= ubx <= 26 and 18 <= x <= 23 and -14 + x <= z <= 5 + x
+Ranking Expression :
+    ((1286 + 19 * x) + z) 
+
+Case no. 275
+----------
+Validity domain :
+    ubx >= 27 and ((lbx >= 16 and 52 + 2lbx <= 3y <= 54 + 2lbx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x) or (lbx = 15 and y = 28 and 18 <= x <= 23 and -14 + x <= z <= 5 + x))
+Ranking Expression :
+    (((((2301 - 380 * lbx + 20 * lbx^2) + (175 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) - 29 * floor((y)/2)) 
+
+Case no. 276
+----------
+Validity domain :
+    lbx >= 16 and ubx <= 26 and y <= -18 + 2ubx and 3y <= 51 + 2lbx and x > lbx and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((1991 - 419 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) + 10 * floor((y)/2)) 
+
+Case no. 277
+----------
+Validity domain :
+    lbx >= 16 and ubx >= 27 and 3y <= 51 + 2lbx and x > lbx and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((1801 - 400 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 278
+----------
+Validity domain :
+    lbx = 15 and ubx <= 26 and y <= 27 and y <= -18 + 2ubx and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((206 - 105 * y + 5 * y^2) + 19 * x) + z) + 10 * floor((y)/2)) 
+
+Case no. 279
+----------
+Validity domain :
+    lbx = 15 and ubx >= 27 and y <= 27 and x >= 16 and 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((301 - 105 * y + 5 * y^2) + 19 * x) + z) - 9 * floor((y)/2)) 
+
+Case no. 280
+----------
+Validity domain :
+    lbx >= 16 and ubx <= 26 and y <= -18 + 2ubx and 3y <= 54 + 2lbx and ((3y >= 52 + 2lbx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x) or (x = lbx and y >= -17 + 2lbx and 3y <= 51 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y))
+Ranking Expression :
+    (((((1991 - 399 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) + 10 * floor((y)/2)) 
+
+Case no. 281
+----------
+Validity domain :
+    lbx = 15 and ubx <= 26 and ((x = 15 and 13 <= y <= 27 and y <= -18 + 2ubx and 30 - y <= 2z <= 69 - y) or (y = 28 and x = 17 and ubx >= 23 and 3 <= z <= 22))
+Ranking Expression :
+    ((((506 - 105 * y + 5 * y^2) - x) + z) + 10 * floor((y)/2)) 
+
+Case no. 282
+----------
+Validity domain :
+    ubx >= 27 and ((lbx >= 16 and 52 + 2lbx <= 3y <= 54 + 2lbx and -51 + 3y <= 2x <= 18 + y and 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x) or (x = lbx and lbx >= 16 and y >= -17 + 2lbx and 3y <= 51 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (lbx = 15 and x = 15 and 13 <= y <= 27 and 30 - y <= 2z <= 69 - y) or (lbx = 15 and y = 28 and x = 17 and 3 <= z <= 22))
+Ranking Expression :
+    (((((1801 - 380 * lbx + 20 * lbx^2) + (195 - 20 * lbx) * y + 5 * y^2) - x) + z) - 9 * floor((y)/2)) 
+
+Case no. 283
+----------
+Validity domain :
+    lbx >= 16 and ubx <= 26 and y <= -18 + 2ubx and 3y >= 55 + 2lbx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-2009 - 739 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 284
+----------
+Validity domain :
+    lbx = 15 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((-10194 + 690 * y - 10 * y^2) + 19 * x) + z) 
+
+Case no. 285
+----------
+Validity domain :
+    ubx >= 27 and -49 + 3y <= 2x <= 18 + y and -y + 2x <= 2z <= 39 - y + 2x and ((lbx >= 16 and 3y >= 55 + 2lbx) or (lbx = 15 and y >= 29))
+Ranking Expression :
+    (((((((-2199 - 720 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 19 * floor((y)/2)) 
+
+Case no. 286
+----------
+Validity domain :
+    lbx >= 16 and ubx <= 26 and y <= -18 + 2ubx and 3y >= 55 + 2lbx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((-2009 - 739 * lbx) + 690 * y - 10 * y^2) + 19 * x) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 287
+----------
+Validity domain :
+    lbx = 15 and ubx <= 26 and 29 <= y <= -18 + 2ubx and -51 + 3y <= 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((-10194 + 690 * y - 10 * y^2) + 19 * x) + z) 
+
+Case no. 288
+----------
+Validity domain :
+    ubx >= 27 and -51 + 3y <= 2x <= 18 + y and 2x <= -50 + 3y and -y + 2x <= 2z <= 39 - y + 2x and ((lbx >= 16 and 3y >= 55 + 2lbx) or (lbx = 15 and y >= 29))
+Ranking Expression :
+    (((((-2674 - 720 * lbx) + 709 * y - 10 * y^2) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 289
+----------
+Validity domain :
+    lbx < 0 and ubx <= 11 and 3y >= 3 + 2ubx and x <= ubx and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((1 - 10 * ubx - 10 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 290
+----------
+Validity domain :
+    lbx < 0 and ubx <= 11 and 3y >= 3 + 2ubx and x <= ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((((((1 - 10 * ubx - 10 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) 
+
+Case no. 291
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 11 and y >= 3 + 2lbx and 3y >= 3 + 2ubx and x <= ubx and 2x > y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((((1 - 40 * lbx) - 10 * ubx - 10 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 292
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 11 and y >= 3 + 2lbx and 3y >= 3 + 2ubx and x <= ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    (((((((((1 - 40 * lbx) - 10 * ubx - 10 * ubx^2) + (25 + 20 * ubx) * y - 5 * y^2) + 10 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) 
+
+Case no. 293
+----------
+Validity domain :
+    y = 2 + 2lbx and ubx <= 11 and ubx <= 1 + 3lbx and 2 + lbx <= x <= ubx and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    ((((((((22 - 39 * lbx - 20 * lbx^2) + (30 + 40 * lbx) * ubx - 10 * ubx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) 
+
+Case no. 294
+----------
+Validity domain :
+    ubx <= 11 and y <= 1 + 2lbx and 3y >= 3 + 2ubx and lbx < x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((((((1 - 40 * lbx + 20 * lbx^2) - 10 * ubx - 10 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) + floor((y)/2)) 
+
+Case no. 295
+----------
+Validity domain :
+    lbx <= ubx <= 11 and ((x = lbx and y <= 1 + 2lbx and 3y >= 3 + 2ubx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and lbx < ubx <= 1 + 3lbx and 0 <= z <= 19))
+Ranking Expression :
+    ((((((((((1 - 20 * lbx + 20 * lbx^2) - 10 * ubx - 10 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) + (-55/6 + 37/2 * ubx + 1/2 * ubx^2) * floor((ubx)/3) + (-27 - 2 * ubx) * floor((ubx)/3)^2 + 13/6 * floor((ubx)/3)^3) + ((-5/6 + 3/2 * ubx - 1/2 * ubx^2) + (-3/2 + ubx) * floor((ubx)/3) - 1/2 * floor((ubx)/3)^2) * floor((1 + ubx)/3) + ((-3/2 + ubx) - floor((ubx)/3)) * floor((1 + ubx)/3)^2 - 2/3 * floor((1 + ubx)/3)^3) + floor((y)/2)) 
+
+Case no. 296
+----------
+Validity domain :
+    y = 2 + 2lbx and lbx <= 3 and ubx >= 2 + 3lbx and 2 + lbx <= x <= 11 and x <= ubx and x <= 3 + 3lbx and -1 - lbx + x <= z <= 18 - lbx + x
+Ranking Expression :
+    (((((42 + 41 * lbx + 40 * lbx^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 297
+----------
+Validity domain :
+    y <= 8 and y <= 1 + 2lbx and 3 + 2lbx <= 3y <= 2 + 2ubx and lbx < x <= 11 and x <= ubx and 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((((1 - 40 * lbx + 20 * lbx^2) + (5 - 20 * lbx) * y + 15 * y^2) + 19 * x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 298
+----------
+Validity domain :
+    (x = lbx and y <= 8 and y <= 1 + 2lbx and 3 + 2lbx <= 3y <= 2 + 2ubx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 2 + 2lbx and x = 1 + lbx and 0 <= lbx <= 3 and ubx >= 2 + 3lbx and 0 <= z <= 19)
+Ranking Expression :
+    (((((((1 - 20 * lbx + 20 * lbx^2) + (5 - 20 * lbx) * y + 15 * y^2) - x) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) - 9 * floor((y)/2)) 
+
+Case no. 299
+----------
+Validity domain :
+    lbx >= 0 and 3 + 2lbx <= y <= 8 and 3y <= 2 + 2ubx and x <= 11 and x <= ubx and y < 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((((1 - 10 * lbx - 30 * lbx^2) + 10 * y + 10 * y^2) + 19 * x) + z) + (41/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-1 + lbx) * floor((1 + lbx)/3)^2) - 19 * floor((y)/2)) 
+
+Case no. 300
+----------
+Validity domain :
+    lbx >= 0 and 3 + 2lbx <= y <= 8 and 3y <= 2 + 2ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((((1 - 10 * lbx - 30 * lbx^2) + 10 * y + 10 * y^2) + z) + (41/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-1 + lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 301
+----------
+Validity domain :
+    lbx < 0 and y <= 8 and 3y <= 2 + 2ubx and x <= 11 and x <= ubx and y < 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    ((((1 + 10 * y + 10 * y^2) + 19 * x) + z) - 19 * floor((y)/2)) 
+
+Case no. 302
+----------
+Validity domain :
+    lbx < 0 and 0 < y <= 8 and 3y <= 2 + 2ubx and -1 + y <= 2x <= y and 0 <= z <= 19
+Ranking Expression :
+    ((1 + 10 * y + 10 * y^2) + z) 
+
+Case no. 303
+----------
+Validity domain :
+    lbx = 13 and y = 12 and x = 14 and 15 <= ubx <= 26 and 8 <= z <= 27
+Ranking Expression :
+    (132 + z) 
+
+Case no. 304
+----------
+Validity domain :
+    lbx = 13 and x = 14 and ubx >= 15 and ((ubx >= 27 and 11 <= y <= 12 and 28 - y <= 2z <= 67 - y) or (y = 11 and ubx <= 26 and 9 <= z <= 28))
+Ranking Expression :
+    ((-379 + 41 * y) + z) 
+
+Case no. 305
+----------
+Validity domain :
+    lbx = 12 and y = 12 and 15 <= ubx <= 26 and 13 <= x <= 14 and -6 + x <= z <= 13 + x
+Ranking Expression :
+    ((-34 + 19 * x) + z) 
+
+Case no. 306
+----------
+Validity domain :
+    lbx = 12 and ubx >= 15 and 13 <= x <= 14 and ((ubx >= 27 and 11 <= y <= 12 and -y + 2x <= 2z <= 39 - y + 2x) or (y = 11 and ubx <= 26 and -5 + x <= z <= 14 + x))
+Ranking Expression :
+    (((-785 + 61 * y) + 19 * x) + z) 
+
+Case no. 307
+----------
+Validity domain :
+    y = 12 and 15 <= ubx <= 26 and 6 <= z <= 27 and ((lbx = 14 and x = 14 and z >= 8) or (lbx = 13 and x = 13 and 7 <= z <= 26) or (lbx = 12 and x = 12 and z <= 25))
+Ranking Expression :
+    (((670 + 55 * lbx - 8 * lbx^2) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 308
+----------
+Validity domain :
+    ubx >= 15 and ((lbx = 14 and x = 14 and ubx >= 27 and 11 <= y <= 12 and 28 - y <= 2z <= 67 - y) or (lbx = 13 and x = 13 and ubx >= 27 and 11 <= y <= 12 and 26 - y <= 2z <= 65 - y) or (lbx = 12 and x = 12 and ubx >= 27 and 11 <= y <= 12 and 24 - y <= 2z <= 63 - y) or (lbx = 14 and y = 11 and x = 14 and ubx <= 26 and 9 <= z <= 28) or (lbx = 13 and y = 11 and x = 13 and ubx <= 26 and 8 <= z <= 27) or (lbx = 12 and y = 11 and x = 12 and ubx <= 26 and 7 <= z <= 26))
+Ranking Expression :
+    ((((-2961 + 295 * lbx - 8 * lbx^2) + (301 - 20 * lbx) * y) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) 
+
+Case no. 309
+----------
+Validity domain :
+    lbx = 13 and ubx = 14 and x = 14 and 11 <= y <= 25 and 28 - y <= 2z <= 67 - y
+Ranking Expression :
+    (((-373 + 40 * y) + z) + floor((y)/2)) 
+
+Case no. 310
+----------
+Validity domain :
+    lbx = 12 and ubx <= 14 and y <= 25 and 3y >= 3 + 2ubx and 13 <= x <= ubx and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((((1566 - 447/2 * ubx + 11 * ubx^2 - 1/2 * ubx^3) + (-220 + 20 * ubx) * y) + 19 * x) + z) + floor((y)/2)) 
+
+Case no. 311
+----------
+Validity domain :
+    (lbx = 13 and x = 13 and 13 <= ubx <= 14 and y <= 25 and 3y >= 3 + 2ubx and 26 - y <= 2z <= 65 - y) or (lbx = 12 and x = 12 and 12 <= ubx <= 14 and y <= 25 and 3y >= 3 + 2ubx and 24 - y <= 2z <= 63 - y) or (lbx = 14 and ubx = 14 and x = 14 and 11 <= y <= 26 and 28 - y <= 2z <= 67 - y) or (lbx = 13 and ubx = 14 and y = 26 and x = 14 and 0 < z <= 20) or (lbx = 12 and ubx = 14 and y = 26 and x = 14 and 0 < z <= 20)
+Ranking Expression :
+    ((((((((-1555 + 296 * lbx - 8 * lbx^2) + 12 * ubx - 8 * ubx^2) + ((20 - 20 * lbx) + 20 * ubx) * y) - x) + z) + (-214 + 49/2 * lbx - 1/2 * lbx^2) * floor((1 + lbx)/3) + (-13 + lbx) * floor((1 + lbx)/3)^2) + (-105 + 29/2 * ubx - 1/2 * ubx^2) * floor((1 + ubx)/3)) + floor((y)/2)) 
+
+Case no. 312
+----------
+Validity domain :
+    lbx = 13 and y = 10 and x = 14 and ubx >= 14 and 9 <= z <= 28
+Ranking Expression :
+    (32 + z) 
+
+Case no. 313
+----------
+Validity domain :
+    lbx = 12 and y <= 10 and 3y <= 2 + 2ubx and 13 <= x <= 14 and x <= ubx and 2x <= 3y and -y + 2x <= 2z <= 39 - y + 2x
+Ranking Expression :
+    (((766 - 244 * y + 15 * y^2) + 19 * x) + z) 
+
+Case no. 314
+----------
+Validity domain :
+    (lbx = 12 and x = 12 and 9 <= y <= 10 and 3y <= 2 + 2ubx and 24 - y <= 2z <= 63 - y) or (lbx = 13 and y = 10 and x = 13 and ubx >= 14 and 8 <= z <= 27)
+Ranking Expression :
+    (((-2474 + 409 * lbx - 10 * lbx^2) + (-4 - 20 * lbx) * y + 15 * y^2) + z) 
+
+Case no. 315
+----------
+Validity domain :
+    3y = 2 + 2lbx and x = 1 + lbx and lbx >= 0 and 2 + 2lbx <= 3z <= 60 + 2lbx and ((lbx < ubx <= 11) or (lbx <= 10 and ubx >= 15) or (lbx <= 10 and 12 <= ubx <= 14))
+Ranking Expression :
+    ((61/3 - 2/3 * lbx) + z) 
+
+Case no. 316
+----------
+Validity domain :
+    lbx = 11 and y = 8 and x = 12 and ubx >= 12 and 8 <= z <= 27 and (ubx >= 15 or ubx <= 14)
+Ranking Expression :
+    (13 + z) 
+
+Case no. 317
+----------
+Validity domain :
+    2x = 19 + y and lbx >= 0 and ubx <= 26 and y >= 3 + 2lbx and 13 <= y <= 23 and y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    (((((-1627/2 - 40 * lbx) + 419/2 * y) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 318
+----------
+Validity domain :
+    2x = 19 + y and 0 <= lbx <= 11 and ubx <= 26 and y >= -19 + 2lbx and 13 <= y <= -19 + 2ubx and y < 2lbx and 10 <= z <= 28
+Ranking Expression :
+    (((((-1637/2 - 40 * lbx + 20 * lbx^2) + (419/2 - 20 * lbx) * y + 5 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 319
+----------
+Validity domain :
+    y = 1 + 2lbx and x = 10 + lbx and 6 <= lbx <= 11 and 10 + lbx <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    ((((-604 + 379 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 320
+----------
+Validity domain :
+    y = 27 and x = 23 and 0 <= lbx <= 11 and 23 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    ((((4783 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 321
+----------
+Validity domain :
+    y = 25 and x = 22 and 0 <= lbx <= 11 and 22 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    ((((4424 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 322
+----------
+Validity domain :
+    lbx = 13 and y = 27 and x = 23 and 23 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    (2263 + z) 
+
+Case no. 323
+----------
+Validity domain :
+    lbx = 12 and y = 27 and x = 23 and 23 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    (2623 + z) 
+
+Case no. 324
+----------
+Validity domain :
+    lbx = 12 and 2x = 19 + y and ubx <= 26 and 13 <= y <= 25 and y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    ((-197/2 - 61/2 * y + 5 * y^2) + z) 
+
+Case no. 325
+----------
+Validity domain :
+    2x = 19 + y and 13 <= lbx <= 14 and ubx <= 26 and y >= -19 + 2lbx and 13 <= y <= 25 and y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    (((-2803/2 + 313/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + (419/2 - 20 * lbx) * y + 5 * y^2) + z) 
+
+Case no. 326
+----------
+Validity domain :
+    2x = 19 + y and 0 <= lbx <= 14 and ubx <= 26 and y >= -19 + 2lbx and 26 <= y <= -19 + 2ubx and 3y <= 53 + 2lbx and 10 <= z <= 28
+Ranking Expression :
+    (1923 + z) 
+
+Case no. 327
+----------
+Validity domain :
+    lbx = 15 and ubx <= 26 and 10 <= z <= 28 and ((2x = 19 + y and 13 <= y <= 26 and y <= -19 + 2ubx) or (y = 27 and x = 23 and ubx >= 23))
+Ranking Expression :
+    ((763/2 - 181/2 * y + 5 * y^2) + z) 
+
+Case no. 328
+----------
+Validity domain :
+    2x = 19 + y and lbx >= 16 and ubx <= 26 and y >= -17 + 2lbx and 11 <= y <= -19 + 2ubx and 3y <= 49 + 2lbx and 10 <= z <= 28
+Ranking Expression :
+    (((4333/2 - 419 * lbx + 20 * lbx^2) + (419/2 - 20 * lbx) * y + 5 * y^2) + z) 
+
+Case no. 329
+----------
+Validity domain :
+    2x = 19 + y and lbx >= 0 and ubx <= 26 and y >= -19 + 2lbx and 29 <= y <= -19 + 2ubx and 51 + 2lbx <= 3y <= 53 + 2lbx and 10 <= z <= 28
+Ranking Expression :
+    (((5353/2 - 399 * lbx + 20 * lbx^2) + (359/2 - 20 * lbx) * y + 5 * y^2) + z) 
+
+Case no. 330
+----------
+Validity domain :
+    2x = 19 + y and 0 <= lbx <= 11 and ubx <= 26 and y >= -19 + 2lbx and 29 <= y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    (((((-13627/2 - 40 * lbx) + 1399/2 * y - 10 * y^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 331
+----------
+Validity domain :
+    2x = 19 + y and 13 <= lbx <= 14 and ubx <= 26 and y >= -19 + 2lbx and 29 <= y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    (((-14377/2 + 359/2 * lbx - 79/2 * lbx^2 + lbx^3) + 1399/2 * y - 10 * y^2) + z) 
+
+Case no. 332
+----------
+Validity domain :
+    lbx = 12 and 2x = 19 + y and ubx <= 26 and 29 <= y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    ((-17947/2 + 1399/2 * y - 10 * y^2) + z) 
+
+Case no. 333
+----------
+Validity domain :
+    lbx = 15 and 2x = 19 + y and ubx <= 26 and 29 <= y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    ((-20027/2 + 1399/2 * y - 10 * y^2) + z) 
+
+Case no. 334
+----------
+Validity domain :
+    2x = 19 + y and lbx >= 16 and ubx <= 26 and y >= -19 + 2lbx and 11 <= y <= -19 + 2ubx and 3y >= 55 + 2lbx and 10 <= z <= 28
+Ranking Expression :
+    (((((-3657/2 - 739 * lbx) + 1399/2 * y - 10 * y^2) + z) + (-31/3 + 40 * lbx) * floor((lbx)/3) - 61/2 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((-29/3 + 40 * lbx) - 59 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (-61/2 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 335
+----------
+Validity domain :
+    2x = 19 + y and 0 <= lbx <= 4 and ubx <= 26 and 11 <= y <= 12 and y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    ((((1491 - 40 * lbx) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 336
+----------
+Validity domain :
+    2x = 19 + y and 0 <= lbx <= 11 and ubx <= 26 and 11 <= y <= 12 and y <= -19 + 2ubx and y < 2lbx and 10 <= z <= 28
+Ranking Expression :
+    ((((2091 - 260 * lbx + 20 * lbx^2) + z) + (181/6 - 40 * lbx) * floor((lbx)/3) + 30 * floor((lbx)/3)^2 - 1/6 * floor((lbx)/3)^3) + ((179/6 - 40 * lbx) + 60 * floor((lbx)/3) + 1/2 * floor((lbx)/3)^2) * floor((1 + lbx)/3) + (30 - 1/2 * floor((lbx)/3)) * floor((1 + lbx)/3)^2 + 1/6 * floor((1 + lbx)/3)^3) 
+
+Case no. 337
+----------
+Validity domain :
+    lbx = 5 and y = 11 and x = 15 and 15 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    (1051 + z) 
+
+Case no. 338
+----------
+Validity domain :
+    lbx = 12 and y = 11 and x = 15 and 15 <= ubx <= 26 and 10 <= z <= 28
+Ranking Expression :
+    (171 + z) 
+
+Case no. 339
+----------
+Validity domain :
+    2x = 19 + y and 13 <= lbx <= 14 and ubx <= 26 and 11 <= y <= 12 and y <= -19 + 2ubx and 10 <= z <= 28
+Ranking Expression :
+    ((1508 - 127/2 * lbx - 10 * lbx^2 + 1/2 * lbx^3) + z) 
+
+Case no. 340
+----------
+Validity domain :
+    y = -18 + 2lbx and x = lbx and lbx >= 16 and lbx <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    (11 + z) 
+
+Case no. 341
+----------
+Validity domain :
+    lbx = 15 and y = 12 and x = 15 and 15 <= ubx <= 26 and 9 <= z <= 28
+Ranking Expression :
+    (11 + z) 
+
+Case no. 342
+----------
+Validity domain :
+    ubx >= 27 and 9 <= z <= 28 and ((y = -18 + 2lbx and x = lbx and 23 <= lbx <= 26) or (y = -18 + 2lbx and x = lbx and 16 <= lbx <= 21) or (lbx = 22 and y = 26 and x = 22) or (lbx = 15 and y = 12 and x = 15))
+Ranking Expression :
+    (((1 - x) + z) + floor((y)/2)) 
+
+Case no. 343
+----------
+Validity domain :
+    (y = 0 and lbx < 0 and ubx >= 15 and x <= 0 and 2x >= -1 and 0 <= z <= 19) or (x = lbx and lbx <= ubx <= 11 and y <= 1 + 2lbx and 2lbx <= 3y <= 2 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (x = lbx and lbx <= 11 and ubx >= 27 and y <= 1 + 2lbx and 2lbx <= 3y <= 2 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (y = 0 and lbx < 0 and 12 <= ubx <= 14 and x <= 0 and 2x >= -1 and 0 <= z <= 19) or (y = 0 and lbx < 0 and ubx <= 11 and x <= 0 and x <= ubx and 2x >= -1 and 0 <= z <= 19) or (x = lbx and lbx <= 11 and 15 <= ubx <= 26 and y <= 1 + 2lbx and 2lbx <= 3y <= 2 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y) or (x = lbx and lbx <= 11 and 12 <= ubx <= 14 and y <= 1 + 2lbx and 2lbx <= 3y <= 2 + 2lbx and 2lbx - y <= 2z <= 39 + 2lbx - y)
+Ranking Expression :
+    (((1 - x) + z) + floor((y)/2)) 
+
+Case no. 344
+----------
+Validity domain :
+    8 <= z <= 28 and ((lbx = 14 and y = 10 and x = 14 and ubx >= 27 and z >= 9) or (lbx = 13 and y = 9 and x = 13 and ubx >= 27 and z >= 9) or (lbx = 12 and y = 8 and x = 12 and ubx >= 27 and z <= 27) or (lbx = 14 and y = 10 and x = 14 and 15 <= ubx <= 26 and z >= 9) or (lbx = 13 and y = 9 and x = 13 and 15 <= ubx <= 26 and z >= 9) or (lbx = 13 and y = 9 and x = 13 and 13 <= ubx <= 14 and z >= 9) or (lbx = 12 and y = 8 and x = 12 and 15 <= ubx <= 26 and z <= 27) or (lbx = 12 and y = 8 and x = 12 and 12 <= ubx <= 14 and z <= 27) or (lbx = 14 and ubx = 14 and y = 10 and x = 14 and z >= 9))
+Ranking Expression :
+    (((1 - x) + z) + floor((y)/2)) 
+
+Case no. 345
+----------
+Validity domain :
+    ubx <= 26 and 10 <= z <= 28 and ((2x = 19 + y and y >= -19 + 2lbx and 28 <= y <= -19 + 2ubx and y <= -18 + 2lbx) or (2x = 19 + y and lbx >= 16 and -19 + 2lbx <= y <= 25 and y <= -19 + 2ubx and y <= -18 + 2lbx) or (lbx = 15 and 2x = 19 + y and 11 <= y <= 12 and y <= -19 + 2ubx) or (lbx = 23 and y = 27 and x = 23 and ubx >= 23)) 
+Ranking Expression :
+    (-9 + z) 
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)

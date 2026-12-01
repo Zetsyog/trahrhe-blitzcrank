@@ -1,0 +1,1958 @@
+Trahrhe computations:
+Domain:
+[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j < M and j < k < N }
+
+Tiling level 0:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    101 <= M <= -2 + N
+Ehrhart Expression :
+    ((-1/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) 
+
+Case no. 1
+----------
+Validity domain :
+    N >= 11 and M >= -1 + N and M >= 101 
+Ehrhart Expression :
+    (-1/6 * N + 1/6 * N^3) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    101 <= M <= -2 + N and i > 0 and i < j < M and j < k < N
+Ranking Expression :
+    (((((1/3 - 1/2 * N) + (-1/2 + N) * M - 1/2 * M^2) * i + (1/2 - 1/2 * N) * i^2 + 1/6 * i^3) + (-3/2 + N) * j - 1/2 * j^2) + k) 
+
+Case no. 1
+----------
+Validity domain :
+    j = i and 101 <= M <= -2 + N and 0 < i < M and i < k < N
+Ranking Expression :
+    ((((-7/6 + 1/2 * N) + (-1/2 + N) * M - 1/2 * M^2) * i + -1/2 * N * i^2 + 1/6 * i^3) + k) 
+
+Case no. 2
+----------
+Validity domain :
+    N >= 11 and M >= -1 + N and M >= 101 and i > 0 and j > i and j < k < N
+Ranking Expression :
+    ((((1/3 - N + 1/2 * N^2) * i + (1/2 - 1/2 * N) * i^2 + 1/6 * i^3) + (-3/2 + N) * j - 1/2 * j^2) + k) 
+
+Case no. 3
+----------
+Validity domain :
+    j = i and N >= 11 and M >= -1 + N and M >= 101 and i > 0 and i < k < N
+Ranking Expression :
+    (((-7/6 + 1/2 * N^2) * i + -1/2 * N * i^2 + 1/6 * i^3) + k) 
+
+Case no. 4
+----------
+Validity domain :
+    i = 0 and 101 <= M <= -2 + N and 0 < j < M and j < k < N
+Ranking Expression :
+    (((-3/2 + N) * j - 1/2 * j^2) + k) 
+
+Case no. 5
+----------
+Validity domain :
+    i = 0 and N >= 11 and M >= -1 + N and M >= 101 and j > 0 and j < k < N
+Ranking Expression :
+    (((-3/2 + N) * j - 1/2 * j^2) + k) 
+
+Case no. 6
+----------
+Validity domain :
+    i = 0 and j = 0 and 101 <= M <= -2 + N and 0 < k < N
+Ranking Expression :
+    (-j + k) 
+
+Case no. 7
+----------
+Validity domain :
+    i = 0 and j = 0 and N >= 11 and M >= -1 + N and M >= 101 and 0 < k < N 
+Ranking Expression :
+    (-j + k) 
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0) ) 
+
+==== j Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((-30 + 18 * N) + (19 - 15 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-37 + 15 * N) + (15 - 6 * N) * lbi) * ubi + ((-15 + 3 * N) + 3 * lbi) * ubi*ubi - 2 * ubi*ubi*ubi))/6)  <= pc) && (pc <=  ((((((-3 + 6 * N) * M - 3 * M*M) + ((1 - 3 * N) + (3 - 6 * N) * M + 3 * M*M) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((2 - 3 * N) + (-3 + 6 * N) * M - 3 * M*M) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && lbi >= 0 && -1 - lbi + ubi >= 0 && -3 + M - ubi >= 0) ) 
+
+==== k Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( (((((24 - 26 * lbi + 9 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi - 6 * ubi*ubi + ubi*ubi*ubi) + ((21 - 18 * lbi + 3 * lbi*lbi) + 12 * ubi - 3 * ubi*ubi) * ubj + ((3 - 3 * lbi) + 3 * ubi) * ubj*ubj))/6)  <= pc) && (pc <=  ((((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && -1 - lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -1 + M - ubj >= 0 && -4 + N - ubj >= 0) ) 
+
+
+Tiling level 1:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi <= ubi <= -2 + N
+Ehrhart Expression :
+    (((-1/2 * N + 1/2 * N^2) + (1/6 - 1/2 * N^2) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (1/3 - N + 1/2 * N^2) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) 
+
+Case no. 1
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi <= ubi < M 
+Ehrhart Expression :
+    ((((-1/2 + N) * M - 1/2 * M^2) + ((1/6 - 1/2 * N) + (1/2 - N) * M + 1/2 * M^2) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((1/3 - 1/2 * N) + (-1/2 + N) * M - 1/2 * M^2) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and 2 + ubi <= j < M and lbi < i <= ubi and j < k < N
+Ranking Expression :
+    ((((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (1/3 - 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-1/2 + N) * ubi) * j + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * j^2) + ((-1 + N) - j) * i) + k) 
+
+Case no. 1
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and 2 + ubi <= j < M and j < k < N
+Ranking Expression :
+    (((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (1/3 - 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (1/2 - N) * lbi) + (-1/2 + N) * ubi) * j + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * j^2) + k) 
+
+Case no. 2
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi <= -2 + M and j <= 1 + ubi and lbi < i <= j and i <= ubi and j < k < N
+Ranking Expression :
+    (((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (3/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + ((-1 + N) - j) * i) + k) 
+
+Case no. 3
+----------
+Validity domain :
+    ubi = -1 + M and 101 <= M < N and lbi >= 0 and j < M and lbi < i <= j and j < k < N
+Ranking Expression :
+    (((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (3/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + ((-1 + N) - j) * i) + k) 
+
+Case no. 4
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi <= -2 + M and lbi < j <= 1 + ubi and j < k < N
+Ranking Expression :
+    ((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (1/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + k) 
+
+Case no. 5
+----------
+Validity domain :
+    ubi = -1 + M and i = lbi and 101 <= M < N and lbi >= 0 and lbi < j < M and j < k < N
+Ranking Expression :
+    ((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (1/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + k) 
+
+Case no. 6
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and j >= 2 + ubi and lbi < i <= ubi and j < k < N
+Ranking Expression :
+    ((((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (1/3 - 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-1/2 + N) * ubi) * j + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * j^2) + ((-1 + N) - j) * i) + k) 
+
+Case no. 7
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and j >= 2 + ubi and j < k < N
+Ranking Expression :
+    (((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (1/3 - 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (1/2 - N) * lbi) + (-1/2 + N) * ubi) * j + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * j^2) + k) 
+
+Case no. 8
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -3 + N and j <= 1 + ubi and lbi < i <= j and i <= ubi and j < k < N
+Ranking Expression :
+    (((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (3/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + ((-1 + N) - j) * i) + k) 
+
+Case no. 9
+----------
+Validity domain :
+    ubi = -2 + N and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < i <= j and j < k < N
+Ranking Expression :
+    (((((7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (3/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + ((-1 + N) - j) * i) + k) 
+
+Case no. 10
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -3 + N and lbi < j <= 1 + ubi and j < k < N
+Ranking Expression :
+    ((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (1/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + k) 
+
+Case no. 11
+----------
+Validity domain :
+    ubi = -2 + N and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and j > lbi and j < k < N
+Ranking Expression :
+    ((((1/6 - 1/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-7/6 + 1/2 * N) + (1/2 - N) * lbi) * j + ((-1/2 + 1/2 * N) + 1/2 * lbi) * j^2 - 1/3 * j^3) + k) 
+
+Case no. 12
+----------
+Validity domain :
+    j = lbi and i = lbi and 101 <= M < N and lbi >= 0 and lbi <= ubi < M and lbi < k < N
+Ranking Expression :
+    (-j + k) 
+
+Case no. 13
+----------
+Validity domain :
+    j = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi <= ubi <= -2 + N and lbi < k < N 
+Ranking Expression :
+    (-j + k) 
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0) ) 
+
+==== j Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((-30 + 18 * N) + (19 - 15 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-37 + 15 * N) + (15 - 6 * N) * lbi) * ubi + ((-15 + 3 * N) + 3 * lbi) * ubi*ubi - 2 * ubi*ubi*ubi))/6)  <= pc) && (pc <=  ((((((-3 + 6 * N) * M - 3 * M*M) + ((1 - 3 * N) + (3 - 6 * N) * M + 3 * M*M) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((2 - 3 * N) + (-3 + 6 * N) * M - 3 * M*M) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && lbi >= 0 && -1 - lbi + ubi >= 0 && -3 + M - ubi >= 0) ) 
+
+==== k Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( (((((24 - 26 * lbi + 9 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi - 6 * ubi*ubi + ubi*ubi*ubi) + ((21 - 18 * lbi + 3 * lbi*lbi) + 12 * ubi - 3 * ubi*ubi) * ubj + ((3 - 3 * lbi) + 3 * ubi) * ubj*ubj))/6)  <= pc) && (pc <=  ((((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && -1 - lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -1 + M - ubj >= 0 && -4 + N - ubj >= 0) ) 
+
+
+Tiling level 2:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj <= -2 + N
+Ehrhart Expression :
+    ((((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 1
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj <= -2 + N
+Ehrhart Expression :
+    (((((-1 + N) + (1 - N) * lbi) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 2
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj <= -2 + N
+Ehrhart Expression :
+    (((((-1 + N) + (1 - N) * lbi) + (-1 + N) * ubi) + (((1/2 - N) + (-1/2 + N) * lbi) + (1/2 - N) * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 3
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and lbi <= ubj < ubi
+Ehrhart Expression :
+    (((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) 
+
+Case no. 4
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and lbj <= ubj < ubi
+Ehrhart Expression :
+    ((((-1 + N) + (1 - N) * lbi) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) 
+
+Case no. 5
+----------
+Validity domain :
+    101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj < M
+Ehrhart Expression :
+    ((((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 6
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj < M
+Ehrhart Expression :
+    (((((-1 + N) + (1 - N) * lbi) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 7
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj < M
+Ehrhart Expression :
+    (((((-1 + N) + (1 - N) * lbi) + (-1 + N) * ubi) + (((1/2 - N) + (-1/2 + N) * lbi) + (1/2 - N) * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) 
+
+Case no. 8
+----------
+Validity domain :
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and lbi <= ubj < ubi
+Ehrhart Expression :
+    (((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) 
+
+Case no. 9
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and lbj <= ubj < ubi 
+Ehrhart Expression :
+    ((((-1 + N) + (1 - N) * lbi) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    101 <= M < N and 0 <= lbj < lbi and ubi <= ubj < M and 3 + ubj <= k < N and lbi < i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((-1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 1
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj < M and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    (((((1/6 * lbi - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 2
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj <= ubi and ubi <= ubj < M and 3 + ubj <= k < N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 3
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi > lbi and ubi <= ubj < M and 3 + ubj <= k < N and lbi < j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 4
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi < lbj < ubi and ubi <= ubj < M and 3 + ubj <= k < N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 5
+----------
+Validity domain :
+    lbj = ubi and i = ubi and 101 <= M < N and lbi >= 0 and ubi > lbi and ubj < M and 3 + ubj <= k < N and ubi <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 6
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj >= lbi and ubi <= ubj < M and 3 + ubj <= k < N and 2 + lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 7
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and lbi < lbj <= ubi and ubi <= ubj < M and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    (((((lbi - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 8
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubi <= ubj < M and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    (((((1/6 * lbi - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 9
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > ubi and ubj < M and 3 + ubj <= k < N and lbi < i <= ubi and lbj <= j <= ubj
+Ranking Expression :
+    (((((-ubi + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 10
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and ubj < M and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    (((((lbi - ubi) + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 11
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > ubi and ubj < M and 2 + lbj <= k <= ubj and lbi < i <= ubi and lbj <= j < k
+Ranking Expression :
+    ((((1 + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 - 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + k) * i) + j) 
+
+Case no. 12
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < lbj < M and lbj <= -4 + N and lbi < i <= ubi
+Ranking Expression :
+    ((((((1 - lbi) + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 13
+----------
+Validity domain :
+    lbj = -3 + N and ubj = -3 + N and k = -1 + N and j = -3 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and ubi <= -4 + N and lbi < i <= ubi
+Ranking Expression :
+    ((((((1 - lbi) + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 14
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > ubi and lbj < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi < i <= ubi and lbj <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 15
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > ubi and ubj >= -3 + N and lbj < ubj < M and ubj < k < N and lbi < i <= ubi and lbj <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 16
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and ubj < M and 2 + lbj <= k <= ubj and lbj <= j < k
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 17
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubi < lbj < M and lbj <= -4 + N
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 18
+----------
+Validity domain :
+    lbj = -3 + N and ubj = -3 + N and k = -1 + N and i = lbi and j = -3 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbi <= ubi <= -4 + N
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 19
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 20
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and ubj >= -3 + N and lbj < ubj < M and ubj < k < N and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 21
+----------
+Validity domain :
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj < ubi and 3 + ubj <= k < N and i > lbi and i <= j <= ubj
+Ranking Expression :
+    (((((-1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 22
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj < ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1/6 * lbi - 1/6 * lbi^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 23
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and ubj < ubi and 3 + ubj <= k < N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 24
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubj < ubi and 3 + ubj <= k < N and lbi < j <= ubj
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 25
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and lbj < ubj < ubi and 3 + ubj <= k < N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 26
+----------
+Validity domain :
+    ubj = lbj and i = lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbi < lbj < ubi and 3 + lbj <= k < N
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 27
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and ubj < ubi and 3 + ubj <= k < N and i >= 2 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 28
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and ubj < ubi and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    ((((lbi + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 29
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubj < ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1/6 * lbi - 1/6 * lbi^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 30
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and ubj <= 1 + ubi and ubj < M and k <= ubj and i >= 2 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 31
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj >= lbi and 2 + ubi <= ubj < M and k <= 1 + ubi and i >= 2 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 32
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and ubj <= 1 + ubi and ubj < M and 2 + lbj <= k <= ubj and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    ((((1 + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + k) * i) + j) 
+
+Case no. 33
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and 2 + ubi <= ubj < M and 2 + lbj <= k <= 1 + ubi and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    ((((1 + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + k) * i) + j) 
+
+Case no. 34
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubj <= 1 + ubi and ubj < M and k <= ubj and lbi < j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 35
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and ubj <= 1 + ubi and ubj < M and 2 + lbj <= k <= ubj and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 36
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and 2 + ubi <= ubj < M and k <= 1 + ubi and lbi < j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 37
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > lbi and 2 + ubi <= ubj < M and 2 + lbj <= k <= 1 + ubi and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 38
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj <= -2 + ubi and lbi < i < lbj
+Ranking Expression :
+    ((((((1 - lbi) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 39
+----------
+Validity domain :
+    lbj = -1 + ubi and ubj = -1 + ubi and k = 1 + ubi and j = -1 + ubi and 101 <= M < N and lbi >= 0 and ubi < M and lbi < i <= -2 + ubi
+Ranking Expression :
+    ((((((1 - lbi) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 40
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj < ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 41
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and ubj >= -1 + ubi and ubj > lbj and ubj < k <= 1 + ubi and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 42
+----------
+Validity domain :
+    lbj = 1 + lbi and ubj = 1 + lbi and k = 3 + lbi and i = 1 + lbi and j = 1 + lbi and 101 <= M < N and lbi >= 0 and 3 + lbi <= ubi < M
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 43
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and i = lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and 2 + lbi <= lbj <= -2 + ubi
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 44
+----------
+Validity domain :
+    ubi = 2 + lbi and lbj = 1 + lbi and ubj = 1 + lbi and k = 3 + lbi and i = 1 + lbi and j = 1 + lbi and 101 <= M < N and 0 <= lbi <= -3 + M
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 45
+----------
+Validity domain :
+    lbj = -1 + ubi and ubj = -1 + ubi and k = 1 + ubi and i = -1 + ubi and j = -1 + ubi and 101 <= M < N and lbi >= 0 and 3 + lbi <= ubi < M
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 46
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj <= 1 + lbi and 2 + lbj <= ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbi < i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 47
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= 2 + lbi and 2 + lbj <= ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 48
+----------
+Validity domain :
+    ubj = 1 + lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj <= -3 + ubi and lbj <= 1 + lbi and 2 + lbj <= k <= 3 + lbj and i > lbi and i <= j <= 1 + lbj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 49
+----------
+Validity domain :
+    ubj = 1 + lbj and 101 <= M < N and lbi >= 0 and ubi < M and 2 + lbi <= lbj <= -3 + ubi and 2 + lbj <= k <= 3 + lbj and i >= lbj and i <= j <= 1 + lbj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 50
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj <= 1 + lbi and ubj >= -1 + ubi and ubj >= 2 + lbj and ubj < k <= 1 + ubi and lbi < i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 51
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= 2 + lbi and ubj >= -1 + ubi and ubj >= 2 + lbj and ubj < k <= 1 + ubi and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 52
+----------
+Validity domain :
+    ubj = 1 + lbj and 101 <= M < N and lbi >= 0 and ubi < M and -2 + ubi <= lbj <= 1 + lbi and 2 + lbj <= k <= 1 + ubi and i > lbi and i <= j <= 1 + lbj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 53
+----------
+Validity domain :
+    ubj = 1 + lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj >= 2 + lbi and lbj >= -2 + ubi and 2 + lbj <= k <= 1 + ubi and i >= lbj and i <= j <= 1 + lbj
+Ranking Expression :
+    ((((((1 - lbi) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 54
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and ubj <= -2 + ubi and ubj < k <= 2 + ubj and i >= 2 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 55
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and ubj >= -1 + ubi and ubj < k <= 1 + ubi and i >= 2 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - lbi) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 56
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbi < lbj <= -2 + ubi
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 57
+----------
+Validity domain :
+    lbj = -1 + ubi and ubj = -1 + ubi and k = 1 + ubi and i = lbi and j = -1 + ubi and 101 <= M < N and lbi >= 0 and 2 + lbi <= ubi < M
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 58
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and lbj < ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 59
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and ubj >= -1 + ubi and ubj > lbj and ubj < k <= 1 + ubi and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 60
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and ubj <= 1 + ubi and ubj < M and 2 + lbj <= k <= ubj and lbj <= j < k
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 61
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and lbj > lbi and 2 + ubi <= ubj < M and 2 + lbj <= k <= 1 + ubi and lbj <= j < k
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 62
+----------
+Validity domain :
+    lbj = lbi and ubj = lbi and k = 2 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi >= 0 and 2 + lbi <= ubi < M
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 63
+----------
+Validity domain :
+    ubi = 1 + lbi and lbj = lbi and ubj = lbi and k = 2 + lbi and i = lbi and j = lbi and 101 <= M < N and 0 <= lbi <= -2 + M
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 64
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbi < ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 65
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubj > lbi and ubj >= -1 + ubi and ubj < k <= 1 + ubi and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 66
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubj <= 1 + ubi and ubj < M and 2 + lbi <= k <= ubj and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 67
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and 2 + ubi <= ubj < M and 2 + lbi <= k <= 1 + ubi and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 68
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj >= lbi and ubj < M and 2 + ubi <= k <= ubj and 2 + lbj <= i <= ubi and i <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 69
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj <= ubi and ubj < M and 2 + ubi <= k <= ubj and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + k) * i) + j) 
+
+Case no. 70
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi > lbi and ubj < M and 2 + ubi <= k <= ubj and lbi < j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 71
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi < lbj < ubi and ubj < M and 2 + ubi <= k <= ubj and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 72
+----------
+Validity domain :
+    lbj = ubi and i = ubi and 101 <= M < N and lbi >= 0 and ubi > lbi and ubj < M and 2 + ubi <= k <= ubj and ubi <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 73
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbi < i < lbj and lbj <= j <= ubi
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 74
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbi < i < lbj and lbj <= j <= -3 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 75
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj <= ubi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 76
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj <= ubi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 77
+----------
+Validity domain :
+    lbj = lbi and ubj = ubi and k = 2 + ubi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and 2 + lbi <= ubi < M and ubi <= -4 + N and lbi < j <= ubi
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 78
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbi < lbj <= -2 + ubi and lbj <= i <= 1 + lbj and i <= j <= ubi
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 79
+----------
+Validity domain :
+    ubi = 1 + lbi and lbj = lbi and ubj = 1 + lbi and k = 3 + lbi and i = 1 + lbi and j = 1 + lbi and 101 <= M < N and 0 <= lbi <= -2 + M and lbi <= -5 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 80
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbj > lbi and lbj >= -1 + ubi and i >= lbj and i <= j <= ubi
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 81
+----------
+Validity domain :
+    ubi = -3 + N and lbj = lbi and ubj = -3 + N and k = -1 + N and i = 1 + lbi and M >= -2 + N and 101 <= M < N and 0 <= lbi <= -5 + N and lbi < j <= -3 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 82
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbi < lbj <= -5 + N and lbj <= i <= 1 + lbj and i <= j <= -3 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 83
+----------
+Validity domain :
+    lbi = -4 + N and ubi = -3 + N and lbj = -4 + N and ubj = -3 + N and k = -1 + N and i = -3 + N and j = -3 + N and M >= -2 + N and 101 <= M < N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 84
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbj >= -4 + N and lbj > lbi and i >= lbj and i <= j <= -3 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 85
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi >= 2 + lbi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi < j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 86
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi < lbj <= -2 + ubi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 87
+----------
+Validity domain :
+    ubi = 1 + lbi and lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and 2 + lbi <= ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi < j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 88
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > lbi and lbj >= -1 + ubi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 89
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubi >= 2 + lbi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbi < j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 90
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbi < lbj <= -2 + ubi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 91
+----------
+Validity domain :
+    ubi = 1 + lbi and lbj = lbi and i = 1 + lbi and 101 <= M < N and lbi >= 0 and ubj >= -3 + N and 2 + lbi <= ubj < M and ubj < k < N and lbi < j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 92
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj > lbi and lbj >= -1 + ubi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 93
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbj >= lbi and i >= 2 + lbj and i <= j <= ubi
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 94
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbj >= lbi and i >= 2 + lbj and i <= j <= -3 + N
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 95
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj >= lbi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and 2 + lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 96
+----------
+Validity domain :
+    101 <= M < N and lbi >= 0 and lbj >= lbi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and 2 + lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    (((((((1 - lbi) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + -lbi * ubj) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 97
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and lbi < lbj <= ubi and ubj < M and 2 + ubi <= k <= ubj and lbj <= j < k
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 98
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbj > lbi and lbj <= j <= ubi
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 99
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and i = lbi and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbj > lbi and lbj <= j <= -3 + N
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 100
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbj <= j <= ubj
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 101
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and lbi >= 0 and lbi < lbj <= ubi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbj <= j <= ubj
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 102
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubj < M and 2 + ubi <= k <= ubj and lbi <= j < k
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 103
+----------
+Validity domain :
+    lbj = lbi and ubj = ubi and k = 2 + ubi and i = lbi and 101 <= M < N and lbi >= 0 and ubi < M and ubi <= -4 + N and lbi <= j <= ubi
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 104
+----------
+Validity domain :
+    ubi = -3 + N and lbj = lbi and ubj = -3 + N and k = -1 + N and i = lbi and M >= -2 + N and 101 <= M < N and lbi >= 0 and lbi <= j <= -3 + N
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 105
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 106
+----------
+Validity domain :
+    lbj = lbi and i = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 107
+----------
+Validity domain :
+    101 <= M < N and 0 <= lbj < lbi and ubj < M and 2 + ubi <= k <= ubj and lbi < i <= ubi and i <= j < k
+Ranking Expression :
+    (((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 - lbi + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 108
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and 101 <= M < N and ubi < M and ubi <= -4 + N and 0 <= lbj < lbi and i > lbi and i <= j <= ubi
+Ranking Expression :
+    ((((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + -lbi * ubj) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 109
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and M >= -2 + N and 101 <= M < N and 0 <= lbj < lbi and i > lbi and i <= j <= -3 + N
+Ranking Expression :
+    ((((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + -lbi * ubj) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 110
+----------
+Validity domain :
+    101 <= M < N and 0 <= lbj < lbi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi < i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + -lbi * ubj) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 111
+----------
+Validity domain :
+    101 <= M < N and 0 <= lbj < lbi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbi < i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + -lbi * ubj) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 112
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubj < M and 2 + ubi <= k <= ubj and lbi <= j < k
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 113
+----------
+Validity domain :
+    ubj = ubi and k = 2 + ubi and i = lbi and 101 <= M < N and ubi < M and ubi <= -4 + N and 0 <= lbj < lbi and lbi <= j <= ubi
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 114
+----------
+Validity domain :
+    ubi = -3 + N and ubj = -3 + N and k = -1 + N and i = lbi and M >= -2 + N and 101 <= M < N and 0 <= lbj < lbi and lbi <= j <= -3 + N
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 115
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubi < ubj < M and ubj <= -4 + N and ubj < k <= 2 + ubj and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 116
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubj >= -3 + N and ubi < ubj < M and ubj < k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 117
+----------
+Validity domain :
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj <= 1 + ubi and ubj < M and k <= ubj and i > lbi and i <= j < k
+Ranking Expression :
+    ((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-1/6 - lbi + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 118
+----------
+Validity domain :
+    101 <= M < N and 0 <= lbj < lbi and 2 + ubi <= ubj < M and k <= 1 + ubi and i > lbi and i <= j < k
+Ranking Expression :
+    ((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-1/6 - lbi + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 119
+----------
+Validity domain :
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj <= -2 + ubi and ubj < k <= 2 + ubj and i > lbi and i <= j <= ubj
+Ranking Expression :
+    (((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + -lbi * ubj) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 120
+----------
+Validity domain :
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj >= -1 + ubi and ubj < k <= 1 + ubi and i > lbi and i <= j <= ubj
+Ranking Expression :
+    (((((1 - 4/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + -lbi * ubj) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 121
+----------
+Validity domain :
+    ubj = lbi and k = 2 + lbi and i = lbi and j = lbi and 101 <= M < N and 2 + lbi <= ubi < M and 0 <= lbj < lbi
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 122
+----------
+Validity domain :
+    ubi = 1 + lbi and ubj = lbi and k = 2 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi <= -2 + M and 0 <= lbj < lbi
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 123
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi < M and 0 <= lbj < lbi and lbi < ubj <= -2 + ubi and ubj < k <= 2 + ubj and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 124
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj > lbi and ubj >= -1 + ubi and ubj < k <= 1 + ubi and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 125
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and ubi < M and 0 <= lbj < lbi and ubj <= 1 + ubi and ubj < M and 2 + lbi <= k <= ubj and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 126
+----------
+Validity domain :
+    i = lbi and 101 <= M < N and 0 <= lbj < lbi and 2 + ubi <= ubj < M and 2 + lbi <= k <= 1 + ubi and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 127
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and 0 <= lbj < lbi and ubj >= ubi and 3 + ubj <= k < N and lbi < i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((-1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 128
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubj >= ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    (((((1/6 * lbi - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 129
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj <= ubi and ubj >= ubi and 3 + ubj <= k < N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 130
+----------
+Validity domain :
+    lbj = ubi and i = ubi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= 2 + lbi and 3 + ubj <= k < N and ubi <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 131
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and 2 + lbi <= lbj < ubi and ubj >= ubi and 3 + ubj <= k < N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 132
+----------
+Validity domain :
+    ubi = 1 + lbi and lbj = 1 + lbi and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and 3 + ubj <= k < N and lbi < j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 133
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj < ubi and lbj <= 1 + lbi and ubj >= ubi and 3 + ubj <= k < N and lbi < i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 134
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj >= lbi and ubj >= ubi and 3 + ubj <= k < N and 2 + lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((-2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 135
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj <= ubi and ubj >= ubi and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    (((((lbi - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + 1/2 * ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 136
+----------
+Validity domain :
+    lbj = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and ubj >= ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    (((((1/6 * lbi - 1/6 * lbi^3) - 2/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + (((1 - 3/2 * lbi + 1/2 * lbi^2) + 1/2 * ubi - 1/2 * ubi^2) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 137
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj > ubi and 3 + ubj <= k < N and lbi < i <= ubi and lbj <= j <= ubj
+Ranking Expression :
+    (((((-ubi + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + ((-3/2 + 1/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 138
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    (((((lbi - ubi) + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + ((-3/2 + 3/2 * lbi) - 3/2 * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+
+Case no. 139
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj > ubi and ubj <= -2 + N and 2 + lbj <= k <= 1 + ubj and lbi < i <= ubi and lbj <= j < k
+Ranking Expression :
+    ((((1 + ((-1/2 + 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 - 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + k) * i) + j) 
+
+Case no. 140
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj > ubi and ubj <= -3 + N and lbi < i <= ubi and lbj <= j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + ubi) + ((-5/2 + 5/2 * lbi) - 3/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((3/2 - 5/2 * lbi) + 3/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 141
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and ubj <= -2 + N and 2 + lbj <= k <= 1 + ubj and lbj <= j < k
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 142
+----------
+Validity domain :
+    k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and ubj <= -3 + N and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + ((-1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-1/2 + 1/2 * lbi) - 1/2 * ubi) + ((-1 + lbi) - ubi) * lbj) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 143
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj < ubi and 3 + ubj <= k < N and i > lbi and i <= j <= ubj
+Ranking Expression :
+    (((((-1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 144
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj < ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1/6 * lbi - 1/6 * lbi^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 145
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj < ubi and 3 + ubj <= k < N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 146
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and lbj < ubj < ubi and 3 + ubj <= k < N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 147
+----------
+Validity domain :
+    ubj = lbj and i = lbj and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbi < lbj < ubi and 3 + lbj <= k < N
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 148
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj < ubi and 3 + ubj <= k < N and lbi < j <= ubj
+Ranking Expression :
+    ((((((1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (-lbj + ubj) * i) + j) 
+
+Case no. 149
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and ubj < ubi and 3 + ubj <= k < N and i >= 2 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + (-13/6 + 1/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 150
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and ubj < ubi and 3 + ubj <= k < N and lbj <= j <= ubj
+Ranking Expression :
+    ((((lbi + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + (((1 - lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 151
+----------
+Validity domain :
+    lbj = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj < ubi and 3 + ubj <= k < N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1/6 * lbi - 1/6 * lbi^3) + (-13/6 + 3/2 * lbi) * ubj + (-3/2 + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3) + ((1 - 3/2 * lbi + 1/2 * lbi^2) + (3/2 - lbi) * ubj + 1/2 * ubj^2) * k) + j) 
+
+Case no. 152
+----------
+Validity domain :
+    ubj = 1 + ubi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -3 + N and lbj >= lbi and k <= 2 + ubi and 2 + lbj <= i <= ubi and i <= j < k
+Ranking Expression :
+    ((((1 + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 153
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and ubj <= ubi and k <= 1 + ubj and i >= 2 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 154
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj >= lbi and 2 + ubi <= ubj <= -2 + N and k <= 2 + ubi and 2 + lbj <= i <= ubi and i <= j < k
+Ranking Expression :
+    ((((1 + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 155
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= 1 + ubi and ubj <= -2 + N and 2 + lbj <= k <= 1 + ubj and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    ((((1 + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + k) * i) + j) 
+
+Case no. 156
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and 2 + ubi <= ubj <= -2 + N and 2 + lbj <= k <= 2 + ubi and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    ((((1 + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-lbj + k) * i) + j) 
+
+Case no. 157
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= ubi and k <= 1 + ubj and lbi < j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 158
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and ubj <= ubi and 2 + lbj <= k <= 1 + ubj and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 159
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubi < ubj <= -2 + N and k <= 2 + ubi and lbi < j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 160
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj < ubi and ubi < ubj <= -2 + N and 2 + lbj <= k <= 2 + ubi and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 161
+----------
+Validity domain :
+    lbj = ubi and k = 2 + ubi and i = ubi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubi < ubj <= -2 + N and ubi <= j <= 1 + ubi
+Ranking Expression :
+    ((((1 + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 - 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 162
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= ubi and ubj <= -3 + N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    (((((2 - 2 * lbi) + (-11/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((11/6 - 5/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 163
+----------
+Validity domain :
+    lbj = lbi and k = 2 + ubj and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= ubi and ubj <= -3 + N and lbi < j <= ubj
+Ranking Expression :
+    (((((2 - 2 * lbi) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((11/6 - 5/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 164
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and lbj < ubj <= ubi and ubj <= -3 + N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    (((((2 - 2 * lbi) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((11/6 - 5/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 165
+----------
+Validity domain :
+    ubj = lbj and k = 2 + lbj and i = lbj and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbi < lbj <= ubi and lbj <= -3 + N
+Ranking Expression :
+    (((((2 - 2 * lbi) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((11/6 - 5/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + (-lbj + ubj) * i) + j) 
+
+Case no. 166
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and ubj <= ubi and ubj <= -3 + N and i >= 2 + lbj and i <= j <= ubj
+Ranking Expression :
+    (((((2 - 2 * lbi) + (-4/3 + 5/2 * lbi) * lbj + (-1 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((11/6 - 5/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 167
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and ubj <= 1 + ubi and ubj <= -2 + N and 2 + lbj <= k <= 1 + ubj and lbj <= j < k
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 168
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj > lbi and 2 + ubi <= ubj <= -2 + N and 2 + lbj <= k <= 2 + ubi and lbj <= j < k
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 169
+----------
+Validity domain :
+    k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and ubj <= ubi and ubj <= -3 + N and lbj <= j <= ubj
+Ranking Expression :
+    (((1 + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-1/6 + 1/2 * lbi) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 170
+----------
+Validity domain :
+    lbj = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= 1 + ubi and ubj <= -2 + N and 2 + lbi <= k <= 1 + ubj and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 171
+----------
+Validity domain :
+    lbj = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and 2 + ubi <= ubj <= -2 + N and 2 + lbi <= k <= 2 + ubi and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 172
+----------
+Validity domain :
+    lbj = lbi and k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and ubj <= ubi and ubj <= -3 + N and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 173
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj >= lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and 2 + lbj <= i <= ubi and i <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-1/3 + 1/2 * lbi) * lbj + -1/2 * lbi * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 174
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj <= ubi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbi < i < lbj and lbj <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-lbj + k) * i) + j) 
+
+Case no. 175
+----------
+Validity domain :
+    lbj = lbi and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbi < j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 176
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj < ubi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbj <= i <= 1 + lbj and i <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 177
+----------
+Validity domain :
+    lbj = ubi and i = ubi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and ubi <= j < k
+Ranking Expression :
+    (((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (1/6 + 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 - 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + ((-1 - lbj) + k) * i) + j) 
+
+Case no. 178
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj <= ubi and ubi < ubj <= -3 + N and lbi < i < lbj and lbj <= j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + (-11/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((3/2 - 5/2 * lbi) + ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + ((1 - lbj) + ubj) * i) + j) 
+
+Case no. 179
+----------
+Validity domain :
+    lbj = lbi and k = 2 + ubj and i = 1 + lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubi < ubj <= -3 + N and lbi < j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((3/2 - 5/2 * lbi) + ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 180
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj < ubi and ubi < ubj <= -3 + N and lbj <= i <= 1 + lbj and i <= j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((3/2 - 5/2 * lbi) + ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 181
+----------
+Validity domain :
+    lbj = ubi and k = 2 + ubj and i = ubi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi > lbi and ubi < ubj <= -3 + N and ubi <= j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 + 5/2 * lbi) * lbj + (-1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((3/2 - 5/2 * lbi) + ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + (-lbj + ubj) * i) + j) 
+
+Case no. 182
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj >= lbi and ubi < ubj <= -3 + N and 2 + lbj <= i <= ubi and i <= j <= ubj
+Ranking Expression :
+    ((((((2 - 2 * lbi) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + (-4/3 + 5/2 * lbi) * lbj + (-1 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((3/2 - 5/2 * lbi) + ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 183
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj <= ubi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbj <= j < k
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 184
+----------
+Validity domain :
+    k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj <= -3 + N and lbj <= j <= ubj
+Ranking Expression :
+    ((((1 + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * lbi) * lbj + (1/2 - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-1/2 + 1/2 * lbi) - ubi - 1/2 * ubi^2) + (-1/2 + lbi) * lbj - 1/2 * lbj^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 185
+----------
+Validity domain :
+    lbj = lbi and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbi <= j < k
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 186
+----------
+Validity domain :
+    lbj = lbi and k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and ubi < ubj <= -3 + N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 187
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and 0 <= lbj < lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbi < i <= ubi and i <= j < k
+Ranking Expression :
+    (((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 - lbi + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 188
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and 0 <= lbj < lbi and ubi < ubj <= -3 + N and lbi < i <= ubi and i <= j <= ubj
+Ranking Expression :
+    (((((2 - 10/3 * lbi + 3/2 * lbi^2 - 1/6 * lbi^3) + 1/3 * ubi - 1/2 * ubi^2 + 1/6 * ubi^3) + ((3/2 - 3 * lbi + 1/2 * lbi^2) + ubi - 1/2 * ubi^2) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 189
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubj <= -2 + N and 3 + ubi <= k <= 1 + ubj and lbi <= j < k
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 190
+----------
+Validity domain :
+    k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubi < ubj <= -3 + N and lbi <= j <= ubj
+Ranking Expression :
+    ((((1 - 5/6 * lbi - 1/6 * lbi^3) + 1/3 * ubi + 1/2 * ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi^2) - ubi - 1/2 * ubi^2) * k + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * k^2) + j) 
+
+Case no. 191
+----------
+Validity domain :
+    ubj = 1 + ubi and N >= 11 and M >= N and M >= 101 and ubi <= -3 + N and 0 <= lbj < lbi and k <= 2 + ubi and lbi < i <= ubi and i <= j < k
+Ranking Expression :
+    ((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-1/6 - lbi + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 192
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj <= ubi and k <= 1 + ubj and i > lbi and i <= j < k
+Ranking Expression :
+    ((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-1/6 - lbi + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 193
+----------
+Validity domain :
+    N >= 11 and M >= N and M >= 101 and 0 <= lbj < lbi and 2 + ubi <= ubj <= -2 + N and k <= 2 + ubi and lbi < i <= ubi and i <= j < k
+Ranking Expression :
+    ((((1 - 1/3 * lbi + 1/2 * lbi^2 - 1/6 * lbi^3) + (-1/6 - lbi + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + (-1/2 + k) * i - 1/2 * i^2) + j) 
+
+Case no. 194
+----------
+Validity domain :
+    k = 2 + ubj and N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj <= ubi and ubj <= -3 + N and i > lbi and i <= j <= ubj
+Ranking Expression :
+    ((((2 - 10/3 * lbi + 3/2 * lbi^2 - 1/6 * lbi^3) + (11/6 - 3 * lbi + 1/2 * lbi^2) * ubj + (1 - 1/2 * lbi) * ubj^2 + 1/6 * ubj^3) + (1/2 + ubj) * i - 1/2 * i^2) + j) 
+
+Case no. 195
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj <= 1 + ubi and ubj <= -2 + N and 2 + lbi <= k <= 1 + ubj and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 196
+----------
+Validity domain :
+    i = lbi and N >= 11 and M >= N and M >= 101 and 0 <= lbj < lbi and 2 + ubi <= ubj <= -2 + N and 2 + lbi <= k <= 2 + ubi and lbi <= j < k
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 197
+----------
+Validity domain :
+    k = 2 + ubj and i = lbi and N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and ubj <= ubi and ubj <= -3 + N and lbi <= j <= ubj
+Ranking Expression :
+    (((1 - 5/6 * lbi - 1/6 * lbi^3) + (-1/6 + 1/2 * lbi^2) * k + -1/2 * lbi * k^2 + 1/6 * k^3) + j) 
+
+Case no. 198
+----------
+Validity domain :
+    k = 1 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and lbj > ubi and lbj < ubj < M and lbi < i <= ubi
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 199
+----------
+Validity domain :
+    k = 1 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj <= ubi and lbj < ubj < M and lbi < i < lbj
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 200
+----------
+Validity domain :
+    k = 1 + lbj and i = lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbi < lbj <= ubi and lbj < ubj < M
+Ranking Expression :
+    ((1 - lbi) + lbj) 
+
+Case no. 201
+----------
+Validity domain :
+    ubj = lbj and k = 1 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < lbj < M and lbi < i <= ubi
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 202
+----------
+Validity domain :
+    ubj = lbj and k = 1 + lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj < ubi and lbi < i < lbj
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 203
+----------
+Validity domain :
+    lbj = ubi and ubj = ubi and k = 1 + ubi and j = ubi and 101 <= M < N and lbi >= 0 and ubi < M and lbi < i < ubi
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 204
+----------
+Validity domain :
+    ubj = lbj and k = 1 + lbj and i = lbj and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbi < lbj < ubi
+Ranking Expression :
+    ((1 - lbi) + lbj) 
+
+Case no. 205
+----------
+Validity domain :
+    lbj = ubi and ubj = ubi and k = 1 + ubi and i = ubi and j = ubi and 101 <= M < N and lbi >= 0 and lbi < ubi < M
+Ranking Expression :
+    ((1 - lbi) + lbj) 
+
+Case no. 206
+----------
+Validity domain :
+    k = 1 + lbj and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbj > ubi and lbj <= ubj <= -2 + N and lbi < i <= ubi
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 207
+----------
+Validity domain :
+    k = 1 + lbj and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj <= ubi and lbj <= ubj <= -2 + N and lbi < i < lbj
+Ranking Expression :
+    ((1 - lbi) + i) 
+
+Case no. 208
+----------
+Validity domain :
+    k = 1 + lbj and i = lbj and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbi < lbj <= ubi and lbj <= ubj <= -2 + N
+Ranking Expression :
+    ((1 - lbi) + lbj) 
+
+Case no. 209
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbj > lbi and lbj < ubj < ubi
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 210
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj < ubj < M
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 211
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and lbi < lbj <= ubi and ubj >= ubi and lbj < ubj < M
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 212
+----------
+Validity domain :
+    ubj = lbj and k = 1 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi < M and lbi < lbj < ubi
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 213
+----------
+Validity domain :
+    ubj = lbj and k = 1 + lbj and i = lbi and j = lbj and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubi < lbj < M
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 214
+----------
+Validity domain :
+    lbj = ubi and ubj = ubi and k = 1 + ubi and i = lbi and j = ubi and 101 <= M < N and lbi >= 0 and lbi < ubi < M
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 215
+----------
+Validity domain :
+    k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and ubi < M and 0 <= lbj < lbi and lbi < ubj < ubi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 216
+----------
+Validity domain :
+    k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubj > lbi and ubi <= ubj < M
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 217
+----------
+Validity domain :
+    ubj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi < ubi < M and 0 <= lbj < lbi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 218
+----------
+Validity domain :
+    lbj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi >= 0 and ubi < M and lbi < ubj < ubi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 219
+----------
+Validity domain :
+    lbj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi >= 0 and ubi >= lbi and ubj > lbi and ubi <= ubj < M
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 220
+----------
+Validity domain :
+    lbj = lbi and ubj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi >= 0 and lbi < ubi < M
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 221
+----------
+Validity domain :
+    ubi = lbi and ubj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and lbi < M and 0 <= lbj < lbi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 222
+----------
+Validity domain :
+    ubi = lbi and lbj = lbi and ubj = lbi and k = 1 + lbi and i = lbi and j = lbi and 101 <= M < N and 0 <= lbi < M
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 223
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj > lbi and lbj <= ubj < ubi
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 224
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi < lbj <= ubi and ubi <= ubj <= -2 + N
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 225
+----------
+Validity domain :
+    k = 1 + lbj and i = lbi and j = lbj and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj <= -2 + N
+Ranking Expression :
+    ((1 - lbj) + j) 
+
+Case no. 226
+----------
+Validity domain :
+    k = 1 + lbi and i = lbi and j = lbi and N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and lbi <= ubj < ubi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 227
+----------
+Validity domain :
+    k = 1 + lbi and i = lbi and j = lbi and N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj <= -2 + N
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 228
+----------
+Validity domain :
+    lbj = lbi and k = 1 + lbi and i = lbi and j = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbi <= ubj < ubi
+Ranking Expression :
+    ((1 - i) + j) 
+
+Case no. 229
+----------
+Validity domain :
+    lbj = lbi and k = 1 + lbi and i = lbi and j = lbi and N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and ubi <= ubj <= -2 + N 
+Ranking Expression :
+    ((1 - i) + j) 
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0) ) 
+
+==== j Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((-30 + 18 * N) + (19 - 15 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-37 + 15 * N) + (15 - 6 * N) * lbi) * ubi + ((-15 + 3 * N) + 3 * lbi) * ubi*ubi - 2 * ubi*ubi*ubi))/6)  <= pc) && (pc <=  ((((((-3 + 6 * N) * M - 3 * M*M) + ((1 - 3 * N) + (3 - 6 * N) * M + 3 * M*M) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((2 - 3 * N) + (-3 + 6 * N) * M - 3 * M*M) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && lbi >= 0 && -1 - lbi + ubi >= 0 && -3 + M - ubi >= 0) ) 
+
+==== k Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( (((((24 - 26 * lbi + 9 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi - 6 * ubi*ubi + ubi*ubi*ubi) + ((21 - 18 * lbi + 3 * lbi*lbi) + 12 * ubi - 3 * ubi*ubi) * ubj + ((3 - 3 * lbi) + 3 * ubi) * ubj*ubj))/6)  <= pc) && (pc <=  ((((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6) ) && ((-101 + M >= 0 && -1 + N - M >= 0 && -1 - lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -1 + M - ubj >= 0 && -4 + N - ubj >= 0) ) 
+

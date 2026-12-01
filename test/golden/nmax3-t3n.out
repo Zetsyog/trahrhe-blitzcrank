@@ -1,0 +1,222 @@
+Trahrhe computations:
+Domain:
+[NMAX] -> { [t1, t2, t3] : NMAX > 0 and 0 <= t1 < NMAX and 0 <= t2 < NMAX and t1 <= t3 < NMAX }
+
+Tiling level 0:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    NMAX > 0 
+Ehrhart Expression :
+    (1/2 * NMAX^2 + 1/2 * NMAX^3) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    t1 > 0 and 0 < t2 < NMAX and t1 <= t3 < NMAX
+Ranking Expression :
+    (((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + (NMAX - t1) * t2) + t3) 
+
+Case no. 1
+----------
+Validity domain :
+    t2 = 0 and t1 > 0 and t1 <= t3 < NMAX
+Ranking Expression :
+    ((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + t3) 
+
+Case no. 2
+----------
+Validity domain :
+    t1 = 0 and 0 < t2 < NMAX and 0 <= t3 < NMAX
+Ranking Expression :
+    ((1 + NMAX * t2) + t3) 
+
+Case no. 3
+----------
+Validity domain :
+    t1 = 0 and t2 = 0 and 0 <= t3 < NMAX 
+Ranking Expression :
+    ((1 - t1) + t3) 
+
+Trahrhe expressions:
+==== t1 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
+
+==== t2 Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
+
+==== t3 Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
+
+
+Tiling level 1:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    NMAX > 0 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX 
+Ehrhart Expression :
+    ((NMAX^2 + (-1/2 * NMAX - NMAX^2) * lbt1 + 1/2 * NMAX * lbt1^2) + (-1/2 * NMAX + NMAX^2) * ubt1 + -1/2 * NMAX * ubt1^2) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbt1 >= 0 and ubt1 < NMAX and 0 < t2 < NMAX and lbt1 < t1 <= ubt1 and t1 <= t3 < NMAX
+Ranking Expression :
+    ((((1 + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * t2) + (-1/2 + NMAX) * t1 - 1/2 * t1^2) + t3) 
+
+Case no. 1
+----------
+Validity domain :
+    t1 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and 0 < t2 < NMAX and lbt1 <= t3 < NMAX
+Ranking Expression :
+    (((1 - lbt1) + ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * t2) + t3) 
+
+Case no. 2
+----------
+Validity domain :
+    t2 = 0 and lbt1 >= 0 and ubt1 < NMAX and lbt1 < t1 <= ubt1 and t1 <= t3 < NMAX
+Ranking Expression :
+    (((1 + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * t1 - 1/2 * t1^2) + t3) 
+
+Case no. 3
+----------
+Validity domain :
+    t2 = 0 and t1 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt1 <= t3 < NMAX 
+Ranking Expression :
+    ((1 - t1) + t3) 
+
+Trahrhe expressions:
+==== t1 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
+
+==== t2 Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
+
+==== t3 Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
+
+
+Tiling level 2:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX 
+Ehrhart Expression :
+    ((((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) + ((-NMAX + (1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) + (1/2 - NMAX) * ubt1 + 1/2 * ubt1^2) * lbt2) + ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * ubt2) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbt1 >= 0 and lbt2 >= 0 and ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX and lbt1 < t1 <= ubt1 and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    (((((((1 - 3/2 * lbt1 + 1/2 * lbt1^2) - 1/2 * ubt1 - 1/2 * ubt1^2) + ((-1 + 3/2 * lbt1 - 1/2 * lbt1^2) + 1/2 * ubt1 + 1/2 * ubt1^2) * lbt2) + ((-3/2 * lbt1 + 1/2 * lbt1^2) - 1/2 * ubt1 - 1/2 * ubt1^2) * ubt2) + ((((1 - lbt1) + ubt1) + ((-1 + lbt1) - ubt1) * lbt2) + ((1 - lbt1) + ubt1) * ubt2) * t3) + ((1 - lbt2) + ubt2) * t1) + t2) 
+
+Case no. 1
+----------
+Validity domain :
+    t1 = lbt1 and lbt1 >= 0 and ubt1 >= lbt1 and lbt2 >= 0 and ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    ((((((1 - 1/2 * lbt1 + 1/2 * lbt1^2) - 1/2 * ubt1 - 1/2 * ubt1^2) + ((-1 + 1/2 * lbt1 - 1/2 * lbt1^2) + 1/2 * ubt1 + 1/2 * ubt1^2) * lbt2) + ((-1/2 * lbt1 + 1/2 * lbt1^2) - 1/2 * ubt1 - 1/2 * ubt1^2) * ubt2) + ((((1 - lbt1) + ubt1) + ((-1 + lbt1) - ubt1) * lbt2) + ((1 - lbt1) + ubt1) * ubt2) * t3) + t2) 
+
+Case no. 2
+----------
+Validity domain :
+    ubt1 = -1 + NMAX and lbt1 >= 0 and lbt2 >= 0 and ubt2 < NMAX and t3 < NMAX and lbt1 < t1 <= t3 and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    ((((((1 - 3/2 * lbt1 + 1/2 * lbt1^2) + (-1 + 3/2 * lbt1 - 1/2 * lbt1^2) * lbt2) + (-3/2 * lbt1 + 1/2 * lbt1^2) * ubt2) + (((1/2 - lbt1) + (-1/2 + lbt1) * lbt2) + (1/2 - lbt1) * ubt2) * t3 + ((1/2 - 1/2 * lbt2) + 1/2 * ubt2) * t3^2) + ((1 - lbt2) + ubt2) * t1) + t2) 
+
+Case no. 3
+----------
+Validity domain :
+    lbt1 >= 0 and ubt1 <= -2 + NMAX and lbt2 >= 0 and ubt2 < NMAX and t3 <= 1 + ubt1 and lbt1 < t1 <= t3 and t1 <= ubt1 and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    ((((((1 - 3/2 * lbt1 + 1/2 * lbt1^2) + (-1 + 3/2 * lbt1 - 1/2 * lbt1^2) * lbt2) + (-3/2 * lbt1 + 1/2 * lbt1^2) * ubt2) + (((1/2 - lbt1) + (-1/2 + lbt1) * lbt2) + (1/2 - lbt1) * ubt2) * t3 + ((1/2 - 1/2 * lbt2) + 1/2 * ubt2) * t3^2) + ((1 - lbt2) + ubt2) * t1) + t2) 
+
+Case no. 4
+----------
+Validity domain :
+    t1 = lbt1 and lbt1 >= 0 and ubt1 <= -3 + NMAX and lbt2 >= 0 and ubt2 < NMAX and lbt1 < t3 <= 1 + ubt1 and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    (((((1 - 1/2 * lbt1 + 1/2 * lbt1^2) + (-1 + 1/2 * lbt1 - 1/2 * lbt1^2) * lbt2) + (-1/2 * lbt1 + 1/2 * lbt1^2) * ubt2) + (((1/2 - lbt1) + (-1/2 + lbt1) * lbt2) + (1/2 - lbt1) * ubt2) * t3 + ((1/2 - 1/2 * lbt2) + 1/2 * ubt2) * t3^2) + t2) 
+
+Case no. 5
+----------
+Validity domain :
+    t1 = lbt1 and lbt1 >= 0 and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and ubt2 < NMAX and lbt1 < t3 < NMAX and lbt2 <= t2 <= ubt2
+Ranking Expression :
+    (((((1 - 1/2 * lbt1 + 1/2 * lbt1^2) + (-1 + 1/2 * lbt1 - 1/2 * lbt1^2) * lbt2) + (-1/2 * lbt1 + 1/2 * lbt1^2) * ubt2) + (((1/2 - lbt1) + (-1/2 + lbt1) * lbt2) + (1/2 - lbt1) * ubt2) * t3 + ((1/2 - 1/2 * lbt2) + 1/2 * ubt2) * t3^2) + t2) 
+
+Case no. 6
+----------
+Validity domain :
+    t3 = lbt1 and t1 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and ubt2 < NMAX and lbt2 <= t2 <= ubt2 
+Ranking Expression :
+    ((1 - lbt2) + t2) 
+
+Trahrhe expressions:
+==== t1 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Trahrhe Expression :
+    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
+
+==== t2 Trahrhe expressions ====
+-------------------------------
+Case no. 1
+----------
+Trahrhe Expression :
+    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
+
+==== t3 Trahrhe expressions ====
+-------------------------------
+Case no. 2
+----------
+Trahrhe Expression :
+    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
+

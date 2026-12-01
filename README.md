@@ -6,8 +6,14 @@ Lightning Fast Inverted ranking Ehrhart polynomial calculator written in C
 
 Requirements:
 
-- `barvinok`, see [https://barvinok.sourceforge.io/](https://barvinok.sourceforge.io/)
-- `maxima`, solver used to compute exact trahrhe expressions
+- `barvinok`, see [https://barvinok.sourceforge.io/](https://barvinok.sourceforge.io/) (brings `isl`)
+- `NTL` and `GMP`
+- `cmake`, `bison`, `flex`, `pkg-config`, a C23 compiler
+- `maxima`, solver used to compute exact trahrhe expressions (`-n`), at runtime
+
+With Nix, `nix develop` opens a shell with every dependency (barvinok is built
+from source the first time), `nix build` builds the CLI and `nix flake check`
+builds it and runs the test suite.
 
 ```bash
 mkdir build
@@ -24,10 +30,11 @@ cmake --install . --prefix /your/install/path
 Usage: trahrhe --domain <domain> [options]
     -d, --domain <domain>         Specify the domain using isl format (see isl documentation) (required)
 Options:
-    -t, --tile <level>            Specify the number of dimension to tile
+    -t, --tile, --tile-level <level>  Specify the number of dimension to tile
     -p, --print-results           Print the results in the standard output
     -g, --gen-header              Generate a C header file
     -o, --output <file>           Specify the output file for the header
+    --gen-header-level <level>    Only generate the functions of one tiling level (-1: all levels, default)
     -n, --no-dichotomy            Do not use dichotomy search for inversed ranking computation
     -q, --quiet, --silent         Do not print anything
     -h, --help                    Display this help message
@@ -46,6 +53,7 @@ trahrhe -d "{[x,y,z]: 0<=x<=2*1000-1 and floord(x+1,2)<=y<=floord(x+2*2600-2,2) 
 
 trahrhe -d "{[x,y,z]: 0<=x<=floord(3*1000+2600-3,2) and max(ceild(2*x,3),2*x-2*1000+1)<=y<=min(floord(2*x+2*2600-1,3),2*x+1) and ceild(2*x-y,2)<=z<=min(floord(2*x-y+2*2000-1,2),1000+2000-2)}" -g  -t2
 
+# rejected: modulo constraints are not handled (yet)
 trahrhe -d "[_PB_TSTEPS,_PB_N]->{[x,y]: 0<=x<=4*_PB_TSTEPS-2 and ceild(x+2,2)<=y<=floord(x+2*_PB_N-4,2) and x%2=0}" -g -p
 
 trahrhe -d "[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}" -g -p -t2 -n
@@ -69,14 +77,46 @@ trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and
 
 - `-DBARVINOK_PATH=<path>`: Path to the barvinok installation (default: `None`, i.e., use system installation)
 - `-DISL_INSTALL_PATH=<path>`: Path to the isl installation (default: `None`, i.e., use system installation)
+- `-DBUILD_CLI=OFF`: only build the library (also disables the tests)
+- `-DTRAHRHE_BUILD_TESTS=OFF`: do not register the tests
+- `-DTRAHRHE_SANITIZE=ON`: build everything (and the test programs) with AddressSanitizer and UndefinedBehaviorSanitizer
+- `-DTRAHRHE_TEST_MEMCHECK=OFF`: do not add the valgrind tests
 
 ## Run tests
 
-Use the following command to run the tests:
+From the build directory:
 
 ```bash
-ctest --output-on-failure
+ctest -j8 --output-on-failure          # everything
+ctest -j8 -LE memcheck                 # skip the (slower) valgrind runs
+ctest -L rank                          # only the rank checks
 ```
+
+Every test domain is declared once in [test/CMakeLists.txt](test/CMakeLists.txt)
+with the modes it runs in (`t2` = `-t2`, `t2n` = `-t2 -n`). The tests come in
+several kinds, selectable with `ctest -L <label>`:
+
+- `rank`: the generated header is compiled together with the **real loop nest**
+  of the domain ([test/rank/](test/rank/)). At every iteration the loop
+  counter (the real rank) is compared to `Ranking(...)`, `trahrhe_<x>(counter)`
+  must give back the loop indices, and `Ehrhart(...)` must equal the number of
+  iterations. With tiling, every level is checked on many `[lb, ub]` slices,
+  together with `<x>_Ehrhart_max`. See [test/rank/rank_check.h](test/rank/rank_check.h).
+- `golden`: the `-p` output and the generated header must be byte-identical to
+  the reference files in [test/golden/](test/golden/). When a change of output
+  is intended, regenerate them and review the diff:
+  `TRAHRHE_UPDATE_GOLDEN=1 ctest -L golden && git diff test/golden`
+- `error`: invalid inputs must fail with an error code, never crash.
+- `cli`: command line options (`--gen-header-level`, ...).
+- `api`: the library API ([test/api/test_api.c](test/api/test_api.c)).
+- `memcheck`: CLI and API under valgrind.
+
+Tests labelled `known-bug` reproduce bugs that are not fixed yet: they are
+expected to fail. When one is fixed, ctest reports it as failing: remove it
+from the `RANK_KNOWN_BUGS` list of its domain.
+
+To add a domain, write its loop nest in `test/rank/<name>.c` (copy an existing
+file), declare it with `trahrhe_test_domain()` and record its golden files.
 
 ## API documentation
 

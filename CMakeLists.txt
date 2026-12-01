@@ -43,6 +43,16 @@ endif()
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
 
+# AddressSanitizer + UndefinedBehaviorSanitizer for every target (and for the
+# test programs compiled from generated headers)
+option(TRAHRHE_SANITIZE "Build with -fsanitize=address,undefined" OFF)
+if(TRAHRHE_SANITIZE)
+  set(TRAHRHE_SANITIZE_FLAGS -fsanitize=address,undefined
+                             -fno-omit-frame-pointer -fno-sanitize-recover=all)
+  add_compile_options(${TRAHRHE_SANITIZE_FLAGS})
+  add_link_options(${TRAHRHE_SANITIZE_FLAGS})
+endif()
+
 if(CMAKE_EXPORT_COMPILE_COMMANDS)
   set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES
     ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
@@ -72,8 +82,15 @@ set(TRAHRHE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
 # Add the library
 add_subdirectory(lib)
 
-# Add the CLI program add_subdirectory(cli)
+# Add the CLI program
 add_subdirectory(cli)
+
+# Tests drive the CLI, so they need it
+option(TRAHRHE_BUILD_TESTS "Build the trahrhe test suite" ON)
+if(TRAHRHE_BUILD_TESTS AND BUILD_CLI)
+  enable_testing()
+  add_subdirectory(test)
+endif()
 
 # Install the library
 install(

@@ -1,0 +1,48 @@
+Trahrhe computations:
+Domain:
+{ [x, y, z] : 0 <= x <= 1999 and x <= 2y <= 5198 + x and x <= 2z <= 3998 + x }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 1
+----------
+Validity domain :
+    Whole domain
+Ehrhart Expression :
+     10395401000 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    0 < x <= 1999 and 2 + x <= 2y <= 5198 + x and x <= 2z <= 3998 + x
+Ranking Expression :
+    ((((1 + 5197999 * x + x^2) + (2000 - x) * y) + z) + ((-2598 - 3 * x) + 2 * y) * floor((x)/2) + 2 * floor((x)/2)^2) 
+
+Case no. 1
+----------
+Validity domain :
+    0 < x <= 1999 and x <= 2y <= 1 + x and x <= 2z <= 3998 + x
+Ranking Expression :
+    (((1 + 5195401 * x) + 4598 * y) + z) 
+
+Case no. 2
+----------
+Validity domain :
+    x = 0 and 0 < y <= 2599 and 0 <= z <= 1999
+Ranking Expression :
+    ((1 + 2000 * y) + z) 
+
+Case no. 3
+----------
+Validity domain :
+    x = 0 and y = 0 and 0 <= z <= 1999 
+Ranking Expression :
+    (((1 - x) + z) + floor((x)/2)) 
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)
