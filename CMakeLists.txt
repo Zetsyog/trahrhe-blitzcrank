@@ -20,12 +20,20 @@ include(GNUInstallDirs)
 # ##############################################################################
 # Options
 # ##############################################################################
-option(BUILD_CLI "Build the command line interface" ON)
-option(TRAHRHE_BUILD_TESTS "Build the trahrhe test suite (needs the CLI)" ON)
+# Used as a subproject (add_subdirectory, FetchContent), only the library is
+# built and nothing is installed by default.
+option(BUILD_CLI "Build the command line interface" ${PROJECT_IS_TOP_LEVEL})
+option(TRAHRHE_BUILD_TESTS "Build the trahrhe test suite (needs the CLI)"
+       ${PROJECT_IS_TOP_LEVEL})
+option(TRAHRHE_INSTALL "Install the library, headers, CLI and CMake package"
+       ${PROJECT_IS_TOP_LEVEL})
 option(TRAHRHE_SANITIZE "Build with -fsanitize=address,undefined" OFF)
 option(TRAHRHE_ENABLE_CLANG_TIDY "Run clang-tidy while compiling" OFF)
 
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+# the build type of a parent project is left alone
+if(PROJECT_IS_TOP_LEVEL
+   AND NOT CMAKE_BUILD_TYPE
+   AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE
       Release
       CACHE STRING "Build type" FORCE)
@@ -58,8 +66,11 @@ endif()
 # ##############################################################################
 find_package(BISON REQUIRED)
 find_package(FLEX REQUIRED)
-find_package(NTL REQUIRED)
-find_package(barvinok REQUIRED)
+# A parent project may provide barvinok::barvinok itself (e.g. built in-tree)
+if(NOT TARGET barvinok::barvinok)
+  find_package(NTL REQUIRED)
+  find_package(barvinok REQUIRED)
+endif()
 
 # ##############################################################################
 # Targets
@@ -88,56 +99,58 @@ endif()
 #   find_package(trahrhe REQUIRED)
 #   target_link_libraries(my_target PRIVATE trahrhe::trahrhe)
 # ##############################################################################
-set(TRAHRHE_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
+if(TRAHRHE_INSTALL)
+  set(TRAHRHE_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
 
-install(
-  TARGETS trahrhe
-  EXPORT trahrheTargets
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-  INCLUDES
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+  install(
+    TARGETS trahrhe
+    EXPORT trahrheTargets
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    INCLUDES
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
-install(
-  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
-            ${TRAHRHE_GENERATED_INCLUDE_DIR}/
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-  FILES_MATCHING
-  PATTERN "*.h")
+  install(
+    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+              ${TRAHRHE_GENERATED_INCLUDE_DIR}/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    FILES_MATCHING
+    PATTERN "*.h")
 
-# build tree export (find_package from a build directory)
-export(
-  EXPORT trahrheTargets
-  NAMESPACE trahrhe::
-  FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
+  # build tree export (find_package from a build directory)
+  export(
+    EXPORT trahrheTargets
+    NAMESPACE trahrhe::
+    FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
 
-include(CMakePackageConfigHelpers)
-write_basic_package_version_file(
-  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
-  VERSION "${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.0"
-  COMPATIBILITY SameMajorVersion)
+  include(CMakePackageConfigHelpers)
+  write_basic_package_version_file(
+    "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+    VERSION "${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.0"
+    COMPATIBILITY SameMajorVersion)
 
-configure_package_config_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/trahrheConfig.cmake.in
-  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
-  INSTALL_DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
+  configure_package_config_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/trahrheConfig.cmake.in
+    "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
+    INSTALL_DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
-# the dependencies are found with our find modules: ship them
-install(
-  FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
-        "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
-        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findbarvinok.cmake"
-        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindNTL.cmake"
-  DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
+  # the dependencies are found with our find modules: ship them
+  install(
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
+          "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+          "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findbarvinok.cmake"
+          "${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindNTL.cmake"
+    DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
-install(
-  EXPORT trahrheTargets
-  NAMESPACE trahrhe::
-  FILE trahrhe-targets.cmake
-  DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
+  install(
+    EXPORT trahrheTargets
+    NAMESPACE trahrhe::
+    FILE trahrhe-targets.cmake
+    DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
-if(BUILD_CLI)
-  # Install the CLI executable
-  install(TARGETS trahrhe-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  if(BUILD_CLI)
+    # Install the CLI executable
+    install(TARGETS trahrhe-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  endif()
 endif()
