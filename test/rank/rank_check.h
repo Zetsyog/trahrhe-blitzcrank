@@ -51,6 +51,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Count the calls where an exact closed form (-n) was wrong or missing and
+ * the generated code fell back to the dichotomic search */
+static long rc_fallbacks = 0;
+#define TRAHRHE_FALLBACK(function_name) ((void)(function_name), rc_fallbacks++)
+
 #include "trahrhe_generated.h"
 
 #ifndef TRAHRHE_TILE
@@ -582,6 +587,20 @@ static void rc_check_params(const long *params) {
 #define RC_SLICES 0L
 #endif
 
+#ifdef RC_EXPECT_NO_FALLBACK
+/* this mode is declared with exact closed forms: never fall back */
+#define RC_CHECK_NO_FALLBACK()                                                 \
+	do {                                                                       \
+		if (rc_fallbacks != 0) {                                               \
+			fprintf(stderr, "FAIL: %ld closed-form fallbacks, expected none\n", \
+					rc_fallbacks);                                             \
+			rc_failures++;                                                     \
+		}                                                                      \
+	} while (0)
+#else
+#define RC_CHECK_NO_FALLBACK() ((void)0)
+#endif
+
 #define RC_MAIN()                                                              \
 	int main(void) {                                                           \
 		atexit(rc_atexit);                                                     \
@@ -590,9 +609,11 @@ static void rc_check_params(const long *params) {
 			rc_check_params(PARAM_SETS[s]);                                    \
 		}                                                                      \
 		printf("rank-check (tile=%d): %zu parameter sets, %ld points, "        \
-			   "%ld slices, %ld checks, %ld failures\n",                       \
+			   "%ld slices, %ld checks, %ld failures, %ld closed-form "     \
+			   "fallbacks\n",                                             \
 			   TRAHRHE_TILE, nsets, rc_total_points, RC_SLICES, rc_checks,     \
-			   rc_failures);                                                   \
+			   rc_failures, rc_fallbacks); \
+		RC_CHECK_NO_FALLBACK();                                                \
 		return rc_failures == 0 ? 0 : 1;                                       \
 	}
 

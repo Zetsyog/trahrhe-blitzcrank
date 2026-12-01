@@ -57,7 +57,7 @@ endfunction()
 
 function(trahrhe_test_domain name)
   cmake_parse_arguments(T "" "DOMAIN;RANK"
-                        "MODES;FAIL_MODES;MEMCHECK_MODES;RANK_KNOWN_BUGS"
+                        "MODES;FAIL_MODES;MEMCHECK_MODES;RANK_KNOWN_BUGS;EXACT_CLOSED_FORM"
                         ${ARGN})
 
   foreach(mode IN LISTS T_MODES)
@@ -74,6 +74,12 @@ function(trahrhe_test_domain name)
     set_tests_properties(golden-${name}-${mode} PROPERTIES LABELS golden)
 
     if(T_RANK)
+      set(cflags "${_rank_cflags}")
+      if(mode IN_LIST T_EXACT_CLOSED_FORM)
+        # the closed forms (-n) of this mode are known to be exact: any
+        # fallback to the dichotomic search is a regression
+        string(APPEND cflags " -DRC_EXPECT_NO_FALLBACK")
+      endif()
       add_test(
         NAME rank-${name}-${mode}
         COMMAND
@@ -82,7 +88,7 @@ function(trahrhe_test_domain name)
           -DSOURCE=${TRAHRHE_TEST_DIR}/rank/${T_RANK}
           -DRANK_DIR=${TRAHRHE_TEST_DIR}/rank
           -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/rank-${name}-${mode}
-          -DCC=${CMAKE_C_COMPILER} "-DCFLAGS=${_rank_cflags}" -P
+          -DCC=${CMAKE_C_COMPILER} "-DCFLAGS=${cflags}" -P
           ${TRAHRHE_TEST_DIR}/cmake/run_rank_check.cmake)
       if(mode IN_LIST T_RANK_KNOWN_BUGS)
         # Known wrong results: expected to fail until fixed. When it starts
@@ -149,48 +155,42 @@ trahrhe_test_domain(
   DOMAIN "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}"
   RANK tri3.c
   MODES t0 t0n t1 t1n t2 t2n t3 t3n
-  MEMCHECK_MODES t0 t0n t2 t2n
-  # -n: trahrhe_i aborts at the last rank of an i slice (e.g. trahrhe_i(4, N=2))
-  RANK_KNOWN_BUGS t0n t1n t2n t3n)
+  MEMCHECK_MODES t0 t0n t2 t2n)
 
 trahrhe_test_domain(
   nmax3
   DOMAIN
     "[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}"
   RANK nmax3.c
-  MODES t0 t0n t1 t2 t2n t3 t3n
-  # -n: trahrhe_* / t2_trahrhe_t2 / t3_trahrhe_t3 abort "no corresponding domain"
-  RANK_KNOWN_BUGS t0n t2n t3n)
+  MODES t0 t0n t1 t2 t2n t3 t3n)
 
 trahrhe_test_domain(
   nm3
   DOMAIN
     "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j < M and j < k < N }"
   RANK nm3.c
-  MODES t0 t0n t1 t2 t2n t3 t3n
-  # -n: generated trahrhe_k has an empty body (always aborts)
-  RANK_KNOWN_BUGS t0n t2n t3n)
+  MODES t0 t0n t1 t2 t2n t3 t3n)
 
 trahrhe_test_domain(
   syr2k
   DOMAIN "[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }"
   RANK syr2k.c
   MODES t0 t0n t1 t2 t2n
+  EXACT_CLOSED_FORM t0n t2n
   MEMCHECK_MODES t0 t2)
 
 trahrhe_test_domain(
   rect2
   DOMAIN "[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }"
   RANK rect2.c
-  MODES t0 t0n t1 t2 t2n)
+  MODES t0 t0n t1 t2 t2n
+  EXACT_CLOSED_FORM t0n t2n)
 
 trahrhe_test_domain(
   tri3m
   DOMAIN "[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }"
   RANK tri3m.c
-  MODES t0 t0n t2 t2n t3 t3n
-  # -n: trahrhe_i returns i-1 on part of the domain
-  RANK_KNOWN_BUGS t0n t2n t3n)
+  MODES t0 t0n t2 t2n t3 t3n)
 
 trahrhe_test_domain(
   stencil4
@@ -205,6 +205,7 @@ trahrhe_test_domain(
     "[LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] : 0 <= very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a }"
   RANK longnames.c
   MODES t0 t0n t2 t2n
+  EXACT_CLOSED_FORM t0n t2n
   MEMCHECK_MODES t0 t2n)
 
 # Skewed domains: scaled-down copies are fully checked, the original (large)

@@ -537,9 +537,188 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 	return 0;
 }
 
+/* Names of the functions generated for the main variable of `mode`
+ * (mode 0: tiling level, main variable is dim 0; mode > 0: no tiling, main
+ * variable is dim mode - 1). */
+static void trahrhe_function_names(isl_set *input_set, unsigned mode,
+								   const char *suffix, char **function_name,
+								   char **ranking_function_name) {
+	const char *main_var =
+		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
+	if (mode == 0) {
+		*function_name =
+			trahrhe_asprintf("%s_trahrhe_%s%s", main_var, main_var, suffix);
+		*ranking_function_name = trahrhe_asprintf("%s_Ranking", main_var);
+	} else {
+		*function_name = trahrhe_asprintf("trahrhe_%s%s", main_var, suffix);
+		*ranking_function_name = trahrhe_asprintf("Ranking");
+	}
+}
+
+/* Print the arguments following `pc` in a trahrhe function: the enclosing
+ * dimensions (non tiling mode) then the parameters, each prefixed by
+ * ",long int " when `typed`, by ", " otherwise. */
+static void trahrhe_print_outer_args(isl_set *input_set, unsigned mode,
+									 bool typed, FILE *file) {
+	const char *sep = typed ? ",long int " : ", ";
+	if (mode > 1) {
+		for (size_t i = 0; i < mode - 1; i++) {
+			fprintf(file, "%s%s", sep,
+					isl_set_get_dim_name(input_set, isl_dim_out, i));
+		}
+	}
+	isl_size nb_param = isl_set_dim(input_set, isl_dim_param);
+	for (isl_size i = 0; i < nb_param; i++) {
+		fprintf(file, "%s%s", sep,
+				isl_set_get_dim_name(input_set, isl_dim_param, i));
+	}
+}
+
+/* Min (or max) of the main variable, as a function of the parameters and,
+ * in non tiling mode, of the enclosing dimensions */
+static __isl_give isl_pw_aff *trahrhe_main_var_bound(isl_set *input_set,
+													 unsigned mode, bool max) {
+	if (mode == 0) {
+		return max ? isl_set_dim_max(isl_set_copy(input_set), 0)
+				   : isl_set_dim_min(isl_set_copy(input_set), 0);
+	}
+	isl_size nbre_params = isl_set_dim(input_set, isl_dim_param);
+	isl_set *trans_set =
+		isl_set_move_dims(isl_set_copy(input_set), isl_dim_param, nbre_params,
+						  isl_dim_set, 0, mode - 1);
+	isl_pw_aff *bound = max ? isl_set_dim_max(isl_set_copy(trans_set), 0)
+							: isl_set_dim_min(isl_set_copy(trans_set), 0);
+	isl_set_free(trans_set);
+	return bound;
+}
+
+/* Emit the assignments of the dimensions inner to the main variable to the
+ * lexicographically first point of the domain where main variable == m (a
+ * variable named "m" must exist in the generated code). */
+static void trahrhe_emit_inner_lexmin(isl_set *input_set, unsigned mode,
+									  FILE *input_header_file) {
+	size_t nb_param = isl_set_dim(input_set, isl_dim_param);
+	size_t nb_var = isl_set_dim(input_set, isl_dim_out);
+
+	// Adding constraint main_var=m
+	isl_set *input_set_copy = isl_set_copy(input_set);
+	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
+	input_set_copy =
+		isl_set_set_dim_name(input_set_copy, isl_dim_param, nb_param, "m");
+
+	isl_space *space = isl_set_get_space(input_set_copy);
+	isl_local_space *ls = isl_local_space_from_space(space);
+	isl_constraint *c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
+	isl_local_space_free(ls);
+	c = isl_constraint_set_coefficient_si(c, isl_dim_out,
+										  mode == 0 ? 0 : mode - 1, 1);
+	c = isl_constraint_set_coefficient_si(c, isl_dim_param, nb_param, -1);
+	input_set_copy = isl_set_add_constraint(input_set_copy, c);
+
+	if (mode == 0) {
+		/* The inner dims must be instantiated at the LEXICOGRAPHICALLY FIRST
+		 * point of the domain at main_var = m -- i.e. each dim at its minimum
+		 * with the PRECEDING dims already fixed at theirs.
+		 *
+		 * isl_set_dim_min(set, j) projects the other dims out, so it minimises
+		 * dim j over their whole range. That is wrong as soon as an inner bound
+		 * carries a NEGATIVE coefficient on an outer dim: for knuth,
+		 * z >= y - x + 1 is minimised at x = ubx, while x itself is emitted
+		 * just above as x = lbx. The two instantiations then disagree and the
+		 * point handed to the Ranking polynomial is outside the domain.
+		 *
+		 * lexmin fixes each dim before the next is minimised, which is exactly
+		 * the point of rank 1 at main_var = m. */
+		isl_set *lex = isl_set_lexmin(isl_set_copy(input_set_copy));
+		for (size_t j = 1; j < nb_var; j++) {
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
+			isl_pw_aff_to_c_if_statement(
+				dim_min, input_header_file,
+				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
+			isl_pw_aff_free(dim_min);
+		}
+		isl_set_free(lex);
+	} else {
+		for (size_t k = mode; k < nb_var; k++) {
+
+			isl_space *space = isl_set_get_space(input_set_copy);
+			int nbre_params = isl_space_dim(space, isl_dim_param);
+			isl_set *trans_set =
+				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
+								  nbre_params, isl_dim_set, 0, k);
+			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
+			isl_pw_aff_to_c_if_statement(
+				dim_min, input_header_file,
+				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
+			isl_pw_aff_free(dim_min);
+			isl_space_free(space);
+			isl_set_free(trans_set);
+		}
+	}
+	isl_set_free(input_set_copy);
+}
+
+/* Emit <function>_first_rank(m, ...): rank of the first point of the domain
+ * where the main variable equals m (what the dichotomic search probes). */
+static void trahrhe_emit_first_rank_function(isl_set *input_set, unsigned mode,
+											 FILE *file) {
+	size_t nb_var = isl_set_dim(input_set, isl_dim_out);
+	size_t main_dim = mode == 0 ? 0 : mode - 1;
+	char *function_name, *ranking_function_name;
+	trahrhe_function_names(input_set, mode, "_first_rank", &function_name,
+						   &ranking_function_name);
+
+	fprintf(file, "static inline long int %s(long int m", function_name);
+	trahrhe_print_outer_args(input_set, mode, true, file);
+	fprintf(file, ")\n{\n");
+
+	/* inner dims (and, in tiling mode, every dim but the main one) */
+	bool first = true;
+	for (size_t d = 0; d < nb_var; d++) {
+		if (d == main_dim || (mode > 1 && d < main_dim)) {
+			continue;
+		}
+		fprintf(file, "%s%s", first ? "\tlong int " : ", ",
+				isl_set_get_dim_name(input_set, isl_dim_out, d));
+		first = false;
+	}
+	if (!first) {
+		fprintf(file, ";\n");
+	}
+
+	trahrhe_emit_inner_lexmin(input_set, mode, file);
+
+	/* same argument order as the probe of the dichotomic search */
+	fprintf(file, "\treturn %s(", ranking_function_name);
+	for (size_t d = 0; d < nb_var; d++) {
+		fprintf(file, "%s%s", d == 0 ? "" : ", ",
+				d == main_dim ? "m"
+							  : isl_set_get_dim_name(input_set, isl_dim_out, d));
+	}
+	isl_size nb_param = isl_set_dim(input_set, isl_dim_param);
+	for (isl_size i = 0; i < nb_param; i++) {
+		fprintf(file, ", %s", isl_set_get_dim_name(input_set, isl_dim_param, i));
+	}
+	fprintf(file, ");\n}\n");
+
+	free(function_name);
+	free(ranking_function_name);
+}
+
+static int trahrhe_emit_dichotomic_function(isl_set *input_set,
+											FILE *input_header_file,
+											unsigned mode, const char *suffix);
+
 int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 										 FILE *input_header_file,
 										 unsigned mode) {
+	return trahrhe_emit_dichotomic_function(input_set, input_header_file, mode,
+											"");
+}
+
+static int trahrhe_emit_dichotomic_function(isl_set *input_set,
+											FILE *input_header_file,
+											unsigned mode, const char *suffix) {
 	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
 	isl_printer *p = isl_printer_to_str(printer_ctx);
@@ -555,21 +734,13 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	size_t nb_param = _nb_param;
 	size_t nb_var = _nb_var;
 
-	const char *main_var;
+	const char *main_var =
+		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
 	char *function_name;
 	char *ranking_function_name;
+	trahrhe_function_names(input_set, mode, suffix, &function_name,
+						   &ranking_function_name);
 
-	// Tiling mode
-	if (mode == 0) {
-		main_var = isl_set_get_dim_name(input_set, isl_dim_out, 0);
-		function_name = trahrhe_asprintf("%s_trahrhe_%s", main_var, main_var);
-		ranking_function_name = trahrhe_asprintf("%s_Ranking", main_var);
-	} else {
-		// Non tiling mode, indicate the rank of the var to consider
-		main_var = isl_set_get_dim_name(input_set, isl_dim_out, mode - 1);
-		function_name = trahrhe_asprintf("trahrhe_%s", main_var);
-		ranking_function_name = trahrhe_asprintf("Ranking");
-	}
 	fprintf(input_header_file,
 			"/************************************** %s "
 			"**************************************/\n"
@@ -664,67 +835,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"\t\tm = (%s + upper_bound)/2;\n\n",
 			main_var, main_var);
 
-	// Adding constraint main_var=m
-	isl_set *input_set_copy = isl_set_copy(input_set);
-	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
-	input_set_copy =
-		isl_set_set_dim_name(input_set_copy, isl_dim_param, nb_param, "m");
-
-	isl_space *space = isl_set_get_space(input_set_copy);
-	isl_local_space *ls = isl_local_space_from_space(space);
-	isl_constraint *c;
-
-	c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
-	isl_local_space_free(ls);
-	if (mode == 0) {
-		c = isl_constraint_set_coefficient_si(c, isl_dim_out, 0, 1);
-	} else {
-		c = isl_constraint_set_coefficient_si(c, isl_dim_out, mode - 1, 1);
-	}
-	c = isl_constraint_set_coefficient_si(c, isl_dim_param, nb_param, -1);
-
-	input_set_copy = isl_set_add_constraint(input_set_copy, c);
-
-	if (mode == 0) {
-		/* The inner dims must be instantiated at the LEXICOGRAPHICALLY FIRST
-		 * point of the domain at main_var = m -- i.e. each dim at its minimum
-		 * with the PRECEDING dims already fixed at theirs.
-		 *
-		 * isl_set_dim_min(set, j) projects the other dims out, so it minimises
-		 * dim j over their whole range. That is wrong as soon as an inner bound
-		 * carries a NEGATIVE coefficient on an outer dim: for knuth,
-		 * z >= y - x + 1 is minimised at x = ubx, while x itself is emitted
-		 * just above as x = lbx. The two instantiations then disagree and the
-		 * point handed to the Ranking polynomial is outside the domain.
-		 *
-		 * lexmin fixes each dim before the next is minimised, which is exactly
-		 * the point of rank 1 at main_var = m. */
-		isl_set *lex = isl_set_lexmin(isl_set_copy(input_set_copy));
-		for (size_t j = 1; j < nb_var; j++) {
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
-			isl_pw_aff_to_c_if_statement(
-				dim_min, input_header_file,
-				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
-			isl_pw_aff_free(dim_min);
-		}
-		isl_set_free(lex);
-	} else {
-		for (size_t k = mode; k < nb_var; k++) {
-
-			isl_space *space = isl_set_get_space(input_set_copy);
-			int nbre_params = isl_space_dim(space, isl_dim_param);
-			isl_set *trans_set =
-				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
-								  nbre_params, isl_dim_set, 0, k);
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
-			isl_pw_aff_to_c_if_statement(
-				dim_min, input_header_file,
-				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
-			isl_pw_aff_free(dim_min);
-			isl_space_free(space);
-			isl_set_free(trans_set);
-		}
-	}
+	trahrhe_emit_inner_lexmin(input_set, mode, input_header_file);
 	fprintf(input_header_file, "\n");
 	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 
@@ -766,69 +877,7 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			"\tif (%s+1==fixed_upper_bound) {\n"
 			"\t\tm=%s+1;\n\n",
 			main_var, main_var, main_var);
-	isl_set_free(input_set_copy);
-
-	// Adding constraint main_var=m
-	input_set_copy = isl_set_copy(input_set);
-	input_set_copy = isl_set_add_dims(input_set_copy, isl_dim_param, 1);
-	input_set_copy =
-		isl_set_set_dim_name(input_set_copy, isl_dim_param, nb_param, "m");
-
-	space = isl_set_get_space(input_set_copy);
-	ls = isl_local_space_from_space(space);
-
-	c = isl_constraint_alloc_equality(isl_local_space_copy(ls));
-	isl_local_space_free(ls);
-
-	if (mode == 0) {
-		c = isl_constraint_set_coefficient_si(c, isl_dim_out, 0, 1);
-	} else {
-		c = isl_constraint_set_coefficient_si(c, isl_dim_out, mode - 1, 1);
-	}
-	c = isl_constraint_set_coefficient_si(c, isl_dim_param, nb_param, -1);
-
-	input_set_copy = isl_set_add_constraint(input_set_copy, c);
-
-	if (mode == 0) {
-		/* The inner dims must be instantiated at the LEXICOGRAPHICALLY FIRST
-		 * point of the domain at main_var = m -- i.e. each dim at its minimum
-		 * with the PRECEDING dims already fixed at theirs.
-		 *
-		 * isl_set_dim_min(set, j) projects the other dims out, so it minimises
-		 * dim j over their whole range. That is wrong as soon as an inner bound
-		 * carries a NEGATIVE coefficient on an outer dim: for knuth,
-		 * z >= y - x + 1 is minimised at x = ubx, while x itself is emitted
-		 * just above as x = lbx. The two instantiations then disagree and the
-		 * point handed to the Ranking polynomial is outside the domain.
-		 *
-		 * lexmin fixes each dim before the next is minimised, which is exactly
-		 * the point of rank 1 at main_var = m. */
-		isl_set *lex = isl_set_lexmin(isl_set_copy(input_set_copy));
-		for (size_t j = 1; j < nb_var; j++) {
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
-			isl_pw_aff_to_c_if_statement(
-				dim_min, input_header_file,
-				isl_set_get_dim_name(input_set_copy, isl_dim_out, j));
-			isl_pw_aff_free(dim_min);
-		}
-		isl_set_free(lex);
-	} else {
-		for (size_t k = mode; k < nb_var; k++) {
-
-			isl_space *space = isl_set_get_space(input_set_copy);
-			int nbre_params = isl_space_dim(space, isl_dim_param);
-			isl_set *trans_set =
-				isl_set_move_dims(isl_set_copy(input_set_copy), isl_dim_param,
-								  nbre_params, isl_dim_set, 0, k);
-			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(trans_set), 0);
-			isl_pw_aff_to_c_if_statement(
-				dim_min, input_header_file,
-				isl_set_get_dim_name(trans_set, isl_dim_out, 0));
-			isl_pw_aff_free(dim_min);
-			isl_space_free(space);
-			isl_set_free(trans_set);
-		}
-	}
+	trahrhe_emit_inner_lexmin(input_set, mode, input_header_file);
 
 	fprintf(input_header_file, "\t\trank = %s(", ranking_function_name);
 	if (mode < 2) {
@@ -867,7 +916,6 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 			main_var);
 
 	isl_printer_free(p);
-	isl_set_free(input_set_copy);
 
 	free(function_name);
 	free(ranking_function_name);
@@ -875,10 +923,99 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	return 0;
 }
 
+static int trahrhe_emit_closed_form_function(isl_set *input_set,
+											 char *trahrhe_expressions,
+											 FILE *input_header_file,
+											 unsigned mode);
+
+/*
+ * Exact inversion (-n). The closed forms computed with maxima are not always
+ * right (wrong root branch, off-by-one lexmin of a ranking piece, pieces
+ * maxima cannot solve...), so the generated function is:
+ *
+ *   <f>(pc, ...):
+ *       c = <f>_closed_form(pc, ...)
+ *       if c is in the bounds of the main variable and
+ *          <f>_first_rank(c) <= pc and (c is the last value or
+ *          <f>_first_rank(c + 1) > pc)          -- exact integer check
+ *           return c
+ *       TRAHRHE_FALLBACK("<f>")                 -- hook, no-op by default
+ *       return <f>_dichotomy(pc, ...)
+ *
+ * <f>_first_rank(x) is the rank of the first point where the main variable
+ * equals x, i.e. exactly what the dichotomic search probes, so the result is
+ * always the one of the dichotomic search.
+ */
 int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 													  char *trahrhe_expressions,
 													  FILE *input_header_file,
 													  unsigned mode) {
+	FILE *f = input_header_file;
+	fprintf(f, "#ifndef TRAHRHE_NO_SOLUTION\n"
+			   "#include <limits.h>\n"
+			   "/* returned by the closed forms when no case applies */\n"
+			   "#define TRAHRHE_NO_SOLUTION LONG_MIN\n"
+			   "#endif\n"
+			   "#ifndef TRAHRHE_FALLBACK\n"
+			   "/* called when a closed form is wrong or missing and the "
+			   "dichotomic search\n"
+			   " * is used instead; define it before including this header "
+			   "to trace it */\n"
+			   "#define TRAHRHE_FALLBACK(function_name) ((void)0)\n"
+			   "#endif\n\n");
+
+	trahrhe_emit_closed_form_function(input_set, trahrhe_expressions, f, mode);
+	trahrhe_emit_dichotomic_function(input_set, f, mode, "_dichotomy");
+	trahrhe_emit_first_rank_function(input_set, mode, f);
+
+	char *name, *ranking_name;
+	trahrhe_function_names(input_set, mode, "", &name, &ranking_name);
+
+	fprintf(f,
+			"/************************************** %s "
+			"**************************************/\n"
+			"static inline long int %s(long int pc",
+			name, name);
+	trahrhe_print_outer_args(input_set, mode, true, f);
+	fprintf(f, ")\n{\n"
+			   "\tlong int trahrhe_lb = 1, trahrhe_ub = 0;\n");
+
+	isl_pw_aff *bound = trahrhe_main_var_bound(input_set, mode, false);
+	isl_pw_aff_to_c_if_statement(bound, f, "trahrhe_lb");
+	isl_pw_aff_free(bound);
+	bound = trahrhe_main_var_bound(input_set, mode, true);
+	isl_pw_aff_to_c_if_statement(bound, f, "trahrhe_ub");
+	isl_pw_aff_free(bound);
+
+	fprintf(f, "\tlong int trahrhe_c = %s_closed_form(pc", name);
+	trahrhe_print_outer_args(input_set, mode, false, f);
+	fprintf(f, ");\n"
+			   "\tif (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c "
+			   "&& trahrhe_c <= trahrhe_ub\n"
+			   "\t    && %s_first_rank(trahrhe_c",
+			name);
+	trahrhe_print_outer_args(input_set, mode, false, f);
+	fprintf(f, ") <= pc\n"
+			   "\t    && (trahrhe_c == trahrhe_ub || %s_first_rank(trahrhe_c + 1",
+			name);
+	trahrhe_print_outer_args(input_set, mode, false, f);
+	fprintf(f, ") > pc))\n"
+			   "\t\treturn trahrhe_c;\n"
+			   "\tTRAHRHE_FALLBACK(\"%s\");\n"
+			   "\treturn %s_dichotomy(pc",
+			name, name);
+	trahrhe_print_outer_args(input_set, mode, false, f);
+	fprintf(f, ");\n}\n");
+
+	free(name);
+	free(ranking_name);
+	return 0;
+}
+
+static int trahrhe_emit_closed_form_function(isl_set *input_set,
+											 char *trahrhe_expressions,
+											 FILE *input_header_file,
+											 unsigned mode) {
 
 	isl_ctx *printer_ctx = isl_set_get_ctx(input_set);
 
@@ -898,16 +1035,8 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
 	char *function_name;
 	char *ranking_function_name;
-
-	// Tiling mode
-	if (mode == 0) {
-		function_name = trahrhe_asprintf("%s_trahrhe_%s", main_var, main_var);
-		ranking_function_name = trahrhe_asprintf("%s_Ranking", main_var);
-	} else {
-		// Non tiling mode, indicate the rank of the var to consider
-		function_name = trahrhe_asprintf("trahrhe_%s", main_var);
-		ranking_function_name = trahrhe_asprintf("Ranking");
-	}
+	trahrhe_function_names(input_set, mode, "_closed_form", &function_name,
+						   &ranking_function_name);
 
 	fprintf(input_header_file,
 			"/************************************** %s "
@@ -949,11 +1078,22 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 	// printf("===> trahrhe_expressions : %s === token %s\n",
 	// trahrhe_expressions, token);
 
-	if (!strchr(token, '?')) {
+	if (token == nullptr) {
+		/* no expression at all (maxima found no solution) */
+		fprintf(input_header_file, "    return TRAHRHE_NO_SOLUTION;\n"
+								   "}\n");
+		free(function_name);
+		free(ranking_function_name);
+		isl_printer_free(p);
+		return 0;
+	} else if (!strchr(token, '?')) {
 		fprintf(input_header_file,
 				"    return %s;\n"
 				"}\n",
 				token);
+		free(function_name);
+		free(ranking_function_name);
+		isl_printer_free(p);
 		return 0;
 	} else {
 		// Loop through the polynomials
@@ -1037,11 +1177,9 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 		}
 	}
 
-	fprintf(input_header_file,
-			"    fprintf(stderr,\"Error %s: no corresponding domain\\n\");\n"
-			"    exit(1);\n"
-			"}\n",
-			function_name);
+	/* no case applies: let the caller fall back to the dichotomic search */
+	fprintf(input_header_file, "    return TRAHRHE_NO_SOLUTION;\n"
+							   "}\n");
 
 	free(function_name);
 	free(ranking_function_name);

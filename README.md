@@ -111,8 +111,15 @@ several kinds, selectable with `ctest -L <label>`:
 - `api`: the library API ([test/api/test_api.c](test/api/test_api.c)).
 - `memcheck`: CLI and API under valgrind.
 
-Tests labelled `known-bug` reproduce bugs that are not fixed yet: they are
-expected to fail. When one is fixed, ctest reports it as failing: remove it
+With `-n`, each generated `trahrhe_x` first evaluates the closed form computed
+with maxima, checks it exactly against the ranking polynomial and falls back to
+the dichotomic search when it is wrong or missing. Define
+`TRAHRHE_FALLBACK(name)` before including the header to trace those fallbacks;
+the rank tests print their count, and modes listed in `EXACT_CLOSED_FORM` must
+have none.
+
+Tests labelled `known-bug` (`RANK_KNOWN_BUGS`) reproduce bugs that are not
+fixed yet: they are expected to fail. When one is fixed, ctest reports it as failing: remove it
 from the `RANK_KNOWN_BUGS` list of its domain.
 
 To add a domain, write its loop nest in `test/rank/<name>.c` (copy an existing

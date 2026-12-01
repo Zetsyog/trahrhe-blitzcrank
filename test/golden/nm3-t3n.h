@@ -70,8 +70,19 @@ static inline long int i_Ranking(long int i,long int j,long int k,long int N,lon
     exit(1);
 }  /* end i_Ranking */
 
-/************************************** i_trahrhe_i **************************************/
-static inline long int i_trahrhe_i(long int pc,long int N,long int M)
+#ifndef TRAHRHE_NO_SOLUTION
+#include <limits.h>
+/* returned by the closed forms when no case applies */
+#define TRAHRHE_NO_SOLUTION LONG_MIN
+#endif
+#ifndef TRAHRHE_FALLBACK
+/* called when a closed form is wrong or missing and the dichotomic search
+ * is used instead; define it before including this header to trace it */
+#define TRAHRHE_FALLBACK(function_name) ((void)0)
+#endif
+
+/************************************** i_trahrhe_i_closed_form **************************************/
+static inline long int i_trahrhe_i_closed_form(long int pc,long int N,long int M)
 {
     long int i;
 
@@ -123,8 +134,78 @@ static inline long int i_trahrhe_i(long int pc,long int N,long int M)
         if (i == 0 && -11 + N >= 0 && 1 - N + M >= 0 && -101 + M >= 0)  
           return i;
     }
-    fprintf(stderr,"Error i_trahrhe_i: no corresponding domain\n");
-    exit(1);
+    return TRAHRHE_NO_SOLUTION;
+}
+/************************************** i_trahrhe_i_dichotomy **************************************/
+static inline long int i_trahrhe_i_dichotomy(long int pc,long int N,long int M)
+{
+	long int i, j, k;
+	long int upper_bound;
+	long int fixed_upper_bound;
+	long int m, rank;
+
+    i = 0;
+
+    if(M >= N ){
+        upper_bound =  N - 2 ;
+    }else{
+        upper_bound =  M - 1;
+}
+    if(M >= N ){
+        fixed_upper_bound =  N - 2 ;
+    }else{
+        fixed_upper_bound =  M - 1;
+}
+
+	while (i+1 < upper_bound)
+	{
+		m = (i + upper_bound)/2;
+
+    j = m;
+    k = m + 1;
+
+		rank = i_Ranking(m, j, k, N, M);
+
+		if (rank <= pc) {
+			i = m;
+		} else {
+			upper_bound = m;
+		}
+	}
+	if (i+1==fixed_upper_bound) {
+		m=i+1;
+
+    j = m;
+    k = m + 1;
+		rank = i_Ranking(m, j, k, N, M);
+		if (rank<=pc) i++;
+	}
+	return i;
+}
+static inline long int i_trahrhe_i_first_rank(long int m,long int N,long int M)
+{
+	long int j, k;
+    j = m;
+    k = m + 1;
+	return i_Ranking(m, j, k, N, M);
+}
+/************************************** i_trahrhe_i **************************************/
+static inline long int i_trahrhe_i(long int pc,long int N,long int M)
+{
+	long int trahrhe_lb = 1, trahrhe_ub = 0;
+    trahrhe_lb = 0;
+    if(M >= N ){
+        trahrhe_ub =  N - 2 ;
+    }else{
+        trahrhe_ub =  M - 1;
+}
+	long int trahrhe_c = i_trahrhe_i_closed_form(pc, N, M);
+	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
+	    && i_trahrhe_i_first_rank(trahrhe_c, N, M) <= pc
+	    && (trahrhe_c == trahrhe_ub || i_trahrhe_i_first_rank(trahrhe_c + 1, N, M) > pc))
+		return trahrhe_c;
+	TRAHRHE_FALLBACK("i_trahrhe_i");
+	return i_trahrhe_i_dichotomy(pc, N, M);
 }
 /******************************** j_Ehrhart Polynomials ********************************/
 static inline long int j_Ehrhart(long int N,long int M,long int lbi,long int ubi)
@@ -219,8 +300,19 @@ static inline long int j_Ranking(long int j,long int i,long int k,long int N,lon
     exit(1);
 }  /* end j_Ranking */
 
-/************************************** j_trahrhe_j **************************************/
-static inline long int j_trahrhe_j(long int pc,long int N,long int M,long int lbi,long int ubi)
+#ifndef TRAHRHE_NO_SOLUTION
+#include <limits.h>
+/* returned by the closed forms when no case applies */
+#define TRAHRHE_NO_SOLUTION LONG_MIN
+#endif
+#ifndef TRAHRHE_FALLBACK
+/* called when a closed form is wrong or missing and the dichotomic search
+ * is used instead; define it before including this header to trace it */
+#define TRAHRHE_FALLBACK(function_name) ((void)0)
+#endif
+
+/************************************** j_trahrhe_j_closed_form **************************************/
+static inline long int j_trahrhe_j_closed_form(long int pc,long int N,long int M,long int lbi,long int ubi)
 {
     long int j;
 
@@ -308,8 +400,78 @@ static inline long int j_trahrhe_j(long int pc,long int N,long int M,long int lb
         if (-lbi + j == 0 && -11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -2 + N - ubi >= 0 && -lbi + ubi >= 0)  
           return j;
     }
-    fprintf(stderr,"Error j_trahrhe_j: no corresponding domain\n");
-    exit(1);
+    return TRAHRHE_NO_SOLUTION;
+}
+/************************************** j_trahrhe_j_dichotomy **************************************/
+static inline long int j_trahrhe_j_dichotomy(long int pc,long int N,long int M,long int lbi,long int ubi)
+{
+	long int j, i, k;
+	long int upper_bound;
+	long int fixed_upper_bound;
+	long int m, rank;
+
+    j = lbi;
+
+    if(M >= N ){
+        upper_bound =  N - 2 ;
+    }else{
+        upper_bound =  M - 1;
+}
+    if(M >= N ){
+        fixed_upper_bound =  N - 2 ;
+    }else{
+        fixed_upper_bound =  M - 1;
+}
+
+	while (j+1 < upper_bound)
+	{
+		m = (j + upper_bound)/2;
+
+    i = lbi;
+    k = m + 1;
+
+		rank = j_Ranking(m, i, k, N, M, lbi, ubi);
+
+		if (rank <= pc) {
+			j = m;
+		} else {
+			upper_bound = m;
+		}
+	}
+	if (j+1==fixed_upper_bound) {
+		m=j+1;
+
+    i = lbi;
+    k = m + 1;
+		rank = j_Ranking(m, i, k, N, M, lbi, ubi);
+		if (rank<=pc) j++;
+	}
+	return j;
+}
+static inline long int j_trahrhe_j_first_rank(long int m,long int N,long int M,long int lbi,long int ubi)
+{
+	long int i, k;
+    i = lbi;
+    k = m + 1;
+	return j_Ranking(m, i, k, N, M, lbi, ubi);
+}
+/************************************** j_trahrhe_j **************************************/
+static inline long int j_trahrhe_j(long int pc,long int N,long int M,long int lbi,long int ubi)
+{
+	long int trahrhe_lb = 1, trahrhe_ub = 0;
+    trahrhe_lb = lbi;
+    if(M >= N ){
+        trahrhe_ub =  N - 2 ;
+    }else{
+        trahrhe_ub =  M - 1;
+}
+	long int trahrhe_c = j_trahrhe_j_closed_form(pc, N, M, lbi, ubi);
+	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
+	    && j_trahrhe_j_first_rank(trahrhe_c, N, M, lbi, ubi) <= pc
+	    && (trahrhe_c == trahrhe_ub || j_trahrhe_j_first_rank(trahrhe_c + 1, N, M, lbi, ubi) > pc))
+		return trahrhe_c;
+	TRAHRHE_FALLBACK("j_trahrhe_j");
+	return j_trahrhe_j_dichotomy(pc, N, M, lbi, ubi);
 }
 /******************************** k_Ehrhart Polynomials ********************************/
 static inline long int k_Ehrhart(long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
@@ -1300,8 +1462,19 @@ static inline long int k_Ranking(long int k,long int i,long int j,long int N,lon
     exit(1);
 }  /* end k_Ranking */
 
-/************************************** k_trahrhe_k **************************************/
-static inline long int k_trahrhe_k(long int pc,long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
+#ifndef TRAHRHE_NO_SOLUTION
+#include <limits.h>
+/* returned by the closed forms when no case applies */
+#define TRAHRHE_NO_SOLUTION LONG_MIN
+#endif
+#ifndef TRAHRHE_FALLBACK
+/* called when a closed form is wrong or missing and the dichotomic search
+ * is used instead; define it before including this header to trace it */
+#define TRAHRHE_FALLBACK(function_name) ((void)0)
+#endif
+
+/************************************** k_trahrhe_k_closed_form **************************************/
+static inline long int k_trahrhe_k_closed_form(long int pc,long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
 {
     long int k;
 
@@ -2685,6 +2858,84 @@ static inline long int k_trahrhe_k(long int pc,long int N,long int M,long int lb
         if (-1 - lbi + k == 0 && -lbi + lbj == 0 && -11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -ubi + ubj >= 0 && -2 + N - ubj >= 0)  
           return k;
     }
-    fprintf(stderr,"Error k_trahrhe_k: no corresponding domain\n");
-    exit(1);
+    return TRAHRHE_NO_SOLUTION;
+}
+/************************************** k_trahrhe_k_dichotomy **************************************/
+static inline long int k_trahrhe_k_dichotomy(long int pc,long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
+{
+	long int k, i, j;
+	long int upper_bound;
+	long int fixed_upper_bound;
+	long int m, rank;
+
+    if(lbi >= lbj ){
+        k =  lbi + 1 ;
+    }else{
+        k =  lbj + 1;
+}
+
+    upper_bound = N - 1;
+    fixed_upper_bound = N - 1;
+
+	while (k+1 < upper_bound)
+	{
+		m = (k + upper_bound)/2;
+
+    i = lbi;
+    if(lbi >= lbj + 1 ){
+        j =  lbi ;
+    }else{
+        j =  lbj;
+}
+
+		rank = k_Ranking(m, i, j, N, M, lbi, ubi, lbj, ubj);
+
+		if (rank <= pc) {
+			k = m;
+		} else {
+			upper_bound = m;
+		}
+	}
+	if (k+1==fixed_upper_bound) {
+		m=k+1;
+
+    i = lbi;
+    if(lbi >= lbj + 1 ){
+        j =  lbi ;
+    }else{
+        j =  lbj;
+}
+		rank = k_Ranking(m, i, j, N, M, lbi, ubi, lbj, ubj);
+		if (rank<=pc) k++;
+	}
+	return k;
+}
+static inline long int k_trahrhe_k_first_rank(long int m,long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
+{
+	long int i, j;
+    i = lbi;
+    if(lbi >= lbj + 1 ){
+        j =  lbi ;
+    }else{
+        j =  lbj;
+}
+	return k_Ranking(m, i, j, N, M, lbi, ubi, lbj, ubj);
+}
+/************************************** k_trahrhe_k **************************************/
+static inline long int k_trahrhe_k(long int pc,long int N,long int M,long int lbi,long int ubi,long int lbj,long int ubj)
+{
+	long int trahrhe_lb = 1, trahrhe_ub = 0;
+    if(lbi >= lbj ){
+        trahrhe_lb =  lbi + 1 ;
+    }else{
+        trahrhe_lb =  lbj + 1;
+}
+    trahrhe_ub = N - 1;
+	long int trahrhe_c = k_trahrhe_k_closed_form(pc, N, M, lbi, ubi, lbj, ubj);
+	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
+	    && k_trahrhe_k_first_rank(trahrhe_c, N, M, lbi, ubi, lbj, ubj) <= pc
+	    && (trahrhe_c == trahrhe_ub || k_trahrhe_k_first_rank(trahrhe_c + 1, N, M, lbi, ubi, lbj, ubj) > pc))
+		return trahrhe_c;
+	TRAHRHE_FALLBACK("k_trahrhe_k");
+	return k_trahrhe_k_dichotomy(pc, N, M, lbi, ubi, lbj, ubj);
 }

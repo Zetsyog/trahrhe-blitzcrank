@@ -42,8 +42,19 @@ static inline long int t1_Ranking(long int t1,long int t2,long int _PB_N,long in
     exit(1);
 }  /* end t1_Ranking */
 
-/************************************** t1_trahrhe_t1 **************************************/
-static inline long int t1_trahrhe_t1(long int pc,long int _PB_N,long int _PB_M)
+#ifndef TRAHRHE_NO_SOLUTION
+#include <limits.h>
+/* returned by the closed forms when no case applies */
+#define TRAHRHE_NO_SOLUTION LONG_MIN
+#endif
+#ifndef TRAHRHE_FALLBACK
+/* called when a closed form is wrong or missing and the dichotomic search
+ * is used instead; define it before including this header to trace it */
+#define TRAHRHE_FALLBACK(function_name) ((void)0)
+#endif
+
+/************************************** t1_trahrhe_t1_closed_form **************************************/
+static inline long int t1_trahrhe_t1_closed_form(long int pc,long int _PB_N,long int _PB_M)
 {
     long int t1;
 
@@ -59,8 +70,63 @@ static inline long int t1_trahrhe_t1(long int pc,long int _PB_N,long int _PB_M)
         if (t1 == 0 && -1 + _PB_N >= 0 && -1 + _PB_M >= 0)  
           return t1;
     }
-    fprintf(stderr,"Error t1_trahrhe_t1: no corresponding domain\n");
-    exit(1);
+    return TRAHRHE_NO_SOLUTION;
+}
+/************************************** t1_trahrhe_t1_dichotomy **************************************/
+static inline long int t1_trahrhe_t1_dichotomy(long int pc,long int _PB_N,long int _PB_M)
+{
+	long int t1, t2;
+	long int upper_bound;
+	long int fixed_upper_bound;
+	long int m, rank;
+
+    t1 = 0;
+
+    upper_bound = _PB_N - 1;
+    fixed_upper_bound = _PB_N - 1;
+
+	while (t1+1 < upper_bound)
+	{
+		m = (t1 + upper_bound)/2;
+
+    t2 = 0;
+
+		rank = t1_Ranking(m, t2, _PB_N, _PB_M);
+
+		if (rank <= pc) {
+			t1 = m;
+		} else {
+			upper_bound = m;
+		}
+	}
+	if (t1+1==fixed_upper_bound) {
+		m=t1+1;
+
+    t2 = 0;
+		rank = t1_Ranking(m, t2, _PB_N, _PB_M);
+		if (rank<=pc) t1++;
+	}
+	return t1;
+}
+static inline long int t1_trahrhe_t1_first_rank(long int m,long int _PB_N,long int _PB_M)
+{
+	long int t2;
+    t2 = 0;
+	return t1_Ranking(m, t2, _PB_N, _PB_M);
+}
+/************************************** t1_trahrhe_t1 **************************************/
+static inline long int t1_trahrhe_t1(long int pc,long int _PB_N,long int _PB_M)
+{
+	long int trahrhe_lb = 1, trahrhe_ub = 0;
+    trahrhe_lb = 0;
+    trahrhe_ub = _PB_N - 1;
+	long int trahrhe_c = t1_trahrhe_t1_closed_form(pc, _PB_N, _PB_M);
+	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
+	    && t1_trahrhe_t1_first_rank(trahrhe_c, _PB_N, _PB_M) <= pc
+	    && (trahrhe_c == trahrhe_ub || t1_trahrhe_t1_first_rank(trahrhe_c + 1, _PB_N, _PB_M) > pc))
+		return trahrhe_c;
+	TRAHRHE_FALLBACK("t1_trahrhe_t1");
+	return t1_trahrhe_t1_dichotomy(pc, _PB_N, _PB_M);
 }
 /******************************** t2_Ehrhart Polynomials ********************************/
 static inline long int t2_Ehrhart(long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
@@ -123,8 +189,19 @@ static inline long int t2_Ranking(long int t2,long int t1,long int _PB_N,long in
     exit(1);
 }  /* end t2_Ranking */
 
-/************************************** t2_trahrhe_t2 **************************************/
-static inline long int t2_trahrhe_t2(long int pc,long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
+#ifndef TRAHRHE_NO_SOLUTION
+#include <limits.h>
+/* returned by the closed forms when no case applies */
+#define TRAHRHE_NO_SOLUTION LONG_MIN
+#endif
+#ifndef TRAHRHE_FALLBACK
+/* called when a closed form is wrong or missing and the dichotomic search
+ * is used instead; define it before including this header to trace it */
+#define TRAHRHE_FALLBACK(function_name) ((void)0)
+#endif
+
+/************************************** t2_trahrhe_t2_closed_form **************************************/
+static inline long int t2_trahrhe_t2_closed_form(long int pc,long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
 {
     long int t2;
 
@@ -176,6 +253,73 @@ static inline long int t2_trahrhe_t2(long int pc,long int _PB_N,long int _PB_M,l
         if (t2 == 0 && lbt1 == 0 && -1 + _PB_M >= 0 && ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0)  
           return t2;
     }
-    fprintf(stderr,"Error t2_trahrhe_t2: no corresponding domain\n");
-    exit(1);
+    return TRAHRHE_NO_SOLUTION;
+}
+/************************************** t2_trahrhe_t2_dichotomy **************************************/
+static inline long int t2_trahrhe_t2_dichotomy(long int pc,long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
+{
+	long int t2, t1;
+	long int upper_bound;
+	long int fixed_upper_bound;
+	long int m, rank;
+
+    t2 = 0;
+
+    upper_bound = ubt1;
+    fixed_upper_bound = ubt1;
+
+	while (t2+1 < upper_bound)
+	{
+		m = (t2 + upper_bound)/2;
+
+    if(lbt1 >= m ){
+        t1 =  lbt1 ;
+    }else{
+        t1 =  m;
+}
+
+		rank = t2_Ranking(m, t1, _PB_N, _PB_M, lbt1, ubt1);
+
+		if (rank <= pc) {
+			t2 = m;
+		} else {
+			upper_bound = m;
+		}
+	}
+	if (t2+1==fixed_upper_bound) {
+		m=t2+1;
+
+    if(lbt1 >= m ){
+        t1 =  lbt1 ;
+    }else{
+        t1 =  m;
+}
+		rank = t2_Ranking(m, t1, _PB_N, _PB_M, lbt1, ubt1);
+		if (rank<=pc) t2++;
+	}
+	return t2;
+}
+static inline long int t2_trahrhe_t2_first_rank(long int m,long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
+{
+	long int t1;
+    if(lbt1 >= m ){
+        t1 =  lbt1 ;
+    }else{
+        t1 =  m;
+}
+	return t2_Ranking(m, t1, _PB_N, _PB_M, lbt1, ubt1);
+}
+/************************************** t2_trahrhe_t2 **************************************/
+static inline long int t2_trahrhe_t2(long int pc,long int _PB_N,long int _PB_M,long int lbt1,long int ubt1)
+{
+	long int trahrhe_lb = 1, trahrhe_ub = 0;
+    trahrhe_lb = 0;
+    trahrhe_ub = ubt1;
+	long int trahrhe_c = t2_trahrhe_t2_closed_form(pc, _PB_N, _PB_M, lbt1, ubt1);
+	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
+	    && t2_trahrhe_t2_first_rank(trahrhe_c, _PB_N, _PB_M, lbt1, ubt1) <= pc
+	    && (trahrhe_c == trahrhe_ub || t2_trahrhe_t2_first_rank(trahrhe_c + 1, _PB_N, _PB_M, lbt1, ubt1) > pc))
+		return trahrhe_c;
+	TRAHRHE_FALLBACK("t2_trahrhe_t2");
+	return t2_trahrhe_t2_dichotomy(pc, _PB_N, _PB_M, lbt1, ubt1);
 }
