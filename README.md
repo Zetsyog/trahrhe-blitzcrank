@@ -86,7 +86,7 @@ trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and
 - `-DTRAHRHE_ENABLE_CLANG_TIDY=ON`: run clang-tidy (see `.clang-tidy`) while compiling
 
 CMake 3.21 or newer is required. Once installed, use the library from
-another CMake project with `find_package(trahrhe 6 REQUIRED)` and
+another CMake project with `find_package(trahrhe 7 REQUIRED)` and
 `target_link_libraries(... trahrhe::trahrhe)`.
 
 ## Run tests
@@ -139,7 +139,12 @@ To make a release, follow [RELEASING.md](RELEASING.md).
 
 ## API documentation
 
-// *TODO*
+The library computes the Ehrhart, ranking and inverted ranking polynomials of
+a domain and generates the header, like the CLI. Include
+`<trahrhe/trahrhe.h>` and link with `trahrhe::trahrhe`. See
+[docs/api.md](docs/api.md) for a quick start, the concepts (tile level,
+dichotomy, ownership, caching), the reference of every function and the
+functions of the generated header.
 
 ## Contributors
 

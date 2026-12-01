@@ -144,10 +144,13 @@ __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 
 /**
  * @brief Restrict header generation to a single tiling level.
+ * Only applies when the tile level is at least 1: without tiling, every
+ * function is generated whatever its value.
  * @param context Pointer to the context.
  * @param gen_header_level -1 (default) generates the functions of every
- * level, 0 only those of the outermost level, n > 0 only those of tiling
- * level n.
+ * level, 0 only those of the outermost level, n in [1, tile level - 1] only
+ * those of tiling level n. A value greater than the number of dimensions
+ * makes trahrhe_generate_header() fail.
  */
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
 										  int gen_header_level);
