@@ -1,5 +1,14 @@
 @PACKAGE_INIT@
 
+include(CMakeFindDependencyMacro)
+
+# barvinok (and NTL, GMP) are found with the find modules installed next to
+# this file
+list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}")
+find_dependency(NTL)
+find_dependency(barvinok)
+list(POP_FRONT CMAKE_MODULE_PATH)
+
 include("${CMAKE_CURRENT_LIST_DIR}/trahrhe-targets.cmake")
 
-check_required_components(NTL)
+check_required_components(trahrhe)

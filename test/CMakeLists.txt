@@ -252,8 +252,7 @@ trahrhe_test_error(unwritable-header ARGS "-g -o /nonexistent-dir/h.h --domain '
 # Library API
 # ##############################################################################
 add_executable(trahrhe-test-api api/test_api.c)
-target_link_libraries(trahrhe-test-api trahrhe)
-target_include_directories(trahrhe-test-api PRIVATE ${BARVINOK_INCLUDE_DIRS})
+target_link_libraries(trahrhe-test-api trahrhe::trahrhe)
 add_test(NAME api COMMAND trahrhe-test-api)
 set_tests_properties(api PROPERTIES LABELS api)
 if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
@@ -314,3 +313,16 @@ foreach(fake IN ITEMS /nonexistent/maxima false)
       ${TRAHRHE_TEST_DIR}/cmake/run_expect_error.cmake)
   set_tests_properties(error-maxima-${fake_id} PROPERTIES LABELS error)
 endforeach()
+
+# ##############################################################################
+# CMake package: install and use it from another project
+# ##############################################################################
+add_test(
+  NAME package-consumer
+  COMMAND
+    ${CMAKE_COMMAND} -DBUILD_DIR=${PROJECT_BINARY_DIR}
+    -DSOURCE_DIR=${TRAHRHE_TEST_DIR}/package
+    -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/package
+    -DC_COMPILER=${CMAKE_C_COMPILER} -P
+    ${TRAHRHE_TEST_DIR}/cmake/run_package_test.cmake)
+set_tests_properties(package-consumer PROPERTIES LABELS package)

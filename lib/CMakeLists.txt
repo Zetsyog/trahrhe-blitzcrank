@@ -43,17 +43,16 @@ set(TRAHRHE_SOURCES
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})
 
+add_library(trahrhe::trahrhe ALIAS trahrhe)
+
 # Ensure include directories are set correctly
 target_include_directories(
   trahrhe PUBLIC $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
-                 $<INSTALL_INTERFACE:include>)
-target_include_directories(trahrhe PRIVATE ${BARVINOK_INCLUDE_DIRS}
-                                           ${NTL_INCLUDE_DIR})
+                 $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-# Link the Barvinok and NTL libraries
-target_link_libraries(trahrhe PUBLIC stdc++ ${BARVINOK_LIBRARIES}
-                                     ${NTL_LIBRARIES} m)
-target_compile_options(trahrhe PRIVATE ${BARVINOK_CFLAGS})
+# The public header includes isl: barvinok (with isl, NTL, GMP) is a public
+# dependency
+target_link_libraries(trahrhe PUBLIC barvinok::barvinok)
 
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(

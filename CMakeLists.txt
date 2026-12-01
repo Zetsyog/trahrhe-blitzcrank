@@ -92,7 +92,14 @@ if(TRAHRHE_BUILD_TESTS AND BUILD_CLI)
   add_subdirectory(test)
 endif()
 
-# Install the library
+# ##############################################################################
+# Installation: library, headers, CLI and the CMake package
+#
+#   find_package(trahrhe REQUIRED)
+#   target_link_libraries(my_target PRIVATE trahrhe::trahrhe)
+# ##############################################################################
+set(TRAHRHE_CMAKE_INSTALL_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
+
 install(
   TARGETS trahrhe
   EXPORT trahrheTargets
@@ -108,30 +115,38 @@ install(
   FILES_MATCHING
   PATTERN "*.h")
 
-export(EXPORT trahrheTargets
+# build tree export (find_package from a build directory)
+export(
+  EXPORT trahrheTargets
+  NAMESPACE trahrhe::
   FILE "${CMAKE_CURRENT_BINARY_DIR}/trahrhe-targets.cmake")
 
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(
   "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
-  VERSION "${TRAHRHE_VERSION}"
-  COMPATIBILITY AnyNewerVersion)
+  VERSION "${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.0"
+  COMPATIBILITY SameMajorVersion)
 
 configure_package_config_file(
   ${CMAKE_CURRENT_SOURCE_DIR}/trahrheConfig.cmake.in
   "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
-  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
+  INSTALL_DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
-  "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/)
+# the dependencies are found with our find modules: ship them
+install(
+  FILES "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfig.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/trahrheConfigVersion.cmake"
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findbarvinok.cmake"
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindNTL.cmake"
+  DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
 install(
   EXPORT trahrheTargets
+  NAMESPACE trahrhe::
   FILE trahrhe-targets.cmake
-  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/trahrhe)
+  DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
 if(BUILD_CLI)
   # Install the CLI executable
-  install(TARGETS trahrhe-cli RUNTIME DESTINATION bin)
+  install(TARGETS trahrhe-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif()
