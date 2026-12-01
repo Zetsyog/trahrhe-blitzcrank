@@ -327,7 +327,7 @@ add_test(
     ${CMAKE_COMMAND} -DBUILD_DIR=${PROJECT_BINARY_DIR}
     -DSOURCE_DIR=${TRAHRHE_TEST_DIR}/package
     -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/package
-    -DC_COMPILER=${CMAKE_C_COMPILER} -P
+    -DC_COMPILER=${CMAKE_C_COMPILER} "-DC_FLAGS=${_rank_cflags}" -P
     ${TRAHRHE_TEST_DIR}/cmake/run_package_test.cmake)
 set_tests_properties(package-consumer PROPERTIES LABELS package)
 endif()
