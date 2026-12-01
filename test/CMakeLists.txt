@@ -301,3 +301,16 @@ trahrhe_test_error(gen-header-level-too-low ARGS "-q --domain '${_tri3}' --gen-h
                    REGEX "not a valid number")
 trahrhe_test_error(gen-header-level-too-deep ARGS "-q -g -o /dev/null -t3 --gen-header-level 7 --domain '${_tri3}'")
 trahrhe_test_error(empty-tile ARGS "-q --domain '${_tri3}' --tile=" REGEX "not a valid number")
+
+# maxima is run without a shell; a missing or failing maxima is an error
+foreach(fake IN ITEMS /nonexistent/maxima false)
+  string(MAKE_C_IDENTIFIER "${fake}" fake_id)
+  add_test(
+    NAME error-maxima-${fake_id}
+    COMMAND
+      ${CMAKE_COMMAND} -E env TRAHRHE_MAXIMA=${fake} ${CMAKE_COMMAND}
+      -DCLI=$<TARGET_FILE:trahrhe-cli>
+      "-DARGS=-q -g -o /dev/null -n --domain '${_tri3}'" -P
+      ${TRAHRHE_TEST_DIR}/cmake/run_expect_error.cmake)
+  set_tests_properties(error-maxima-${fake_id} PROPERTIES LABELS error)
+endforeach()

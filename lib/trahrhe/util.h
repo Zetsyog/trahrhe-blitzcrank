@@ -10,7 +10,7 @@
  */
 typedef enum { MAXIMA_STATUS_OK = 0, MAXIMA_STATUS_ERROR = 1 } maxima_status_t;
 
-/* Initial size of the buffer containing the bash command to run Maxima. */
+/* Initial size of the buffer containing the maxima script (its input). */
 #define MAXIMA_CMD_BUFFER_SIZE 4096
 
 /* Initital size of the string that will hold the maxima command output */

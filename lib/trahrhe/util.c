@@ -13,10 +13,14 @@
 
 #include <assert.h>
 #include <ctype.h>
+#include <errno.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include <trahrhe/internal.h>
 #include <trahrhe/util.h>
@@ -29,11 +33,15 @@
 		}                                                                      \
 	} while (0)
 
+/* Program run by maxima_run(), overridable with this environment variable */
+#define MAXIMA_PROGRAM_ENV "TRAHRHE_MAXIMA"
+#define MAXIMA_PROGRAM_DEFAULT "maxima"
+
 struct maxima_ctx {
-	/* built bash command */
-	char *bash_cmd;
-	/* size in byte of the bash_cmd buffer */
-	size_t bash_cmd_size;
+	/* maxima script: the input expressions, one after the other */
+	char *input;
+	/* size in byte of the input buffer */
+	size_t input_size;
 
 	/* maxima output */
 	char *output;
@@ -42,9 +50,8 @@ struct maxima_ctx {
 	size_t output_size;
 
 	int exitcode;
-	int status;			// 0 for success, 1 for error
-	bool debug;			// 0 for no debug, 1 for debug mode
-	bool command_built; // true if the command is built
+	int status; // 0 for success, 1 for error
+	bool debug; // 0 for no debug, 1 for debug mode
 };
 
 maxima_ctx_t *maxima_ctx_alloc() {
@@ -53,19 +60,19 @@ maxima_ctx_t *maxima_ctx_alloc() {
 		fprintf(stderr, "Error: Failed to allocate memory for maxima_opt_t\n");
 		exit(EXIT_FAILURE);
 	}
-	ctx->bash_cmd = calloc(MAXIMA_CMD_BUFFER_SIZE, sizeof(char));
-	if (ctx->bash_cmd == nullptr) {
-		fprintf(stderr, "Error: Failed to allocate memory for bash command\n");
+	ctx->input = calloc(MAXIMA_CMD_BUFFER_SIZE, sizeof(char));
+	if (ctx->input == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate memory for maxima input\n");
 		free(ctx);
 		exit(EXIT_FAILURE);
 	}
-	ctx->bash_cmd_size = MAXIMA_CMD_BUFFER_SIZE;
+	ctx->input_size = MAXIMA_CMD_BUFFER_SIZE;
 
 	ctx->output = calloc(MAXIMA_OUTPUT_STRING_SIZE, sizeof(char));
 	ctx->output_size = MAXIMA_OUTPUT_STRING_SIZE;
 	if (ctx->output == nullptr) {
 		fprintf(stderr, "Error: Failed to allocate memory for output\n");
-		free(ctx->bash_cmd);
+		free(ctx->input);
 		free(ctx);
 		exit(EXIT_FAILURE);
 	}
@@ -73,14 +80,13 @@ maxima_ctx_t *maxima_ctx_alloc() {
 	ctx->output_buffer = calloc(MAXIMA_OUTPUT_BUFFER_SIZE, sizeof(char));
 	if (ctx->output_buffer == nullptr) {
 		fprintf(stderr, "Error: Failed to allocate memory for output buffer\n");
-		free(ctx->bash_cmd);
+		free(ctx->input);
 		free(ctx->output);
 		free(ctx);
 		exit(EXIT_FAILURE);
 	}
 
 	ctx->debug = false; // default quiet mode
-	ctx->command_built = false;
 
 	maxima_ctx_reset(ctx);
 	return ctx;
@@ -88,66 +94,33 @@ maxima_ctx_t *maxima_ctx_alloc() {
 
 void maxima_ctx_free(maxima_ctx_t *ctx) {
 	if (ctx != nullptr) {
-		free(ctx->bash_cmd);
+		free(ctx->input);
 		free(ctx->output);
 		free(ctx->output_buffer);
 		free(ctx);
 	}
 }
 
-static char *maxima_build_bash_cmd(maxima_ctx_t *ctx) {
-	assert(ctx != nullptr && "maxima_ctx is nullptr");
-	assert(ctx->bash_cmd != nullptr && "maxima_ctx bash command is nullptr");
-
-	if (ctx->command_built) {
-		// Command already built, no need to rebuild
-		return ctx->bash_cmd;
+/* Write the whole buffer, retrying on partial writes / EINTR */
+static bool maxima_write_all(int fd, const char *buf, size_t len) {
+	while (len > 0) {
+		ssize_t n = write(fd, buf, len);
+		if (n < 0) {
+			if (errno == EINTR) {
+				continue;
+			}
+			return false;
+		}
+		buf += n;
+		len -= (size_t)n;
 	}
-
-	size_t cmd_len = strlen(ctx->bash_cmd);
-
-	int ret = snprintf(ctx->bash_cmd + cmd_len, ctx->bash_cmd_size - cmd_len,
-					   "\' | maxima --very-quiet");
-	if (ret < 0) {
-		fprintf(stderr, "Error: Failed to build maxima bash command\n");
-		return nullptr;
-	}
-	size_t printed_chars = ret;
-	if (printed_chars >= ctx->bash_cmd_size - cmd_len) {
-		fprintf(stderr, "Error: Maxima bash command buffer overflow\n");
-		return nullptr;
-	}
-	ctx->command_built = true; // Mark command as built
-
-	return ctx->bash_cmd;
+	return true;
 }
 
-void maxima_run(maxima_ctx_t *ctx) {
-	assert(ctx != nullptr && "maxima_ctx is nullptr");
-
-	MAXIMA_DEBUG(ctx, "running maxima wrapper\n");
-
-	char *bash_cmd = maxima_build_bash_cmd(ctx);
-
-	if (bash_cmd == nullptr) {
-		fprintf(stderr, "Error: Could not build maxima bash command\n");
-		ctx->status = 1; // Indicate error
-		return;
-	}
-
-	MAXIMA_DEBUG(ctx, "bash command: %s\n", bash_cmd);
-
-	FILE *pipe = popen(bash_cmd, "r");
-
-	if (pipe == nullptr) {
-		perror("popen");
-		ctx->status = 1; // Indicate error
-		return;
-	}
-
+/* Append the output of maxima to ctx->output, skipping blank lines */
+static bool maxima_read_output(maxima_ctx_t *ctx, FILE *out) {
 	char *buffer = ctx->output_buffer;
-
-	while ((fgets(buffer, MAXIMA_OUTPUT_BUFFER_SIZE, pipe) != nullptr)) {
+	while (fgets(buffer, MAXIMA_OUTPUT_BUFFER_SIZE, out) != nullptr) {
 		if (trahrhe_is_str_blank(buffer)) {
 			continue; // Skip blank lines
 		}
@@ -159,23 +132,118 @@ void maxima_run(maxima_ctx_t *ctx) {
 							  ctx->output_size;
 			char *new_output = realloc(ctx->output, new_size);
 			if (new_output == nullptr) {
-				fprintf(stderr,
-						"Error: Failed to allocate memory for output\n");
-				ctx->status = 1; // Indicate error
-				pclose(pipe);
-				return;
+				fprintf(stderr, "Error: Failed to allocate memory for output\n");
+				return false;
 			}
 			ctx->output = new_output;
 			ctx->output_size = new_size;
 		}
 		strncat(ctx->output, buffer, buffer_len);
 	}
+	return true;
+}
 
-	ctx->exitcode = WEXITSTATUS(pclose(pipe));
-	if (ctx->exitcode != 0) {
+/*
+ * Run `maxima --very-quiet` on the script without going through a shell:
+ * the expressions are never interpreted by sh, whatever they contain.
+ * The script is written to an anonymous temporary file used as the
+ * standard input of maxima (a pipe could deadlock on large scripts), the
+ * standard output is read back through a pipe.
+ */
+void maxima_run(maxima_ctx_t *ctx) {
+	assert(ctx != nullptr && "maxima_ctx is nullptr");
+
+	MAXIMA_DEBUG(ctx, "running maxima wrapper\n");
+	MAXIMA_DEBUG(ctx, "input: %s\n", ctx->input);
+
+	const char *program = getenv(MAXIMA_PROGRAM_ENV);
+	if (program == nullptr || *program == '\0') {
+		program = MAXIMA_PROGRAM_DEFAULT;
+	}
+
+	/* script file: same bytes as the former `echo '<script>' | maxima` */
+	const char *tmpdir = getenv("TMPDIR");
+	char *path = trahrhe_asprintf("%s/trahrhe-maxima-XXXXXX",
+								  (tmpdir && *tmpdir) ? tmpdir : "/tmp");
+	int in_fd = mkstemp(path);
+	if (in_fd < 0) {
+		perror("trahrhe: mkstemp");
+		free(path);
+		ctx->status = MAXIMA_STATUS_ERROR;
+		return;
+	}
+	unlink(path); /* removed as soon as it is closed */
+	free(path);
+
+	if (!maxima_write_all(in_fd, ctx->input, strlen(ctx->input)) ||
+		!maxima_write_all(in_fd, "\n", 1) || lseek(in_fd, 0, SEEK_SET) != 0) {
+		perror("trahrhe: maxima input");
+		close(in_fd);
+		ctx->status = MAXIMA_STATUS_ERROR;
+		return;
+	}
+
+	int out_pipe[2];
+	if (pipe(out_pipe) != 0) {
+		perror("trahrhe: pipe");
+		close(in_fd);
+		ctx->status = MAXIMA_STATUS_ERROR;
+		return;
+	}
+
+	fflush(stdout);
+	fflush(stderr);
+	pid_t pid = fork();
+	if (pid < 0) {
+		perror("trahrhe: fork");
+		close(in_fd);
+		close(out_pipe[0]);
+		close(out_pipe[1]);
+		ctx->status = MAXIMA_STATUS_ERROR;
+		return;
+	}
+	if (pid == 0) {
+		/* child: stdin = script, stdout = pipe, stderr unchanged */
+		if (dup2(in_fd, STDIN_FILENO) < 0 ||
+			dup2(out_pipe[1], STDOUT_FILENO) < 0) {
+			_exit(127);
+		}
+		close(in_fd);
+		close(out_pipe[0]);
+		close(out_pipe[1]);
+		execlp(program, program, "--very-quiet", (char *)nullptr);
+		fprintf(stderr, "trahrhe: cannot run %s: %s\n", program,
+				strerror(errno));
+		_exit(127);
+	}
+
+	/* parent */
+	close(in_fd);
+	close(out_pipe[1]);
+	FILE *out = fdopen(out_pipe[0], "r");
+	bool read_ok = false;
+	if (out == nullptr) {
+		perror("trahrhe: fdopen");
+		close(out_pipe[0]);
+	} else {
+		read_ok = maxima_read_output(ctx, out);
+		fclose(out);
+	}
+
+	int wstatus = 0;
+	while (waitpid(pid, &wstatus, 0) < 0) {
+		if (errno != EINTR) {
+			wstatus = 0;
+			break;
+		}
+	}
+	ctx->exitcode = WIFEXITED(wstatus) ? WEXITSTATUS(wstatus) : 128;
+
+	if (!read_ok || ctx->exitcode != 0) {
 		fprintf(stderr, "Warning: maxima command execution failed\n");
 		fprintf(stderr, "Exit code: %d\n", ctx->exitcode);
-		fprintf(stderr, "Command: %s\n", bash_cmd);
+		fprintf(stderr, "Command: %s --very-quiet\n", program);
+		fprintf(stderr, "Input: %s\n", ctx->input);
 		fprintf(stderr, "Output: %s\n", ctx->output);
 		ctx->status = MAXIMA_STATUS_ERROR; // Indicate error
 	}
@@ -185,59 +253,38 @@ void maxima_add_input_expr(maxima_ctx_t *ctx, const char *format, ...) {
 	assert(ctx != nullptr && "maxima_ctx is nullptr");
 	assert(format != nullptr && "expr is nullptr");
 
-	/*
-		This function will build a shell command to run maxima with the given
-		input expression. The input expression in argument should end with a '$'
-		or ';' character. The command will be append in the ctx->bash_cmd
-		string. If the given expression is too long, the ctx->bash_cmd buffer
-		will be reallocated to accommodate the new command. The ctx->bash_cmd
-		must be initialized with "echo \'" (done in maxima_ctx_reset) Then
-		during the maxima_run function, the command will be suffixed with "\' |
-		maxima
-		--very-quiet" so it can be a valid bash command.
-	*/
-
+	/* Append the formatted expression to the script. Expressions should end
+	 * with a '$' or ';' character. */
 	va_list args;
 	va_start(args, format);
 	int ret = vsnprintf(nullptr, 0, format, args);
+	va_end(args);
 	if (ret < 0) {
 		fprintf(stderr, "Error: Failed to format maxima expression\n");
-		va_end(args);
 		ctx->status = MAXIMA_STATUS_ERROR; // Indicate error
 		return;
 	}
-	va_end(args);
 
-	size_t size_needed = ret + 128; // Add some extra space for command ending
-
-	size_t bash_cmd_len = strlen(ctx->bash_cmd);
-
-	if (bash_cmd_len + size_needed + 1 > ctx->bash_cmd_size) {
-		size_t new_size =
-			((bash_cmd_len + size_needed + 1 + ctx->bash_cmd_size) /
-			 ctx->bash_cmd_size) *
-			ctx->bash_cmd_size;
-		char *new_bash_cmd = realloc(ctx->bash_cmd, new_size);
-		if (new_bash_cmd == nullptr) {
-			fprintf(stderr,
-					"Error: Failed to allocate memory for bash command\n");
+	size_t input_len = strlen(ctx->input);
+	size_t needed = input_len + (size_t)ret + 1;
+	if (needed > ctx->input_size) {
+		size_t new_size = ctx->input_size;
+		while (new_size < needed) {
+			new_size *= 2;
+		}
+		char *new_input = realloc(ctx->input, new_size);
+		if (new_input == nullptr) {
+			fprintf(stderr, "Error: Failed to allocate memory for maxima input\n");
 			ctx->status = MAXIMA_STATUS_ERROR; // Indicate error
 			return;
 		}
-		ctx->bash_cmd = new_bash_cmd;
-		ctx->bash_cmd_size = new_size;
+		ctx->input = new_input;
+		ctx->input_size = new_size;
 	}
 
 	va_start(args, format);
-	ret = vsnprintf(ctx->bash_cmd + bash_cmd_len,
-					ctx->bash_cmd_size - bash_cmd_len, format, args);
-
-	if (ret < 0) {
-		fprintf(stderr, "Error: Failed to append to maxima bash command\n");
-		va_end(args);
-		ctx->status = MAXIMA_STATUS_ERROR; // Indicate error
-		return;
-	}
+	vsnprintf(ctx->input + input_len, ctx->input_size - input_len, format,
+			  args);
 	va_end(args);
 }
 
@@ -263,23 +310,20 @@ maxima_status_t maxima_get_status(maxima_ctx_t *ctx) {
 void maxima_ctx_reset(maxima_ctx_t *ctx) {
 	assert(ctx != nullptr && "maxima_ctx is nullptr");
 
-	memset(ctx->bash_cmd, 0, ctx->bash_cmd_size);
-	snprintf(ctx->bash_cmd, ctx->bash_cmd_size, "echo \'");
-
+	memset(ctx->input, 0, ctx->input_size);
 	memset(ctx->output, 0, ctx->output_size);
-
 	memset(ctx->output_buffer, 0, MAXIMA_OUTPUT_BUFFER_SIZE);
 
 	ctx->exitcode = 0;
 	ctx->status = MAXIMA_STATUS_OK; // Reset status to OK
-	ctx->command_built = false;
 }
 
 char *maxima_get_command(maxima_ctx_t *ctx) {
 	assert(ctx != nullptr && "maxima_ctx is nullptr");
-	assert(ctx->bash_cmd != nullptr && "maxima_ctx bash command is nullptr");
+	assert(ctx->input != nullptr && "maxima_ctx input is nullptr");
 
-	return strdup(maxima_build_bash_cmd(ctx));
+	/* the script given to maxima on its standard input */
+	return strdup(ctx->input);
 }
 
 void trahrhe_safe_strcat(char *dest, const char *src, size_t dest_size) {
