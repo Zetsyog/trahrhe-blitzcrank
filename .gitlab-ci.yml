@@ -1,0 +1,68 @@
+# CI: everything runs in the Nix dev environment of flake.nix, so it is the
+# same environment as `nix develop` on a workstation.
+#
+#   check     nix flake check: Release build + the whole test suite
+#             (golden, rank, error, cli, api) except valgrind
+#   sanitize  Debug build with AddressSanitizer + UndefinedBehaviorSanitizer
+#             (leak detection on), whole test suite
+#   memcheck  valgrind tests
+
+image: nixos/nix:2.28.3
+
+variables:
+  NIX_CONFIG: |
+    experimental-features = nix-command flakes
+    sandbox = false
+    max-jobs = auto
+  # local binary cache of the dependencies (barvinok is built from source:
+  # keep it between pipelines)
+  NIX_LOCAL_CACHE: "$CI_PROJECT_DIR/.nix-cache"
+
+cache:
+  key: nix-$CI_COMMIT_REF_SLUG
+  fallback_keys:
+    - nix-$CI_DEFAULT_BRANCH
+  paths:
+    - .nix-cache/
+
+default:
+  interruptible: true
+  before_script:
+    - mkdir -p "$NIX_LOCAL_CACHE"
+    - >
+      echo "extra-substituters = file://$NIX_LOCAL_CACHE?trusted=1" >> /etc/nix/nix.conf
+    - echo "require-sigs = false" >> /etc/nix/nix.conf
+  after_script:
+    # store the dependencies (dev shell closure) in the local cache
+    - >
+      nix --extra-experimental-features "nix-command flakes"
+      copy --to "file://$CI_PROJECT_DIR/.nix-cache"
+      "$(nix --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths .#barvinok)"
+      || true
+
+stages:
+  - test
+
+check:
+  stage: test
+  script:
+    - nix flake check -L
+
+sanitize:
+  stage: test
+  script:
+    - >
+      nix develop -c bash -c '
+      cmake -B build-asan -DCMAKE_BUILD_TYPE=Debug -DTRAHRHE_SANITIZE=ON
+      -DTRAHRHE_TEST_MEMCHECK=OFF &&
+      cmake --build build-asan -j "$(nproc)" &&
+      ctest --test-dir build-asan -j "$(nproc)" --output-on-failure'
+
+memcheck:
+  stage: test
+  script:
+    - >
+      nix develop -c bash -c '
+      cmake -B build -DCMAKE_BUILD_TYPE=Debug &&
+      cmake --build build -j "$(nproc)" &&
+      ctest --test-dir build -j "$(nproc)" -L memcheck --output-on-failure'
