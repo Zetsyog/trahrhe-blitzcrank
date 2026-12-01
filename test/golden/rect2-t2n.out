@@ -31,21 +31,6 @@ Validity domain :
 Ranking Expression :
     (1 + j) 
 
-Trahrhe expressions:
-==== i Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( ((1 + M))  <= pc) && (pc <=  (N * M) ) && ((-2 + N >= 0 && -1 + M >= 0) ) 
-
-==== j Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( (((2 - lbi) + ubi))  <= pc) && (pc <=  (((M + -M * lbi) + M * ubi)) ) && ((-2 + M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0) ) 
-
 
 Tiling level 1:
 Ehrhart polynomial:

@@ -37,6 +37,8 @@ Options:
     --gen-header-level <level>    Only generate the functions of one tiling level (-1: all levels, default)
     -n, --no-dichotomy            Do not use dichotomy search for inversed ranking computation
     -q, --quiet, --silent         Do not print anything
+    -v, --verbose                 Also print the debug messages of the library
+    --version                     Display the version of the program
     -h, --help                    Display this help message
 ```
 

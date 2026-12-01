@@ -28,7 +28,8 @@ typedef enum {
 	TRAHRHE_VERBOSITY_ALL = 1000
 } trahrhe_verbosity_t;
 
-#define TRAHRHE_VERBOSITY_DEFAULT TRAHRHE_VERBOSITY_ALL
+/* errors and warnings only: the library is silent unless something is wrong */
+#define TRAHRHE_VERBOSITY_DEFAULT TRAHRHE_VERBOSITY_WARNING
 
 typedef struct trahrhe_context trahrhe_context_t;
 

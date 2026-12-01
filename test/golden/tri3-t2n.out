@@ -38,23 +38,6 @@ Validity domain :
 Ranking Expression :
     (1 + k) 
 
-Trahrhe expressions:
-==== i Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( (3)  <= pc) && (pc <=  (((2 * N + 3 * N*N + N*N*N))/6) ) && ((-2 + N >= 0) ) 
-
-==== j Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( ((((10 - lbi - 4 * lbi*lbi - lbi*lbi*lbi) + (6 + 5 * lbi + lbi*lbi) * ubi))/2)  <= pc) && (pc <=  ((((-2 * lbi - 3 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi + 6 * ubi*ubi + ubi*ubi*ubi))/6) ) && ((lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) 
-
-==== k Trahrhe expressions ====
--------------------------------
 
 Tiling level 1:
 Ehrhart polynomial:

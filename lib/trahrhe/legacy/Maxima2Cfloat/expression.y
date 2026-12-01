@@ -74,11 +74,8 @@
 %%
 
 axiom:
-  E ';' { //printf("\n/**** C CODE ****/\n");
- 	  // printf("%s",maxima2cfloat_concat(maxima2cfloat_concat("floorl(creall(",$1),")+0.00000001)"));
+  E ';' {
     *output_str = maxima2cfloat_concat(maxima2cfloat_concat(strdup("floorl(creall("),$1),strdup(")+0.00000001)"));
-	  // printf("/**** END OF C CODE ****/\n");
-	  // exit(0);
         }
   ;
 

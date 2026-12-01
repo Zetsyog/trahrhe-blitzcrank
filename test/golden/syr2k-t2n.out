@@ -31,21 +31,6 @@ Validity domain :
 Ranking Expression :
     (1 + t2) 
 
-Trahrhe expressions:
-==== t1 Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( (2)  <= pc) && (pc <=  (((_PB_N + _PB_N*_PB_N))/2) ) && ((-2 + _PB_N >= 0 && -1 + _PB_M >= 0) ) 
-
-==== t2 Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( (((2 - lbt1 - lbt1*lbt1) + (2 + lbt1) * ubt1))  <= pc) && (pc <=  ((((2 - lbt1 - lbt1*lbt1) + 3 * ubt1 + ubt1*ubt1))/2) ) && ((-1 + _PB_M >= 0 && lbt1 >= 0 && -2 - lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) 
-
 
 Tiling level 1:
 Ehrhart polynomial:

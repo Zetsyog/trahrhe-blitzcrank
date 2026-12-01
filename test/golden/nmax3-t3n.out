@@ -45,28 +45,6 @@ Validity domain :
 Ranking Expression :
     ((1 - t1) + t3) 
 
-Trahrhe expressions:
-==== t1 Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
-
-==== t2 Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
-
-==== t3 Trahrhe expressions ====
--------------------------------
-Case no. 2
-----------
-Trahrhe Expression :
-    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
-
 
 Tiling level 1:
 Ehrhart polynomial:
@@ -110,28 +88,6 @@ Validity domain :
     t2 = 0 and t1 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt1 <= t3 < NMAX 
 Ranking Expression :
     ((1 - t1) + t3) 
-
-Trahrhe expressions:
-==== t1 Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
-
-==== t2 Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
-
-==== t3 Trahrhe expressions ====
--------------------------------
-Case no. 2
-----------
-Trahrhe Expression :
-    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
 
 
 Tiling level 2:

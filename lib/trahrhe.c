@@ -32,31 +32,30 @@
 
 /* Drop every result computed from the input domain and the options */
 static void trahrhe_context_clear_cache(trahrhe_context_t *context) {
-	/* The three arrays share the same length: free all of them before
-	 * resetting it (resetting it early leaked the remaining arrays). */
-	const size_t n = context->npolynomials;
 	if (context->ehrhart_polynomials != nullptr) {
-		for (size_t i = 0; i < n; i++) {
+		for (size_t i = 0; i < context->nehrhart; i++) {
 			isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
 		}
 		free(context->ehrhart_polynomials);
 		context->ehrhart_polynomials = nullptr;
 	}
 	if (context->ranking_polynomials != nullptr) {
-		for (size_t i = 0; i < n; i++) {
+		for (size_t i = 0; i < context->nranking; i++) {
 			isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
 		}
 		free(context->ranking_polynomials);
 		context->ranking_polynomials = nullptr;
 	}
 	if (context->tiling_set_list != nullptr) {
-		for (size_t i = 0; i < n; i++) {
+		for (size_t i = 0; i < context->ntiling_sets; i++) {
 			isl_set_free(context->tiling_set_list[i]);
 		}
 		free(context->tiling_set_list);
 		context->tiling_set_list = nullptr;
 	}
-	context->npolynomials = 0;
+	context->nehrhart = 0;
+	context->nranking = 0;
+	context->ntiling_sets = 0;
 }
 
 trahrhe_context_t *trahrhe_context_alloc(void) {
@@ -72,7 +71,9 @@ trahrhe_context_t *trahrhe_context_alloc(void) {
 	context->ehrhart_polynomials = nullptr;
 	context->ranking_polynomials = nullptr;
 	context->tiling_set_list = nullptr;
-	context->npolynomials = 0;
+	context->nehrhart = 0;
+	context->nranking = 0;
+	context->ntiling_sets = 0;
 	context->gen_header_level = -1;
 	return context;
 }
@@ -209,7 +210,7 @@ trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len) {
 		return nullptr;
 	}
 
-	*len = context->npolynomials;
+	*len = context->nehrhart;
 	return context->ehrhart_polynomials;
 }
 
@@ -226,7 +227,7 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
 		return nullptr;
 	}
 
-	*len = context->npolynomials;
+	*len = context->nranking;
 	return context->ranking_polynomials;
 }
 

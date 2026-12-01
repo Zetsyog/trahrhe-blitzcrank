@@ -78,12 +78,13 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 		fprintf(fp, "Ranking polynomial:\n");
 		trahrhe_legacy_print_pw_qpolynomial(
 			fp, ranking_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
+	}
 
-		fprintf(fp, "Trahrhe expressions:\n");
-		if (options->use_dichotomy) {
-			fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
-			continue;
-		}
+	/* one expression per tiling level (or per dimension): print them once */
+	fprintf(fp, "Trahrhe expressions:\n");
+	if (options->use_dichotomy) {
+		fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
+	} else {
 		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions,
 										   trahrhe_expressions_len);
 	}
@@ -96,7 +97,6 @@ int main(int argc, char **argv) {
 	trahrhe_options_t *options = trahrhe_options_alloc();
 	trahrhe_options_parse(options, argc, argv);
 
-	// TODO: version
 	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli %s\n",
 				TRAHRHE_VERSION_STR);
 
@@ -110,8 +110,8 @@ int main(int argc, char **argv) {
 	TRAHRHE_LOG(options, "Tiling level: %ld\n", (long)options->tile_level);
 	TRAHRHE_LOG(options, "Header generation: %s\n",
 				options->gen_header ? options->header_path : "disabled");
-	TRAHRHE_LOG(options, "Verbose mode: %s\n",
-				options->quiet ? "disabled" : "enabled");
+	TRAHRHE_LOG(options, "Library debug messages: %s\n",
+				options->verbose ? "enabled" : "disabled");
 
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();
@@ -122,6 +122,8 @@ int main(int argc, char **argv) {
 	}
 	if (options->quiet) {
 		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_NONE);
+	} else if (options->verbose) {
+		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_DEBUG);
 	}
 
 	trahrhe_context_set_tile_level(context, options->tile_level);

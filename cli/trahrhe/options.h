@@ -15,6 +15,7 @@ struct trahrhe_options {
 	bool gen_header;
 	bool use_dichotomy;
 	bool quiet;
+	bool verbose;
 	bool print_results;
 };
 typedef struct trahrhe_options trahrhe_options_t;

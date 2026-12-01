@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <trahrhe/version.h>
+
 #include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
@@ -26,6 +28,7 @@
 
 /* getopt value of long options without a short form */
 #define TRAHRHE_OPT_GEN_HEADER_LEVEL 1000
+#define TRAHRHE_OPT_VERSION 1001
 
 /* Parse a whole decimal number in [min, max]. Returns false on error. */
 static bool parse_long(const char *str, long min, long max, long *out) {
@@ -62,8 +65,9 @@ void usage(const char *binary_name) {
 						 "Use exact inversed ranking polynomials for trahrhe "
 						 "expressions. Requires maxima\n");
 	TRAHRHE_USAGE_OPTION("-q, --quiet, --silent", "Do not print anything\n");
-	// TRAHRHE_USAGE_OPTION("-v, --version",
-	// 					 "Display the version of the program\n");
+	TRAHRHE_USAGE_OPTION("-v, --verbose",
+						 "Also print the debug messages of the library\n");
+	TRAHRHE_USAGE_OPTION("--version", "Display the version of the program\n");
 	TRAHRHE_USAGE_OPTION("-h, --help", "Display this help message\n");
 }
 
@@ -80,6 +84,7 @@ trahrhe_options_t *trahrhe_options_alloc(void) {
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
 	options->quiet = false;
+	options->verbose = false;
 	options->gen_header_level = -1; // default to all header generation
 	return options;
 }
@@ -97,7 +102,7 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 }
 
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
-	const char *optstring = "hpnqgo:d:t:";
+	const char *optstring = "hpnqvgo:d:t:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
 								{"output", required_argument, nullptr, 'o'},
 								{"tile", required_argument, nullptr, 't'},
@@ -108,6 +113,8 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 								{"quiet", no_argument, nullptr, 'q'},
 								{"silent", no_argument, nullptr, 'q'},
 								{"help", no_argument, nullptr, 'h'},
+								{"verbose", no_argument, nullptr, 'v'},
+								{"version", no_argument, nullptr, TRAHRHE_OPT_VERSION},
 								{"gen-header-level", required_argument, nullptr,
 								 TRAHRHE_OPT_GEN_HEADER_LEVEL},
 								{nullptr, 0, nullptr, 0}};
@@ -180,6 +187,12 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		case 'q':
 			options->quiet = true;
 			break;
+		case 'v':
+			options->verbose = true;
+			break;
+		case TRAHRHE_OPT_VERSION:
+			printf("trahrhe %s\n", TRAHRHE_VERSION_STR);
+			exit(EXIT_SUCCESS);
 		case 'h':
 			usage(argv[0]);
 			exit(EXIT_SUCCESS);

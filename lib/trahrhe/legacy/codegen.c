@@ -508,12 +508,9 @@ int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 	} else {
 		// Loop through the polynomials
 		for (int i = 0; i < nb_case; i++) {
-			// printf("token --> %s\n", token);
 			// Split the token into expression and condition based on '?'
 			start_cond = strtok_r(token, "?", &token);
-			// printf("start_cond --> %s\n\n", start_cond);
 			start_expr = strtok_r(nullptr, "?", &token);
-			// printf("start_expr --> %s\n\n", start_expr);
 
 			// Trim spaces
 			// while (*start_expr == ' ') start_expr++;
@@ -1091,8 +1088,6 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 	char *token;
 
 	token = strtok_r(trahrhe_expressions, ";", &context);
-	// printf("===> trahrhe_expressions : %s === token %s\n",
-	// trahrhe_expressions, token);
 
 	if (token == nullptr) {
 		/* no expression at all (maxima found no solution) */
@@ -1167,7 +1162,6 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 					return -1;
 				}
 
-				// sprintf(c_str_calculation, "%s", buffer);
 
 				fprintf(input_header_file,
 						"    if(%s)\n"
@@ -1208,7 +1202,6 @@ int generate_header(__isl_keep isl_set *input_set,
 					__isl_keep isl_pw_qpolynomial *input_ehrhart,
 					__isl_keep isl_pw_qpolynomial *input_ranking,
 					char **trahrhe_expressions, FILE *header_file) {
-	// printf("### Printing header ###\n\n");
 
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_var < 0) {
@@ -1265,7 +1258,6 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 						   isl_pw_qpolynomial **input_tiling_ranking,
 						   int input_tiling_level, char **trahrhe_expressions,
 						   FILE *header_file, int gen_header_level) {
-	// printf("### Printing tiling header ###\n\n");
 
 	fprintf(header_file,
 			"#include <stdio.h>\n"
@@ -1422,7 +1414,6 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 			char *token;
 
 			token = strtok_r(local_copy, ";", &token_ctx);
-			// printf("===> local_copy : %s === token %s\n", local_copy, token);
 
 			if (!strchr(token, '?')) {
 				fprintf(fd,

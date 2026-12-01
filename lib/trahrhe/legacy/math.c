@@ -833,10 +833,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		p = isl_printer_flush(p);
 		isl_pw_aff_free(min_pw_aff);
 		char *str_pw_aff_ptr = str_pw_aff;
-		// printf("==oui==> %s\n", str_pw_aff);
 		if (strstr(str_pw_aff, "?") != nullptr) // if multiple min take the last
 		{
-			// printf("=1=> %s\n", str_pw_aff);
 			char *last_min = nullptr; // For strtok_r
 
 			strtok_r(str_pw_aff, ":", &last_min);
@@ -1368,7 +1366,6 @@ char *transform_ranking_polynomials_into_trahrhe_expressions(
 	free(main_vars);
 	free(main_var);
 
-	// printf("====> %s\n", return_trahrhe_expressions);
 
 	isl_set_free(coalesced_set);
 

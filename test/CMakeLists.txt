@@ -331,3 +331,20 @@ add_test(
     ${TRAHRHE_TEST_DIR}/cmake/run_package_test.cmake)
 set_tests_properties(package-consumer PROPERTIES LABELS package)
 endif()
+
+# --version prints the version of the project and exits successfully
+add_test(NAME cli-version COMMAND $<TARGET_FILE:trahrhe-cli> --version)
+set_tests_properties(
+  cli-version PROPERTIES LABELS cli PASS_REGULAR_EXPRESSION
+                         "^trahrhe ${TRAHRHE_VERSION}\n$")
+# the library is quiet by default, -v shows its debug messages
+add_test(NAME cli-default-quiet-library
+         COMMAND $<TARGET_FILE:trahrhe-cli> -g -o /dev/null --domain
+                 "[N]->{[i,j]: 0<=i<N and 0<=j<=i}" -t2)
+set_tests_properties(cli-default-quiet-library
+                     PROPERTIES LABELS cli FAIL_REGULAR_EXPRESSION "DEBUG")
+add_test(NAME cli-verbose
+         COMMAND $<TARGET_FILE:trahrhe-cli> -v -g -o /dev/null --domain
+                 "[N]->{[i,j]: 0<=i<N and 0<=j<=i}" -t2)
+set_tests_properties(cli-verbose PROPERTIES LABELS cli PASS_REGULAR_EXPRESSION
+                                            "\\[trahrhe\\] DEBUG")

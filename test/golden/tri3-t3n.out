@@ -38,28 +38,6 @@ Validity domain :
 Ranking Expression :
     (1 + k) 
 
-Trahrhe expressions:
-==== i Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( (3)  <= pc) && (pc <=  (((2 * N + 3 * N*N + N*N*N))/6) ) && ((-2 + N >= 0) ) 
-
-==== j Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( ((((10 - lbi - 4 * lbi*lbi - lbi*lbi*lbi) + (6 + 5 * lbi + lbi*lbi) * ubi))/2)  <= pc) && (pc <=  ((((-2 * lbi - 3 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi + 6 * ubi*ubi + ubi*ubi*ubi))/6) ) && ((lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) 
-
-==== k Trahrhe expressions ====
--------------------------------
-Case no. 2
-----------
-Trahrhe Expression :
-    ( (((((2 + 2 * ubi) + (-3 - 2 * ubi) * lbj + -2 * ubi * lbj*lbj + lbj*lbj*lbj) + ((3 + 4 * ubi) + (-1 + 2 * ubi) * lbj) * ubj + (-1 - lbj) * ubj*ubj))/2)  <= pc) && (pc <=  (((((6 + 6 * ubi) + (-5 - 3 * ubi) * lbj + (-3 - 3 * ubi) * lbj*lbj + 2 * lbj*lbj*lbj) + (5 + 9 * ubi) * ubj + (-3 + 3 * ubi) * ubj*ubj - 2 * ubj*ubj*ubj))/6) ) && ((lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 - lbj + ubj >= 0 && -2 + ubi - ubj >= 0) ) 
-
 
 Tiling level 1:
 Ehrhart polynomial:
@@ -187,28 +165,6 @@ Validity domain :
     lbi = 0 and j = 0 and i = 0 and k = 0 and 0 <= ubi < N 
 Ranking Expression :
     (1 + k) 
-
-Trahrhe expressions:
-==== i Trahrhe expressions ====
--------------------------------
-Case no. 0
-----------
-Trahrhe Expression :
-    ( (3)  <= pc) && (pc <=  (((2 * N + 3 * N*N + N*N*N))/6) ) && ((-2 + N >= 0) ) 
-
-==== j Trahrhe expressions ====
--------------------------------
-Case no. 1
-----------
-Trahrhe Expression :
-    ( ((((10 - lbi - 4 * lbi*lbi - lbi*lbi*lbi) + (6 + 5 * lbi + lbi*lbi) * ubi))/2)  <= pc) && (pc <=  ((((-2 * lbi - 3 * lbi*lbi - lbi*lbi*lbi) + 5 * ubi + 6 * ubi*ubi + ubi*ubi*ubi))/6) ) && ((lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) 
-
-==== k Trahrhe expressions ====
--------------------------------
-Case no. 2
-----------
-Trahrhe Expression :
-    ( (((((2 + 2 * ubi) + (-3 - 2 * ubi) * lbj + -2 * ubi * lbj*lbj + lbj*lbj*lbj) + ((3 + 4 * ubi) + (-1 + 2 * ubi) * lbj) * ubj + (-1 - lbj) * ubj*ubj))/2)  <= pc) && (pc <=  (((((6 + 6 * ubi) + (-5 - 3 * ubi) * lbj + (-3 - 3 * ubi) * lbj*lbj + 2 * lbj*lbj*lbj) + (5 + 9 * ubi) * ubj + (-3 + 3 * ubi) * ubj*ubj - 2 * ubj*ubj*ubj))/6) ) && ((lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 - lbj + ubj >= 0 && -2 + ubi - ubj >= 0) ) 
 
 
 Tiling level 2:

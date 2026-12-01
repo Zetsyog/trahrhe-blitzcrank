@@ -73,8 +73,6 @@ Validity domain :
 Ranking Expression :
     ((-1 - 2 * t0) + t3) 
 
-Trahrhe expressions:
-(no trahrhe expressions when dichotomy is enabled)
 
 Tiling level 1:
 Ehrhart polynomial:
