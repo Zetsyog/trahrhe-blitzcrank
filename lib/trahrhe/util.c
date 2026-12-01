@@ -21,18 +21,6 @@
 #include <trahrhe/internal.h>
 #include <trahrhe/util.h>
 
-#define SAFE_SNPRINTF(buf, avail, fmt, ...)                                    \
-	do {                                                                       \
-		int ret_val =                                                          \
-			snprintf((buf), (avail), (fmt)__VA_OPT__(, ) __VA_ARGS__);         \
-		if (ret_val < 0 || ret_val >= (avail)) {                               \
-			fprintf(stderr, "Error: Failed to write to buffer\n");             \
-			exit(EXIT_FAILURE);                                                \
-		}                                                                      \
-		offset += ret_val;                                                     \
-		available -= ret_val;                                                  \
-	} while (0)
-
 #define MAXIMA_DEBUG(ctx, fmt, ...)                                            \
 	do {                                                                       \
 		if ((ctx)->debug) {                                                    \

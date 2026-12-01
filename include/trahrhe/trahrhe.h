@@ -36,9 +36,15 @@ typedef struct trahrhe_context trahrhe_context_t;
  *                  	   Context functions
  ************************************************************************ */
 
+/*
+ * Error handling: functions report errors through their return value (NULL,
+ * -1) and log them according to the verbosity of the context. Like isl, the
+ * library only terminates the program when memory allocation fails.
+ */
+
 /**
  * @brief Allocate a new trahrhe context.
- * @return Pointer to the allocated context.
+ * @return Pointer to the allocated context, NULL if out of memory.
  */
 trahrhe_context_t *trahrhe_context_alloc(void);
 

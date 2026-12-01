@@ -188,6 +188,29 @@ static void test_errors(void) {
 	trahrhe_context_free(ctx);
 }
 
+/* Exact inversion (-n) of a domain whose ranking polynomial has periodic
+ * coefficients cannot be computed: the library must report it, not exit */
+static void test_exact_inversion_error(void) {
+	trahrhe_context_t *ctx = new_context();
+	trahrhe_context_use_dichotomy(ctx, false);
+	CHECK(trahrhe_context_parse_input_domain(
+			  ctx, "{[x,y,z]: 0<=x<=2*10-1 and floord(x+1,2)<=y<=floord(x+2*26-2,"
+				   "2) and floord(x+1,2)<=z<=floord(x+2*20-2,2)}") == 0);
+	size_t n = 42;
+	char **exprs = trahrhe_get_inverted_polynomials_expr(ctx, &n);
+	CHECK(exprs == NULL);
+	CHECK(n == 0);
+	free_exprs(exprs, n);
+
+	/* the context is still usable, with dichotomy */
+	trahrhe_context_use_dichotomy(ctx, true);
+	exprs = trahrhe_get_inverted_polynomials_expr(ctx, &n);
+	CHECK(exprs != NULL);
+	CHECK(n == 3);
+	free_exprs(exprs, n);
+	trahrhe_context_free(ctx);
+}
+
 /* Changing options after a computation must not return stale results */
 static void test_options_invalidate(void) {
 	trahrhe_context_t *ctx = new_context();
@@ -206,6 +229,7 @@ static void test_options_invalidate(void) {
 int main(void) {
 	test_errors();
 	test_options_invalidate();
+	test_exact_inversion_error();
 	test_ehrhart_values();
 	test_reset_domain(0);
 	test_reset_domain(2);

@@ -115,6 +115,11 @@ int main(int argc, char **argv) {
 
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();
+	if (context == nullptr) {
+		fprintf(stderr, "[trahrhe-cli] error: out of memory\n");
+		trahrhe_options_free(options);
+		return EXIT_FAILURE;
+	}
 	if (options->quiet) {
 		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_NONE);
 	}

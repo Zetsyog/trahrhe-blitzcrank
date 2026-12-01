@@ -54,7 +54,8 @@ int isl_pw_qpolynomial_to_c_function_str(
 	const char *dim_name = isl_set_get_dim_name(input_set, isl_dim_out, 0);
 	if (dim_name == nullptr) {
 		fprintf(stderr, "Error: Failed to get dimension name\n");
-		exit(EXIT_FAILURE);
+		isl_printer_free(p);
+		return -1;
 	}
 	size_t function_name_len =
 		strlen(dim_name) + 16; // is an arbitrary size that is superior to
@@ -260,7 +261,7 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	const char *dim_name = isl_set_get_dim_name(input_set, isl_dim_out, 0);
 	if (dim_name == nullptr) {
 		fprintf(stderr, "Error: Failed to get dimension name\n");
-		exit(EXIT_FAILURE);
+		return -1;
 	}
 
 	size_t function_name_len = strlen(dim_name) + 20;
@@ -293,7 +294,11 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	if (brace == nullptr) {
 		fprintf(stderr, "Error %s: unexpected pw_qpolynomial format\n",
 				function_name);
-		exit(EXIT_FAILURE);
+		free(src);
+		free(function_name);
+		free(lb_names);
+		free(ub_names);
+		return -1;
 	}
 	char *body = brace + 1;
 
@@ -383,7 +388,12 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	if (pwqp == nullptr) {
 		fprintf(stderr, "Error %s: failed to parse:\n%s\n", function_name,
 				newstr);
-		exit(EXIT_FAILURE);
+		free(src);
+		free(newstr);
+		free(function_name);
+		free(lb_names);
+		free(ub_names);
+		return -1;
 	}
 
 	// --- 4. `ub` de barvinok : max sur la dimension de domaine lb<d> ---------
@@ -461,6 +471,8 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 
 	free(str_fold);
 	free(function_name);
+	free(lb_names);
+	free(ub_names);
 	isl_printer_free(p);
 	isl_pw_qpolynomial_fold_free(fold);
 
@@ -729,7 +741,7 @@ static int trahrhe_emit_dichotomic_function(isl_set *input_set,
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_param < 0 || _nb_var < 0) {
 		fprintf(stderr, "Error: Failed to get dimension number\n");
-		exit(EXIT_FAILURE);
+		return -1;
 	}
 	size_t nb_param = _nb_param;
 	size_t nb_var = _nb_var;
@@ -964,8 +976,12 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			   "#define TRAHRHE_FALLBACK(function_name) ((void)0)\n"
 			   "#endif\n\n");
 
-	trahrhe_emit_closed_form_function(input_set, trahrhe_expressions, f, mode);
-	trahrhe_emit_dichotomic_function(input_set, f, mode, "_dichotomy");
+	if (trahrhe_emit_closed_form_function(input_set, trahrhe_expressions, f,
+										  mode) != 0 ||
+		trahrhe_emit_dichotomic_function(input_set, f, mode, "_dichotomy") !=
+			0) {
+		return -1;
+	}
 	trahrhe_emit_first_rank_function(input_set, mode, f);
 
 	char *name, *ranking_name;
@@ -1027,7 +1043,7 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_param < 0 || _nb_var < 0) {
 		fprintf(stderr, "Error: Failed to get dimension number\n");
-		exit(EXIT_FAILURE);
+		return -1;
 	}
 	size_t nb_param = _nb_param;
 
@@ -1135,22 +1151,20 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 
 				YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
 				int rv = maxima2cfloat_parse(&buffer);
-				if (rv == 1) {
-					fprintf(stderr,
-							"Error parsing input string: syntax error\n%s\n",
+				if (rv != 0) {
+					fprintf(stderr, "Error parsing input string: %s\n%s\n",
+							rv == 1	  ? "syntax error"
+							: rv == 2 ? "memory exhaustion"
+									  : "unknown error",
 							input_str);
-					exit(EXIT_FAILURE);
-				} else if (rv == 2) {
-					fprintf(
-						stderr,
-						"Error parsing input string: memory exhaustion\n%s\n",
-						input_str);
-					exit(EXIT_FAILURE);
-				} else if (rv != 0) {
-					fprintf(stderr,
-							"Error parsing input string: unknown error\n%s\n",
-							input_str);
-					exit(EXIT_FAILURE);
+					maxima2cfloat__delete_buffer(buf);
+					maxima2cfloat_lex_destroy();
+					free(input_str);
+					free(buffer);
+					free(function_name);
+					free(ranking_function_name);
+					isl_printer_free(p);
+					return -1;
 				}
 
 				// sprintf(c_str_calculation, "%s", buffer);
@@ -1199,7 +1213,7 @@ int generate_header(__isl_keep isl_set *input_set,
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_var < 0) {
 		fprintf(stderr, "Error: Failed to get dimension number\n");
-		exit(EXIT_FAILURE);
+		return -1;
 	}
 	size_t nb_var = _nb_var;
 
@@ -1221,22 +1235,24 @@ int generate_header(__isl_keep isl_set *input_set,
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
 
-	isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 0,
-										 header_file);
+	int rc = 0;
+	rc |= isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 0,
+											   header_file);
 
-	isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 1,
-										 header_file);
+	rc |= isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 1,
+											   header_file);
 
-	for (size_t i = 1; i < nb_var + 1; i++) {
+	for (size_t i = 1; i < nb_var + 1 && rc == 0; i++) {
 		if (trahrhe_expressions[i - 1] != nullptr) {
-			isl_set_and_trahrhe_expressions_to_c_function_str(
+			rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
 				input_set, trahrhe_expressions[i - 1], header_file, i);
 		} else {
-			isl_set_to_c_dichotomic_function_str(input_set, header_file, i);
+			rc |= isl_set_to_c_dichotomic_function_str(input_set, header_file,
+													   i);
 		}
 	}
 
-	return 0;
+	return rc == 0 ? 0 : -1;
 }
 
 // Generate the trahrhe_tiling_header.h file from the domains, Ehrhart
@@ -1269,45 +1285,47 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
 
+	int rc = 0;
 	if (gen_header_level <= 0) {
 
-		isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
-											 header_file);
+		rc |= isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 2,
+												   header_file);
 
-		isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
-											 header_file);
+		rc |= isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
+												   header_file);
 
 		if (trahrhe_expressions[0] != nullptr) {
-			isl_set_and_trahrhe_expressions_to_c_function_str(
+			rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
 				input_set, trahrhe_expressions[0], header_file, 0);
 		} else {
-			isl_set_to_c_dichotomic_function_str(input_set, header_file, 0);
+			rc |= isl_set_to_c_dichotomic_function_str(input_set, header_file,
+													   0);
 		}
 	}
 	int nb_prog_param = isl_set_dim(input_set, isl_dim_param);
-	for (int i = 0; i < input_tiling_level - 1; i++) {
+	for (int i = 0; i < input_tiling_level - 1 && rc == 0; i++) {
 		if (gen_header_level == -1 || gen_header_level == i + 1) {
-			isl_pw_qpolynomial_to_c_function_str(
+			rc |= isl_pw_qpolynomial_to_c_function_str(
 				input_tiling_ehrhart[i], input_tiling_set[i], 2, header_file);
 
-			isl_pw_qpolynomial_max_to_c_function_str(
+			rc |= isl_pw_qpolynomial_max_to_c_function_str(
 				input_tiling_ehrhart[i], input_tiling_set[i], nb_prog_param,
 				header_file);
 
-			isl_pw_qpolynomial_to_c_function_str(
+			rc |= isl_pw_qpolynomial_to_c_function_str(
 				input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
 
 			if (trahrhe_expressions[i + 1] != nullptr) {
-				isl_set_and_trahrhe_expressions_to_c_function_str(
+				rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
 					input_tiling_set[i], trahrhe_expressions[i + 1],
 					header_file, 0);
 			} else {
-				isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
-													 header_file, 0);
+				rc |= isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
+														   header_file, 0);
 			}
 		}
 	}
-	return 0;
+	return rc == 0 ? 0 : -1;
 }
 
 // Proper print to display every isl_pw_qpolynomial case, polynomial_type = 1

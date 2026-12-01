@@ -26,7 +26,8 @@ set(TRAHRHE_TEST_WORK_DIR ${CMAKE_CURRENT_BINARY_DIR}/work)
 
 find_program(MEMCHECK_COMMAND valgrind)
 option(TRAHRHE_TEST_MEMCHECK "Add valgrind memcheck tests (needs valgrind)" ON)
-set(MEMCHECK_COMMAND_OPTIONS --leak-check=full --error-exitcode=42)
+set(MEMCHECK_COMMAND_OPTIONS --leak-check=full --errors-for-leak-kinds=definite,indirect
+                             --error-exitcode=42)
 
 # Extra flags used to compile the rank-check programs (e.g. sanitizers)
 set(TRAHRHE_RANK_CFLAGS
@@ -108,20 +109,12 @@ function(trahrhe_test_domain name)
     foreach(mode IN LISTS T_MEMCHECK_MODES)
       _trahrhe_mode(${mode} flags tile)
       separate_arguments(flag_list UNIX_COMMAND "${flags}")
-      # Tiling (t>=2) and -n code paths have known leaks in the legacy code
-      # generator: still check them for invalid accesses, but not for leaks.
-      set(opts ${MEMCHECK_COMMAND_OPTIONS})
-      set(labels memcheck)
-      if(tile GREATER_EQUAL 2 OR flags MATCHES "-n")
-        set(opts --leak-check=no --error-exitcode=42)
-        list(APPEND labels known-leak)
-      endif()
       add_test(
         NAME memcheck-${name}-${mode}
-        COMMAND ${MEMCHECK_COMMAND} ${opts} $<TARGET_FILE:trahrhe-cli> -q -g -o
-                /dev/null --domain ${T_DOMAIN} ${flag_list})
-      set_tests_properties(memcheck-${name}-${mode} PROPERTIES LABELS
-                                                               "${labels}")
+        COMMAND ${MEMCHECK_COMMAND} ${MEMCHECK_COMMAND_OPTIONS}
+                $<TARGET_FILE:trahrhe-cli> -q -p -g -o /dev/null --domain
+                ${T_DOMAIN} ${flag_list})
+      set_tests_properties(memcheck-${name}-${mode} PROPERTIES LABELS memcheck)
     endforeach()
   endif()
 

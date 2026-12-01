@@ -62,8 +62,7 @@ static void trahrhe_context_clear_cache(trahrhe_context_t *context) {
 trahrhe_context_t *trahrhe_context_alloc(void) {
 	trahrhe_context_t *context = malloc(sizeof(trahrhe_context_t));
 	if (!context) {
-		fprintf(stderr, "Failed to allocate memory for context\n");
-		exit(EXIT_FAILURE);
+		return nullptr;
 	}
 	context->verbosity = TRAHRHE_VERBOSITY_DEFAULT;
 	context->tile_level = 0;
@@ -277,26 +276,32 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		But if we do tiling, the trahrhe expressions will depend on
 		the tiled set
 	*/
+	bool error = false;
 	if (context->tile_level == 0) {
-		assert(ndim > 0 && "There is no dimension in the input domain");
-		assert(nranking == 1 && "There is no ranking polynomial");
-		// assert(npcmin == nranking && npcmax == nranking && "There is no
-		// pcmin/pcmax polynomial");
-
-		for (size_t i = 0; i < ndim; i++) {
+		for (size_t i = 0; i < ndim && !error; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(context->input_domain), ranking_polynomials[0],
-					i, context->tile_level);
+					i, context->tile_level, &error);
 		}
-		*len = ndim;
 	} else {
-		for (size_t i = 0; i < context->tile_level; i++) {
+		for (size_t i = 0; i < context->tile_level && !error; i++) {
 			expr_list[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
-					context->tile_level);
+					context->tile_level, &error);
 		}
+	}
+
+	if (error) {
+		TRAHRHE_LOG_ERROR(context, "Failed to compute the exact trahrhe "
+								   "expressions (try without -n / with "
+								   "dichotomy)");
+		for (size_t i = 0; i < ndim; i++) {
+			free(expr_list[i]);
+		}
+		free(expr_list);
+		return nullptr;
 	}
 
 	*len = ndim;
@@ -351,25 +356,30 @@ int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 		return -1;
 	}
 
+	int rc = 0;
 	if (context->tile_level == 0) {
 		TRAHRHE_LOG_DEBUG(context, "Generating header for tile level 0\n");
-		generate_header(context->input_domain, ehrhart_polynomials[0],
+		rc = generate_header(context->input_domain, ehrhart_polynomials[0],
 						ranking_polynomials[0], trahrhe_expressions, fp);
 	}
 
 	if (context->tile_level == 1) {
-		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
+		rc = generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
 							   ranking_polynomials[0], nullptr, nullptr,
 							   nullptr, 1, trahrhe_expressions, fp,
 							   context->gen_header_level);
 	}
 
 	if (context->tile_level > 1) {
-		generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
+		rc = generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
 							   ranking_polynomials[0], tiling_set + 1,
 							   ehrhart_polynomials + 1, ranking_polynomials + 1,
 							   context->tile_level, trahrhe_expressions, fp,
 							   context->gen_header_level);
+	}
+	if (rc != 0) {
+		TRAHRHE_LOG_ERROR(context, "Failed to generate the header");
+		return -1;
 	}
 	return ferror(fp) ? -1 : 0;
 }

@@ -638,6 +638,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	trahrhe_solve_data *data = user;
 	isl_ctx *printer_ctx = isl_set_get_ctx(set);
 
+	/* Released at `fail:` when the expression cannot be computed: errors
+	 * are reported to the caller (data->error), never by exiting. */
+	maxima_ctx_t *maxima_ctx = nullptr;
+	char *root_list = nullptr;
+
 	_IF_DEBUG(fprintf(stderr, "\n\nDEBUG: solve_qpolynomial\n"));
 
 	// if for this Ranking domain the vars we are trying to find is fixed
@@ -855,15 +860,11 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		fprintf(stderr, "Warning: Trahrhe expressions cannot be computed with "
 						"periodic coefficients in ranking polynomials (not yet "
 						"implemented). Please relaunch with dichotomous search "
-						"instead of trahrhe expressions. Program exited.\n");
-		exit(EXIT_FAILURE);
+						"instead of trahrhe expressions.\n");
+		goto fail;
 	}
 
-	maxima_ctx_t *maxima_ctx = maxima_ctx_alloc();
-	if (maxima_ctx == nullptr) {
-		fprintf(stderr, "Error: Failed to allocate maxima options\n");
-		exit(EXIT_FAILURE);
-	}
+	maxima_ctx = maxima_ctx_alloc(); /* exits on out of memory only */
 
 	maxima_add_input_expr(maxima_ctx, "linel:4096$");
 	maxima_add_input_expr(maxima_ctx, "display2d:false$");
@@ -877,14 +878,13 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 	maxima_run(maxima_ctx);
 
-	char *root_list = maxima_get_output(maxima_ctx);
+	root_list = maxima_get_output(maxima_ctx);
 
-	if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
+	if (root_list == nullptr || maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
 		fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
 				maxima_get_exitcode(maxima_ctx));
-		fprintf(stderr, "Output: %s\n", root_list);
-		maxima_ctx_free(maxima_ctx);
-		exit(EXIT_FAILURE);
+		fprintf(stderr, "Output: %s\n", root_list ? root_list : "");
+		goto fail;
 	}
 
 	// clean the output
@@ -901,7 +901,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	if (strstr(root_list, "incorrect syntax")) {
 		fprintf(stderr, "Error: could not solve ranking polynomial.\n%s. ",
 				root_list);
-		exit(EXIT_FAILURE);
+		goto fail;
 	}
 
 	if (strstr(root_list, "[]") !=
@@ -933,18 +933,23 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		isl_pw_aff_free(fixval);
 
 		fixval = isl_set_dim_max(isl_set_copy(trans_set), 0);
-		fixval_set_str = isl_pw_aff_to_str(fixval);
+		/* fixval_str points into fixval_set_str: keep both strings alive */
+		char *fixval_set_str_max = isl_pw_aff_to_str(fixval);
 
 		fixval_ctx = nullptr;
-		strtok_r(fixval_set_str, "[", &fixval_ctx);
+		strtok_r(fixval_set_str_max, "[", &fixval_ctx);
 		char *fixval_str_max = strtok_r(nullptr, "]", &fixval_ctx);
 		isl_pw_aff_free(fixval);
 
-		if (strcmp(fixval_str, fixval_str_max) != 0) {
+		if (fixval_str == nullptr || fixval_str_max == nullptr ||
+			strcmp(fixval_str, fixval_str_max) != 0) {
 			fprintf(stderr, "Error: Failed to find a constant value to return "
 							"for the trahrhe expression (case with no root)\n");
 			fprintf(stderr, "Alternative: Use dichotomy\n");
-			exit(EXIT_FAILURE);
+			free(fixval_set_str);
+			free(fixval_set_str_max);
+			isl_set_free(trans_set);
+			goto fail;
 		}
 
 		size_t trahrhe_piece_len =
@@ -973,7 +978,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		}
 		data->trahrhe_expressions = trahrhe_piece;
 
-		// free(fixval_str);
+		free(fixval_set_str);
+		free(fixval_set_str_max);
 		free(dim_set_values);
 		free(param_set_str);
 		free(param_set_str_with_main_var);
@@ -988,11 +994,12 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		isl_printer_free(p);
 		isl_qpolynomial_free(qp);
 
-		// maxima_ctx_free(maxima_ctx);
+		maxima_ctx_free(maxima_ctx);
 
 		return isl_stat_ok;
 	}
 	free(dim_set_values);
+	dim_set_values = nullptr;
 
 	// evaluate the roots to determine the correct one
 	// find valid values for the parameters
@@ -1005,7 +1012,8 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 			isl_set_copy(set), isl_dim_set, isl_set_dim(set, isl_dim_set),
 			isl_dim_param, 0, isl_set_dim(set, isl_dim_param));
 
-		char *dim_param_fixed_value = "";
+		/* always heap allocated, so it can always be freed */
+		char *dim_param_fixed_value = trahrhe_asprintf("%s", "");
 		char *min;
 		if (data->orig_nb_param + data->dimension > 0) {
 
@@ -1021,6 +1029,7 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 				isl_set_get_dim_name(moved_dim_set, isl_dim_set, 0);
 			size_t dim_param_fixed_value_len =
 				strlen(min) + strlen(_dim_name) + 16;
+			free(dim_param_fixed_value);
 			dim_param_fixed_value =
 				calloc(dim_param_fixed_value_len, sizeof(char));
 			sprintf(dim_param_fixed_value, ", %s = %s", _dim_name, min);
@@ -1083,18 +1092,17 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 
 		char *val_list = maxima_get_output(maxima_ctx);
 
-		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
-			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+		if (val_list == nullptr ||
+			maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK ||
+			strstr(val_list, "expt: undefined: 0 to a negative exponent.") !=
+				nullptr) {
+			fprintf(stderr, "Error: Maxima could not evaluate the roots "
+							"(exitcode %d)\n",
 					maxima_get_exitcode(maxima_ctx));
-			fprintf(stderr, "Output: %s\n", val_list);
-			exit(EXIT_FAILURE);
-		}
-
-		if (strstr(val_list, "expt: undefined: 0 to a negative exponent.") !=
-			nullptr) {
-			fprintf(stderr, "Error: maxima division by zero \n");
-			fprintf(stderr, "output: %s\n", val_list);
-			exit(EXIT_FAILURE);
+			fprintf(stderr, "Output: %s\n", val_list ? val_list : "");
+			free(val_list);
+			free(dim_param_fixed_value);
+			goto fail;
 		}
 
 		size_t val_list_len = strlen(val_list);
@@ -1124,29 +1132,27 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		maxima_add_input_expr(maxima_ctx, "ev(%s, eval %s, eval);", var_min,
 							  dim_param_fixed_value);
 
-		if (strcmp(dim_param_fixed_value, "") != 0)
-			free(dim_param_fixed_value);
+		free(dim_param_fixed_value);
 		free(var_min);
 
 		maxima_run(maxima_ctx);
 
 		var_min = maxima_get_output(maxima_ctx);
 
-		if (maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK) {
-			fprintf(stderr, "Error: Maxima command failed with exitcode %d\n",
+		if (var_min == nullptr ||
+			maxima_get_status(maxima_ctx) != MAXIMA_STATUS_OK ||
+			strstr(var_min, "expt: undefined: 0 to a negative exponent.") !=
+				nullptr) {
+			fprintf(stderr, "Error: Maxima could not evaluate the minimum of "
+							"the main variable (exitcode %d)\n",
 					maxima_get_exitcode(maxima_ctx));
-			fprintf(stderr, "Output: %s\n", var_min);
-			exit(EXIT_FAILURE);
+			fprintf(stderr, "Output: %s\n", var_min ? var_min : "");
+			free(var_min);
+			free(val_list);
+			goto fail;
 		}
 
 		maxima_ctx_reset(maxima_ctx);
-
-		if (strstr(var_min, "expt: undefined: 0 to a negative exponent.") !=
-			nullptr) {
-			fprintf(stderr, "Error: maxima division by zero \n");
-			fprintf(stderr, "output: %s\n", var_min);
-			exit(EXIT_FAILURE);
-		}
 
 		// extract evaluations of the roots' realparts :
 		// float(realpart(val_list))
@@ -1185,11 +1191,10 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 		if (correct_root_rank == 0) {
 			fprintf(stderr, "The trahrhe expression could not be found\n");
 			fprintf(stderr, "possible trahrhe expressions: %s\n", root_list);
-			exit(EXIT_FAILURE);
+			goto fail;
 		}
 	}
 
-	// maxima_ctx_free(maxima_ctx);
 
 	/* root_list is a string with the following format:
 			[val0=expr0,val1=expr1,...,valn=exprn]
@@ -1252,15 +1257,31 @@ isl_stat solve_qpolynomial(__isl_take isl_set *set,
 	free(local_pcmin_str_ptr);
 	free(ranking_polynomial);
 	free(root_list);
+	maxima_ctx_free(maxima_ctx);
 
 	return isl_stat_ok;
+
+fail:
+	data->error = true;
+	free(param_set_str);
+	free(param_set_str_with_main_var);
+	free(local_pcmax_str_ptr);
+	free(local_pcmin_str_ptr);
+	free(ranking_polynomial);
+	free(dim_set_values);
+	free(root_list);
+	maxima_ctx_free(maxima_ctx);
+	isl_printer_free(p);
+	isl_set_free(set);
+	isl_qpolynomial_free(qp);
+	return isl_stat_error;
 }
 
 // Get the Trahrhe expressions by using Maxima solver on ranking polynomials
 char *transform_ranking_polynomials_into_trahrhe_expressions(
 	__isl_take isl_set *input_set,
 	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension,
-	size_t tile_level) {
+	size_t tile_level, bool *error) {
 
 	isl_set *coalesced_set = isl_set_coalesce(input_set);
 	isl_size nb_dim_set = isl_set_dim(coalesced_set, isl_dim_set);
@@ -1329,10 +1350,18 @@ char *transform_ranking_polynomials_into_trahrhe_expressions(
 	trahrhe_solve_data data = {
 		dim_declare_list, dim_set_list, main_var,
 		main_vars,		  nb_dim_set,	nb_dim_param,
-		dimension,		  tile_level,	trahrhe_expressions};
+		dimension,		  tile_level,	trahrhe_expressions,
+		false};
 
-	isl_pw_qpolynomial_foreach_piece(ranking_pw_qpolynomial, solve_qpolynomial,
-									 &data);
+	isl_stat status = isl_pw_qpolynomial_foreach_piece(
+		ranking_pw_qpolynomial, solve_qpolynomial, &data);
+	if (status != isl_stat_ok || data.error) {
+		free(data.trahrhe_expressions);
+		data.trahrhe_expressions = nullptr;
+		if (error != nullptr) {
+			*error = true;
+		}
+	}
 
 	free(dim_declare_list);
 	free(dim_set_list);
