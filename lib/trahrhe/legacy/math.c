@@ -1264,39 +1264,36 @@ char *transform_ranking_polynomials_into_trahrhe_expressions(
 	isl_size nb_dim_set = isl_set_dim(coalesced_set, isl_dim_set);
 	isl_size nb_dim_param = isl_set_dim(coalesced_set, isl_dim_param);
 
-	size_t dim_declare_list_len = (nb_dim_set + nb_dim_param);
-	char *dim_declare_list = calloc(dim_declare_list_len, 32 * sizeof(char));
-	char *dim_set_list = calloc(nb_dim_set, 16 * sizeof(char));
 	char *main_vars = nullptr;
 	char *main_var = nullptr;
+	char *tmp = nullptr;
 
-	int dim_declare_list_offset = 0;
-
-	// list of variables to declare
-	dim_declare_list_offset +=
-		sprintf(dim_declare_list, "%s, integer",
-				isl_set_get_dim_name(coalesced_set, isl_dim_set, 0));
+	// list of variables to declare: "d0, integer, d1, integer, ..., p0, integer"
+	char *dim_declare_list = trahrhe_asprintf(
+		"%s, integer", isl_set_get_dim_name(coalesced_set, isl_dim_set, 0));
 	for (isl_size i = 1; i < nb_dim_set; i++) {
-		dim_declare_list_offset +=
-			sprintf(dim_declare_list + dim_declare_list_offset, ", %s, integer",
-					isl_set_get_dim_name(coalesced_set, isl_dim_set, i));
+		tmp = dim_declare_list;
+		dim_declare_list = trahrhe_asprintf(
+			"%s, %s, integer", tmp,
+			isl_set_get_dim_name(coalesced_set, isl_dim_set, i));
+		free(tmp);
 	}
 	for (isl_size i = 0; i < nb_dim_param; i++) {
-		dim_declare_list_offset +=
-			sprintf(dim_declare_list + dim_declare_list_offset, ", %s, integer",
-					isl_set_get_dim_name(coalesced_set, isl_dim_param, i));
+		tmp = dim_declare_list;
+		dim_declare_list = trahrhe_asprintf(
+			"%s, %s, integer", tmp,
+			isl_set_get_dim_name(coalesced_set, isl_dim_param, i));
+		free(tmp);
 	}
 
-	int dim_set_list_offset = 0;
-
-	// list of variables for the function
-	dim_set_list_offset +=
-		sprintf(dim_set_list, "%s",
-				isl_set_get_dim_name(coalesced_set, isl_dim_set, 0));
+	// list of variables for the function: "d0, d1, ..."
+	char *dim_set_list = trahrhe_asprintf(
+		"%s", isl_set_get_dim_name(coalesced_set, isl_dim_set, 0));
 	for (isl_size i = 1; i < nb_dim_set; i++) {
-		dim_set_list_offset +=
-			sprintf(dim_set_list + dim_set_list_offset, ", %s",
-					isl_set_get_dim_name(coalesced_set, isl_dim_set, i));
+		tmp = dim_set_list;
+		dim_set_list = trahrhe_asprintf(
+			"%s, %s", tmp, isl_set_get_dim_name(coalesced_set, isl_dim_set, i));
+		free(tmp);
 	}
 
 	// main vars

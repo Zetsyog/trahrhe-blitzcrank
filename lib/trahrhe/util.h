@@ -112,4 +112,11 @@ char **isl_c_bound_str_to_isl_str(const char *input, int *count);
  * @param max_size The maximum size of the destination string
  */
 void trahrhe_safe_strcat(char *dest, const char *src, size_t max_size);
+
+/**
+ * @brief printf into a newly allocated string of the right size
+ * @return The string, to be freed by the caller. Exits on allocation failure.
+ */
+char *trahrhe_asprintf(const char *format, ...)
+	__attribute__((format(printf, 1, 2)));
 #endif // TRAHRHE_UTIL_H

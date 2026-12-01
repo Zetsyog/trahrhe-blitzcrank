@@ -556,19 +556,19 @@ int isl_set_to_c_dichotomic_function_str(isl_set *input_set,
 	size_t nb_var = _nb_var;
 
 	const char *main_var;
-	char *function_name = malloc(32 * sizeof(char));
-	char *ranking_function_name = malloc(32 * sizeof(char));
+	char *function_name;
+	char *ranking_function_name;
 
 	// Tiling mode
 	if (mode == 0) {
 		main_var = isl_set_get_dim_name(input_set, isl_dim_out, 0);
-		sprintf(function_name, "%s_trahrhe_%s", main_var, main_var);
-		sprintf(ranking_function_name, "%s_Ranking", main_var);
+		function_name = trahrhe_asprintf("%s_trahrhe_%s", main_var, main_var);
+		ranking_function_name = trahrhe_asprintf("%s_Ranking", main_var);
 	} else {
 		// Non tiling mode, indicate the rank of the var to consider
 		main_var = isl_set_get_dim_name(input_set, isl_dim_out, mode - 1);
-		sprintf(function_name, "trahrhe_%s", main_var);
-		sprintf(ranking_function_name, "Ranking");
+		function_name = trahrhe_asprintf("trahrhe_%s", main_var);
+		ranking_function_name = trahrhe_asprintf("Ranking");
 	}
 	fprintf(input_header_file,
 			"/************************************** %s "
@@ -896,26 +896,17 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 
 	const char *main_var =
 		isl_set_get_dim_name(input_set, isl_dim_out, mode == 0 ? 0 : mode - 1);
-	char *function_name = calloc(strlen(main_var) + 32, sizeof(char));
-	if (function_name == nullptr) {
-		fprintf(stderr, "Error: Failed to allocate memory for function name\n");
-		exit(EXIT_FAILURE);
-	}
-	char *ranking_function_name = calloc(strlen(main_var) + 32, sizeof(char));
-	if (ranking_function_name == nullptr) {
-		fprintf(stderr,
-				"Error: Failed to allocate memory for ranking function name\n");
-		exit(EXIT_FAILURE);
-	}
+	char *function_name;
+	char *ranking_function_name;
 
 	// Tiling mode
 	if (mode == 0) {
-		sprintf(function_name, "%s_trahrhe_%s", main_var, main_var);
-		sprintf(ranking_function_name, "%s_Ranking", main_var);
+		function_name = trahrhe_asprintf("%s_trahrhe_%s", main_var, main_var);
+		ranking_function_name = trahrhe_asprintf("%s_Ranking", main_var);
 	} else {
 		// Non tiling mode, indicate the rank of the var to consider
-		sprintf(function_name, "trahrhe_%s", main_var);
-		sprintf(ranking_function_name, "Ranking");
+		function_name = trahrhe_asprintf("trahrhe_%s", main_var);
+		ranking_function_name = trahrhe_asprintf("Ranking");
 	}
 
 	fprintf(input_header_file,

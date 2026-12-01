@@ -309,3 +309,26 @@ void trahrhe_safe_strcat(char *dest, const char *src, size_t dest_size) {
 
 	strncat(dest, src, dest_size - dest_len - 1);
 }
+
+char *trahrhe_asprintf(const char *format, ...) {
+	assert(format != nullptr && "Format is nullptr");
+
+	va_list args;
+	va_start(args, format);
+	int len = vsnprintf(nullptr, 0, format, args);
+	va_end(args);
+	if (len < 0) {
+		fprintf(stderr, "Error: Failed to format string\n");
+		exit(EXIT_FAILURE);
+	}
+
+	char *str = malloc((size_t)len + 1);
+	if (str == nullptr) {
+		fprintf(stderr, "Error: Failed to allocate memory for string\n");
+		exit(EXIT_FAILURE);
+	}
+	va_start(args, format);
+	vsnprintf(str, (size_t)len + 1, format, args);
+	va_end(args);
+	return str;
+}

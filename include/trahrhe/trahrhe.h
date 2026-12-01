@@ -1,6 +1,12 @@
 #ifndef TRAHRHE_H
 #define TRAHRHE_H
 
+#include <stddef.h>
+#include <stdio.h>
+#ifndef __cplusplus
+#include <stdbool.h>
+#endif
+
 #include <isl/ctx.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
@@ -34,7 +40,7 @@ typedef struct trahrhe_context trahrhe_context_t;
  * @brief Allocate a new trahrhe context.
  * @return Pointer to the allocated context.
  */
-trahrhe_context_t *trahrhe_context_alloc();
+trahrhe_context_t *trahrhe_context_alloc(void);
 
 /**
  * @brief Free the memory allocated for the trahrhe context.
@@ -58,6 +64,7 @@ int trahrhe_context_get_verbosity(trahrhe_context_t *context);
 
 /**
  * @brief Set the tile level for the context.
+ * Changing it discards the results already computed.
  * @param context Pointer to the context.
  * @param level Tile level to set.
  */
@@ -72,6 +79,7 @@ size_t trahrhe_context_get_tile_level(trahrhe_context_t *context);
 
 /**
  * @brief Enable or disable the use of dichotomy in the context.
+ * Changing it discards the results already computed.
  * @param context Pointer to the context.
  * @param use_dichotomy Boolean flag to enable or disable dichotomy.
  */
@@ -87,11 +95,14 @@ bool trahrhe_context_get_use_dichotomy(trahrhe_context_t *context);
 
 /**
  * @brief Set the input domain for the context.
+ * Discards the results computed for the previous domain.
  * @param context Pointer to the context.
- * @param domain Pointer to the isl_set representing the input domain.
+ * @param domain Pointer to the isl_set representing the input domain. The
+ * context takes ownership of it. It must belong to the isl_ctx returned by
+ * trahrhe_context_get_isl_ctx().
  */
 void trahrhe_context_set_input_domain(trahrhe_context_t *context,
-									  __isl_give isl_set *domain);
+									  __isl_take isl_set *domain);
 
 /**
  * @brief Get the input domain of the context.
@@ -105,9 +116,11 @@ trahrhe_context_get_input_domain(trahrhe_context_t *context);
  * @brief Parse a domain string and set it as the input domain in the context.
  * @param context Pointer to the context.
  * @param domain_str String representing the domain in ISL format.
+ * @return 0 on success, -1 if the string could not be parsed (the previous
+ * input domain, if any, is kept).
  */
-void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
-										char *const domain_str);
+int trahrhe_context_parse_input_domain(trahrhe_context_t *context,
+									   const char *domain_str);
 
 /**
  * @brief Get the ISL context associated with the trahrhe context.
@@ -116,6 +129,13 @@ void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
  */
 __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 
+/**
+ * @brief Restrict header generation to a single tiling level.
+ * @param context Pointer to the context.
+ * @param gen_header_level -1 (default) generates the functions of every
+ * level, 0 only those of the outermost level, n > 0 only those of tiling
+ * level n.
+ */
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
 										  int gen_header_level);
 
@@ -134,7 +154,8 @@ void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
  * @param[in] context Pointer to the context.
  * @param[out] len Pointer to store the number of Ehrhart polynomials.
  * @return Array of pointers to isl_pw_qpolynomial representing the Ehrhart
- * polynomials.
+ * polynomials, or NULL on error (no input domain, tile level greater than the
+ * number of dimensions, ...). *len is 0 on error.
  * @note The polynomial array and its content should not be freed by the caller
  */
 __isl_keep isl_pw_qpolynomial **
@@ -145,7 +166,7 @@ trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len);
  * @param[in] context Pointer to the context.
  * @param[out] len Pointer to store the number of ranking polynomials.
  * @return Array of pointers to isl_pw_qpolynomial representing the ranking
- * polynomials.
+ * polynomials, or NULL on error. *len is 0 on error.
  * @note The polynomial array and its content should not be freed by the caller
  */
 __isl_keep isl_pw_qpolynomial **
@@ -168,11 +189,17 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
  ************************************************************************ */
 /**
  * @brief Generate a C header file that contains all the trahrhe computations
+ * @param context Pointer to the context.
+ * @param output_path Stream the header is written to.
+ * @param ntrahrhe_expressions Number of expressions in trahrhe_expressions.
+ * @param trahrhe_expressions Expressions returned by
+ * trahrhe_get_inverted_polynomials_expr().
+ * @return 0 on success, -1 on error.
  */
-void trahrhe_generate_header(trahrhe_context_t *context,
-							 FILE *const output_path,
-							 size_t ntrahrhe_expressions,
-							 char **trahrhe_expressions);
+int trahrhe_generate_header(trahrhe_context_t *context,
+							FILE *const output_path,
+							size_t ntrahrhe_expressions,
+							char **trahrhe_expressions);
 
 /**************************************************************************
  *                        Printing functions

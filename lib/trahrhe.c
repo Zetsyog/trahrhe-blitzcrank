@@ -30,7 +30,36 @@
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
 
-trahrhe_context_t *trahrhe_context_alloc() {
+/* Drop every result computed from the input domain and the options */
+static void trahrhe_context_clear_cache(trahrhe_context_t *context) {
+	/* The three arrays share the same length: free all of them before
+	 * resetting it (resetting it early leaked the remaining arrays). */
+	const size_t n = context->npolynomials;
+	if (context->ehrhart_polynomials != nullptr) {
+		for (size_t i = 0; i < n; i++) {
+			isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
+		}
+		free(context->ehrhart_polynomials);
+		context->ehrhart_polynomials = nullptr;
+	}
+	if (context->ranking_polynomials != nullptr) {
+		for (size_t i = 0; i < n; i++) {
+			isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
+		}
+		free(context->ranking_polynomials);
+		context->ranking_polynomials = nullptr;
+	}
+	if (context->tiling_set_list != nullptr) {
+		for (size_t i = 0; i < n; i++) {
+			isl_set_free(context->tiling_set_list[i]);
+		}
+		free(context->tiling_set_list);
+		context->tiling_set_list = nullptr;
+	}
+	context->npolynomials = 0;
+}
+
+trahrhe_context_t *trahrhe_context_alloc(void) {
 	trahrhe_context_t *context = malloc(sizeof(trahrhe_context_t));
 	if (!context) {
 		fprintf(stderr, "Failed to allocate memory for context\n");
@@ -51,27 +80,8 @@ trahrhe_context_t *trahrhe_context_alloc() {
 
 void trahrhe_context_free(trahrhe_context_t *context) {
 	if (context) {
-		if (context->input_domain != nullptr) {
-			isl_set_free(context->input_domain);
-		}
-		if (context->ehrhart_polynomials != nullptr) {
-			for (size_t i = 0; i < context->npolynomials; i++) {
-				isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
-			}
-			free(context->ehrhart_polynomials);
-		}
-		if (context->ranking_polynomials != nullptr) {
-			for (size_t i = 0; i < context->npolynomials; i++) {
-				isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
-			}
-			free(context->ranking_polynomials);
-		}
-		if (context->tiling_set_list != nullptr) {
-			for (size_t i = 0; i < context->npolynomials; i++) {
-				isl_set_free(context->tiling_set_list[i]);
-			}
-			free(context->tiling_set_list);
-		}
+		trahrhe_context_clear_cache(context);
+		isl_set_free(context->input_domain);
 		isl_ctx_free(context->isl_context);
 		free(context);
 	}
@@ -84,6 +94,10 @@ void trahrhe_context_set_verbosity(trahrhe_context_t *context, int verbosity) {
 }
 void trahrhe_context_set_tile_level(trahrhe_context_t *context, size_t level) {
 	if (context) {
+		/* results depend on the tile level */
+		if (context->tile_level != level) {
+			trahrhe_context_clear_cache(context);
+		}
 		context->tile_level = level;
 	}
 }
@@ -91,58 +105,40 @@ void trahrhe_context_set_tile_level(trahrhe_context_t *context, size_t level) {
 void trahrhe_context_use_dichotomy(trahrhe_context_t *context,
 								   bool use_dichotomy) {
 	if (context) {
+		/* ranking polynomials depend on it */
+		if (context->use_dichotomy != use_dichotomy) {
+			trahrhe_context_clear_cache(context);
+		}
 		context->use_dichotomy = use_dichotomy;
 	}
 }
 
 void trahrhe_context_set_input_domain(trahrhe_context_t *context,
 									  __isl_take isl_set *domain) {
-	assert(context && "Context is null");
-	assert(domain && "Domain is null");
-	if (context->input_domain != nullptr) {
-		isl_set_free(context->input_domain);
+	if (context == nullptr) {
+		isl_set_free(domain);
+		return;
 	}
-	if (context->ehrhart_polynomials != nullptr) {
-		for (size_t i = 0; i < context->npolynomials; i++) {
-			isl_pw_qpolynomial_free(context->ehrhart_polynomials[i]);
-		}
-		free(context->ehrhart_polynomials);
-		context->ehrhart_polynomials = nullptr;
-		context->npolynomials = 0;
-	}
-	if (context->ranking_polynomials != nullptr) {
-		for (size_t i = 0; i < context->npolynomials; i++) {
-			isl_pw_qpolynomial_free(context->ranking_polynomials[i]);
-		}
-		free(context->ranking_polynomials);
-		context->ranking_polynomials = nullptr;
-		context->npolynomials = 0;
-	}
-	if (context->tiling_set_list != nullptr) {
-		for (size_t i = 0; i < context->npolynomials; i++) {
-			isl_set_free(context->tiling_set_list[i]);
-		}
-		free(context->tiling_set_list);
-		context->tiling_set_list = nullptr;
-		context->npolynomials = 0;
-	}
-	context->input_domain = isl_set_copy(domain);
-	isl_set_free(domain);
+	trahrhe_context_clear_cache(context);
+	isl_set_free(context->input_domain);
+	context->input_domain = domain;
 }
 
-void trahrhe_context_parse_input_domain(trahrhe_context_t *context,
-										char *const domain_str) {
-	assert(context && "Context is null");
-	assert(domain_str && "Domain string is null");
+int trahrhe_context_parse_input_domain(trahrhe_context_t *context,
+									   const char *domain_str) {
+	if (context == nullptr || domain_str == nullptr) {
+		return -1;
+	}
 
 	isl_set *domain = isl_set_read_from_str(context->isl_context, domain_str);
 	if (domain == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to parse input domain: %s\n",
+		TRAHRHE_LOG_ERROR(context, "Failed to parse input domain: %s",
 						  domain_str);
-		return;
+		return -1;
 	}
 
 	trahrhe_context_set_input_domain(context, domain);
+	return 0;
 }
 
 __isl_give isl_set *
@@ -170,33 +166,65 @@ bool trahrhe_context_get_use_dichotomy(trahrhe_context_t *context) {
 	return context->use_dichotomy;
 }
 
-__isl_give isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context) {
+__isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context) {
 	assert(context && "Context is null");
 	return context->isl_context;
 }
 
-__isl_give isl_pw_qpolynomial **
+/* Common checks of the computation getters. Real checks, not asserts:
+ * asserts are compiled out of the default (Release) build. */
+static bool trahrhe_check_ready(trahrhe_context_t *context, size_t *len) {
+	if (context == nullptr || len == nullptr) {
+		return false;
+	}
+	*len = 0;
+	if (context->input_domain == nullptr) {
+		TRAHRHE_LOG_ERROR(context, "Input domain is not set");
+		return false;
+	}
+	isl_size ndim = isl_set_dim(context->input_domain, isl_dim_set);
+	if (ndim <= 0) {
+		TRAHRHE_LOG_ERROR(context, "Input domain has no dimensions");
+		return false;
+	}
+	if (context->tile_level > (size_t)ndim) {
+		TRAHRHE_LOG_ERROR(context,
+						  "Tile level %zu is greater than the number of "
+						  "dimensions of the input domain (%d)",
+						  context->tile_level, (int)ndim);
+		return false;
+	}
+	return true;
+}
+
+__isl_keep isl_pw_qpolynomial **
 trahrhe_get_ehrhart_polynomials(trahrhe_context_t *context, size_t *len) {
-	assert(context && "Context is null");
-	assert(context->input_domain && "Input domain is null");
-	assert(len && "Length pointer is null");
+	if (!trahrhe_check_ready(context, len)) {
+		return nullptr;
+	}
 
 	if (context->ehrhart_polynomials == nullptr) {
 		trahrhe_compute_ehrhart_polynomial(context);
+	}
+	if (context->ehrhart_polynomials == nullptr) {
+		return nullptr;
 	}
 
 	*len = context->npolynomials;
 	return context->ehrhart_polynomials;
 }
 
-__isl_give isl_pw_qpolynomial **
+__isl_keep isl_pw_qpolynomial **
 trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
-	assert(context && "Context is null");
-	assert(context->input_domain && "Input domain is null");
-	assert(len && "Length pointer is null");
+	if (!trahrhe_check_ready(context, len)) {
+		return nullptr;
+	}
 
 	if (context->ranking_polynomials == nullptr) {
 		trahrhe_compute_ranking_polynomials(context);
+	}
+	if (context->ranking_polynomials == nullptr) {
+		return nullptr;
 	}
 
 	*len = context->npolynomials;
@@ -205,19 +233,10 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
 
 char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 											 size_t *len) {
-	assert(context != nullptr && "Context is null");
-	assert(context->input_domain != nullptr && "Input domain is null");
-	assert(len != nullptr && "Length pointer is null");
-
-	assert(context && "Context is nullptr");
-	assert(context->input_domain && "Input domain is nullptr");
-
-	isl_size _isl_ndim = isl_set_dim(context->input_domain, isl_dim_set);
-	if (_isl_ndim <= 0) {
-		TRAHRHE_LOG_ERROR(context, "Input domain has no dimensions");
+	if (!trahrhe_check_ready(context, len)) {
 		return nullptr;
 	}
-	size_t ndim = _isl_ndim;
+	size_t ndim = isl_set_dim(context->input_domain, isl_dim_set);
 
 	if (context->use_dichotomy) {
 		char **expr_list = calloc(ndim, sizeof(char *));
@@ -245,9 +264,6 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials");
 		return nullptr;
 	}
-
-	assert(context->tile_level <= ndim &&
-		   "Tiling level is greater than the number of dimensions");
 
 	char **expr_list = calloc(ndim, sizeof(char *));
 	if (expr_list == nullptr) {
@@ -295,40 +311,44 @@ void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
 	print_pw_qpolynomial(fd, pwqp, polynomial_type);
 }
 
-void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
-							 [[maybe_unused]] size_t ntrahrhe_expressions,
-							 char **trahrhe_expressions) {
-	assert(context && "Context is null");
-	assert(fp && "Output path is null");
+int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
+							[[maybe_unused]] size_t ntrahrhe_expressions,
+							char **trahrhe_expressions) {
+	size_t len = 0;
+	if (fp == nullptr || trahrhe_expressions == nullptr ||
+		!trahrhe_check_ready(context, &len)) {
+		return -1;
+	}
 
-	if (context->gen_header_level > isl_set_n_dim(context->input_domain)) {
+	if (context->gen_header_level >
+		isl_set_dim(context->input_domain, isl_dim_set)) {
 		TRAHRHE_LOG_ERROR(context,
 						  "gen_header_level is greater than the number of "
-						  "dimensions in the input domain\n");
-		exit(1);
+						  "dimensions in the input domain");
+		return -1;
 	}
 
 	size_t nset = 0;
 	isl_set **tiling_set = trahrhe_get_tiling_set_list(context, &nset);
 	if (tiling_set == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute tiling sets\n");
-		return;
+		TRAHRHE_LOG_ERROR(context, "Failed to compute tiling sets");
+		return -1;
 	}
 
 	size_t npolynomials = 0;
 	isl_pw_qpolynomial **ehrhart_polynomials =
 		trahrhe_get_ehrhart_polynomials(context, &npolynomials);
 	if (ehrhart_polynomials == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute Ehrhart polynomial\n");
-		return;
+		TRAHRHE_LOG_ERROR(context, "Failed to compute Ehrhart polynomial");
+		return -1;
 	}
 
 	size_t nranking = 0;
 	isl_pw_qpolynomial **ranking_polynomials =
 		trahrhe_get_ranking_polynomials(context, &nranking);
 	if (ranking_polynomials == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials\n");
-		return;
+		TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials");
+		return -1;
 	}
 
 	if (context->tile_level == 0) {
@@ -351,6 +371,7 @@ void trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							   context->tile_level, trahrhe_expressions, fp,
 							   context->gen_header_level);
 	}
+	return ferror(fp) ? -1 : 0;
 }
 
 void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
@@ -364,6 +385,7 @@ void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
 	assert(input_domain != nullptr && "Input domain is null");
 
 	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain, nexpr);
+	isl_set_free(input_domain);
 }
 
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
