@@ -33,12 +33,8 @@ set(TRAHRHE_SOURCES
     trahrhe/legacy/codegen.c
     trahrhe/internal.c
     trahrhe/util.c
-    ${BISON_Dom2CondParser_OUTPUTS}
-    ${FLEX_Dom2CondLexer_OUTPUTS}
     ${BISON_Maxima2CfloatParser_OUTPUTS}
-    ${FLEX_Maxima2CfloatLexer_OUTPUTS}
-    ${BISON_Maxima2CintParser_OUTPUTS}
-    ${FLEX_Maxima2CintLexer_OUTPUTS})
+    ${FLEX_Maxima2CfloatLexer_OUTPUTS})
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_SOURCES})
@@ -47,15 +43,19 @@ add_library(trahrhe::trahrhe ALIAS trahrhe)
 
 # Ensure include directories are set correctly
 target_include_directories(
-  trahrhe PUBLIC $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
+  trahrhe PUBLIC $<BUILD_INTERFACE:${TRAHRHE_GENERATED_INCLUDE_DIR}>
+                 $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
                  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
 # The public header includes isl: barvinok (with isl, NTL, GMP) is a public
 # dependency
 target_link_libraries(trahrhe PUBLIC barvinok::barvinok)
 
-target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-target_include_directories(
-  trahrhe PRIVATE "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
-                  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
-target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+# internal headers and generated parser
+target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
+                                           ${CMAKE_CURRENT_BINARY_DIR})
+
+# warnings for our own sources only (not the generated parser)
+set_source_files_properties(
+  trahrhe.c trahrhe/legacy/math.c trahrhe/legacy/codegen.c trahrhe/internal.c
+  trahrhe/util.c PROPERTIES COMPILE_OPTIONS "${TRAHRHE_WARNING_FLAGS}")

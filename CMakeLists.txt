@@ -1,51 +1,46 @@
-# Minimum CMake version required
-cmake_minimum_required(VERSION 3.10)
+# C23 support needs CMake 3.21
+cmake_minimum_required(VERSION 3.21)
 
-# Project name and language
-project(trahrhe)
+# barvinok is C++ but only linked (static archive + libstdc++): C is enough
+project(
+  trahrhe
+  VERSION 6.0.0
+  DESCRIPTION "Inverted ranking Ehrhart polynomial calculator"
+  LANGUAGES C)
+
+# appended to the version string (empty for a release)
+set(TRAHRHE_VERSION_SUFFIX "-dev")
+set(TRAHRHE_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})
+set(TRAHRHE_VERSION_MINOR ${PROJECT_VERSION_MINOR})
+set(TRAHRHE_VERSION_PATCH ${PROJECT_VERSION_PATCH})
+set(TRAHRHE_VERSION "${PROJECT_VERSION}${TRAHRHE_VERSION_SUFFIX}")
 
 include(GNUInstallDirs)
 
-# Default behaviour is to build the CLI, but allow the user to disable it
+# ##############################################################################
+# Options
+# ##############################################################################
 option(BUILD_CLI "Build the command line interface" ON)
+option(TRAHRHE_BUILD_TESTS "Build the trahrhe test suite (needs the CLI)" ON)
+option(TRAHRHE_SANITIZE "Build with -fsanitize=address,undefined" OFF)
+option(TRAHRHE_ENABLE_CLANG_TIDY "Run clang-tidy while compiling" OFF)
 
-# Trahrhe version
-set(TRAHRHE_VERSION_MAJOR 6)
-set(TRAHRHE_VERSION_MINOR 0)
-set(TRAHRHE_VERSION_PATCH 0-dev)
-set(TRAHRHE_VERSION
-  ${TRAHRHE_VERSION_MAJOR}.${TRAHRHE_VERSION_MINOR}.${TRAHRHE_VERSION_PATCH})
-
-# Set the C standard
-set(CMAKE_C_STANDARD 23)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
-
-# Print the chosen C compiler
-message(STATUS "C Compiler: ${CMAKE_C_COMPILER}")
-# Print the chosen C++ compiler
-message(STATUS "CXX Compiler: ${CMAKE_CXX_COMPILER}")
-# Print linker path
-message(STATUS "C Linker: ${CMAKE_LINKER}")
-
-# Set the CFLAGS
-
-# Set the C++ standard
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-# Set the CXXFLAGS
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra")
-
-# Set the CMAKE_BUILD_TYPE
-if(NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE
+      Release
+      CACHE STRING "Build type" FORCE)
 endif()
 
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+# Warnings of our own targets (see trahrhe_target_warnings)
+set(TRAHRHE_WARNING_FLAGS -Wall -Wextra)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 # AddressSanitizer + UndefinedBehaviorSanitizer for every target (and for the
 # test programs compiled from generated headers)
-option(TRAHRHE_SANITIZE "Build with -fsanitize=address,undefined" OFF)
 if(TRAHRHE_SANITIZE)
   set(TRAHRHE_SANITIZE_FLAGS -fsanitize=address,undefined
                              -fno-omit-frame-pointer -fno-sanitize-recover=all)
@@ -53,40 +48,35 @@ if(TRAHRHE_SANITIZE)
   add_link_options(${TRAHRHE_SANITIZE_FLAGS})
 endif()
 
-if(CMAKE_EXPORT_COMPILE_COMMANDS)
-  set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES
-    ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
-endif()
-
-# Add clang-tidy target
-find_program(CLANG_TIDY_EXE NAMES clang-tidy)
-
-if(CLANG_TIDY_EXE)
+if(TRAHRHE_ENABLE_CLANG_TIDY)
+  find_program(CLANG_TIDY_EXE NAMES clang-tidy REQUIRED)
   set(CMAKE_C_CLANG_TIDY ${CLANG_TIDY_EXE})
-else()
-  message(STATUS "clang-tidy not found. Skipping clang-tidy checks.")
 endif()
 
-# Bison & Flex dependencies
+# ##############################################################################
+# Dependencies
+# ##############################################################################
 find_package(BISON REQUIRED)
 find_package(FLEX REQUIRED)
-
 find_package(NTL REQUIRED)
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(GMP REQUIRED gmp)
-
 find_package(barvinok REQUIRED)
 
+# ##############################################################################
+# Targets
+# ##############################################################################
 set(TRAHRHE_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/include)
+# generated public headers (trahrhe/version.h)
+set(TRAHRHE_GENERATED_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/include)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/include/trahrhe/version.h.in
+               ${TRAHRHE_GENERATED_INCLUDE_DIR}/trahrhe/version.h @ONLY)
 
-# Add the library
 add_subdirectory(lib)
 
-# Add the CLI program
-add_subdirectory(cli)
+if(BUILD_CLI)
+  add_subdirectory(cli)
+endif()
 
 # Tests drive the CLI, so they need it
-option(TRAHRHE_BUILD_TESTS "Build the trahrhe test suite" ON)
 if(TRAHRHE_BUILD_TESTS AND BUILD_CLI)
   enable_testing()
   add_subdirectory(test)
@@ -111,6 +101,7 @@ install(
 
 install(
   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+            ${TRAHRHE_GENERATED_INCLUDE_DIR}/
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   FILES_MATCHING
   PATTERN "*.h")

@@ -60,7 +60,21 @@
           default = trahrhe;
         };
 
-        checks.default = trahrhe;
+        checks = {
+          # build + test suite
+          default = trahrhe;
+          # a separate project using the installed package (find_package)
+          consumer = pkgs.stdenv.mkDerivation {
+            pname = "trahrhe-consumer";
+            version = trahrhe.version;
+            src = ./test/package;
+            nativeBuildInputs = [ pkgs.cmake pkgs.pkg-config ];
+            buildInputs = [ trahrhe ] ++ buildDeps;
+            installPhase = ''
+              ./consumer | tee $out
+            '';
+          };
+        };
 
         devShells.default = pkgs.mkShell {
           inputsFrom = [ trahrhe ];

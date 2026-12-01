@@ -81,6 +81,11 @@ trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and
 - `-DTRAHRHE_BUILD_TESTS=OFF`: do not register the tests
 - `-DTRAHRHE_SANITIZE=ON`: build everything (and the test programs) with AddressSanitizer and UndefinedBehaviorSanitizer
 - `-DTRAHRHE_TEST_MEMCHECK=OFF`: do not add the valgrind tests
+- `-DTRAHRHE_ENABLE_CLANG_TIDY=ON`: run clang-tidy (see `.clang-tidy`) while compiling
+
+CMake 3.21 or newer is required. Once installed, use the library from
+another CMake project with `find_package(trahrhe 6 REQUIRED)` and
+`target_link_libraries(... trahrhe::trahrhe)`.
 
 ## Run tests
 

@@ -15,9 +15,9 @@
 extern "C" {
 #endif
 
-#define TRAHRHE_VERSION_MAJOR 6
-#define TRAHRHE_VERSION_MINOR 0
-#define TRAHRHE_VERSION_STR "6.0"
+/* TRAHRHE_VERSION_MAJOR/MINOR/PATCH and TRAHRHE_VERSION_STR, generated from
+ * the version of the CMake project */
+#include <trahrhe/version.h>
 
 typedef enum {
 	TRAHRHE_VERBOSITY_NONE = 0,

@@ -317,6 +317,10 @@ endforeach()
 # ##############################################################################
 # CMake package: install and use it from another project
 # ##############################################################################
+# Needs relocatable install directories (Nix passes absolute ones: there the
+# installed package is checked by the "consumer" flake check instead)
+if(NOT IS_ABSOLUTE "${CMAKE_INSTALL_LIBDIR}"
+   AND NOT IS_ABSOLUTE "${CMAKE_INSTALL_INCLUDEDIR}")
 add_test(
   NAME package-consumer
   COMMAND
@@ -326,3 +330,4 @@ add_test(
     -DC_COMPILER=${CMAKE_C_COMPILER} -P
     ${TRAHRHE_TEST_DIR}/cmake/run_package_test.cmake)
 set_tests_properties(package-consumer PROPERTIES LABELS package)
+endif()
