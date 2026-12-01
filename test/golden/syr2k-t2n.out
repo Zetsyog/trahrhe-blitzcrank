@@ -108,13 +108,133 @@ Trahrhe expressions:
 -------------------------------
 Case no. 0
 ----------
+Validity domain :
+    [_PB_N, _PB_M] -> {  : _PB_N >= 2 and _PB_M > 0 }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M] -> { [t1, t2] -> 2 : t1 = 1 and t2 = 0 and _PB_N >= 2 and _PB_M > 0 }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M] -> { [t1, t2] -> (1/2 * _PB_N + 1/2 * _PB_N^2) : t1 = -1 + _PB_N and t2 = -1 + _PB_N and _PB_N >= 2 and _PB_M > 0 }
 Trahrhe Expression :
-    ( (2)  <= pc) && (pc <=  (((_PB_N + _PB_N*_PB_N))/2) ) && ((-2 + _PB_N >= 0 && -1 + _PB_M >= 0) ) 
+    (sqrt(8*pc-7)-1)/2
+Valid if :
+    [_PB_N, _PB_M, t1] -> {  : _PB_M > 0 and 0 < t1 < _PB_N }
+
+Case no. 1
+----------
+Validity domain :
+    [_PB_N, _PB_M] -> {  : _PB_N > 0 and _PB_M > 0 }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M] -> { [t1, t2] -> 1 : t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0 }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M] -> { [t1, t2] -> 1 : t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [_PB_N, _PB_M, t1] -> {  : t1 = 0 and _PB_N > 0 and _PB_M > 0 }
 
 ==== t2 Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : _PB_M > 0 and lbt1 >= 0 and 2 + lbt1 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((2 - lbt1 - lbt1^2) + (2 + lbt1) * ubt1) : t2 = 2 + lbt1 and t1 = 2 + lbt1 and _PB_M > 0 and lbt1 >= 0 and 2 + lbt1 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((1 - 1/2 * lbt1 - 1/2 * lbt1^2) + 3/2 * ubt1 + 1/2 * ubt1^2) : t2 = ubt1 and t1 = ubt1 and _PB_M > 0 and lbt1 >= 0 and 2 + lbt1 <= ubt1 < _PB_N }
+Trahrhe Expression :
+    -((sqrt(4*ubt1^2+12*ubt1-8*pc-4*lbt1^2-4*lbt1+17)-2*ubt1-3)/2)
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : _PB_M > 0 and lbt1 >= 0 and ubt1 < _PB_N and 2 + lbt1 <= t2 <= ubt1 }
+
 Case no. 1
 ----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : _PB_M > 0 and lbt1 >= 2 and lbt1 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((2 - lbt1) + ubt1) : t2 = 1 and t1 = lbt1 and _PB_M > 0 and lbt1 >= 2 and lbt1 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((lbt1 - lbt1^2) + lbt1 * ubt1) : t2 = -1 + lbt1 and t1 = ubt1 and _PB_M > 0 and lbt1 >= 2 and lbt1 <= ubt1 < _PB_N }
 Trahrhe Expression :
-    ( (((2 - lbt1 - lbt1*lbt1) + (2 + lbt1) * ubt1))  <= pc) && (pc <=  ((((2 - lbt1 - lbt1*lbt1) + 3 * ubt1 + ubt1*ubt1))/2) ) && ((-1 + _PB_M >= 0 && lbt1 >= 0 && -2 - lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) 
+    (pc-1)/(ubt1-lbt1+1)
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : _PB_M > 0 and lbt1 <= ubt1 < _PB_N and 0 < t2 < lbt1 }
+
+Case no. 2
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : _PB_M > 0 and lbt1 > 0 and 2 + lbt1 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((1 + lbt1 - lbt1^2) + lbt1 * ubt1) : t2 = lbt1 and t1 = lbt1 and _PB_M > 0 and lbt1 > 0 and 2 + lbt1 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((1 - lbt1 - lbt1^2) + (2 + lbt1) * ubt1) : t2 = 1 + lbt1 and t1 = ubt1 and _PB_M > 0 and lbt1 > 0 and 2 + lbt1 <= ubt1 < _PB_N }
+Trahrhe Expression :
+    (pc-1)/(ubt1-lbt1+1)
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : _PB_M > 0 and lbt1 > 0 and 2 + lbt1 <= ubt1 < _PB_N and lbt1 <= t2 <= 1 + lbt1 }
+
+Case no. 3
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : lbt1 = 0 and _PB_M > 0 and 2 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> (2 + ubt1) : lbt1 = 0 and t2 = 1 and t1 = 1 and _PB_M > 0 and 2 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> (1 + 2 * ubt1) : lbt1 = 0 and t2 = 1 and t1 = ubt1 and _PB_M > 0 and 2 <= ubt1 < _PB_N }
+Trahrhe Expression :
+    1
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : lbt1 = 0 and t2 = 1 and _PB_M > 0 and 2 <= ubt1 < _PB_N }
+
+Case no. 4
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 <= 1 + lbt1 and ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((1 + lbt1 - lbt1^2) + lbt1 * ubt1) : t2 = lbt1 and t1 = lbt1 and _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 <= 1 + lbt1 and ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> (1 + (1 - lbt1) * ubt1 + ubt1^2) : t2 = ubt1 and t1 = ubt1 and _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 <= 1 + lbt1 and ubt1 < _PB_N }
+Trahrhe Expression :
+    (pc-1)/(ubt1-lbt1+1)
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : _PB_M > 0 and lbt1 > 0 and ubt1 <= 1 + lbt1 and ubt1 < _PB_N and lbt1 <= t2 <= ubt1 }
+
+Case no. 5
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : lbt1 = 0 and ubt1 = 1 and _PB_N >= 2 and _PB_M > 0 }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> 3 : lbt1 = 0 and ubt1 = 1 and t2 = 1 and t1 = 1 and _PB_N >= 2 and _PB_M > 0 }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> 3 : lbt1 = 0 and ubt1 = 1 and t2 = 1 and t1 = 1 and _PB_N >= 2 and _PB_M > 0 }
+Trahrhe Expression :
+    1
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : lbt1 = 0 and ubt1 = 1 and t2 = 1 and _PB_N >= 2 and _PB_M > 0 }
+
+Case no. 6
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> 1 : t2 = 0 and t1 = lbt1 and _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> ((1 - lbt1) + ubt1) : t2 = 0 and t1 = ubt1 and _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 < _PB_N }
+Trahrhe Expression :
+    0
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : t2 = 0 and _PB_M > 0 and lbt1 > 0 and lbt1 <= ubt1 < _PB_N }
+
+Case no. 7
+----------
+Validity domain :
+    [_PB_N, _PB_M, lbt1, ubt1] -> {  : lbt1 = 0 and _PB_M > 0 and 0 <= ubt1 < _PB_N }
+First rank (rank_min <= pc) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> 1 : lbt1 = 0 and t2 = 0 and t1 = 0 and _PB_M > 0 and 0 <= ubt1 < _PB_N }
+Last rank (pc <= rank_max) :
+    [_PB_N, _PB_M, lbt1, ubt1] -> { [t2, t1] -> (1 + ubt1) : lbt1 = 0 and t2 = 0 and t1 = ubt1 and _PB_M > 0 and 0 <= ubt1 < _PB_N }
+Trahrhe Expression :
+    0
+Valid if :
+    [_PB_N, _PB_M, lbt1, ubt1, t2] -> {  : lbt1 = 0 and t2 = 0 and _PB_M > 0 and 0 <= ubt1 < _PB_N }
 

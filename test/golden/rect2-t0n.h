@@ -150,7 +150,7 @@ static inline long int trahrhe_j_closed_form(long int pc,long int i,long int N,l
         if (-1 + i >= 0 && -1 + N - i >= 0 && j >= 0 && -1 + M - j >= 0)  
           return j;
     }
-    if(( (1)  <= pc) && (pc <=  (M) )  && ((i == 0 && -1 + N >= 0 && -1 + M >= 0) ) )
+    if(( (1)  <= pc) && (pc <=  (M) ) && ((i == 0 && -1 + N >= 0 && -1 + M >= 0) ) )
     {
         j = floorl(creall((long double)pc-1.L)+0.00000001);
         if (i == 0 && -1 + N >= 0 && j >= 0 && -1 + M - j >= 0)  

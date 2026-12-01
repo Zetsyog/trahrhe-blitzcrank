@@ -72,7 +72,7 @@ static inline long int t1_trahrhe_t1_closed_form(long int pc,long int NMAX)
         if (-1 + NMAX - t1 >= 0 && -1 + t1 >= 0)  
           return t1;
     }
-    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) )  && ((-2 + NMAX >= 0) ) )
+    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) )
     {
         t1 = floorl(creall(-((csqrtl(-(8.L*(long double)NMAX*(long double)pc)+4.L*cpowl((long double)NMAX,4.L)+4.L*cpowl((long double)NMAX,3.L)+cpowl((long double)NMAX,2.L)+8.L*(long double)NMAX)-2.L*cpowl((long double)NMAX,2.L)-(long double)NMAX)/(2.L*(long double)NMAX)))+0.00000001);
         if (-1 + t1 >= 0 && -1 + NMAX - t1 >= 0)  
@@ -218,7 +218,7 @@ static inline long int t2_trahrhe_t2_closed_form(long int pc,long int NMAX,long 
         if (lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + t2 >= 0 && -1 + NMAX - t2 >= 0)  
           return t2;
     }
-    if(( (((((2 + 2 * NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-1 + NMAX - 2 * NMAX*NMAX) * lbt1 + (-1 + NMAX) * lbt1*lbt1) + (1 - 3 * NMAX + 2 * NMAX*NMAX) * ubt1 + (1 - NMAX) * ubt1*ubt1))/2) )  && ((-2 + NMAX >= 0 && lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0) ) )
+    if(( (((((2 + 2 * NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-1 + NMAX - 2 * NMAX*NMAX) * lbt1 + (-1 + NMAX) * lbt1*lbt1) + (1 - 3 * NMAX + 2 * NMAX*NMAX) * ubt1 + (1 - NMAX) * ubt1*ubt1))/2) ) && ((-2 + NMAX >= 0 && lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0) ) )
     {
         t2 = floorl(creall(-((2.L*(long double)pc-2.L)/(cpowl((long double)ubt1,2.L)+(1*-2.L*(long double)NMAX)*(long double)ubt1-cpowl((long double)lbt1,2.L)+(2.L*(long double)NMAX+1.L)*(long double)lbt1-2.L*(long double)NMAX)))+0.00000001);
         if (lbt1 >= 0 && -1 + NMAX - t2 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + t2 >= 0)  

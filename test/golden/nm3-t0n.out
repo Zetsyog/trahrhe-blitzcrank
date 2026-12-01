@@ -84,20 +84,317 @@ Trahrhe expressions:
 -------------------------------
 Case no. 0
 ----------
+Validity domain :
+    [N, M] -> {  : 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> ((-1 + N) + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 2 and k = 3 and N >= 4 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-N + (5/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -2 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
 Trahrhe Expression :
-    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0) ) 
+    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(972*pc^2+(648*N^3+(-(1944*M)-972)*N^2+(972*M^2+972*M+324)*N)*pc+(-(324*M^2)-324*M-729)*N^4+(1188*M^3+1782*M^2+3510*M+1458)*N^3+(-(1377*M^4)-2754*M^3-6075*M^2-4698*M-2493)*N^2+(648*M^5+1620*M^4+4320*M^3+4860*M^2+5040*M+1764)*N-108*M^6-324*M^5-1080*M^4-1620*M^3-2520*M^2-1764*M-1372)/(2*3^(3/2))+(-(3*(6*N-6*pc))-3*(-(3*M^2)+(6*N-3)*M+3*N-7)*N)/6+N^3)^(1/3)-((-1/2-(sqrt(3)*%i)/2)*((-(3*M^2)+(6*N-3)*M+3*N-7)/3-N^2))/(sqrt(972*pc^2+(648*N^3+(-(1944*M)-972)*N^2+(972*M^2+972*M+324)*N)*pc+(-(324*M^2)-324*M-729)*N^4+(1188*M^3+1782*M^2+3510*M+1458)*N^3+(-(1377*M^4)-2754*M^3-6075*M^2-4698*M-2493)*N^2+(648*M^5+1620*M^4+4320*M^3+4860*M^2+5040*M+1764)*N-108*M^6-324*M^5-1080*M^4-1620*M^3-2520*M^2-1764*M-1372)/(2*3^(3/2))+(-(3*(6*N-6*pc))-3*(-(3*M^2)+(6*N-3)*M+3*N-7)*N)/6+N^3)^(1/3)+N
+Valid if :
+    [N, M, i] -> {  : 101 <= M <= -2 + N and 0 < i <= -2 + M }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M] -> {  : 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -1 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(972*pc^2+(648*N^3+(-(1944*M)-972)*N^2+(972*M^2+972*M+324)*N-1944)*pc+(-(324*M^2)-324*M-81)*N^4+(1188*M^3+1782*M^2+918*M-486)*N^3+(-(1377*M^4)-2754*M^3-2187*M^2+1134*M+855)*N^2+(648*M^5+1620*M^4+1728*M^3-684*M-288)*N-108*M^6-324*M^5-432*M^4-324*M^3-144*M^2-36*M+968)/(2*3^(3/2))+N^3+(-(3*(-(3*M^2)+(6*N-3)*M+3*N-1)*N)-3*(-(6*pc)+6))/6)^(1/3)-((-1/2-(sqrt(3)*%i)/2)*((-(3*M^2)+(6*N-3)*M+3*N-1)/3-N^2))/(sqrt(972*pc^2+(648*N^3+(-(1944*M)-972)*N^2+(972*M^2+972*M+324)*N-1944)*pc+(-(324*M^2)-324*M-81)*N^4+(1188*M^3+1782*M^2+918*M-486)*N^3+(-(1377*M^4)-2754*M^3-2187*M^2+1134*M+855)*N^2+(648*M^5+1620*M^4+1728*M^3-684*M-288)*N-108*M^6-324*M^5-432*M^4-324*M^3-144*M^2-36*M+968)/(2*3^(3/2))+N^3+(-(3*(-(3*M^2)+(6*N-3)*M+3*N-1)*N)-3*(-(6*pc)+6))/6)^(1/3)+N
+Valid if :
+    [N, M, i] -> {  : 101 <= M <= -2 + N and 0 < i < M }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M] -> {  : N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (-1 + 1/2 * N + 1/2 * N^2) : i = 1 and j = 2 and k = 3 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 - 1/6 * N + 1/6 * N^3) : i = -3 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(972*pc^2+(324*N-324*N^3)*pc+27*N^6-54*N^4+27*N^2-1372)/(2*3^(3/2))+(-(3*(6*N-6*pc))-3*(3*N^2-7)*N)/6+N^3)^(1/3)-((-1/2-(sqrt(3)*%i)/2)*((3*N^2-7)/3-N^2))/(sqrt(972*pc^2+(324*N-324*N^3)*pc+27*N^6-54*N^4+27*N^2-1372)/(2*3^(3/2))+(-(3*(6*N-6*pc))-3*(3*N^2-7)*N)/6+N^3)^(1/3)+N
+Valid if :
+    [N, M, i] -> {  : N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -3 + N }
+
+Case no. 3
+----------
+Validity domain :
+    [N, M] -> {  : N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 - 1/2 * N + 1/2 * N^2) : i = 1 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/6 * N + 1/6 * N^3) : i = -2 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(972*pc^2+(-(324*N^3)+324*N-1944)*pc+27*N^6-54*N^4+324*N^3+27*N^2-324*N+968)/(2*3^(3/2))+N^3+(-(3*(3*N^2-1)*N)-3*(-(6*pc)+6))/6)^(1/3)-((-1/2-(sqrt(3)*%i)/2)*((3*N^2-1)/3-N^2))/(sqrt(972*pc^2+(-(324*N^3)+324*N-1944)*pc+27*N^6-54*N^4+324*N^3+27*N^2-324*N+968)/(2*3^(3/2))+N^3+(-(3*(3*N^2-1)*N)-3*(-(6*pc)+6))/6)^(1/3)+N
+Valid if :
+    [N, M, i] -> {  : N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -2 + N }
+
+Case no. 4
+----------
+Validity domain :
+    [N, M] -> {  : 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/2 + N) * M - 1/2 * M^2) : i = 0 and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and 101 <= M <= -2 + N }
+
+Case no. 5
+----------
+Validity domain :
+    [N, M] -> {  : N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/2 * N + 1/2 * N^2) : i = 0 and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 }
+
+Case no. 6
+----------
+Validity domain :
+    [N, M] -> {  : 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 2 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 2 and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and 101 <= M <= -2 + N }
+
+Case no. 7
+----------
+Validity domain :
+    [N, M] -> {  : N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 }
 
 ==== j Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M, i] -> {  : 101 <= M <= -2 + N and 0 < i <= -2 + M }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> ((-1 + N) + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 2 and k = 3 and N >= 4 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-N + (5/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -2 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    -((sqrt(3)*sqrt(-(24*pc)+4*i^3+(12-12*N)*i^2+((24*M-12)*N-12*M^2-12*M+8)*i+12*N^2-12*N+27)-6*N+3)/6)
+Valid if :
+    [N, M, i, j] -> {  : 101 <= M <= -2 + N and i > 0 and i < j < M }
+
 Case no. 1
 ----------
+Validity domain :
+    [N, M, i] -> {  : 101 <= M <= -2 + N and 0 < i < M }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -1 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
 Trahrhe Expression :
-    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0 && -1 + i >= 0 && -2 + M - i >= 0) ) 
+    (i)
+Valid if :
+    [N, M, i, j] -> {  : j = i and 101 <= M <= -2 + N and 0 < i < M }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M, i] -> {  : N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -3 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (-1 + 1/2 * N + 1/2 * N^2) : i = 1 and j = 2 and k = 3 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 - 1/6 * N + 1/6 * N^3) : i = -3 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    -((sqrt(3)*sqrt(-(24*pc)+4*i^3+(12-12*N)*i^2+(12*N^2-24*N+8)*i+12*N^2-12*N+27)-6*N+3)/6)
+Valid if :
+    [N, M, i, j] -> {  : N >= 11 and M >= -1 + N and M >= 101 and i > 0 and i < j <= -2 + N }
+
+Case no. 3
+----------
+Validity domain :
+    [N, M, i] -> {  : N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 - 1/2 * N + 1/2 * N^2) : i = 1 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/6 * N + 1/6 * N^3) : i = -2 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    (i)
+Valid if :
+    [N, M, i, j] -> {  : j = i and N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -2 + N }
+
+Case no. 4
+----------
+Validity domain :
+    [N, M, i] -> {  : i = 0 and 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/2 + N) * M - 1/2 * M^2) : i = 0 and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    -((sqrt(-(8*pc)+4*N^2-4*N+9)-2*N+1)/2)
+Valid if :
+    [N, M, i, j] -> {  : i = 0 and 101 <= M <= -2 + N and 0 < j < M }
+
+Case no. 5
+----------
+Validity domain :
+    [N, M, i] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/2 * N + 1/2 * N^2) : i = 0 and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    -((sqrt(-(8*pc)+4*N^2-4*N+9)-2*N+1)/2)
+Valid if :
+    [N, M, i, j] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 and 0 < j <= -2 + N }
+
+Case no. 6
+----------
+Validity domain :
+    [N, M, i] -> {  : i = 0 and 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 2 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 2 and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and 101 <= M <= -2 + N }
+
+Case no. 7
+----------
+Validity domain :
+    [N, M, i] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and N >= 11 and M >= -1 + N and M >= 101 }
 
 ==== k Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M, i, j] -> {  : 101 <= M <= -2 + N and i > 0 and i < j < M }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> ((-1 + N) + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 2 and k = 3 and N >= 4 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-N + (5/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -2 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    (6*pc+3*j^2+(9-6*N)*j-i^3+(3*N-3)*i^2+((3-6*M)*N+3*M^2+3*M-2)*i)/6
+Valid if :
+    [N, M, i, j, k] -> {  : 101 <= M <= -2 + N and i > 0 and i < j < M and j < k < N }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M, i, j] -> {  : j = i and 101 <= M <= -2 + N and 0 < i < M }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 + (-1/2 + N) * M - 1/2 * M^2) : i = 1 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/6 + 1/2 * N) * M + (-1/2 + 1/2 * N) * M^2 - 1/3 * M^3) : i = -1 + M and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    (6*pc-i^3+3*N*i^2+((-(6*M)-3)*N+3*M^2+3*M+7)*i)/6
+Valid if :
+    [N, M, i, j, k] -> {  : j = i and 101 <= M <= -2 + N and 0 < i < M and i < k < N }
+
 Case no. 2
 ----------
+Validity domain :
+    [N, M, i, j] -> {  : N >= 11 and M >= -1 + N and M >= 101 and i > 0 and i < j <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (-1 + 1/2 * N + 1/2 * N^2) : i = 1 and j = 2 and k = 3 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 - 1/6 * N + 1/6 * N^3) : i = -3 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
 Trahrhe Expression :
-    ( ((((-2 + 2 * N) + (-1 + 2 * N) * M - M*M))/2)  <= pc) && (pc <=  (((-6 * N + (5 + 3 * N) * M + (-3 + 3 * N) * M*M - 2 * M*M*M))/6) ) && ((-101 + M >= 0 && -2 + N - M >= 0 && -1 + i >= 0 && -1 - i + j >= 0 && -1 + M - j >= 0) ) 
+    (6*pc+3*j^2+(9-6*N)*j-i^3+(3*N-3)*i^2+(-(3*N^2)+6*N-2)*i)/6
+Valid if :
+    [N, M, i, j, k] -> {  : N >= 11 and M >= -1 + N and M >= 101 and i > 0 and j > i and j < k < N }
+
+Case no. 3
+----------
+Validity domain :
+    [N, M, i, j] -> {  : j = i and N >= 11 and M >= -1 + N and M >= 101 and 0 < i <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (1 - 1/2 * N + 1/2 * N^2) : i = 1 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/6 * N + 1/6 * N^3) : i = -2 + N and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    (6*pc-i^3+3*N*i^2+(7-3*N^2)*i)/6
+Valid if :
+    [N, M, i, j, k] -> {  : j = i and N >= 11 and M >= -1 + N and M >= 101 and i > 0 and i < k < N }
+
+Case no. 4
+----------
+Validity domain :
+    [N, M, i, j] -> {  : i = 0 and 101 <= M <= -2 + N and 0 < j < M }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 3 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((-1/2 + N) * M - 1/2 * M^2) : i = 0 and j = -1 + M and k = -1 + N and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    (2*pc+j^2+(3-2*N)*j)/2
+Valid if :
+    [N, M, i, j, k] -> {  : i = 0 and 101 <= M <= -2 + N and 0 < j < M and j < k < N }
+
+Case no. 5
+----------
+Validity domain :
+    [N, M, i, j] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 and 0 < j <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> N : i = 0 and j = 1 and k = 2 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1/2 * N + 1/2 * N^2) : i = 0 and j = -2 + N and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    (2*pc+j^2+(3-2*N)*j)/2
+Valid if :
+    [N, M, i, j, k] -> {  : i = 0 and N >= 11 and M >= -1 + N and M >= 101 and j > 0 and j < k < N }
+
+Case no. 6
+----------
+Validity domain :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and 101 <= M <= -2 + N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 2 and 101 <= M <= -2 + N }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 2 and 101 <= M <= -2 + N }
+Trahrhe Expression :
+    pc+j
+Valid if :
+    [N, M, i, j, k] -> {  : i = 0 and j = 0 and 101 <= M <= -2 + N and 0 < k < N }
+
+Case no. 7
+----------
+Validity domain :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and N >= 11 and M >= -1 + N and M >= 101 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 1 and N >= 11 and M >= -1 + N and M >= 101 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (-1 + N) : i = 0 and j = 0 and k = -1 + N and N >= 11 and M >= -1 + N and M >= 101 }
+Trahrhe Expression :
+    pc+j
+Valid if :
+    [N, M, i, j, k] -> {  : i = 0 and j = 0 and N >= 11 and M >= -1 + N and M >= 101 and 0 < k < N }
 

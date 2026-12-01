@@ -72,7 +72,7 @@ static inline long int t1_trahrhe_t1_closed_form(long int pc,long int NMAX)
         if (-1 + NMAX - t1 >= 0 && -1 + t1 >= 0)  
           return t1;
     }
-    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) )  && ((-2 + NMAX >= 0) ) )
+    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) )
     {
         t1 = floorl(creall(-((csqrtl(-(8.L*(long double)NMAX*(long double)pc)+4.L*cpowl((long double)NMAX,4.L)+4.L*cpowl((long double)NMAX,3.L)+cpowl((long double)NMAX,2.L)+8.L*(long double)NMAX)-2.L*cpowl((long double)NMAX,2.L)-(long double)NMAX)/(2.L*(long double)NMAX)))+0.00000001);
         if (-1 + t1 >= 0 && -1 + NMAX - t1 >= 0)  
@@ -218,7 +218,7 @@ static inline long int t2_trahrhe_t2_closed_form(long int pc,long int NMAX,long 
         if (lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + t2 >= 0 && -1 + NMAX - t2 >= 0)  
           return t2;
     }
-    if(( (((((2 + 2 * NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-1 + NMAX - 2 * NMAX*NMAX) * lbt1 + (-1 + NMAX) * lbt1*lbt1) + (1 - 3 * NMAX + 2 * NMAX*NMAX) * ubt1 + (1 - NMAX) * ubt1*ubt1))/2) )  && ((-2 + NMAX >= 0 && lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0) ) )
+    if(( (((((2 + 2 * NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-1 + NMAX - 2 * NMAX*NMAX) * lbt1 + (-1 + NMAX) * lbt1*lbt1) + (1 - 3 * NMAX + 2 * NMAX*NMAX) * ubt1 + (1 - NMAX) * ubt1*ubt1))/2) ) && ((-2 + NMAX >= 0 && lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0) ) )
     {
         t2 = floorl(creall(-((2.L*(long double)pc-2.L)/(cpowl((long double)ubt1,2.L)+(1*-2.L*(long double)NMAX)*(long double)ubt1-cpowl((long double)lbt1,2.L)+(2.L*(long double)NMAX+1.L)*(long double)lbt1-2.L*(long double)NMAX)))+0.00000001);
         if (lbt1 >= 0 && -1 + NMAX - t2 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + t2 >= 0)  
@@ -376,31 +376,31 @@ static inline long int t3_trahrhe_t3_closed_form(long int pc,long int NMAX,long 
         if (lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -2 - ubt1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( ((((((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-3 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (-1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (3 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-3 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) )  && ((lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
+    if(( ((((((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-3 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (-1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (3 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-3 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
     {
         t3 = floorl(creall(((cpowl((long double)ubt1,2.L)+(long double)ubt1-cpowl((long double)lbt1,2.L)+(long double)lbt1)*(long double)ubt2+(1*-(long double)lbt2)*cpowl((long double)ubt1,2.L)+(1*-(long double)lbt2)*(long double)ubt1+2.L*(long double)pc+(cpowl((long double)lbt1,2.L)-(long double)lbt1)*(long double)lbt2-cpowl((long double)lbt1,2.L)+(long double)lbt1-2.L)/((2.L*(long double)ubt1-2.L*(long double)lbt1+2.L)*(long double)ubt2+(2*-2.L*(long double)lbt2)*(long double)ubt1+(2.L*(long double)lbt1-2.L)*(long double)lbt2-2.L*(long double)lbt1+2.L))+0.00000001);
         if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -2 - ubt1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( (((3 - 2 * lbt2) + 2 * ubt2))  <= pc) && (pc <=  ((((((NMAX + NMAX*NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + ((-NMAX - NMAX*NMAX) + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) * lbt2) + ((NMAX + NMAX*NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) * ubt2))/2) )  && ((1 - NMAX + ubt1 == 0 && lbt1 >= 0 && -2 + NMAX - lbt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
+    if(( (((3 - 2 * lbt2) + 2 * ubt2))  <= pc) && (pc <=  ((((((NMAX + NMAX*NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + ((-NMAX - NMAX*NMAX) + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) * lbt2) + ((NMAX + NMAX*NMAX) + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) * ubt2))/2) ) && ((1 - NMAX + ubt1 == 0 && lbt1 >= 0 && -2 + NMAX - lbt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
     {
         t3 = floorl(creall((csqrtl(-(7.L*cpowl((long double)ubt2,2.L))+(8.L*(long double)pc+14.L*(long double)lbt2-22.L)*(long double)ubt2+(8*-8.L*(long double)lbt2)*(long double)pc-7.L*cpowl((long double)lbt2,2.L)+22.L*(long double)lbt2-15.L)+(2.L*(long double)lbt1-1.L)*(long double)ubt2+(1*-2.L*(long double)lbt1)*(long double)lbt2+2.L*(long double)lbt1-1.L)/(2.L*(long double)ubt2-2.L*(long double)lbt2+2.L))+0.00000001);
         if (1 - NMAX + ubt1 == 0 && lbt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -1 - lbt1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( (((3 - 2 * lbt2) + 2 * ubt2))  <= pc) && (pc <=  ((((((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2) )  && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -2 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
+    if(( (((3 - 2 * lbt2) + 2 * ubt2))  <= pc) && (pc <=  ((((((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -2 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
     {
         t3 = floorl(creall((csqrtl(-(7.L*cpowl((long double)ubt2,2.L))+(8.L*(long double)pc+14.L*(long double)lbt2-22.L)*(long double)ubt2+(8*-8.L*(long double)lbt2)*(long double)pc-7.L*cpowl((long double)lbt2,2.L)+22.L*(long double)lbt2-15.L)+(2.L*(long double)lbt1-1.L)*(long double)ubt2+(1*-2.L*(long double)lbt1)*(long double)lbt2+2.L*(long double)lbt1-1.L)/(2.L*(long double)ubt2-2.L*(long double)lbt2+2.L))+0.00000001);
         if (lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -2 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -1 - lbt1 + t3 >= 0 && 1 + ubt1 - t3 >= 0)  
           return t3;
     }
-    if(( (((2 - lbt2) + ubt2))  <= pc) && (pc <=  ((((((4 - 3 * lbt1 + lbt1*lbt1) + (3 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 3 * lbt1 - lbt1*lbt1) + (-3 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 3 * lbt1 + lbt1*lbt1) + (3 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2) )  && ((lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
+    if(( (((2 - lbt2) + ubt2))  <= pc) && (pc <=  ((((((4 - 3 * lbt1 + lbt1*lbt1) + (3 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-4 + 3 * lbt1 - lbt1*lbt1) + (-3 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((4 - 3 * lbt1 + lbt1*lbt1) + (3 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
     {
         t3 = floorl(creall((csqrtl(cpowl((long double)ubt2,2.L)+(8.L*(long double)pc-2.L*(long double)lbt2-6.L)*(long double)ubt2+(8*-8.L*(long double)lbt2)*(long double)pc+cpowl((long double)lbt2,2.L)+6.L*(long double)lbt2-7.L)+(2.L*(long double)lbt1-1.L)*(long double)ubt2+(1*-2.L*(long double)lbt1)*(long double)lbt2+2.L*(long double)lbt1-1.L)/(2.L*(long double)ubt2-2.L*(long double)lbt2+2.L))+0.00000001);
         if (lbt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -1 - lbt1 + t3 >= 0 && 1 + ubt1 - t3 >= 0)  
           return t3;
     }
-    if(( (((2 - lbt2) + ubt2))  <= pc) && (pc <=  ((((((2 - NMAX + NMAX*NMAX) + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + ((-2 + NMAX - NMAX*NMAX) + (-1 + 2 * NMAX) * lbt1 - lbt1*lbt1) * lbt2) + ((2 - NMAX + NMAX*NMAX) + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) * ubt2))/2) )  && ((lbt1 >= 0 && -2 + NMAX - lbt1 >= 0 && 2 - NMAX + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
+    if(( (((2 - lbt2) + ubt2))  <= pc) && (pc <=  ((((((2 - NMAX + NMAX*NMAX) + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + ((-2 + NMAX - NMAX*NMAX) + (-1 + 2 * NMAX) * lbt1 - lbt1*lbt1) * lbt2) + ((2 - NMAX + NMAX*NMAX) + (1 - 2 * NMAX) * lbt1 + lbt1*lbt1) * ubt2))/2) ) && ((lbt1 >= 0 && -2 + NMAX - lbt1 >= 0 && 2 - NMAX + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) )
     {
         t3 = floorl(creall((csqrtl(cpowl((long double)ubt2,2.L)+(8.L*(long double)pc-2.L*(long double)lbt2-6.L)*(long double)ubt2+(8*-8.L*(long double)lbt2)*(long double)pc+cpowl((long double)lbt2,2.L)+6.L*(long double)lbt2-7.L)+(2.L*(long double)lbt1-1.L)*(long double)ubt2+(1*-2.L*(long double)lbt1)*(long double)lbt2+2.L*(long double)lbt1-1.L)/(2.L*(long double)ubt2-2.L*(long double)lbt2+2.L))+0.00000001);
         if (lbt1 >= 0 && 2 - NMAX + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -1 - lbt1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  

@@ -31,6 +31,7 @@
 #include <isl/set.h>
 #include <isl/space_type.h>
 
+#include <trahrhe/expr.h>
 #include <trahrhe/internal.h>
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
@@ -933,7 +934,7 @@ static int trahrhe_emit_dichotomic_function(isl_set *input_set,
 }
 
 static int trahrhe_emit_closed_form_function(isl_set *input_set,
-											 char *trahrhe_expressions,
+											 const trahrhe_expr_t *expr,
 											 FILE *input_header_file,
 											 unsigned mode);
 
@@ -955,10 +956,9 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
  * equals x, i.e. exactly what the dichotomic search probes, so the result is
  * always the one of the dichotomic search.
  */
-int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
-													  char *trahrhe_expressions,
-													  FILE *input_header_file,
-													  unsigned mode) {
+int isl_set_and_trahrhe_expressions_to_c_function_str(
+	isl_set *input_set, const trahrhe_expr_t *expr, FILE *input_header_file,
+	unsigned mode) {
 	FILE *f = input_header_file;
 	fprintf(f, "#ifndef TRAHRHE_NO_SOLUTION\n"
 			   "#include <limits.h>\n"
@@ -973,8 +973,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 			   "#define TRAHRHE_FALLBACK(function_name) ((void)0)\n"
 			   "#endif\n\n");
 
-	if (trahrhe_emit_closed_form_function(input_set, trahrhe_expressions, f,
-										  mode) != 0 ||
+	if (trahrhe_emit_closed_form_function(input_set, expr, f, mode) != 0 ||
 		trahrhe_emit_dichotomic_function(input_set, f, mode, "_dichotomy") !=
 			0) {
 		return -1;
@@ -1026,7 +1025,7 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(isl_set *input_set,
 }
 
 static int trahrhe_emit_closed_form_function(isl_set *input_set,
-											 char *trahrhe_expressions,
+											 const trahrhe_expr_t *expr,
 											 FILE *input_header_file,
 											 unsigned mode) {
 
@@ -1075,114 +1074,84 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 
 	fprintf(input_header_file, "    long int %s;\n\n", main_var);
 
-	_IF_DEBUG(
-		fprintf(stderr, "trahrhe_expressions: %s\n", trahrhe_expressions));
+	for (size_t i = 0; i < trahrhe_expr_n_piece(expr); i++) {
+		const trahrhe_expr_piece_t *piece = trahrhe_expr_get_piece(expr, i);
+		char *rank_min = trahrhe_rank_bound_to_c(piece->rank_min);
+		char *rank_max = trahrhe_rank_bound_to_c(piece->rank_max);
+		char *domain = trahrhe_set_to_c_cond(piece->domain);
+		char *check = trahrhe_set_to_c_cond(piece->check);
+		if (rank_min == nullptr || rank_max == nullptr || domain == nullptr ||
+			check == nullptr) {
+			fprintf(stderr, "Error: Failed to print a trahrhe expression\n");
+			free(rank_min);
+			free(rank_max);
+			free(domain);
+			free(check);
+			free(function_name);
+			free(ranking_function_name);
+			isl_printer_free(p);
+			return -1;
+		}
 
-	// get the lenght of the list to iterate through it
-	int nb_expression = trahrhe_count_chars(trahrhe_expressions, ';');
+		const char *start_check = check;
+		const char *start_expr = piece->value;
+		while (*start_check == ' ')
+			start_check++;
+		while (*start_expr == ' ')
+			start_expr++;
 
-	char *start_expr;
-	char *start_cond_expr;
-	char *start_cond;
-	char *context = nullptr; // For strtok_r
-	char *token;
+		/* the value converted to C */
+		char *buffer = nullptr;
+		if (strlen(start_expr) ==
+			1) // test to exclude the "0" case that the parser doesnt handle
+			   // (may be too general but works fine)
+		{
+			buffer = strdup(start_expr);
+		} else {
+			// Use Maxima2Cfloat parser to convert Maxima syntax to C
+			// syntax
+			char *input_str = calloc(strlen(start_expr) + 2, sizeof(char));
+			snprintf(input_str, strlen(start_expr) + 2, "%s;", start_expr);
 
-	token = strtok_r(trahrhe_expressions, ";", &context);
-
-	if (token == nullptr) {
-		/* no expression at all (maxima found no solution) */
-		fprintf(input_header_file, "    return TRAHRHE_NO_SOLUTION;\n"
-								   "}\n");
-		free(function_name);
-		free(ranking_function_name);
-		isl_printer_free(p);
-		return 0;
-	} else if (!strchr(token, '?')) {
-		fprintf(input_header_file,
-				"    return %s;\n"
-				"}\n",
-				token);
-		free(function_name);
-		free(ranking_function_name);
-		isl_printer_free(p);
-		return 0;
-	} else {
-		// Loop through the polynomials
-		for (int i = 0; i < nb_expression; i++) {
-			char *subcontext = nullptr;
-			// Split the token into expression and condition based on '?'
-			start_cond = strtok_r(token, "?", &subcontext);
-			start_cond_expr = strtok_r(nullptr, "!", &subcontext);
-			start_expr = strtok_r(nullptr, "?", &subcontext);
-
-			// Trim spaces
-			while (*start_expr == ' ')
-				start_expr++;
-			while (*start_cond_expr == ' ')
-				start_cond_expr++;
-			while (*start_cond == ' ')
-				start_cond++;
-
-			if (strlen(start_expr) ==
-				1) // test to exclude the "0" case that the parser doesnt handle
-				   // (may be too general but works fine)
-			{
-				fprintf(input_header_file,
-						"    if(%s)\n"
-						"    {\n"
-						"        %s = %s;\n"
-						"        if %s\n"
-						"          return %s;\n"
-						"    }\n",
-						start_cond, main_var, start_expr, start_cond_expr,
-						main_var);
-			} else {
-				// Use Maxima2Cfloat parser to convert Maxima syntax to C
-				// syntax
-				char *input_str = calloc(strlen(start_expr) + 2, sizeof(char));
-				snprintf(input_str, strlen(start_expr) + 2, "%s;", start_expr);
-
-				char *buffer = nullptr;
-
-				YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
-				int rv = maxima2cfloat_parse(&buffer);
-				if (rv != 0) {
-					fprintf(stderr, "Error parsing input string: %s\n%s\n",
-							rv == 1	  ? "syntax error"
-							: rv == 2 ? "memory exhaustion"
-									  : "unknown error",
-							input_str);
-					maxima2cfloat__delete_buffer(buf);
-					maxima2cfloat_lex_destroy();
-					free(input_str);
-					free(buffer);
-					free(function_name);
-					free(ranking_function_name);
-					isl_printer_free(p);
-					return -1;
-				}
-
-
-				fprintf(input_header_file,
-						"    if(%s)\n"
-						"    {\n"
-						"        %s = %s;\n"
-						"        if %s\n"
-						"          return %s;\n"
-						"    }\n",
-						start_cond, main_var, buffer, start_cond_expr,
-						main_var);
-
-				maxima2cfloat__delete_buffer(buf);
-				maxima2cfloat_lex_destroy();
-
+			YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
+			int rv = maxima2cfloat_parse(&buffer);
+			maxima2cfloat__delete_buffer(buf);
+			maxima2cfloat_lex_destroy();
+			if (rv != 0) {
+				fprintf(stderr, "Error parsing input string: %s\n%s\n",
+						rv == 1	  ? "syntax error"
+						: rv == 2 ? "memory exhaustion"
+								  : "unknown error",
+						input_str);
 				free(input_str);
 				free(buffer);
+				free(rank_min);
+				free(rank_max);
+				free(domain);
+				free(check);
+				free(function_name);
+				free(ranking_function_name);
+				isl_printer_free(p);
+				return -1;
 			}
-
-			// Get the next token for the loop
-			token = strtok_r(nullptr, ";", &context);
+			free(input_str);
 		}
+
+		fprintf(input_header_file,
+				"    if((%s <= pc) && (pc <= %s) && (%s) )\n"
+				"    {\n"
+				"        %s = %s;\n"
+				"        if %s \n"
+				"          return %s;\n"
+				"    }\n",
+				rank_min, rank_max, domain, main_var, buffer, start_check,
+				main_var);
+
+		free(buffer);
+		free(rank_min);
+		free(rank_max);
+		free(domain);
+		free(check);
 	}
 
 	/* no case applies: let the caller fall back to the dichotomic search */
@@ -1201,7 +1170,8 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 int generate_header(__isl_keep isl_set *input_set,
 					__isl_keep isl_pw_qpolynomial *input_ehrhart,
 					__isl_keep isl_pw_qpolynomial *input_ranking,
-					char **trahrhe_expressions, FILE *header_file) {
+					const trahrhe_expr_list_t *trahrhe_expressions,
+					FILE *header_file) {
 
 	isl_size _nb_var = isl_set_dim(input_set, isl_dim_out);
 	if (_nb_var < 0) {
@@ -1236,9 +1206,10 @@ int generate_header(__isl_keep isl_set *input_set,
 											   header_file);
 
 	for (size_t i = 1; i < nb_var + 1 && rc == 0; i++) {
-		if (trahrhe_expressions[i - 1] != nullptr) {
+		if (trahrhe_expr_list_get(trahrhe_expressions, i - 1) != nullptr) {
 			rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
-				input_set, trahrhe_expressions[i - 1], header_file, i);
+				input_set, trahrhe_expr_list_get(trahrhe_expressions, i - 1),
+				header_file, i);
 		} else {
 			rc |= isl_set_to_c_dichotomic_function_str(input_set, header_file,
 													   i);
@@ -1256,7 +1227,8 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 						   isl_set **input_tiling_set,
 						   isl_pw_qpolynomial **input_tiling_ehrhart,
 						   isl_pw_qpolynomial **input_tiling_ranking,
-						   int input_tiling_level, char **trahrhe_expressions,
+						   int input_tiling_level,
+						   const trahrhe_expr_list_t *trahrhe_expressions,
 						   FILE *header_file, int gen_header_level) {
 
 	fprintf(header_file,
@@ -1286,9 +1258,10 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 		rc |= isl_pw_qpolynomial_to_c_function_str(input_ranking, input_set, 3,
 												   header_file);
 
-		if (trahrhe_expressions[0] != nullptr) {
+		if (trahrhe_expr_list_get(trahrhe_expressions, 0) != nullptr) {
 			rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
-				input_set, trahrhe_expressions[0], header_file, 0);
+				input_set, trahrhe_expr_list_get(trahrhe_expressions, 0),
+				header_file, 0);
 		} else {
 			rc |= isl_set_to_c_dichotomic_function_str(input_set, header_file,
 													   0);
@@ -1307,9 +1280,10 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			rc |= isl_pw_qpolynomial_to_c_function_str(
 				input_tiling_ranking[i], input_tiling_set[i], 3, header_file);
 
-			if (trahrhe_expressions[i + 1] != nullptr) {
+			if (trahrhe_expr_list_get(trahrhe_expressions, i + 1) != nullptr) {
 				rc |= isl_set_and_trahrhe_expressions_to_c_function_str(
-					input_tiling_set[i], trahrhe_expressions[i + 1],
+					input_tiling_set[i],
+					trahrhe_expr_list_get(trahrhe_expressions, i + 1),
 					header_file, 0);
 			} else {
 				rc |= isl_set_to_c_dichotomic_function_str(input_tiling_set[i],
@@ -1395,7 +1369,8 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 }
 
 // Proper print to display the Trahrhe expressions
-void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
+void print_trahrhe_expressions(FILE *fd,
+							   const trahrhe_expr_list_t *trahrhe_expressions,
 							   isl_set *set, int nb_var) {
 	for (int i = 0; i < nb_var; i++) {
 		fprintf(fd,
@@ -1403,55 +1378,35 @@ void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
 				"-------------------------------\n",
 				isl_set_get_dim_name(set, isl_dim_set, i));
 
-		if (trahrhe_expressions[i] != nullptr) {
-			char *local_copy = strdup(trahrhe_expressions[i]);
-
-			int nb_expression = trahrhe_count_chars(local_copy, ';');
-
-			char *start_expr;
-			char *start_cond;
-			char *token_ctx = nullptr; // For strtok_r
-			char *token;
-
-			token = strtok_r(local_copy, ";", &token_ctx);
-
-			if (!strchr(token, '?')) {
-				fprintf(fd,
-						"Case no. %d\n"
-						"----------\n"
-						"Trahrhe Expression :\n"
-						"    %s\n\n",
-						i, token);
-			} else {
-				// Loop through the polynomials
-				for (int j = 0; j < nb_expression; j++) {
-					// Split the token into expression and condition based on
-					// '?'
-					char *cond_ctx = nullptr;
-					start_cond = strtok_r(token, "?", &cond_ctx);
-					start_expr = strtok_r(nullptr, "?", &cond_ctx);
-
-					// Trim spaces
-					while (*start_expr == ' ') {
-						start_expr++;
-					}
-					while (*start_cond == ' ') {
-						start_cond++;
-					}
-					fprintf(fd,
-							"Case no. %d\n"
-							"----------\n"
-							"Validity domain :\n"
-							"    %s\n"
-							"Trahrhe Expression :\n"
-							"    %s\n\n",
-							j, start_cond, start_expr);
-
-					// Get the next token for the loop
-					token = strtok_r(nullptr, ";", &token_ctx);
-				}
-			}
-			free(local_copy);
+		const trahrhe_expr_t *expr =
+			trahrhe_expr_list_get(trahrhe_expressions, (size_t)i);
+		for (size_t j = 0; j < trahrhe_expr_n_piece(expr); j++) {
+			const trahrhe_expr_piece_t *piece = trahrhe_expr_get_piece(expr, j);
+			char *domain = isl_set_to_str(piece->domain);
+			char *rank_min = isl_pw_qpolynomial_to_str(piece->rank_min);
+			char *rank_max = isl_pw_qpolynomial_to_str(piece->rank_max);
+			char *check = isl_set_to_str(piece->check);
+			const char *value = piece->value;
+			while (*value == ' ')
+				value++;
+			fprintf(fd,
+					"Case no. %zu\n"
+					"----------\n"
+					"Validity domain :\n"
+					"    %s\n"
+					"First rank (rank_min <= pc) :\n"
+					"    %s\n"
+					"Last rank (pc <= rank_max) :\n"
+					"    %s\n"
+					"Trahrhe Expression :\n"
+					"    %s\n"
+					"Valid if :\n"
+					"    %s\n\n",
+					j, domain, rank_min, rank_max, value, check);
+			free(domain);
+			free(rank_min);
+			free(rank_max);
+			free(check);
 		}
 	}
 }

@@ -211,13 +211,13 @@ static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b_closed_
         if (lbvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + very_long_iterator_b >= 0 && ubvery_long_iterator_a - very_long_iterator_b >= 0)  
           return very_long_iterator_b;
     }
-    if(( (((2 - lbvery_long_iterator_a) + ubvery_long_iterator_a))  <= pc) && (pc <=  (((lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a)) )  && ((-2 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
+    if(( (((2 - lbvery_long_iterator_a) + ubvery_long_iterator_a))  <= pc) && (pc <=  (((lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a)) ) && ((-2 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
     {
         very_long_iterator_b = floorl(creall(((long double)pc-1.L)/((long double)ubvery_long_iterator_a-(long double)lbvery_long_iterator_a+1.L))+0.00000001);
         if (-lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -1 + very_long_iterator_b >= 0 && -1 + lbvery_long_iterator_a - very_long_iterator_b >= 0)  
           return very_long_iterator_b;
     }
-    if(( (((1 + lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a))  <= pc) && (pc <=  (((1 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + (2 + lbvery_long_iterator_a) * ubvery_long_iterator_a)) )  && ((-1 + lbvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
+    if(( (((1 + lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a))  <= pc) && (pc <=  (((1 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + (2 + lbvery_long_iterator_a) * ubvery_long_iterator_a)) ) && ((-1 + lbvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
     {
         very_long_iterator_b = floorl(creall(((long double)pc-1.L)/((long double)ubvery_long_iterator_a-(long double)lbvery_long_iterator_a+1.L))+0.00000001);
         if (-1 + lbvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0 && 1 + lbvery_long_iterator_a - very_long_iterator_b >= 0)  
@@ -229,7 +229,7 @@ static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b_closed_
         if (-1 + very_long_iterator_b == 0 && lbvery_long_iterator_a == 0 && -2 + ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0)  
           return very_long_iterator_b;
     }
-    if(( (((1 + lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a))  <= pc) && (pc <=  ((1 + (1 - lbvery_long_iterator_a) * ubvery_long_iterator_a + ubvery_long_iterator_a*ubvery_long_iterator_a)) )  && ((-1 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && 1 + lbvery_long_iterator_a - ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
+    if(( (((1 + lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + lbvery_long_iterator_a * ubvery_long_iterator_a))  <= pc) && (pc <=  ((1 + (1 - lbvery_long_iterator_a) * ubvery_long_iterator_a + ubvery_long_iterator_a*ubvery_long_iterator_a)) ) && ((-1 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && 1 + lbvery_long_iterator_a - ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0) ) )
     {
         very_long_iterator_b = floorl(creall(((long double)pc-1.L)/((long double)ubvery_long_iterator_a-(long double)lbvery_long_iterator_a+1.L))+0.00000001);
         if (-1 + lbvery_long_iterator_a >= 0 && 1 + lbvery_long_iterator_a - ubvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0 && ubvery_long_iterator_a - very_long_iterator_b >= 0)  

@@ -33,6 +33,12 @@ typedef enum {
 
 typedef struct trahrhe_context trahrhe_context_t;
 
+/* closed forms of the inverted ranking polynomials, see
+ * trahrhe_get_inverted_polynomials_expr() */
+typedef struct trahrhe_expr_list trahrhe_expr_list_t;
+typedef struct trahrhe_expr trahrhe_expr_t;
+typedef struct trahrhe_expr_piece trahrhe_expr_piece_t;
+
 /**************************************************************************
  *                  	   Context functions
  ************************************************************************ */
@@ -180,16 +186,91 @@ __isl_keep isl_pw_qpolynomial **
 trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len);
 
 /**
- * @brief Compute the trahrhe expressions for the given context.
+ * @brief Compute the trahrhe expressions (closed forms of the inverted
+ * ranking polynomials) for the given context.
+ * The list has one entry per dimension. Without tiling, entry i inverts
+ * dimension i. With tiling, entry i (i < tile level) inverts tiling level i.
+ * An entry is NULL when it has no closed form (dichotomy enabled): the
+ * dichotomic search is generated instead.
  * @param context Pointer to the context.
- * @param[out] len Pointer to store the number of trahrhe expressions.
- * @return char ** Pointer to an array of char * to store the trahrhe
- * expressions.
- * @note The caller is responsible for freeing the polynomials array and its
- * elements.
+ * @return The list of expressions, or NULL on error. The caller frees it
+ * with trahrhe_expr_list_free(), before freeing the context: its isl
+ * objects belong to the isl_ctx of the context.
  */
-char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
-											 size_t *len);
+trahrhe_expr_list_t *
+trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context);
+
+/**
+ * @brief Free a list of trahrhe expressions. Must be called before the
+ * context that computed it is freed. NULL is accepted.
+ */
+void trahrhe_expr_list_free(trahrhe_expr_list_t *list);
+
+/**
+ * @brief Number of entries in the list (0 if list is NULL).
+ */
+size_t trahrhe_expr_list_size(const trahrhe_expr_list_t *list);
+
+/**
+ * @brief Entry i of the list.
+ * @return The expression, owned by the list, or NULL if the entry has no
+ * closed form, i is out of range or list is NULL.
+ */
+const trahrhe_expr_t *trahrhe_expr_list_get(const trahrhe_expr_list_t *list,
+											size_t i);
+
+/**
+ * @brief Number of pieces (cases) of an expression (0 if expr is NULL).
+ */
+size_t trahrhe_expr_n_piece(const trahrhe_expr_t *expr);
+
+/**
+ * @brief Piece i of an expression.
+ * A piece applies when rank_min <= pc <= rank_max and the parameters belong
+ * to its domain. Its value then gives the main variable, and the piece is
+ * used if the result belongs to its check set.
+ * @return The piece, owned by the expression, or NULL if i is out of range
+ * or expr is NULL.
+ */
+const trahrhe_expr_piece_t *trahrhe_expr_get_piece(const trahrhe_expr_t *expr,
+												   size_t i);
+
+/**
+ * @brief Lower rank bound of a piece: the ranking polynomial at the lexmin
+ * of the piece.
+ * @return A copy, to be freed by the caller, or NULL if piece is NULL.
+ */
+__isl_give isl_pw_qpolynomial *
+trahrhe_expr_piece_get_rank_min(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Upper rank bound of a piece: the ranking polynomial at the lexmax
+ * of the piece.
+ * @return A copy, to be freed by the caller, or NULL if piece is NULL.
+ */
+__isl_give isl_pw_qpolynomial *
+trahrhe_expr_piece_get_rank_max(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Constraints on the parameters (and outer variables) of a piece.
+ * @return A copy, to be freed by the caller, or NULL if piece is NULL.
+ */
+__isl_give isl_set *
+trahrhe_expr_piece_get_domain(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Constraints a value computed by the piece must satisfy (the domain
+ * constraints, including the main variable).
+ * @return A copy, to be freed by the caller, or NULL if piece is NULL.
+ */
+__isl_give isl_set *
+trahrhe_expr_piece_get_check(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Closed form of the main variable for a piece, in maxima syntax.
+ * @return A string owned by the piece, or NULL if piece is NULL.
+ */
+const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece);
 
 /**************************************************************************
  *                        Codegen functions
@@ -198,15 +279,13 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
  * @brief Generate a C header file that contains all the trahrhe computations
  * @param context Pointer to the context.
  * @param output_path Stream the header is written to.
- * @param ntrahrhe_expressions Number of expressions in trahrhe_expressions.
  * @param trahrhe_expressions Expressions returned by
- * trahrhe_get_inverted_polynomials_expr().
+ * trahrhe_get_inverted_polynomials_expr() for this context. They are not
+ * modified: the header can be generated several times.
  * @return 0 on success, -1 on error.
  */
-int trahrhe_generate_header(trahrhe_context_t *context,
-							FILE *const output_path,
-							size_t ntrahrhe_expressions,
-							char **trahrhe_expressions);
+int trahrhe_generate_header(trahrhe_context_t *context, FILE *const output_path,
+							const trahrhe_expr_list_t *trahrhe_expressions);
 
 /**************************************************************************
  *                        Printing functions
@@ -216,9 +295,9 @@ int trahrhe_generate_header(trahrhe_context_t *context,
 void trahrhe_legacy_print_pw_qpolynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
 										 int polynomial_type);
 
-void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
-										char **trahrhe_expressions,
-										size_t nexpr);
+void trahrhe_legacy_print_inverted_expr(
+	FILE *fp, trahrhe_context_t *ctx,
+	const trahrhe_expr_list_t *trahrhe_expressions);
 
 #ifdef __cplusplus
 }

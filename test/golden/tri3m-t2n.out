@@ -171,15 +171,252 @@ Trahrhe expressions:
 -------------------------------
 Case no. 0
 ----------
+Validity domain :
+    [N, M] -> {  : N >= 2 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (3 + 2 * M) : i = 1 and j = 1 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = -1 + N and k = M and N >= 2 and M >= 0 }
 Trahrhe Expression :
-    ( ((3 + 2 * M))  <= pc) && (pc <=  ((((N + N*N) + (N + N*N) * M))/2) ) && ((-2 + N >= 0 && M >= 0) ) 
+    (sqrt((8*M+8)*pc-7*M^2-22*M-15)-M-1)/(2*M+2)
+Valid if :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M] -> {  : N >= 2 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (2 + M) : i = 1 and j = 0 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1 - 1/2 * N + 1/2 * N^2) + (1 - 1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = 0 and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (sqrt((8*M+8)*pc+M^2-6*M-7)-M-1)/(2*M+2)
+Valid if :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M] -> {  : N > 0 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 0 and N > 0 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (1 + M) : i = 0 and j = 0 and k = M and N > 0 and M >= 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and N > 0 and M >= 0 }
 
 ==== j Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi >= 0 and 3 + lbi <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((3 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi^2) + ((2 + 2 * M) + (1 + M) * lbi) * ubi) : j = 2 + lbi and i = 3 + lbi and k = 0 and M >= 0 and lbi >= 0 and 3 + lbi <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) : j = -1 + ubi and i = ubi and k = M and M >= 0 and lbi >= 0 and 3 + lbi <= ubi < N }
+Trahrhe Expression :
+    -((sqrt((4*M^2+8*M+4)*ubi^2+(12*M^2+24*M+12)*ubi+(-(8*M)-8)*pc+(-(4*M^2)-8*M-4)*lbi^2+(-(4*M^2)-8*M-4)*lbi+17*M^2+42*M+25)+(-(2*M)-2)*ubi-3*M-3)/(2*M+2))
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 0 and ubi < N and 2 + lbi <= j < ubi }
+
 Case no. 1
 ----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi >= 0 and 2 + lbi <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + M) + (-1 - M) * lbi + (-1 - M) * lbi^2) + ((2 + 2 * M) + (1 + M) * lbi) * ubi) : j = 2 + lbi and i = 2 + lbi and k = 0 and M >= 0 and lbi >= 0 and 2 + lbi <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) : j = ubi and i = ubi and k = M and M >= 0 and lbi >= 0 and 2 + lbi <= ubi < N }
 Trahrhe Expression :
-    ( ((((3 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + ((2 + 2 * M) + (1 + M) * lbi) * ubi))  <= pc) && (pc <=  (((((-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi))/2) ) && ((M >= 0 && lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) 
+    -((sqrt((4*M^2+8*M+4)*ubi^2+(12*M^2+24*M+12)*ubi+(-(8*M)-8)*pc+(-(4*M^2)-8*M-4)*lbi^2+(-(4*M^2)-8*M-4)*lbi+9*M^2+26*M+17)+(-(2*M)-2)*ubi-3*M-3)/(2*M+2))
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 0 and ubi < N and 2 + lbi <= j <= ubi }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi >= 2 and lbi < ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((3 + 2 * M) + (-1 - M) * lbi) + (1 + M) * ubi) : j = 1 and i = 1 + lbi and k = 0 and M >= 0 and lbi >= 2 and lbi < ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) * lbi + (-1 - M) * lbi^2) + (1 + M) * lbi * ubi) : j = -1 + lbi and i = ubi and k = M and M >= 0 and lbi >= 2 and lbi < ubi < N }
+Trahrhe Expression :
+    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi < ubi < N and 0 < j < lbi }
+
+Case no. 3
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi > 0 and 3 + lbi <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + M) + (1 + M) * lbi + (-1 - M) * lbi^2) + (1 + M) * lbi * ubi) : j = lbi and i = 1 + lbi and k = 0 and M >= 0 and lbi > 0 and 3 + lbi <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (-1 - M) * lbi + (-1 - M) * lbi^2) + ((2 + 2 * M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = ubi and k = M and M >= 0 and lbi > 0 and 3 + lbi <= ubi < N }
+Trahrhe Expression :
+    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi > 0 and 3 + lbi <= ubi < N and lbi <= j <= 1 + lbi }
+
+Case no. 4
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : lbi = 0 and M >= 0 and 3 <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> ((3 + 2 * M) + (1 + M) * ubi) : lbi = 0 and j = 1 and i = 2 and k = 0 and M >= 0 and 3 <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> ((1 + M) + (2 + 2 * M) * ubi) : lbi = 0 and j = 1 and i = ubi and k = M and M >= 0 and 3 <= ubi < N }
+Trahrhe Expression :
+    1
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : lbi = 0 and j = 1 and M >= 0 and 3 <= ubi < N }
+
+Case no. 5
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi > 0 and lbi < ubi <= 2 + lbi and ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + M) + (1 + M) * lbi + (-1 - M) * lbi^2) + (1 + M) * lbi * ubi) : j = lbi and i = 1 + lbi and k = 0 and M >= 0 and lbi > 0 and lbi < ubi <= 2 + lbi and ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (1 + M) * lbi) + (-1 - M) * lbi * ubi + (1 + M) * ubi^2) : j = -1 + ubi and i = ubi and k = M and M >= 0 and lbi > 0 and lbi < ubi <= 2 + lbi and ubi < N }
+Trahrhe Expression :
+    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi > 0 and ubi <= 2 + lbi and ubi < N and lbi <= j < ubi }
+
+Case no. 6
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : lbi = 0 and ubi = 2 and N >= 3 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (5 + 4 * M) : lbi = 0 and ubi = 2 and j = 1 and i = 2 and k = 0 and N >= 3 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (5 + 5 * M) : lbi = 0 and ubi = 2 and j = 1 and i = 2 and k = M and N >= 3 and M >= 0 }
+Trahrhe Expression :
+    1
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : lbi = 0 and ubi = 2 and j = 1 and N >= 3 and M >= 0 }
+
+Case no. 7
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi >= 2 and lbi <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi) : j = 1 and i = lbi and k = 0 and M >= 0 and lbi >= 2 and lbi <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) * lbi + (-1 - M) * lbi^2) + ((-1 - M) + (1 + M) * lbi) * ubi) : j = -1 + lbi and i = lbi and k = M and M >= 0 and lbi >= 2 and lbi <= ubi < N }
+Trahrhe Expression :
+    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi <= ubi < N and 0 < j < lbi }
+
+Case no. 8
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : ubi = lbi and M >= 0 and 2 <= lbi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (1 + (1 + M) * lbi) : ubi = lbi and j = lbi and i = lbi and k = 0 and M >= 0 and 2 <= lbi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> ((1 + M) + (1 + M) * lbi) : ubi = lbi and j = lbi and i = lbi and k = M and M >= 0 and 2 <= lbi < N }
+Trahrhe Expression :
+    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : ubi = lbi and j = lbi and M >= 0 and 2 <= lbi < N }
+
+Case no. 9
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi >= 2 and lbi < ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> ((1 + (1 + M) * lbi + (-1 - M) * lbi^2) + (1 + M) * lbi * ubi) : j = lbi and i = lbi and k = 0 and M >= 0 and lbi >= 2 and lbi < ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) + (-1 - M) * lbi^2) + ((1 + M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = 1 + lbi and k = M and M >= 0 and lbi >= 2 and lbi < ubi < N }
+Trahrhe Expression :
+    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 2 and lbi < ubi < N and lbi <= j <= 1 + lbi }
+
+Case no. 10
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : lbi = 1 and ubi = 1 and N >= 2 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (2 + M) : lbi = 1 and ubi = 1 and j = 1 and i = 1 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (2 + 2 * M) : lbi = 1 and ubi = 1 and j = 1 and i = 1 and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    1
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : lbi = 1 and ubi = 1 and j = 1 and N >= 2 and M >= 0 }
+
+Case no. 11
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and 0 <= lbi <= 1 and lbi < ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi) : j = 1 and i = 1 and k = 0 and M >= 0 and 0 <= lbi <= 1 and lbi < ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) + (-1 - M) * lbi^2) + ((1 + M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = 1 + lbi and k = M and M >= 0 and 0 <= lbi <= 1 and lbi < ubi < N }
+Trahrhe Expression :
+    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi <= 1 and lbi < ubi < N and 0 < j <= 1 + lbi }
+
+Case no. 12
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi > 0 and lbi < ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (2 + M) : j = 0 and i = 1 + lbi and k = 0 and M >= 0 and lbi > 0 and lbi < ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) : j = 0 and i = ubi and k = M and M >= 0 and lbi > 0 and lbi < ubi < N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : j = 0 and M >= 0 and lbi > 0 and lbi < ubi < N }
+
+Case no. 13
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : lbi = 0 and M >= 0 and 0 < ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (2 + M) : lbi = 0 and j = 0 and i = 1 and k = 0 and M >= 0 and 0 < ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> ((1 + M) + (1 + M) * ubi) : lbi = 0 and j = 0 and i = ubi and k = M and M >= 0 and 0 < ubi < N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : lbi = 0 and j = 0 and M >= 0 and 0 < ubi < N }
+
+Case no. 14
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : M >= 0 and lbi > 0 and lbi <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> 1 : j = 0 and i = lbi and k = 0 and M >= 0 and lbi > 0 and lbi <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (1 + M) : j = 0 and i = lbi and k = M and M >= 0 and lbi > 0 and lbi <= ubi < N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : j = 0 and M >= 0 and lbi > 0 and lbi <= ubi < N }
+
+Case no. 15
+----------
+Validity domain :
+    [N, M, lbi, ubi] -> {  : lbi = 0 and M >= 0 and 0 <= ubi < N }
+First rank (rank_min <= pc) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> 1 : lbi = 0 and j = 0 and i = 0 and k = 0 and M >= 0 and 0 <= ubi < N }
+Last rank (pc <= rank_max) :
+    [N, M, lbi, ubi] -> { [j, i, k] -> (1 + M) : lbi = 0 and j = 0 and i = 0 and k = M and M >= 0 and 0 <= ubi < N }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, lbi, ubi, j] -> {  : lbi = 0 and j = 0 and M >= 0 and 0 <= ubi < N }
 
 ==== k Trahrhe expressions ====
 -------------------------------

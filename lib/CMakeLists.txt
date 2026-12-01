@@ -32,6 +32,7 @@ set(TRAHRHE_SOURCES
     trahrhe/legacy/math.c
     trahrhe/legacy/codegen.c
     trahrhe/internal.c
+    trahrhe/expr.c
     trahrhe/util.c
     ${BISON_Maxima2CfloatParser_OUTPUTS}
     ${FLEX_Maxima2CfloatLexer_OUTPUTS})
@@ -57,5 +58,5 @@ target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 
 # warnings for our own sources only (not the generated parser)
 set_source_files_properties(
-  trahrhe.c trahrhe/legacy/math.c trahrhe/legacy/codegen.c trahrhe/internal.c
+  trahrhe.c trahrhe/legacy/math.c trahrhe/legacy/codegen.c trahrhe/internal.c trahrhe/expr.c
   trahrhe/util.c PROPERTIES COMPILE_OPTIONS "${TRAHRHE_WARNING_FLAGS}")

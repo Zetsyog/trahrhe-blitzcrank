@@ -35,13 +35,55 @@ Trahrhe expressions:
 -------------------------------
 Case no. 0
 ----------
+Validity domain :
+    [LONG_PARAMETER_NAME] -> {  : LONG_PARAMETER_NAME >= 2 }
+First rank (rank_min <= pc) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 2 : very_long_iterator_a = 1 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME >= 2 }
+Last rank (pc <= rank_max) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2) : very_long_iterator_a = -1 + LONG_PARAMETER_NAME and very_long_iterator_b = -1 + LONG_PARAMETER_NAME and LONG_PARAMETER_NAME >= 2 }
 Trahrhe Expression :
-    ( (2)  <= pc) && (pc <=  (((LONG_PARAMETER_NAME + LONG_PARAMETER_NAME*LONG_PARAMETER_NAME))/2) ) && ((-2 + LONG_PARAMETER_NAME >= 0) ) 
+    (sqrt(8*pc-7)-1)/2
+Valid if :
+    [LONG_PARAMETER_NAME, very_long_iterator_a] -> {  : 0 < very_long_iterator_a < LONG_PARAMETER_NAME }
+
+Case no. 1
+----------
+Validity domain :
+    [LONG_PARAMETER_NAME] -> {  : LONG_PARAMETER_NAME > 0 }
+First rank (rank_min <= pc) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 1 : very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 }
+Last rank (pc <= rank_max) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 1 : very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [LONG_PARAMETER_NAME, very_long_iterator_a] -> {  : very_long_iterator_a = 0 and LONG_PARAMETER_NAME > 0 }
 
 ==== very_long_iterator_b Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [LONG_PARAMETER_NAME, very_long_iterator_a] -> {  : 0 < very_long_iterator_a < LONG_PARAMETER_NAME }
+First rank (rank_min <= pc) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 2 : very_long_iterator_a = 1 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME >= 2 }
+Last rank (pc <= rank_max) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2) : very_long_iterator_a = -1 + LONG_PARAMETER_NAME and very_long_iterator_b = -1 + LONG_PARAMETER_NAME and LONG_PARAMETER_NAME >= 2 }
+Trahrhe Expression :
+    -((very_long_iterator_a^2+very_long_iterator_a-2*pc+2)/2)
+Valid if :
+    [LONG_PARAMETER_NAME, very_long_iterator_a, very_long_iterator_b] -> {  : 0 < very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a }
+
 Case no. 1
 ----------
+Validity domain :
+    [LONG_PARAMETER_NAME, very_long_iterator_a] -> {  : very_long_iterator_a = 0 and LONG_PARAMETER_NAME > 0 }
+First rank (rank_min <= pc) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 1 : very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 }
+Last rank (pc <= rank_max) :
+    [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] -> 1 : very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 }
 Trahrhe Expression :
-    ( (2)  <= pc) && (pc <=  (((LONG_PARAMETER_NAME + LONG_PARAMETER_NAME*LONG_PARAMETER_NAME))/2) ) && ((-1 + very_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - very_long_iterator_a >= 0) ) 
+    0
+Valid if :
+    [LONG_PARAMETER_NAME, very_long_iterator_a, very_long_iterator_b] -> {  : very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 }
 

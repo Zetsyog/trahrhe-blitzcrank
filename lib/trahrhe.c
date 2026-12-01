@@ -24,6 +24,7 @@
 #include <isl/set.h>
 #include <isl/space_type.h>
 
+#include <trahrhe/expr.h>
 #include <trahrhe/internal.h>
 #include <trahrhe/trahrhe.h>
 
@@ -231,23 +232,17 @@ trahrhe_get_ranking_polynomials(trahrhe_context_t *context, size_t *len) {
 	return context->ranking_polynomials;
 }
 
-char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
-											 size_t *len) {
-	if (!trahrhe_check_ready(context, len)) {
+trahrhe_expr_list_t *
+trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context) {
+	size_t len = 0;
+	if (!trahrhe_check_ready(context, &len)) {
 		return nullptr;
 	}
 	size_t ndim = isl_set_dim(context->input_domain, isl_dim_set);
 
 	if (context->use_dichotomy) {
-		char **expr_list = calloc(ndim, sizeof(char *));
-		if (expr_list == nullptr) {
-			TRAHRHE_LOG_ERROR(
-				context, "Failed to allocate memory for trahrhe expressions");
-			return nullptr;
-		}
-
-		*len = ndim;
-		return expr_list;
+		/* no closed form: every entry is NULL */
+		return trahrhe_expr_list_alloc(ndim);
 	}
 
 	size_t nset = 0;
@@ -265,12 +260,7 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		return nullptr;
 	}
 
-	char **expr_list = calloc(ndim, sizeof(char *));
-	if (expr_list == nullptr) {
-		TRAHRHE_LOG_ERROR(context,
-						  "Failed to allocate memory for trahrhe expressions");
-		return nullptr;
-	}
+	trahrhe_expr_list_t *expr_list = trahrhe_expr_list_alloc(ndim);
 
 	/*
 		In all case we have one trahrhe expression for each dimension
@@ -280,14 +270,14 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 	bool error = false;
 	if (context->tile_level == 0) {
 		for (size_t i = 0; i < ndim && !error; i++) {
-			expr_list[i] =
+			expr_list->exprs[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(context->input_domain), ranking_polynomials[0],
 					i, context->tile_level, &error);
 		}
 	} else {
 		for (size_t i = 0; i < context->tile_level && !error; i++) {
-			expr_list[i] =
+			expr_list->exprs[i] =
 				transform_ranking_polynomials_into_trahrhe_expressions(
 					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
 					context->tile_level, &error);
@@ -298,14 +288,10 @@ char **trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context,
 		TRAHRHE_LOG_ERROR(context, "Failed to compute the exact trahrhe "
 								   "expressions (try without -n / with "
 								   "dichotomy)");
-		for (size_t i = 0; i < ndim; i++) {
-			free(expr_list[i]);
-		}
-		free(expr_list);
+		trahrhe_expr_list_free(expr_list);
 		return nullptr;
 	}
 
-	*len = ndim;
 	return expr_list;
 }
 
@@ -318,11 +304,18 @@ void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
 }
 
 int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
-							[[maybe_unused]] size_t ntrahrhe_expressions,
-							char **trahrhe_expressions) {
+							const trahrhe_expr_list_t *trahrhe_expressions) {
 	size_t len = 0;
 	if (fp == nullptr || trahrhe_expressions == nullptr ||
 		!trahrhe_check_ready(context, &len)) {
+		return -1;
+	}
+
+	if (trahrhe_expr_list_size(trahrhe_expressions) !=
+		(size_t)isl_set_dim(context->input_domain, isl_dim_set)) {
+		TRAHRHE_LOG_ERROR(context,
+						  "the trahrhe expressions were not computed for "
+						  "this input domain");
 		return -1;
 	}
 
@@ -385,9 +378,9 @@ int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 	return ferror(fp) ? -1 : 0;
 }
 
-void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
-										char **trahrhe_expressions,
-										size_t nexpr) {
+void trahrhe_legacy_print_inverted_expr(
+	FILE *fp, trahrhe_context_t *ctx,
+	const trahrhe_expr_list_t *trahrhe_expressions) {
 	assert(ctx != nullptr && "Context is null");
 	assert(fp != nullptr && "File pointer is null");
 	assert(trahrhe_expressions != nullptr && "Expressions are null");
@@ -395,7 +388,8 @@ void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
 	isl_set *input_domain = trahrhe_context_get_input_domain(ctx);
 	assert(input_domain != nullptr && "Input domain is null");
 
-	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain, nexpr);
+	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain,
+							  (int)trahrhe_expr_list_size(trahrhe_expressions));
 	isl_set_free(input_domain);
 }
 

@@ -211,13 +211,13 @@ static inline long int t2_trahrhe_t2_closed_form(long int pc,long int _PB_N,long
         if (-1 + _PB_M >= 0 && lbt1 >= 0 && -1 + _PB_N - ubt1 >= 0 && -2 - lbt1 + t2 >= 0 && ubt1 - t2 >= 0)  
           return t2;
     }
-    if(( (((2 - lbt1) + ubt1))  <= pc) && (pc <=  (((lbt1 - lbt1*lbt1) + lbt1 * ubt1)) )  && ((-1 + _PB_M >= 0 && -2 + lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
+    if(( (((2 - lbt1) + ubt1))  <= pc) && (pc <=  (((lbt1 - lbt1*lbt1) + lbt1 * ubt1)) ) && ((-1 + _PB_M >= 0 && -2 + lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
     {
         t2 = floorl(creall(((long double)pc-1.L)/((long double)ubt1-(long double)lbt1+1.L))+0.00000001);
         if (-1 + _PB_M >= 0 && -lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0 && -1 + t2 >= 0 && -1 + lbt1 - t2 >= 0)  
           return t2;
     }
-    if(( (((1 + lbt1 - lbt1*lbt1) + lbt1 * ubt1))  <= pc) && (pc <=  (((1 - lbt1 - lbt1*lbt1) + (2 + lbt1) * ubt1)) )  && ((-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && -2 - lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
+    if(( (((1 + lbt1 - lbt1*lbt1) + lbt1 * ubt1))  <= pc) && (pc <=  (((1 - lbt1 - lbt1*lbt1) + (2 + lbt1) * ubt1)) ) && ((-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && -2 - lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
     {
         t2 = floorl(creall(((long double)pc-1.L)/((long double)ubt1-(long double)lbt1+1.L))+0.00000001);
         if (-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && -2 - lbt1 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0 && -lbt1 + t2 >= 0 && 1 + lbt1 - t2 >= 0)  
@@ -229,7 +229,7 @@ static inline long int t2_trahrhe_t2_closed_form(long int pc,long int _PB_N,long
         if (-1 + t2 == 0 && lbt1 == 0 && -1 + _PB_M >= 0 && -2 + ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0)  
           return t2;
     }
-    if(( (((1 + lbt1 - lbt1*lbt1) + lbt1 * ubt1))  <= pc) && (pc <=  ((1 + (1 - lbt1) * ubt1 + ubt1*ubt1)) )  && ((-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && -lbt1 + ubt1 >= 0 && 1 + lbt1 - ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
+    if(( (((1 + lbt1 - lbt1*lbt1) + lbt1 * ubt1))  <= pc) && (pc <=  ((1 + (1 - lbt1) * ubt1 + ubt1*ubt1)) ) && ((-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && -lbt1 + ubt1 >= 0 && 1 + lbt1 - ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0) ) )
     {
         t2 = floorl(creall(((long double)pc-1.L)/((long double)ubt1-(long double)lbt1+1.L))+0.00000001);
         if (-1 + _PB_M >= 0 && -1 + lbt1 >= 0 && 1 + lbt1 - ubt1 >= 0 && -1 + _PB_N - ubt1 >= 0 && -lbt1 + t2 >= 0 && ubt1 - t2 >= 0)  

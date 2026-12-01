@@ -68,7 +68,7 @@ static inline long int trahrhe_i_closed_form(long int pc,long int N)
         if (-1 + i >= 0 && -1 + N - i >= 0)  
           return i;
     }
-    if(( (2)  <= pc) && (pc <=  (((6 - N + N*N*N))/6) )  && ((-2 + N >= 0) ) )
+    if(( (2)  <= pc) && (pc <=  (((6 - N + N*N*N))/6) ) && ((-2 + N >= 0) ) )
     {
         i = floorl(creall(cpowl((csqrtl(243.L*cpowl((long double)pc,2.L)-486.L*(long double)pc+242.L)/cpowl(3.L,(3.L/2.L))+(6*-3.L*(-(6.L*(long double)pc)+6.L))/6.L-1.L),(1.L/3.L))+1.L/(3.L*cpowl((csqrtl(243.L*cpowl((long double)pc,2.L)-486.L*(long double)pc+242.L)/cpowl(3.L,(3.L/2.L))+(6*-3.L*(-(6.L*(long double)pc)+6.L))/6.L-1.L),(1.L/3.L)))-1.L)+0.00000001);
         if (-1 + i >= 0 && -1 + N - i >= 0)  

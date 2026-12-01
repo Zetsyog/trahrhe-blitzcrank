@@ -72,7 +72,7 @@ static inline long int trahrhe_t1_closed_form(long int pc,long int NMAX)
         if (-1 + NMAX - t1 >= 0 && -1 + t1 >= 0)  
           return t1;
     }
-    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) )  && ((-2 + NMAX >= 0) ) )
+    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) )
     {
         t1 = floorl(creall(-((csqrtl(-(8.L*(long double)NMAX*(long double)pc)+4.L*cpowl((long double)NMAX,4.L)+4.L*cpowl((long double)NMAX,3.L)+cpowl((long double)NMAX,2.L)+8.L*(long double)NMAX)-2.L*cpowl((long double)NMAX,2.L)-(long double)NMAX)/(2.L*(long double)NMAX)))+0.00000001);
         if (-1 + t1 >= 0 && -1 + NMAX - t1 >= 0)  
@@ -179,7 +179,7 @@ static inline long int trahrhe_t2_closed_form(long int pc,long int t1,long int N
         if (t2 == 0 && -1 + t1 >= 0 && -1 + NMAX - t1 >= 0)  
           return t2;
     }
-    if(( ((1 + NMAX))  <= pc) && (pc <=  (NMAX*NMAX) )  && ((t1 == 0 && -2 + NMAX >= 0) ) )
+    if(( ((1 + NMAX))  <= pc) && (pc <=  (NMAX*NMAX) ) && ((t1 == 0 && -2 + NMAX >= 0) ) )
     {
         t2 = floorl(creall(((long double)pc-1.L)/(long double)NMAX)+0.00000001);
         if (t1 == 0 && -1 + NMAX - t2 >= 0 && -1 + t2 >= 0)  
@@ -271,19 +271,19 @@ static inline long int trahrhe_t3_closed_form(long int pc,long int t1,long int t
         if (-1 + t1 >= 0 && -1 + t2 >= 0 && -1 + NMAX - t2 >= 0 && -t1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) )  && ((t2 == 0 && -1 + t1 >= 0 && -1 + NMAX - t1 >= 0) ) )
+    if(( ((1 + NMAX*NMAX))  <= pc) && (pc <=  (((2 - 2 * NMAX + NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((t2 == 0 && -1 + t1 >= 0 && -1 + NMAX - t1 >= 0) ) )
     {
         t3 = floorl(creall(((long double)NMAX*cpowl((long double)t1,2.L)+(-(2.L*cpowl((long double)NMAX,2.L))-(long double)NMAX+2.L)*(long double)t1+2.L*(long double)pc-2.L)/2.L)+0.00000001);
         if (t2 == 0 && -1 + t1 >= 0 && -t1 + t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( ((1 + NMAX))  <= pc) && (pc <=  (NMAX*NMAX) )  && ((t1 == 0 && -1 + NMAX - t2 >= 0 && -1 + t2 >= 0) ) )
+    if(( ((1 + NMAX))  <= pc) && (pc <=  (NMAX*NMAX) ) && ((t1 == 0 && -1 + NMAX - t2 >= 0 && -1 + t2 >= 0) ) )
     {
         t3 = floorl(creall(-((long double)NMAX*(long double)t2)+(long double)pc-1.L)+0.00000001);
         if (t1 == 0 && -1 + t2 >= 0 && -1 + NMAX - t2 >= 0 && t3 >= 0 && -1 + NMAX - t3 >= 0)  
           return t3;
     }
-    if(( (1)  <= pc) && (pc <=  (NMAX) )  && ((t2 == 0 && t1 == 0 && -1 + NMAX >= 0) ) )
+    if(( (1)  <= pc) && (pc <=  (NMAX) ) && ((t2 == 0 && t1 == 0 && -1 + NMAX >= 0) ) )
     {
         t3 = floorl(creall((long double)t1+(long double)pc-1.L)+0.00000001);
         if (t2 == 0 && t1 == 0 && t3 >= 0 && -1 + NMAX - t3 >= 0)  

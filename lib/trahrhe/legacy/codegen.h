@@ -14,6 +14,8 @@
 #include <isl/union_set.h>
 #include <isl/val.h>
 
+#include <trahrhe/trahrhe.h>
+
 #define TRAHRHE_FUN_TYPE_EHRHART 0
 #define TRAHRHE_FUN_TYPE_RANKING 1
 #define TRAHRHE_FUN_TYPE_TILING_EHRHART 2
@@ -49,14 +51,15 @@ int isl_set_to_c_dichotomic_function_str(__isl_keep isl_set *input_set,
 										 unsigned mode);
 
 int isl_set_and_trahrhe_expressions_to_c_function_str(
-	__isl_keep isl_set *input_set, char *trahrhe_expressions,
+	__isl_keep isl_set *input_set, const trahrhe_expr_t *expr,
 	FILE *input_header_file, unsigned mode);
 
 // Generate the trahrhe_header.h file from the domaine, Ehrhart polynomial and
 // ranking polynomial
 int generate_header(isl_set *input_set, isl_pw_qpolynomial *input_ehrhart,
 					isl_pw_qpolynomial *input_ranking,
-					char **trahrhe_expressions, FILE *output_file);
+					const trahrhe_expr_list_t *trahrhe_expressions,
+					FILE *output_file);
 
 // Generate the trahrhe_tiling_header.h file from the domains, Ehrhart
 // polynomials and ranking polynomials
@@ -66,7 +69,8 @@ int generate_tiling_header(isl_set *input_set,
 						   isl_set **input_tiling_set,
 						   isl_pw_qpolynomial **input_tiling_ehrhart,
 						   isl_pw_qpolynomial **input_tiling_ranking,
-						   int input_tiling_level, char **trahrhe_expressions,
+						   int input_tiling_level,
+						   const trahrhe_expr_list_t *trahrhe_expressions,
 						   FILE *output_file, int gen_header_level);
 
 // Proper print to display every isl_pw_qpolynomial case
@@ -74,7 +78,8 @@ void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 						  int polynomial_type);
 
 // Proper print to display the Trahrhe expressions
-void print_trahrhe_expressions(FILE *fd, char **trahrhe_expressions,
+void print_trahrhe_expressions(FILE *fd,
+							   const trahrhe_expr_list_t *trahrhe_expressions,
 							   __isl_keep isl_set *set, int nb_var);
 
 typedef struct {

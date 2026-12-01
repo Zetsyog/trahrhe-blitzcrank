@@ -68,7 +68,7 @@ static inline long int i_trahrhe_i_closed_form(long int pc,long int N,long int M
         if (M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)  
           return i;
     }
-    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) )  && ((-2 + N >= 0 && M >= 0) ) )
+    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) ) && ((-2 + N >= 0 && M >= 0) ) )
     {
         i = floorl(creall((csqrtl((8.L*(long double)M+8.L)*(long double)pc+cpowl((long double)M,2.L)-6.L*(long double)M-7.L)-(long double)M-1.L)/(2.L*(long double)M+2.L))+0.00000001);
         if (M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)  
@@ -256,19 +256,19 @@ static inline long int j_trahrhe_j_closed_form(long int pc,long int N,long int M
         if (M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -2 - lbi + j >= 0 && -1 + ubi - j >= 0)  
           return j;
     }
-    if(( ((((2 + M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + ((2 + 2 * M) + (1 + M) * lbi) * ubi))  <= pc) && (pc <=  (((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi))/2) )  && ((M >= 0 && lbi >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((2 + M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + ((2 + 2 * M) + (1 + M) * lbi) * ubi))  <= pc) && (pc <=  (((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi))/2) ) && ((M >= 0 && lbi >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(-((csqrtl((4.L*cpowl((long double)M,2.L)+8.L*(long double)M+4.L)*cpowl((long double)ubi,2.L)+(12.L*cpowl((long double)M,2.L)+24.L*(long double)M+12.L)*(long double)ubi+(-(8.L*(long double)M)-8.L)*(long double)pc+(-(4.L*cpowl((long double)M,2.L))-8.L*(long double)M-4.L)*cpowl((long double)lbi,2.L)+(-(4.L*cpowl((long double)M,2.L))-8.L*(long double)M-4.L)*(long double)lbi+9.L*cpowl((long double)M,2.L)+26.L*(long double)M+17.L)+(-(2.L*(long double)M)-2.L)*(long double)ubi-3.L*(long double)M-3.L)/(2.L*(long double)M+2.L)))+0.00000001);
         if (M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -2 - lbi + j >= 0 && ubi - j >= 0)  
           return j;
     }
-    if(( ((((3 + 2 * M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi)) )  && ((M >= 0 && -2 + lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((3 + 2 * M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi)) ) && ((M >= 0 && -2 + lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-(long double)M-2.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && -1 + j >= 0 && -1 + lbi - j >= 0)  
           return j;
     }
-    if(( ((((2 + M) + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((1 + M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + ((2 + 2 * M) + (1 + M) * lbi) * ubi)) )  && ((M >= 0 && -1 + lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((2 + M) + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((1 + M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + ((2 + 2 * M) + (1 + M) * lbi) * ubi)) ) && ((M >= 0 && -1 + lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-(long double)M-2.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && -1 + lbi >= 0 && -3 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && -lbi + j >= 0 && 1 + lbi - j >= 0)  
@@ -280,7 +280,7 @@ static inline long int j_trahrhe_j_closed_form(long int pc,long int N,long int M
         if (-1 + j == 0 && lbi == 0 && M >= 0 && -3 + ubi >= 0 && -1 + N - ubi >= 0)  
           return j;
     }
-    if(( ((((2 + M) + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((1 + M) + (1 + M) * lbi) + (-1 - M) * lbi * ubi + (1 + M) * ubi*ubi)) )  && ((M >= 0 && -1 + lbi >= 0 && -1 - lbi + ubi >= 0 && 2 + lbi - ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((2 + M) + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((1 + M) + (1 + M) * lbi) + (-1 - M) * lbi * ubi + (1 + M) * ubi*ubi)) ) && ((M >= 0 && -1 + lbi >= 0 && -1 - lbi + ubi >= 0 && 2 + lbi - ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-(long double)M-2.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && -1 + lbi >= 0 && 2 + lbi - ubi >= 0 && -1 + N - ubi >= 0 && -lbi + j >= 0 && -1 + ubi - j >= 0)  
@@ -292,19 +292,19 @@ static inline long int j_trahrhe_j_closed_form(long int pc,long int N,long int M
         if (-1 + j == 0 && -2 + ubi == 0 && lbi == 0 && -3 + N >= 0 && M >= 0)  
           return j;
     }
-    if(( ((((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) * lbi + (-1 - M) * lbi*lbi) + ((-1 - M) + (1 + M) * lbi) * ubi)) )  && ((M >= 0 && -2 + lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) * lbi + (-1 - M) * lbi*lbi) + ((-1 - M) + (1 + M) * lbi) * ubi)) ) && ((M >= 0 && -2 + lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-1.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && -1 + j >= 0 && -1 + lbi - j >= 0)  
           return j;
     }
-    if(( ((1 + (1 + M) * lbi))  <= pc) && (pc <=  (((1 + M) + (1 + M) * lbi)) )  && ((-lbi + ubi == 0 && M >= 0 && -2 + lbi >= 0 && -1 + N - lbi >= 0) ) )
+    if(( ((1 + (1 + M) * lbi))  <= pc) && (pc <=  (((1 + M) + (1 + M) * lbi)) ) && ((-lbi + ubi == 0 && M >= 0 && -2 + lbi >= 0 && -1 + N - lbi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-1.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (-lbi + j == 0 && -lbi + ubi == 0 && M >= 0 && -2 + lbi >= 0 && -1 + N - lbi >= 0)  
           return j;
     }
-    if(( (((1 + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) + (-1 - M) * lbi*lbi) + ((1 + M) + (1 + M) * lbi) * ubi)) )  && ((M >= 0 && -2 + lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( (((1 + (1 + M) * lbi + (-1 - M) * lbi*lbi) + (1 + M) * lbi * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) + (-1 - M) * lbi*lbi) + ((1 + M) + (1 + M) * lbi) * ubi)) ) && ((M >= 0 && -2 + lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-1.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && -2 + lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && -lbi + j >= 0 && 1 + lbi - j >= 0)  
@@ -316,7 +316,7 @@ static inline long int j_trahrhe_j_closed_form(long int pc,long int N,long int M
         if (-1 + j == 0 && -1 + ubi == 0 && -1 + lbi == 0 && -2 + N >= 0 && M >= 0)  
           return j;
     }
-    if(( ((((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) + (-1 - M) * lbi*lbi) + ((1 + M) + (1 + M) * lbi) * ubi)) )  && ((M >= 0 && lbi >= 0 && 1 - lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( ((((2 + M) + (-1 - M) * lbi) + (1 + M) * ubi))  <= pc) && (pc <=  ((((2 + 2 * M) + (-1 - M) * lbi*lbi) + ((1 + M) + (1 + M) * lbi) * ubi)) ) && ((M >= 0 && lbi >= 0 && 1 - lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         j = floorl(creall(((long double)pc-1.L)/(((long double)M+1.L)*(long double)ubi+(-(long double)M-1.L)*(long double)lbi+(long double)M+1.L))+0.00000001);
         if (M >= 0 && 1 - lbi >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && -1 + j >= 0 && 1 + lbi - j >= 0)  
@@ -634,103 +634,103 @@ static inline long int k_trahrhe_k_closed_form(long int pc,long int N,long int M
         if (lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && -2 + ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((6 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((4 + 2 * M) + 2 * M * ubi) + ((-5 - 3 * M) + -2 * M * ubi) * lbj + (1 + M) * lbj*lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) )  && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 - lbj + ubj >= 0 && -1 + ubi - ubj >= 0) ) )
+    if(( (((((6 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((4 + 2 * M) + 2 * M * ubi) + ((-5 - 3 * M) + -2 * M * ubi) * lbj + (1 + M) * lbj*lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) ) && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 - lbj + ubj >= 0 && -1 + ubi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi-cpowl((long double)lbj,2.L)+3.L*(long double)lbj-2.L)))+0.00000001);
         if (lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 - lbj + ubj >= 0 && -1 + ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((6 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((4 + 2 * M) + 2 * M * ubi) + ((-5 - 3 * M) + -2 * M * ubi) * lbj + (1 + M) * lbj*lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) )  && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && 1 + lbj - ubj >= 0 && -1 + ubi - ubj >= 0) ) )
+    if(( (((((6 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((4 + 2 * M) + 2 * M * ubi) + ((-5 - 3 * M) + -2 * M * ubi) * lbj + (1 + M) * lbj*lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) ) && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && 1 + lbj - ubj >= 0 && -1 + ubi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi-cpowl((long double)lbj,2.L)+3.L*(long double)lbj-2.L)))+0.00000001);
         if (lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && 1 + lbj - ubj >= 0 && -1 + ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((6 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2) )  && ((-ubi + ubj == 0 && -1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 + ubi - lbj >= 0) ) )
+    if(( ((((6 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2) ) && ((-ubi + ubj == 0 && -1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 + ubi - lbj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi-cpowl((long double)lbj,2.L)+3.L*(long double)lbj-2.L)))+0.00000001);
         if (-ubi + ubj == 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -2 + ubi - lbj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (5)  <= pc) && (pc <=  ((3 + 3 * M)) )  && ((-ubi + ubj == 0 && 1 - ubi + lbj == 0 && -1 + M >= 0 && lbi >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
+    if(( (5)  <= pc) && (pc <=  ((3 + 3 * M)) ) && ((-ubi + ubj == 0 && 1 - ubi + lbj == 0 && -1 + M >= 0 && lbi >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0) ) )
     {
         k = floorl(creall((cpowl((long double)ubi,2.L)+(3*-2.L*(long double)lbj)*(long double)ubi-2.L*(long double)pc+cpowl((long double)lbj,2.L)-3.L*(long double)lbj)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi-cpowl((long double)lbj,2.L)+3.L*(long double)lbj-2.L))+0.00000001);
         if (-ubi + ubj == 0 && 1 - ubi + lbj == 0 && lbi >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((4 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + 2 * M * ubi) + (-3 * M + -2 * M * ubi) * lbj + M * lbj*lbj) + (M + 2 * M * ubi) * ubj + -M * ubj*ubj))/2) )  && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && ubi - ubj >= 0) ) )
+    if(( (((((4 + 2 * ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + 2 * M * ubi) + (-3 * M + -2 * M * ubi) * lbj + M * lbj*lbj) + (M + 2 * M * ubi) * ubj + -M * ubj*ubj))/2) ) && ((-1 + M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && ubi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc-2.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi-cpowl((long double)lbj,2.L)+3.L*(long double)lbj-2.L)))+0.00000001);
         if (lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((4 - lbi - lbi*lbi) + ubi) + ((-3 + 2 * lbi) - ubi) * lbj) + ((3 + ubi) - lbj) * ubj))  <= pc) && (pc <=  (((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (2 + 2 * M) * ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2) )  && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -2 + ubi - ubj >= 0) ) )
+    if(( (((((4 - lbi - lbi*lbi) + ubi) + ((-3 + 2 * lbi) - ubi) * lbj) + ((3 + ubi) - lbj) * ubj))  <= pc) && (pc <=  (((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (2 + 2 * M) * ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2) ) && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -2 + ubi - ubj >= 0) ) )
     {
         k = floorl(creall((cpowl((long double)ubj,2.L)+(5*-2.L*(long double)lbj)*(long double)ubj-2.L*(long double)pc+(2.L*(long double)lbi-4.L)*(long double)lbj-cpowl((long double)lbi,2.L)-(long double)lbi+6.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L))+0.00000001);
         if (-1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -2 + ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((((6 + lbi - lbi*lbi) + 2 * ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((4 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + 2 * M * ubi) + (((-4 - 2 * M) + (2 + 2 * M) * lbi) + -2 * M * ubi) * lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) )  && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -2 - lbi + ubj >= 0 && -1 + ubi - ubj >= 0) ) )
+    if(( ((((((6 + lbi - lbi*lbi) + 2 * ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((4 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + 2 * M * ubi) + (((-4 - 2 * M) + (2 + 2 * M) * lbi) + -2 * M * ubi) * lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) ) && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -2 - lbi + ubj >= 0 && -1 + ubi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc+2.L*(long double)lbj-2.L*(long double)lbi-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L)))+0.00000001);
         if (-1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -2 - lbi + ubj >= 0 && -1 + ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((((6 + lbi - lbi*lbi) + 2 * ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((4 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + 2 * M * ubi) + (((-4 - 2 * M) + (2 + 2 * M) * lbi) + -2 * M * ubi) * lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) )  && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -1 + ubi - ubj >= 0 && 1 + lbi - ubj >= 0) ) )
+    if(( ((((((6 + lbi - lbi*lbi) + 2 * ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((4 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + 2 * M * ubi) + (((-4 - 2 * M) + (2 + 2 * M) * lbi) + -2 * M * ubi) * lbj) + (((5 + M) + 2 * M * ubi) - 2 * lbj) * ubj + (1 - M) * ubj*ubj))/2) ) && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -1 + ubi - ubj >= 0 && 1 + lbi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc+2.L*(long double)lbj-2.L*(long double)lbi-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L)))+0.00000001);
         if (-1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && -1 + ubi - ubj >= 0 && 1 + lbi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((6 + lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2) )  && ((-ubi + ubj == 0 && -1 + M >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0) ) )
+    if(( (((((6 + lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2) ) && ((-ubi + ubj == 0 && -1 + M >= 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc+2.L*(long double)lbj-2.L*(long double)lbi-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L)))+0.00000001);
         if (-ubi + ubj == 0 && -2 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((5 + 3 * lbi) - 3 * lbj))  <= pc) && (pc <=  ((((3 + 3 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * lbj)) )  && ((-1 - lbi + ubj == 0 && -1 - lbi + ubi == 0 && -1 + M >= 0 && -2 + N - lbi >= 0 && lbj >= 0 && lbi - lbj >= 0) ) )
+    if(( (((5 + 3 * lbi) - 3 * lbj))  <= pc) && (pc <=  ((((3 + 3 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * lbj)) ) && ((-1 - lbi + ubj == 0 && -1 - lbi + ubi == 0 && -1 + M >= 0 && -2 + N - lbi >= 0 && lbj >= 0 && lbi - lbj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc+2.L*(long double)lbj-2.L*(long double)lbi-4.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L)))+0.00000001);
         if (-1 - lbi + ubj == 0 && -1 - lbi + ubi == 0 && -2 + N - lbi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((((4 - lbi - lbi*lbi) + 2 * ubi) + ((-2 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((2 + 2 * M) + (2 - M) * lbi + -M * lbi*lbi) + 2 * M * ubi) + (((-2 - 2 * M) + 2 * M * lbi) + -2 * M * ubi) * lbj) + (M + 2 * M * ubi) * ubj + -M * ubj*ubj))/2) )  && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && ubi - ubj >= 0) ) )
+    if(( ((((((4 - lbi - lbi*lbi) + 2 * ubi) + ((-2 + 2 * lbi) - 2 * ubi) * lbj) + (1 + 2 * ubi) * ubj - ubj*ubj))/2)  <= pc) && (pc <=  (((((((2 + 2 * M) + (2 - M) * lbi + -M * lbi*lbi) + 2 * M * ubi) + (((-2 - 2 * M) + 2 * M * lbi) + -2 * M * ubi) * lbj) + (M + 2 * M * ubi) * ubj + -M * ubj*ubj))/2) ) && ((-1 + M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && ubi - ubj >= 0) ) )
     {
         k = floorl(creall(-((2.L*(long double)pc-2.L)/(cpowl((long double)ubj,2.L)+(-(2.L*(long double)ubi)-1.L)*(long double)ubj+(2.L*(long double)lbj-2.L)*(long double)ubi+(2*-2.L*(long double)lbi)*(long double)lbj+cpowl((long double)lbi,2.L)+(long double)lbi-2.L)))+0.00000001);
         if (-1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && ubi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((6 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2) )  && ((-1 + M >= 0 && lbi >= 0 && -1 - lbi + lbj >= 0 && -1 + ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
+    if(( ((((6 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2) ) && ((-1 + M >= 0 && lbi >= 0 && -1 - lbi + lbj >= 0 && -1 + ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
     {
         k = floorl(creall((2.L*(long double)pc-4.L)/(cpowl((long double)ubi,2.L)+(3*-2.L*(long double)lbj)*(long double)ubi+cpowl((long double)lbj,2.L)-3.L*(long double)lbj+2.L))+0.00000001);
         if (lbi >= 0 && -1 - lbi + lbj >= 0 && -1 + ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((((4 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + 3 * M * ubi + M * ubi*ubi) + (-3 * M + -2 * M * ubi) * lbj + M * lbj*lbj))/2) )  && ((-1 + M >= 0 && lbi >= 0 && -1 - lbi + lbj >= 0 && ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
+    if(( ((((4 + 3 * ubi + ubi*ubi) + (-3 - 2 * ubi) * lbj + lbj*lbj))/2)  <= pc) && (pc <=  (((((2 + 2 * M) + 3 * M * ubi + M * ubi*ubi) + (-3 * M + -2 * M * ubi) * lbj + M * lbj*lbj))/2) ) && ((-1 + M >= 0 && lbi >= 0 && -1 - lbi + lbj >= 0 && ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
     {
         k = floorl(creall((2.L*(long double)pc-2.L)/(cpowl((long double)ubi,2.L)+(3*-2.L*(long double)lbj)*(long double)ubi+cpowl((long double)lbj,2.L)-3.L*(long double)lbj+2.L))+0.00000001);
         if (lbi >= 0 && -1 - lbi + lbj >= 0 && ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((6 + lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2) )  && ((-1 + M >= 0 && -1 - lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
+    if(( (((((6 + lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-4 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2) ) && ((-1 + M >= 0 && -1 - lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
     {
         k = floorl(creall((2.L*(long double)pc+2.L*(long double)lbj-2.L*(long double)lbi-4.L)/(cpowl((long double)ubi,2.L)+(3*-2.L*(long double)lbj)*(long double)ubi+(2.L*(long double)lbi-2.L)*(long double)lbj-cpowl((long double)lbi,2.L)-(long double)lbi+2.L))+0.00000001);
         if (-1 - lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((4 - lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-2 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (2 - M) * lbi + -M * lbi*lbi) + 3 * M * ubi + M * ubi*ubi) + (((-2 - 2 * M) + 2 * M * lbi) + -2 * M * ubi) * lbj))/2) )  && ((-1 + M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
+    if(( (((((4 - lbi - lbi*lbi) + 3 * ubi + ubi*ubi) + ((-2 + 2 * lbi) - 2 * ubi) * lbj))/2)  <= pc) && (pc <=  ((((((2 + 2 * M) + (2 - M) * lbi + -M * lbi*lbi) + 3 * M * ubi + M * ubi*ubi) + (((-2 - 2 * M) + 2 * M * lbi) + -2 * M * ubi) * lbj))/2) ) && ((-1 + M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0) ) )
     {
         k = floorl(creall((2.L*(long double)pc-2.L)/(cpowl((long double)ubi,2.L)+(3*-2.L*(long double)lbj)*(long double)ubi+(2.L*(long double)lbi-2.L)*(long double)lbj-cpowl((long double)lbi,2.L)-(long double)lbi+2.L))+0.00000001);
         if (-lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((3 - lbi) + ubi) + ((-2 + lbi) - ubi) * lbj) + ((2 - lbi) + ubi) * ubj))  <= pc) && (pc <=  ((((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj)) )  && ((-1 + M >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0) ) )
+    if(( (((((3 - lbi) + ubi) + ((-2 + lbi) - ubi) * lbj) + ((2 - lbi) + ubi) * ubj))  <= pc) && (pc <=  ((((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj)) ) && ((-1 + M >= 0 && -1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0) ) )
     {
         k = floorl(creall(-(((long double)ubj-(long double)pc-(long double)lbj+2.L)/(((long double)ubi-(long double)lbi+1.L)*(long double)ubj+(1*-(long double)lbj)*(long double)ubi+((long double)lbi-1.L)*(long double)lbj-(long double)lbi+1.L)))+0.00000001);
         if (-1 - lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (((((2 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj))  <= pc) && (pc <=  ((((((1 + M) + -M * lbi) + M * ubi) + (((-1 - M) + M * lbi) + -M * ubi) * lbj) + (((1 + M) + -M * lbi) + M * ubi) * ubj)) )  && ((-1 + M >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0) ) )
+    if(( (((((2 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj))  <= pc) && (pc <=  ((((((1 + M) + -M * lbi) + M * ubi) + (((-1 - M) + M * lbi) + -M * ubi) * lbj) + (((1 + M) + -M * lbi) + M * ubi) * ubj)) ) && ((-1 + M >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0) ) )
     {
         k = floorl(creall(((long double)pc-1.L)/(((long double)ubi-(long double)lbi+1.L)*(long double)ubj+(1*-(long double)lbj)*(long double)ubi+((long double)lbi-1.L)*(long double)lbj-(long double)lbi+1.L))+0.00000001);
         if (-lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0 && -1 + k >= 0 && M - k >= 0)  

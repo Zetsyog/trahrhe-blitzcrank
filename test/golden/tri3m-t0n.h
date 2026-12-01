@@ -68,7 +68,7 @@ static inline long int trahrhe_i_closed_form(long int pc,long int N,long int M)
         if (M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)  
           return i;
     }
-    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) )  && ((-2 + N >= 0 && M >= 0) ) )
+    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) ) && ((-2 + N >= 0 && M >= 0) ) )
     {
         i = floorl(creall((csqrtl((8.L*(long double)M+8.L)*(long double)pc+cpowl((long double)M,2.L)-6.L*(long double)M-7.L)-(long double)M-1.L)/(2.L*(long double)M+2.L))+0.00000001);
         if (M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)  
@@ -255,13 +255,13 @@ static inline long int trahrhe_k_closed_form(long int pc,long int i,long int j,l
         if (-1 + N - i >= 0 && -1 + j >= 0 && i - j >= 0 && k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) )  && ((j == 0 && M >= 0 && -1 + i >= 0 && -1 + N - i >= 0) ) )
+    if(( ((2 + M))  <= pc) && (pc <=  ((((2 - N + N*N) + (2 - N + N*N) * M))/2) ) && ((j == 0 && M >= 0 && -1 + i >= 0 && -1 + N - i >= 0) ) )
     {
         k = floorl(creall((2.L*(long double)pc+(-(long double)M-1.L)*cpowl((long double)i,2.L)+(-(long double)M-1.L)*(long double)i-2.L)/2.L)+0.00000001);
         if (j == 0 && -1 + i >= 0 && -1 + N - i >= 0 && k >= 0 && M - k >= 0)  
           return k;
     }
-    if(( (1)  <= pc) && (pc <=  ((1 + M)) )  && ((j == 0 && i == 0 && -1 + N >= 0 && M >= 0) ) )
+    if(( (1)  <= pc) && (pc <=  ((1 + M)) ) && ((j == 0 && i == 0 && -1 + N >= 0 && M >= 0) ) )
     {
         k = floorl(creall((long double)pc-1.L)+0.00000001);
         if (j == 0 && i == 0 && -1 + N >= 0 && k >= 0 && M - k >= 0)  

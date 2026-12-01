@@ -159,20 +159,200 @@ Trahrhe expressions:
 -------------------------------
 Case no. 0
 ----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (NMAX + NMAX^2) : t1 = 1 and t2 = 1 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
 Trahrhe Expression :
-    ( ((NMAX + NMAX*NMAX))  <= pc) && (pc <=  (((NMAX*NMAX + NMAX*NMAX*NMAX))/2) ) && ((-2 + NMAX >= 0) ) 
+    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+4*NMAX+4)-2*NMAX^2-NMAX+2)/(2*NMAX))
+Valid if :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+
+Case no. 1
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX^2) : t1 = 1 and t2 = 0 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1 - NMAX + 1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = 0 and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+8*NMAX)-2*NMAX^2-NMAX)/(2*NMAX))
+Valid if :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+
+Case no. 2
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX) : t1 = 0 and t2 = 1 and t3 = 0 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX^2 : t1 = 0 and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX >= 2 }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX > 0 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> 1 : t1 = 0 and t2 = 0 and t3 = 0 and NMAX > 0 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX : t1 = 0 and t2 = 0 and t3 = -1 + NMAX and NMAX > 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX > 0 }
 
 ==== t2 Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1] -> {  : lbt1 >= 0 and lbt1 < ubt1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> (((1 + 2 * NMAX) + (-3/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) : t2 = 1 and t1 = 1 + lbt1 and t3 = 1 + lbt1 and NMAX >= 2 and 0 <= lbt1 <= -2 + NMAX and lbt1 < ubt1 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((NMAX^2 + (-1/2 * NMAX - NMAX^2) * lbt1 + 1/2 * NMAX * lbt1^2) + (-1/2 * NMAX + NMAX^2) * ubt1 + -1/2 * NMAX * ubt1^2) : t2 = -1 + NMAX and t1 = ubt1 and t3 = -1 + NMAX and NMAX >= 2 and lbt1 >= 0 and lbt1 < ubt1 < NMAX }
+Trahrhe Expression :
+    -((2*pc+2*lbt1-2*NMAX-2)/(ubt1^2+(1-2*NMAX)*ubt1-lbt1^2+(2*NMAX+1)*lbt1-2*NMAX))
+Valid if :
+    [NMAX, lbt1, ubt1, t2] -> {  : lbt1 >= 0 and lbt1 < ubt1 < NMAX and 0 < t2 < NMAX }
+
 Case no. 1
 ----------
+Validity domain :
+    [NMAX, lbt1, ubt1] -> {  : NMAX >= 2 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> (((1 + NMAX) + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) : t2 = 1 and t1 = lbt1 and t3 = lbt1 and NMAX >= 2 and 0 <= lbt1 < NMAX and lbt1 <= ubt1 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((NMAX^2 + (-1/2 + 1/2 * NMAX - NMAX^2) * lbt1 + (-1/2 + 1/2 * NMAX) * lbt1^2) + (1/2 - 3/2 * NMAX + NMAX^2) * ubt1 + (1/2 - 1/2 * NMAX) * ubt1^2) : t2 = -1 + NMAX and t1 = lbt1 and t3 = -1 + NMAX and NMAX >= 2 and 0 <= lbt1 < NMAX and lbt1 <= ubt1 < NMAX }
 Trahrhe Expression :
-    ( (((((2 + 4 * NMAX) + (-3 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1))/2)  <= pc) && (pc <=  ((((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2) ) && ((-1 + NMAX - ubt1 >= 0 && lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0) ) 
+    -((2*pc-2)/(ubt1^2+(1-2*NMAX)*ubt1-lbt1^2+(2*NMAX+1)*lbt1-2*NMAX))
+Valid if :
+    [NMAX, lbt1, ubt1, t2] -> {  : lbt1 >= 0 and lbt1 <= ubt1 < NMAX and 0 < t2 < NMAX }
+
+Case no. 2
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1] -> {  : lbt1 >= 0 and lbt1 < ubt1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((1 + NMAX) - lbt1) : t2 = 0 and t1 = 1 + lbt1 and t3 = 1 + lbt1 and 0 <= lbt1 <= -2 + NMAX and lbt1 < ubt1 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) : t2 = 0 and t1 = ubt1 and t3 = -1 + NMAX and lbt1 >= 0 and lbt1 < ubt1 < NMAX }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, lbt1, ubt1, t2] -> {  : t2 = 0 and lbt1 >= 0 and lbt1 < ubt1 < NMAX }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1] -> {  : lbt1 >= 0 and lbt1 <= ubt1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> 1 : t2 = 0 and t1 = lbt1 and t3 = lbt1 and 0 <= lbt1 < NMAX and lbt1 <= ubt1 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> (NMAX - lbt1) : t2 = 0 and t1 = lbt1 and t3 = -1 + NMAX and 0 <= lbt1 < NMAX and lbt1 <= ubt1 < NMAX }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, lbt1, ubt1, t2] -> {  : t2 = 0 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX }
 
 ==== t3 Trahrhe expressions ====
 -------------------------------
+Case no. 0
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : lbt1 >= 0 and lbt1 < ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((4 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-3 + 5/2 * lbt1 - 1/2 * lbt1^2) + (-5/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((3 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 2 + ubt1 and t1 = 1 + lbt1 and t2 = lbt2 and lbt1 >= 0 and lbt1 < ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) + ((-NMAX + (1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) + (1/2 - NMAX) * ubt1 + 1/2 * ubt1^2) * lbt2) + ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * ubt2) : t3 = -1 + NMAX and t1 = ubt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 < ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    ((ubt1^2+ubt1-lbt1^2+lbt1-2)*ubt2+(1-lbt2)*ubt1^2+(1-lbt2)*ubt1+2*pc+(lbt1^2-lbt1+2)*lbt2-lbt1^2+lbt1-4)/((2*ubt1-2*lbt1+2)*ubt2+(2-2*lbt2)*ubt1+(2*lbt1-2)*lbt2-2*lbt1+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 > lbt1 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX }
+
+Case no. 1
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((3 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-2 + 5/2 * lbt1 - 1/2 * lbt1^2) + (-5/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((2 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 2 + ubt1 and t1 = lbt1 and t2 = lbt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((NMAX + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-3/2 + NMAX) * ubt1 - 1/2 * ubt1^2) + ((-NMAX + (-1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) + (3/2 - NMAX) * ubt1 + 1/2 * ubt1^2) * lbt2) + ((NMAX + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-3/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * ubt2) : t3 = -1 + NMAX and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    ((ubt1^2+ubt1-lbt1^2+lbt1)*ubt2+(1-lbt2)*ubt1^2+(1-lbt2)*ubt1+2*pc+(lbt1^2-lbt1)*lbt2-lbt1^2+lbt1-2)/((2*ubt1-2*lbt1+2)*ubt2+(2-2*lbt2)*ubt1+(2*lbt1-2)*lbt2-2*lbt1+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 >= lbt1 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX }
+
 Case no. 2
 ----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : ubt1 = -1 + NMAX and 0 <= lbt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((3 - 2 * lbt2) + 2 * ubt2) : ubt1 = -1 + NMAX and t3 = 1 + lbt1 and t1 = 1 + lbt1 and t2 = lbt2 and 0 <= lbt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((1/2 * NMAX + 1/2 * NMAX^2) + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + ((-1/2 * NMAX - 1/2 * NMAX^2) + (1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) * lbt2) + ((1/2 * NMAX + 1/2 * NMAX^2) + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) * ubt2) : ubt1 = -1 + NMAX and t3 = -1 + NMAX and t1 = -1 + NMAX and t2 = ubt2 and 0 <= lbt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    ( ((((((8 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) + ((-6 + 5 * lbt1 - lbt1*lbt1) + (-5 + 2 * lbt1) * ubt1 - ubt1*ubt1) * lbt2) + ((6 - 5 * lbt1 + lbt1*lbt1) + (5 - 2 * lbt1) * ubt1 + ubt1*ubt1) * ubt2))/2)  <= pc) && (pc <=  ((((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2) ) && ((lbt1 >= 0 && -1 - lbt1 + ubt1 >= 0 && -3 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0) ) 
+    (sqrt(-(7*ubt2^2)+(8*pc+14*lbt2-22)*ubt2+(8-8*lbt2)*pc-7*lbt2^2+22*lbt2-15)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : ubt1 = -1 + NMAX and lbt1 >= 0 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 < NMAX }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((3 - 2 * lbt2) + 2 * ubt2) : t3 = 1 + lbt1 and t1 = 1 + lbt1 and t2 = lbt2 and lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((2 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-2 + 5/2 * lbt1 - 1/2 * lbt1^2) + (-5/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((2 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 1 + ubt1 and t1 = ubt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    (sqrt(-(7*ubt2^2)+(8*pc+14*lbt2-22)*ubt2+(8-8*lbt2)*pc-7*lbt2^2+22*lbt2-15)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 <= 1 + ubt1 }
+
+Case no. 4
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((2 - lbt2) + ubt2) : t3 = 1 + lbt1 and t1 = lbt1 and t2 = lbt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((2 - 3/2 * lbt1 + 1/2 * lbt1^2) + (3/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-2 + 3/2 * lbt1 - 1/2 * lbt1^2) + (-3/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((2 - 3/2 * lbt1 + 1/2 * lbt1^2) + (3/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 1 + ubt1 and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    (sqrt(ubt2^2+(8*pc-2*lbt2-6)*ubt2+(8-8*lbt2)*pc+lbt2^2+6*lbt2-7)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 <= 1 + ubt1 }
+
+Case no. 5
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : 0 <= lbt1 <= -2 + NMAX and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((2 - lbt2) + ubt2) : t3 = 1 + lbt1 and t1 = lbt1 and t2 = lbt2 and 0 <= lbt1 <= -2 + NMAX and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((1 - 1/2 * NMAX + 1/2 * NMAX^2) + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + ((-1 + 1/2 * NMAX - 1/2 * NMAX^2) + (-1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) * lbt2) + ((1 - 1/2 * NMAX + 1/2 * NMAX^2) + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) * ubt2) : t3 = -1 + NMAX and t1 = lbt1 and t2 = ubt2 and 0 <= lbt1 <= -2 + NMAX and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    (sqrt(ubt2^2+(8*pc-2*lbt2-6)*ubt2+(8-8*lbt2)*pc+lbt2^2+6*lbt2-7)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 < NMAX }
+
+Case no. 6
+----------
+Validity domain :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> {  : lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> 1 : t3 = lbt1 and t1 = lbt1 and t2 = lbt2 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Last rank (pc <= rank_max) :
+    [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((1 - lbt2) + ubt2) : t3 = lbt1 and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
+Trahrhe Expression :
+    (lbt1)
+Valid if :
+    [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : t3 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 

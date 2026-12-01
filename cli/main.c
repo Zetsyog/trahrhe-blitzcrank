@@ -38,8 +38,7 @@
 #define TRAHRHE_OUTPUT_FILE stderr
 
 void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
-				   FILE *fp, size_t trahrhe_expressions_len,
-				   char **trahrhe_expressions) {
+				   FILE *fp, const trahrhe_expr_list_t *trahrhe_expressions) {
 	isl_ctx *isl_ctx = trahrhe_context_get_isl_ctx(context);
 	isl_printer *p = isl_printer_to_file(isl_ctx, fp);
 
@@ -85,8 +84,7 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 	if (options->use_dichotomy) {
 		fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
 	} else {
-		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions,
-										   trahrhe_expressions_len);
+		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions);
 	}
 
 	isl_set_free(domain);
@@ -144,8 +142,7 @@ int main(int argc, char **argv) {
 	size_t nranking = 0;
 	isl_pw_qpolynomial **ranking_polynomials;
 
-	char **trahrhe_expressions = nullptr;
-	size_t trahrhe_expressions_len = 0;
+	trahrhe_expr_list_t *trahrhe_expressions = nullptr;
 
 	struct timespec start_time_spec = {0};
 	struct timespec end_time_spec = {0};
@@ -171,8 +168,7 @@ int main(int argc, char **argv) {
 	}
 
 	TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
-	trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(
-		context, &trahrhe_expressions_len);
+	trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(context);
 	if (trahrhe_expressions == nullptr) {
 		TRAHRHE_LOG(options, "error: Failed to compute trahrhe expressions\n");
 		trahrhe_context_free(context);
@@ -199,7 +195,6 @@ int main(int argc, char **argv) {
 		} else {
 			clock_gettime(CLOCK_MONOTONIC, &start_time_spec);
 			int rc = trahrhe_generate_header(context, header_file,
-											 trahrhe_expressions_len,
 											 trahrhe_expressions);
 			clock_gettime(CLOCK_MONOTONIC, &end_time_spec);
 			codegen_time =
@@ -216,7 +211,7 @@ int main(int argc, char **argv) {
 
 	if (options->print_results) {
 		trahrhe_print(options, context, TRAHRHE_OUTPUT_FILE,
-					  trahrhe_expressions_len, trahrhe_expressions);
+					  trahrhe_expressions);
 	}
 
 	TRAHRHE_LOG(options, "computation time: %.5f seconds\n", computation_time);
@@ -224,12 +219,8 @@ int main(int argc, char **argv) {
 		TRAHRHE_LOG(options, "codegen time: %.5f seconds\n", codegen_time);
 	}
 
-	if (trahrhe_expressions != nullptr) {
-		for (size_t i = 0; i < trahrhe_expressions_len; i++) {
-			free(trahrhe_expressions[i]);
-		}
-		free(trahrhe_expressions);
-	}
+	/* before the context: the expressions use its isl_ctx */
+	trahrhe_expr_list_free(trahrhe_expressions);
 
 	trahrhe_context_free(context);
 	trahrhe_options_free(options);
