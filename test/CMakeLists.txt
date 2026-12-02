@@ -13,11 +13,23 @@
 #                             loop counter, trahrhe(counter) == loop indices,
 #                             Ehrhart == number of iterations, plus every
 #                             tiling level (see test/rank/rank_check.h)
+#   tiled-<domain>-<mode>   : (tiled modes) the domain is tiled with the
+#                             generated functions as a user program does, with
+#                             several tile volumes: every point is visited
+#                             exactly once, tiles are contiguous and balanced
 #   memcheck-<domain>-<mode>: CLI run under valgrind (when available)
 #
-# FAIL_MODES are modes the CLI must reject with a clean error.
+# Other per-domain lists:
+#   FAIL_MODES      : modes the CLI must reject with a clean error
+#   ROUNDTRIP_MODES : roundtrip-<domain>-<mode>, untiled modes checked with
+#                     large parameters (LARGE_PARAM_SETS) without enumerating
+#                     the domain: Ranking(trahrhe(pc)) == pc, in the domain
+#   SPLIT_MODES     : split-<domain>-<mode>, the rank check against one header
+#                     per level (--gen-header-level), included together
+#   RANK_KNOWN_BUGS, TILED_KNOWN_BUGS: expected failures (WILL_FAIL)
 #
-# Labels: golden, rank, memcheck, error, api, unit. e.g. `ctest -LE memcheck`.
+# Labels: golden, rank, tiled, roundtrip, split, memcheck, error, api, unit,
+# cli. e.g. `ctest -LE memcheck`.
 # ##############################################################################
 
 set(TRAHRHE_TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR})
@@ -56,10 +68,45 @@ function(_trahrhe_mode mode out_flags out_tile)
       PARENT_SCOPE)
 endfunction()
 
+# One compiled check of a generated header against test/rank/<RANK> (see
+# test/rank/rank_check.h): kind is rank, tiled, roundtrip or split, and is
+# also the test label. Uses the variables of trahrhe_test_domain.
+function(_trahrhe_rank_test kind name mode flags tile extra_cflags known_bugs)
+  set(cflags "${_rank_cflags} ${extra_cflags}")
+  if(mode IN_LIST T_EXACT_CLOSED_FORM)
+    # the closed forms (-n) of this mode are known to be exact: any
+    # fallback to the dichotomic search is a regression
+    string(APPEND cflags " -DRC_EXPECT_NO_FALLBACK")
+  endif()
+  set(split)
+  if(kind STREQUAL "split")
+    set(split -DSPLIT_LEVELS=${tile})
+  endif()
+  set(test ${kind}-${name}-${mode})
+  add_test(
+    NAME ${test}
+    COMMAND
+      ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:trahrhe-cli> "-DDOMAIN=${T_DOMAIN}"
+      "-DFLAGS=${flags}" -DTILE=${tile} ${split}
+      -DSOURCE=${TRAHRHE_TEST_DIR}/rank/${T_RANK}
+      -DRANK_DIR=${TRAHRHE_TEST_DIR}/rank
+      -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/${test} -DCC=${CMAKE_C_COMPILER}
+      "-DCFLAGS=${cflags}" -P ${TRAHRHE_TEST_DIR}/cmake/run_rank_check.cmake)
+  if(mode IN_LIST known_bugs)
+    # Known wrong results: expected to fail until fixed. When it starts
+    # passing, ctest reports it as failed: remove it from the list.
+    set_tests_properties(${test} PROPERTIES LABELS "${kind};known-bug"
+                                            WILL_FAIL TRUE)
+  else()
+    set_tests_properties(${test} PROPERTIES LABELS ${kind})
+  endif()
+endfunction()
+
 function(trahrhe_test_domain name)
-  cmake_parse_arguments(T "" "DOMAIN;RANK"
-                        "MODES;FAIL_MODES;MEMCHECK_MODES;RANK_KNOWN_BUGS;EXACT_CLOSED_FORM"
-                        ${ARGN})
+  cmake_parse_arguments(
+    T "" "DOMAIN;RANK"
+    "MODES;FAIL_MODES;MEMCHECK_MODES;RANK_KNOWN_BUGS;TILED_KNOWN_BUGS;EXACT_CLOSED_FORM;ROUNDTRIP_MODES;SPLIT_MODES"
+    ${ARGN})
 
   foreach(mode IN LISTS T_MODES)
     _trahrhe_mode(${mode} flags tile)
@@ -75,31 +122,34 @@ function(trahrhe_test_domain name)
     set_tests_properties(golden-${name}-${mode} PROPERTIES LABELS golden)
 
     if(T_RANK)
-      set(cflags "${_rank_cflags}")
-      if(mode IN_LIST T_EXACT_CLOSED_FORM)
-        # the closed forms (-n) of this mode are known to be exact: any
-        # fallback to the dichotomic search is a regression
-        string(APPEND cflags " -DRC_EXPECT_NO_FALLBACK")
-      endif()
-      add_test(
-        NAME rank-${name}-${mode}
-        COMMAND
-          ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:trahrhe-cli>
-          "-DDOMAIN=${T_DOMAIN}" "-DFLAGS=${flags}" -DTILE=${tile}
-          -DSOURCE=${TRAHRHE_TEST_DIR}/rank/${T_RANK}
-          -DRANK_DIR=${TRAHRHE_TEST_DIR}/rank
-          -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/rank-${name}-${mode}
-          -DCC=${CMAKE_C_COMPILER} "-DCFLAGS=${cflags}" -P
-          ${TRAHRHE_TEST_DIR}/cmake/run_rank_check.cmake)
-      if(mode IN_LIST T_RANK_KNOWN_BUGS)
-        # Known wrong results: expected to fail until fixed. When it starts
-        # passing, ctest reports it as failed: remove it from the list.
-        set_tests_properties(rank-${name}-${mode}
-                             PROPERTIES LABELS "rank;known-bug" WILL_FAIL TRUE)
-      else()
-        set_tests_properties(rank-${name}-${mode} PROPERTIES LABELS rank)
+      _trahrhe_rank_test(rank ${name} ${mode} "${flags}" ${tile} ""
+                         "${T_RANK_KNOWN_BUGS}")
+      if(tile GREATER_EQUAL 1)
+        _trahrhe_rank_test(tiled ${name} ${mode} "${flags}" ${tile}
+                           "-DRC_TILED_EXECUTION" "${T_TILED_KNOWN_BUGS}")
       endif()
     endif()
+  endforeach()
+
+  # large parameters, without enumerating the domain (needs
+  # LARGE_PARAM_SETS and in_domain() in test/rank/<RANK>)
+  foreach(mode IN LISTS T_ROUNDTRIP_MODES)
+    _trahrhe_mode(${mode} flags tile)
+    if(NOT tile EQUAL 0)
+      message(FATAL_ERROR "${name}: ROUNDTRIP_MODES must be untiled (t0, t0n)")
+    endif()
+    _trahrhe_rank_test(roundtrip ${name} ${mode} "${flags}" ${tile}
+                       "-DRC_ROUNDTRIP" "")
+  endforeach()
+
+  # rank check against one header per level (--gen-header-level), all
+  # included together
+  foreach(mode IN LISTS T_SPLIT_MODES)
+    _trahrhe_mode(${mode} flags tile)
+    if(tile LESS 2)
+      message(FATAL_ERROR "${name}: SPLIT_MODES need at least 2 levels")
+    endif()
+    _trahrhe_rank_test(split ${name} ${mode} "${flags}" ${tile} "" "")
   endforeach()
 
   # valgrind takes minutes per run on barvinok computations: only the modes
@@ -148,6 +198,8 @@ trahrhe_test_domain(
   DOMAIN "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}"
   RANK tri3.c
   MODES t0 t0n t1 t1n t2 t2n t3 t3n
+  SPLIT_MODES t3 t3n
+  ROUNDTRIP_MODES t0 t0n
   MEMCHECK_MODES t0 t0n t2 t2n)
 
 trahrhe_test_domain(
@@ -155,20 +207,25 @@ trahrhe_test_domain(
   DOMAIN
     "[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}"
   RANK nmax3.c
-  MODES t0 t0n t1 t2 t2n t3 t3n)
+  MODES t0 t0n t1 t2 t2n t3 t3n
+  ROUNDTRIP_MODES t0 t0n)
 
 trahrhe_test_domain(
   nm3
   DOMAIN
     "[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j < M and j < k < N }"
   RANK nm3.c
-  MODES t0 t0n t1 t2 t2n t3 t3n)
+  MODES t0 t0n t1 t2 t2n t3 t3n
+  SPLIT_MODES t2n
+  ROUNDTRIP_MODES t0 t0n)
 
 trahrhe_test_domain(
   syr2k
   DOMAIN "[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }"
   RANK syr2k.c
   MODES t0 t0n t1 t2 t2n
+  SPLIT_MODES t2n
+  ROUNDTRIP_MODES t0 t0n
   EXACT_CLOSED_FORM t0n t2n
   MEMCHECK_MODES t0 t2)
 
@@ -177,20 +234,33 @@ trahrhe_test_domain(
   DOMAIN "[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }"
   RANK rect2.c
   MODES t0 t0n t1 t2 t2n
+  ROUNDTRIP_MODES t0 t0n
   EXACT_CLOSED_FORM t0n t2n)
 
 trahrhe_test_domain(
   tri3m
   DOMAIN "[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }"
   RANK tri3m.c
-  MODES t0 t0n t2 t2n t3 t3n)
+  MODES t0 t0n t2 t2n t3 t3n
+  ROUNDTRIP_MODES t0 t0n)
 
 trahrhe_test_domain(
   stencil4
   DOMAIN
     "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and 2 + 2t0 <= t1 < _PB_N + 2t0 and 2 + 2t0 <= t2 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0 }"
   RANK stencil4.c
-  MODES t0 t2)
+  # t4 takes more than 10 minutes to generate
+  MODES t0 t2 t3
+  ROUNDTRIP_MODES t0)
+
+trahrhe_test_domain(
+  line1
+  DOMAIN "[N] -> { [i] : 3 <= i <= N + 2 }"
+  RANK line1.c
+  MODES t0 t0n t1 t1n
+  EXACT_CLOSED_FORM t0n t1n
+  ROUNDTRIP_MODES t0 t0n
+  MEMCHECK_MODES t0)
 
 trahrhe_test_domain(
   longnames
@@ -198,6 +268,7 @@ trahrhe_test_domain(
     "[LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] : 0 <= very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a }"
   RANK longnames.c
   MODES t0 t0n t2 t2n
+  ROUNDTRIP_MODES t0 t0n
   EXACT_CLOSED_FORM t0n t2n
   MEMCHECK_MODES t0 t2n)
 
@@ -336,7 +407,8 @@ function(trahrhe_test_header name)
   add_test(
     NAME cli-${name}
     COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:trahrhe-cli> "-DARGS=${T_ARGS}"
-            -DNAME=${name} -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/cli ${extra} -P
+            -DNAME=${name} -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/cli
+            -DCC=${CMAKE_C_COMPILER} ${extra} -P
             ${TRAHRHE_TEST_DIR}/cmake/run_header_check.cmake)
   set_tests_properties(cli-${name} PROPERTIES LABELS cli)
 endfunction()
@@ -354,6 +426,24 @@ trahrhe_test_header(
   ARGS "-q -t3 --gen-header-level 0 --domain '${_tri3}'"
   EXPECT "i_Ranking"
   REJECT "j_Ranking|k_Ranking")
+# with exact closed forms (-n): each level header has its own closed form,
+# dichotomy and the root finder, and none of the other levels' functions.
+# They are used together in split-* (SPLIT_MODES).
+trahrhe_test_header(
+  gen-header-level-0-n
+  ARGS "-q -t3 -n --gen-header-level 0 --domain '${_tri3}'"
+  EXPECT "trahrhe_real_roots.*i_trahrhe_i_closed_form.*i_trahrhe_i_dichotomy"
+  REJECT "j_Ranking|k_Ranking|j_trahrhe_j|k_trahrhe_k")
+trahrhe_test_header(
+  gen-header-level-1-n
+  ARGS "-q -t3 -n --gen-header-level 1 --domain '${_tri3}'"
+  EXPECT "trahrhe_real_roots.*j_trahrhe_j_closed_form.*j_trahrhe_j_dichotomy"
+  REJECT "i_Ranking|k_Ranking|i_trahrhe_i|k_trahrhe_k")
+trahrhe_test_header(
+  gen-header-level-2-n
+  ARGS "-q -t3 -n --gen-header-level 2 --domain '${_tri3}'"
+  EXPECT "trahrhe_real_roots.*k_trahrhe_k_closed_form.*k_trahrhe_k_dichotomy"
+  REJECT "i_Ranking|j_Ranking|i_trahrhe_i|j_trahrhe_j")
 trahrhe_test_error(gen-header-level-nan ARGS "-q --domain '${_tri3}' --gen-header-level x"
                    REGEX "not a valid number")
 trahrhe_test_error(gen-header-level-too-low ARGS "-q --domain '${_tri3}' --gen-header-level -2"

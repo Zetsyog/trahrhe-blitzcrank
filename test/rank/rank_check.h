@@ -43,6 +43,19 @@
  * we check D_L_Ranking, D_L_trahrhe_D_L and D_L_Ehrhart in the same way as
  * above, and D_L_Ehrhart_max(params) against the largest width-1 slice
  * (lb_d == ub_d for every enclosing level).
+ *
+ * Other checks, selected at compile time (one test kind each, see
+ * test/CMakeLists.txt):
+ *
+ *  - RC_TILED_EXECUTION (T >= 1): instead of the checks above, the domain
+ *    is tiled with the generated functions as a user program does, for
+ *    several tile volumes (see rc_check_tiled): every point must be visited
+ *    exactly once, the tiles of a level must be contiguous and their sizes
+ *    within one index width of the volume.
+ *  - RC_ROUNDTRIP (T == 0): no enumeration. The domain file also defines
+ *    LARGE_PARAM_SETS and `static int in_domain(const long *x, const long *p)`
+ *    (its constraints). For ranks pc in [1, Ehrhart], the point given by
+ *    trahrhe_<d> must be in the domain and its Ranking must be pc.
  */
 #ifndef TRAHRHE_RANK_CHECK_H
 #define TRAHRHE_RANK_CHECK_H
@@ -213,6 +226,20 @@ static long rc_eval(const char *name, rc_fn f, int n, const long *a) {
 static long rc_failures = 0;
 static long rc_checks = 0;
 #define RC_MAX_REPORTED_FAILURES 20
+
+/* a check that is not a comparison of values: rc_context describes it */
+static void rc_assert(int ok, const char *what) {
+	rc_checks++;
+	if (ok) {
+		return;
+	}
+	rc_failures++;
+	if (rc_failures <= RC_MAX_REPORTED_FAILURES) {
+		fprintf(stderr, "FAIL: %s  [%s]\n", rc_context, what);
+	} else if (rc_failures == RC_MAX_REPORTED_FAILURES + 1) {
+		fprintf(stderr, "(further failures not reported)\n");
+	}
+}
 
 static void rc_expect(long got, long expected, const char *what) {
 	rc_checks++;
@@ -557,6 +584,297 @@ static void rc_check_level(int L, const long *params, const rc_points *pts) {
 }
 #endif /* TRAHRHE_TILE >= 2 */
 
+#ifdef RC_TILED_EXECUTION
+#if TRAHRHE_TILE < 1
+#error "RC_TILED_EXECUTION needs TRAHRHE_TILE >= 1"
+#endif
+/* -------------------------------------------------------------------------
+ * Tiled execution: tile the domain with the generated functions as a user
+ * program does, and check that every point is visited exactly once.
+ *
+ * At level L, inside the box set by the enclosing tiles (dims d < L bounded
+ * by [lb_d, ub_d]), with total = <D_L>_Ehrhart(box) and a tile volume vol:
+ *
+ *     for t in 0 .. ceil(total / vol) - 1:
+ *         lb = <D_L>_trahrhe_<D_L>(t * vol + 1, box)
+ *         ub = (t + 1) * vol >= total ? <D_L>_trahrhe_<D_L>(total, box)
+ *                                     : <D_L>_trahrhe_<D_L>((t + 1) * vol + 1, box) - 1
+ *         (lb > ub: empty tile)
+ *
+ * and the tile [lb, ub] is the box of level L + 1 (or a leaf at the last
+ * level, whose points are visited).
+ * ---------------------------------------------------------------------- */
+static const rc_points *rc_tl_pts;
+static int rc_tl_dim;
+static long rc_tiles = 0, rc_empty_tiles = 0;
+
+/* order point indices by dimension rc_tl_dim, then by index */
+static int rc_tl_cmp(const void *a, const void *b) {
+	size_t ia = *(const size_t *)a, ib = *(const size_t *)b;
+	long va = RC_PT(rc_tl_pts, ia)[rc_tl_dim];
+	long vb = RC_PT(rc_tl_pts, ib)[rc_tl_dim];
+	if (va != vb) {
+		return va < vb ? -1 : 1;
+	}
+	return ia < ib ? -1 : ia > ib;
+}
+
+/* first position in sorted[0 .. n) whose dimension L is >= v */
+static size_t rc_tl_lower(const rc_points *pts, const size_t *sorted, size_t n,
+						  int L, long v) {
+	size_t lo = 0, hi = n;
+	while (lo < hi) {
+		size_t mid = lo + (hi - lo) / 2;
+		if (RC_PT(pts, sorted[mid])[L] < v) {
+			lo = mid + 1;
+		} else {
+			hi = mid;
+		}
+	}
+	return lo;
+}
+
+/* tile volume rules, see rc_tl_volume */
+#define RC_TL_NRULES 7
+
+static long rc_tl_volume(int rule, long total) {
+	switch (rule) {
+	case 0: return 1;
+	case 1: return 2;
+	case 2: return 3;
+	case 3: return total / 2 > 0 ? total / 2 : 1;
+	case 4: return total / 5 > 0 ? total / 5 : 1;
+	case 5: return total;
+	default: return total + 3;
+	}
+}
+
+static void rc_tl_describe(int L, long t, long vol, long lb, long ub,
+						   const long *bounds) {
+	int off = snprintf(rc_context, sizeof rc_context,
+					   "level %d (%s), tile %ld, vol %ld: [%ld, %ld]", L,
+					   RC_LEVELS[L].dim, t, vol, lb, ub);
+	for (int d = 0; d < L && off < (int)sizeof rc_context; d++) {
+		off += snprintf(rc_context + off, sizeof rc_context - off,
+						"%s%s in [%ld, %ld]", d ? ", " : " in box ",
+						RC_LEVELS[d].dim, bounds[2 * d], bounds[2 * d + 1]);
+	}
+}
+
+static void rc_tile_level(int L, const int *rules, const long *params,
+						  long *bounds, const size_t *box, size_t nbox,
+						  int *visited) {
+	const rc_points *pts = rc_tl_pts;
+	const rc_level *lvl = &RC_LEVELS[L];
+	char ehr_name[64], tra_name[96];
+	snprintf(ehr_name, sizeof ehr_name, "%s_Ehrhart", lvl->dim);
+	snprintf(tra_name, sizeof tra_name, "%s_trahrhe_%s", lvl->dim, lvl->dim);
+
+	long args[RC_MAX_ARGS];
+	int n = rc_args(args, NULL, 0, params, bounds, 2 * L);
+	long total = rc_eval(ehr_name, lvl->ehrhart, n, args);
+	rc_expect(total, (long)nbox, "tile box Ehrhart == points in the box");
+	if (total != (long)nbox || nbox == 0) {
+		return; /* the ranks cannot be trusted in this box */
+	}
+
+	/* points of the box ordered by dimension L */
+	size_t *sorted = malloc(nbox * sizeof(size_t));
+	memcpy(sorted, box, nbox * sizeof(size_t));
+	rc_tl_dim = L;
+	qsort(sorted, nbox, sizeof(size_t), rc_tl_cmp);
+	long xmin = RC_PT(pts, sorted[0])[L];
+	long xmax = RC_PT(pts, sorted[nbox - 1])[L];
+	/* largest number of points of the box sharing one value of dim L */
+	long wmax = 0, run = 0;
+	for (size_t i = 0; i < nbox; i++) {
+		int same = i > 0 && RC_PT(pts, sorted[i - 1])[L] ==
+								RC_PT(pts, sorted[i])[L];
+		run = same ? run + 1 : 1;
+		if (run > wmax) {
+			wmax = run;
+		}
+	}
+
+	long vol = rc_tl_volume(rules[L], total);
+	long ntiles = (total + vol - 1) / vol;
+	long prev_ub = xmin - 1, sum = 0;
+	for (long t = 0; t < ntiles; t++) {
+		int last = (t + 1) * vol >= total;
+		long prefix[1] = {t * vol + 1};
+		n = rc_args(args, prefix, 1, params, bounds, 2 * L);
+		long lb = rc_eval(tra_name, lvl->trahrhe, n, args);
+		prefix[0] = last ? total : (t + 1) * vol + 1;
+		n = rc_args(args, prefix, 1, params, bounds, 2 * L);
+		long ub = rc_eval(tra_name, lvl->trahrhe, n, args) - (last ? 0 : 1);
+		rc_tiles++;
+
+		rc_tl_describe(L, t, vol, lb, ub, bounds);
+		rc_assert(lb == prev_ub + 1,
+				  t == 0 ? "first tile starts at the smallest index"
+						 : "tile starts right after the previous tile");
+		if (last) {
+			rc_assert(ub == xmax, "last tile ends at the largest index");
+		}
+		prev_ub = ub;
+		if (lb > ub) {
+			rc_assert(lb == ub + 1, "empty tile has ub == lb - 1");
+			rc_assert(!last, "last tile is not empty");
+			rc_empty_tiles++;
+			continue;
+		}
+
+		size_t lo = rc_tl_lower(pts, sorted, nbox, L, lb);
+		size_t hi = rc_tl_lower(pts, sorted, nbox, L, ub + 1);
+		long count = (long)(hi - lo);
+		sum += count;
+		rc_assert(count > 0, "tile that is not empty has points");
+		/* trahrhe(pc) is the index whose ranks contain pc: each end of the
+		 * tile is off by less than the width of one index */
+		rc_assert(count < vol + wmax, "tile size < vol + largest index width");
+		if (!last) {
+			rc_assert(count > vol - wmax,
+					  "tile size > vol - largest index width");
+		}
+		if (count == 0) {
+			continue;
+		}
+
+		if (L + 1 < TRAHRHE_TILE) {
+			bounds[2 * L] = lb;
+			bounds[2 * L + 1] = ub;
+			rc_tile_level(L + 1, rules, params, bounds, sorted + lo,
+						  (size_t)count, visited);
+		} else {
+			for (size_t i = lo; i < hi; i++) {
+				visited[sorted[i]]++;
+			}
+		}
+	}
+	rc_tl_describe(L, ntiles, vol, xmin, xmax, bounds);
+	rc_assert(sum == total, "tile sizes add up to the box Ehrhart");
+	free(sorted);
+}
+
+static void rc_check_tiled(const long *params, const rc_points *pts) {
+	rc_tl_pts = pts;
+	size_t *all = malloc(pts->n * sizeof(size_t));
+	int *visited = malloc(pts->n * sizeof(int));
+	for (size_t i = 0; i < pts->n; i++) {
+		all[i] = i;
+	}
+	/* every level uses the same volume rule (shift 0), or rules shifted by
+	 * the level (shift 1), so deep and shallow levels get different tile
+	 * shapes */
+	for (int shift = 0; shift < (TRAHRHE_TILE > 1 ? 2 : 1); shift++) {
+		for (int r = 0; r < RC_TL_NRULES; r++) {
+			int rules[TRAHRHE_TILE];
+			for (int L = 0; L < TRAHRHE_TILE; L++) {
+				rules[L] = (r + shift * L) % RC_TL_NRULES;
+			}
+			long bounds[2 * NDIM] = {0};
+			memset(visited, 0, pts->n * sizeof(int));
+			rc_tile_level(0, rules, params, bounds, all, pts->n, visited);
+
+			for (size_t i = 0; i < pts->n; i++) {
+				const long *x = RC_PT(pts, i);
+				int off = snprintf(rc_context, sizeof rc_context,
+								   "rules %d shift %d, point (", r, shift);
+				for (int d = 0; d < NDIM && off < (int)sizeof rc_context; d++) {
+					off += snprintf(rc_context + off, sizeof rc_context - off,
+									"%s%ld", d ? ", " : "", x[d]);
+				}
+				if (off < (int)sizeof rc_context) {
+					snprintf(rc_context + off, sizeof rc_context - off, ")");
+				}
+				rc_expect(visited[i], 1, "point visited exactly once");
+			}
+		}
+	}
+	free(visited);
+	free(all);
+}
+#endif /* RC_TILED_EXECUTION */
+
+#ifdef RC_ROUNDTRIP
+#if TRAHRHE_TILE != 0
+#error "RC_ROUNDTRIP needs TRAHRHE_TILE == 0"
+#endif
+#if defined(RC_TILED_EXECUTION)
+#error "RC_ROUNDTRIP and RC_TILED_EXECUTION are exclusive"
+#endif
+/* -------------------------------------------------------------------------
+ * Round trip with large parameters, without enumerating the domain: for
+ * ranks pc in [1, Ehrhart], x = (trahrhe_D0(pc), trahrhe_D1(pc, x0), ...)
+ * must lie in the domain (in_domain() of the domain file) and
+ * Ranking(x) must give back pc.
+ * ---------------------------------------------------------------------- */
+#ifndef RC_ROUNDTRIP_RANDOM_RANKS
+#define RC_ROUNDTRIP_RANDOM_RANKS 2000
+#endif
+
+static int in_domain(const long *x, const long *p);
+
+static long rc_ranks_checked = 0;
+static long rc_total_size = 0; /* sum of Ehrhart over the parameter sets */
+static unsigned long long rc_lcg = 0x9E3779B97F4A7C15ULL;
+
+/* deterministic rank in [1, E] */
+static long rc_random_rank(long E) {
+	rc_lcg = rc_lcg * 6364136223846793005ULL + 1442695040888963407ULL;
+	return 1 + (long)((rc_lcg >> 1) % (unsigned long long)E);
+}
+
+static void rc_roundtrip_rank(const long *params, long pc) {
+	long x[NDIM], args[RC_MAX_ARGS];
+	rc_ranks_checked++;
+	for (int d = 0; d < NDIM; d++) {
+		long prefix[NDIM + 1];
+		prefix[0] = pc;
+		memcpy(prefix + 1, x, d * sizeof(long));
+		int n = rc_args(args, prefix, d + 1, params, NULL, 0);
+		x[d] = rc_eval(RC_TRAHRHE_NAMES[d], RC_TRAHRHE[d], n, args);
+	}
+
+	int off = snprintf(rc_context, sizeof rc_context, "pc %ld -> (", pc);
+	for (int d = 0; d < NDIM && off < (int)sizeof rc_context; d++) {
+		off += snprintf(rc_context + off, sizeof rc_context - off, "%s%ld",
+						d ? ", " : "", x[d]);
+	}
+	if (off < (int)sizeof rc_context) {
+		snprintf(rc_context + off, sizeof rc_context - off, ")");
+	}
+	int inside = in_domain(x, params);
+	rc_assert(inside, "trahrhe(pc) is a point of the domain");
+	if (!inside) {
+		return; /* Ranking would exit(1) */
+	}
+	int n = rc_args(args, x, NDIM, params, NULL, 0);
+	rc_expect(rc_eval("Ranking", RC_RANKING, n, args), pc,
+			  "Ranking(trahrhe(pc)) == pc");
+}
+
+static void rc_check_roundtrip(const long *params) {
+	long args[RC_MAX_ARGS];
+	int n = rc_args(args, NULL, 0, params, NULL, 0);
+	long E = rc_eval("Ehrhart", RC_EHRHART, n, args);
+	rc_assert(E > 0, "Ehrhart > 0 (choose a non-empty parameter set)");
+	if (E <= 0) {
+		return;
+	}
+	rc_total_size += E;
+	const long edges[] = {1, 2, 3, E - 2, E - 1, E};
+	for (size_t i = 0; i < sizeof edges / sizeof edges[0]; i++) {
+		if (edges[i] >= 1 && edges[i] <= E) {
+			rc_roundtrip_rank(params, edges[i]);
+		}
+	}
+	for (int i = 0; i < RC_ROUNDTRIP_RANDOM_RANKS; i++) {
+		rc_roundtrip_rank(params, rc_random_rank(E));
+	}
+}
+#endif /* RC_ROUNDTRIP */
+
 static void enumerate(const long *p, rc_points *out);
 
 static long rc_total_points = 0;
@@ -572,11 +890,15 @@ static void rc_check_params(const long *params) {
 	rc_check_loop_order(&pts);
 	rc_total_points += (long)pts.n;
 
+#ifdef RC_TILED_EXECUTION
+	rc_check_tiled(params, &pts);
+#else
 	rc_check_full_domain(params, &pts);
 #if TRAHRHE_TILE >= 2
 	for (int L = 1; L < TRAHRHE_TILE; L++) {
 		rc_check_level(L, params, &pts);
 	}
+#endif
 #endif
 	free(pts.data);
 }
@@ -601,18 +923,42 @@ static void rc_check_params(const long *params) {
 #define RC_CHECK_NO_FALLBACK() ((void)0)
 #endif
 
+#if defined(RC_ROUNDTRIP)
+#define RC_SETS LARGE_PARAM_SETS
+#define RC_CHECK_SET rc_check_roundtrip
+#define RC_PRINT_SUMMARY(nsets)                                                \
+	printf("roundtrip-check: %zu parameter sets, %ld points in all, %ld "      \
+		   "ranks, %ld checks, %ld failures, %ld closed-form fallbacks\n",     \
+		   (nsets), rc_total_size, rc_ranks_checked, rc_checks, rc_failures,   \
+		   rc_fallbacks)
+#elif defined(RC_TILED_EXECUTION)
+#define RC_PRINT_SUMMARY(nsets)                                                \
+	printf("tiled-check (tile=%d): %zu parameter sets, %ld points, %ld "       \
+		   "tiles (%ld empty), %ld checks, %ld failures, %ld closed-form "     \
+		   "fallbacks\n",                                                      \
+		   TRAHRHE_TILE, (nsets), rc_total_points, rc_tiles, rc_empty_tiles,   \
+		   rc_checks, rc_failures, rc_fallbacks)
+#else
+#define RC_PRINT_SUMMARY(nsets)                                                \
+	printf("rank-check (tile=%d): %zu parameter sets, %ld points, %ld "        \
+		   "slices, %ld checks, %ld failures, %ld closed-form fallbacks\n",    \
+		   TRAHRHE_TILE, (nsets), rc_total_points, RC_SLICES, rc_checks,       \
+		   rc_failures, rc_fallbacks)
+#endif
+
+#ifndef RC_SETS
+#define RC_SETS PARAM_SETS
+#define RC_CHECK_SET rc_check_params
+#endif
+
 #define RC_MAIN()                                                              \
 	int main(void) {                                                           \
 		atexit(rc_atexit);                                                     \
-		size_t nsets = sizeof(PARAM_SETS) / sizeof(PARAM_SETS[0]);             \
+		size_t nsets = sizeof(RC_SETS) / sizeof(RC_SETS[0]);                   \
 		for (size_t s = 0; s < nsets; s++) {                                   \
-			rc_check_params(PARAM_SETS[s]);                                    \
+			RC_CHECK_SET(RC_SETS[s]);                                          \
 		}                                                                      \
-		printf("rank-check (tile=%d): %zu parameter sets, %ld points, "        \
-			   "%ld slices, %ld checks, %ld failures, %ld closed-form "     \
-			   "fallbacks\n",                                             \
-			   TRAHRHE_TILE, nsets, rc_total_points, RC_SLICES, rc_checks,     \
-			   rc_failures, rc_fallbacks); \
+		RC_PRINT_SUMMARY(nsets);                                               \
 		RC_CHECK_NO_FALLBACK();                                                \
 		return rc_failures == 0 ? 0 : 1;                                       \
 	}

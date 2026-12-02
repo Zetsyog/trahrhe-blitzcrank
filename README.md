@@ -134,6 +134,15 @@ several kinds, selectable with `ctest -L <label>`:
   must give back the loop indices, and `Ehrhart(...)` must equal the number of
   iterations. With tiling, every level is checked on many `[lb, ub]` slices,
   together with `<x>_Ehrhart_max`. See [test/rank/rank_check.h](test/rank/rank_check.h).
+- `tiled`: the same loop nests, tiled with the generated functions as a user
+  program does (`lb = <x>_trahrhe_<x>(t * vol + 1, ...)`, level by level), with
+  several tile volumes: every point must be visited exactly once, tiles must
+  be contiguous and their sizes within one index width of the volume.
+- `roundtrip`: large parameters (Ehrhart up to ~1e14), without enumerating
+  the domain: for many ranks `pc`, `trahrhe_<x>(pc, ...)` must give a point of
+  the domain whose `Ranking` is `pc`.
+- `split`: the rank check against one header per level
+  (`--gen-header-level`), all included in the same program.
 - `golden`: the `-p` output and the generated header must be byte-identical to
   the reference files in [test/golden/](test/golden/). When a change of output
   is intended, regenerate them and review the diff:

@@ -17,4 +17,12 @@ static void enumerate(const long *p, rc_points *out) {
 			VISIT(out, a, b);
 }
 
+/* large parameters (roundtrip-*, without enumeration) */
+static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {{1000000}, {10000000}};
+
+static int in_domain(const long *x, const long *p) {
+	const long n = p[0], a = x[0], b = x[1];
+	return 0 <= a && a < n && 0 <= b && b <= a;
+}
+
 RC_MAIN()

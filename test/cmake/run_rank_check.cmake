@@ -2,19 +2,36 @@
 # it and runs it (see test/rank/rank_check.h).
 #
 # Inputs: CLI DOMAIN FLAGS TILE SOURCE RANK_DIR WORK_DIR CC CFLAGS
+#         [SPLIT_LEVELS]: generate one header per level (--gen-header-level L
+#         for L < SPLIT_LEVELS) and include them all in trahrhe_generated.h
 separate_arguments(flags UNIX_COMMAND "${FLAGS}")
 separate_arguments(cflags UNIX_COMMAND "${CFLAGS}")
 file(MAKE_DIRECTORY "${WORK_DIR}")
 set(header "${WORK_DIR}/trahrhe_generated.h")
-file(REMOVE "${header}" "${WORK_DIR}/rank_check")
+file(GLOB old_level_headers "${WORK_DIR}/trahrhe_level_*.h")
+file(REMOVE "${header}" "${WORK_DIR}/rank_check" ${old_level_headers})
 
-execute_process(
-  COMMAND "${CLI}" -q -g -o "${header}" --domain "${DOMAIN}" ${flags}
-  RESULT_VARIABLE rc
-  OUTPUT_VARIABLE out
-  ERROR_VARIABLE err)
-if(NOT rc EQUAL 0)
-  message(FATAL_ERROR "trahrhe exited with '${rc}'\n${out}\n${err}")
+function(generate out)
+  execute_process(
+    COMMAND "${CLI}" -q -g -o "${out}" --domain "${DOMAIN}" ${flags} ${ARGN}
+    RESULT_VARIABLE rc
+    OUTPUT_VARIABLE out
+    ERROR_VARIABLE err)
+  if(NOT rc EQUAL 0)
+    message(FATAL_ERROR "trahrhe exited with '${rc}'\n${out}\n${err}")
+  endif()
+endfunction()
+
+if(DEFINED SPLIT_LEVELS)
+  set(includes "")
+  math(EXPR last "${SPLIT_LEVELS} - 1")
+  foreach(level RANGE 0 ${last})
+    generate("${WORK_DIR}/trahrhe_level_${level}.h" --gen-header-level ${level})
+    string(APPEND includes "#include \"trahrhe_level_${level}.h\"\n")
+  endforeach()
+  file(WRITE "${header}" "${includes}")
+else()
+  generate("${header}")
 endif()
 
 execute_process(
