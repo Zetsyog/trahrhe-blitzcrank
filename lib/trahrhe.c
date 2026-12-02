@@ -28,7 +28,7 @@
 #include <trahrhe/internal.h>
 #include <trahrhe/trahrhe.h>
 
-#include <trahrhe/legacy/codegen.h>
+#include <trahrhe/codegen/codegen.h>
 #include <trahrhe/legacy/math.h>
 #include <trahrhe/solver/solve.h>
 

@@ -26,7 +26,7 @@ set_source_files_properties(${TRAHRHE_REAL_ROOTS_TEXT_C}
 set(TRAHRHE_OWN_SOURCES
     trahrhe.c
     trahrhe/legacy/math.c
-    trahrhe/legacy/codegen.c
+    trahrhe/codegen/codegen.c
     trahrhe/solver/emit.c
     trahrhe/solver/poly.c
     trahrhe/solver/solve.c
