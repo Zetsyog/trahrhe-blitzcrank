@@ -38,8 +38,7 @@
 #define TRAHRHE_OUTPUT_FILE stderr
 
 void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
-				   FILE *fp, size_t trahrhe_expressions_len,
-				   char **trahrhe_expressions) {
+				   FILE *fp, const trahrhe_expr_list_t *trahrhe_expressions) {
 	isl_ctx *isl_ctx = trahrhe_context_get_isl_ctx(context);
 	isl_printer *p = isl_printer_to_file(isl_ctx, fp);
 
@@ -54,6 +53,8 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 		trahrhe_get_ranking_polynomials(context, &nranking);
 	if (ehrhart_polynomials == nullptr || ranking_polynomials == nullptr) {
 		TRAHRHE_LOG(options, "failed to print polynomials\n");
+		isl_set_free(domain);
+		isl_printer_free(p);
 		return;
 	}
 
@@ -70,20 +71,20 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 		}
 
 		fprintf(fp, "Ehrhart polynomial:\n");
-		trahrhe_legacy_print_pw_qpolynomial(
-			fp, ehrhart_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
+		trahrhe_print_polynomial(fp, ehrhart_polynomials[i],
+								 TRAHRHE_POLYNOMIAL_EHRHART);
 		fprintf(fp, "\n");
 		fprintf(fp, "Ranking polynomial:\n");
-		trahrhe_legacy_print_pw_qpolynomial(
-			fp, ranking_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
+		trahrhe_print_polynomial(fp, ranking_polynomials[i],
+								 TRAHRHE_POLYNOMIAL_RANKING);
+	}
 
-		fprintf(fp, "Trahrhe expressions:\n");
-		if (options->use_dichotomy) {
-			fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
-			continue;
-		}
-		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions,
-										   trahrhe_expressions_len);
+	/* one expression per tiling level (or per dimension): print them once */
+	fprintf(fp, "Trahrhe expressions:\n");
+	if (options->use_dichotomy) {
+		fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
+	} else {
+		trahrhe_print_expr_list(context, fp, trahrhe_expressions);
 	}
 
 	isl_set_free(domain);
@@ -94,7 +95,6 @@ int main(int argc, char **argv) {
 	trahrhe_options_t *options = trahrhe_options_alloc();
 	trahrhe_options_parse(options, argc, argv);
 
-	// TODO: version
 	TRAHRHE_LOG(options, "Starting trahrhe-blitzcrank cli %s\n",
 				TRAHRHE_VERSION_STR);
 
@@ -105,16 +105,23 @@ int main(int argc, char **argv) {
 				options->print_results ? "enabled" : "disabled");
 	TRAHRHE_LOG(options, "Dichotomy search: %s\n",
 				options->use_dichotomy ? "enabled" : "disabled");
-	TRAHRHE_LOG(options, "Tiling level: %ld\n", options->tile_level);
+	TRAHRHE_LOG(options, "Tiling level: %ld\n", (long)options->tile_level);
 	TRAHRHE_LOG(options, "Header generation: %s\n",
 				options->gen_header ? options->header_path : "disabled");
-	TRAHRHE_LOG(options, "Verbose mode: %s\n",
-				options->quiet ? "disabled" : "enabled");
+	TRAHRHE_LOG(options, "Library debug messages: %s\n",
+				options->verbose ? "enabled" : "disabled");
 
 	/* Create trahrhe context */
 	trahrhe_context_t *context = trahrhe_context_alloc();
+	if (context == nullptr) {
+		fprintf(stderr, "[trahrhe-cli] error: out of memory\n");
+		trahrhe_options_free(options);
+		return EXIT_FAILURE;
+	}
 	if (options->quiet) {
 		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_NONE);
+	} else if (options->verbose) {
+		trahrhe_context_set_verbosity(context, TRAHRHE_VERBOSITY_DEBUG);
 	}
 
 	trahrhe_context_set_tile_level(context, options->tile_level);
@@ -122,15 +129,20 @@ int main(int argc, char **argv) {
 	trahrhe_context_set_gen_header_level(context, options->gen_header_level);
 
 	/* Parse input domain */
-	trahrhe_context_parse_input_domain(context, options->domain);
+	if (trahrhe_context_parse_input_domain(context, options->domain) != 0) {
+		fprintf(stderr, "[trahrhe-cli] error: invalid domain: %s\n",
+				options->domain);
+		trahrhe_context_free(context);
+		trahrhe_options_free(options);
+		return EXIT_FAILURE;
+	}
 
 	size_t npolynomials = 0;
 	isl_pw_qpolynomial **ehrhart_polynomials;
 	size_t nranking = 0;
 	isl_pw_qpolynomial **ranking_polynomials;
 
-	char **trahrhe_expressions = nullptr;
-	size_t trahrhe_expressions_len = 0;
+	trahrhe_expr_list_t *trahrhe_expressions = nullptr;
 
 	struct timespec start_time_spec = {0};
 	struct timespec end_time_spec = {0};
@@ -156,9 +168,9 @@ int main(int argc, char **argv) {
 	}
 
 	TRAHRHE_LOG(options, "computing trahrhe expressions...\n");
-	trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(
-		context, &trahrhe_expressions_len);
+	trahrhe_expressions = trahrhe_get_inverted_polynomials_expr(context);
 	if (trahrhe_expressions == nullptr) {
+		TRAHRHE_LOG(options, "error: Failed to compute trahrhe expressions\n");
 		trahrhe_context_free(context);
 		trahrhe_options_free(options);
 		return EXIT_FAILURE;
@@ -170,28 +182,36 @@ int main(int argc, char **argv) {
 		(end_time_spec.tv_nsec - start_time_spec.tv_nsec) / 1e9;
 
 	double codegen_time = 0.0;
+	int exit_code = EXIT_SUCCESS;
 
 	if (options->gen_header) {
 		TRAHRHE_LOG(options, "generating header file \"%s\"...\n",
 					options->header_path);
 		FILE *header_file = fopen(options->header_path, "w");
 		if (header_file == nullptr) {
-			TRAHRHE_LOG(options, "error: Failed to open header file\n");
-			goto _trahrhe_gen_end;
-		}
-		clock_gettime(CLOCK_MONOTONIC, &start_time_spec);
-		trahrhe_generate_header(context, header_file, trahrhe_expressions_len,
-								trahrhe_expressions);
-		clock_gettime(CLOCK_MONOTONIC, &end_time_spec);
-		codegen_time = (end_time_spec.tv_sec - start_time_spec.tv_sec) +
-					   (end_time_spec.tv_nsec - start_time_spec.tv_nsec) / 1e9;
+			TRAHRHE_LOG(options, "error: Failed to open header file \"%s\"\n",
+						options->header_path);
+			exit_code = EXIT_FAILURE;
+		} else {
+			clock_gettime(CLOCK_MONOTONIC, &start_time_spec);
+			int rc = trahrhe_generate_header(context, header_file,
+											 trahrhe_expressions);
+			clock_gettime(CLOCK_MONOTONIC, &end_time_spec);
+			codegen_time =
+				(end_time_spec.tv_sec - start_time_spec.tv_sec) +
+				(end_time_spec.tv_nsec - start_time_spec.tv_nsec) / 1e9;
 
-		fclose(header_file);
+			if (fclose(header_file) != 0 || rc != 0) {
+				TRAHRHE_LOG(options, "error: Failed to generate header \"%s\"\n",
+							options->header_path);
+				exit_code = EXIT_FAILURE;
+			}
+		}
 	}
-_trahrhe_gen_end:
+
 	if (options->print_results) {
 		trahrhe_print(options, context, TRAHRHE_OUTPUT_FILE,
-					  trahrhe_expressions_len, trahrhe_expressions);
+					  trahrhe_expressions);
 	}
 
 	TRAHRHE_LOG(options, "computation time: %.5f seconds\n", computation_time);
@@ -199,15 +219,11 @@ _trahrhe_gen_end:
 		TRAHRHE_LOG(options, "codegen time: %.5f seconds\n", codegen_time);
 	}
 
-	if (trahrhe_expressions != nullptr) {
-		for (size_t i = 0; i < trahrhe_expressions_len; i++) {
-			free(trahrhe_expressions[i]);
-		}
-		free(trahrhe_expressions);
-	}
+	/* before the context: the expressions use its isl_ctx */
+	trahrhe_expr_list_free(trahrhe_expressions);
 
 	trahrhe_context_free(context);
 	trahrhe_options_free(options);
 
-	return EXIT_SUCCESS;
+	return exit_code;
 }

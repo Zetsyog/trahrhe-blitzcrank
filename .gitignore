@@ -1,7 +1,7 @@
 .envrc
 .direnv/
-flake.lock
 build/
+build-*/
 .cache/
 
 # ide

@@ -1,0 +1,163 @@
+Trahrhe computations:
+Domain:
+[N, M] -> { [i, j, k] : i < N and 0 <= j <= i and 0 <= k <= M }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N > 0 and M >= 0 
+Ehrhart Expression :
+    ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    i < N and 0 < j <= i and 0 <= k <= M
+Ranking Expression :
+    (((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + (1 + M) * j) + k) 
+
+Case no. 1
+----------
+Validity domain :
+    j = 0 and 0 < i < N and 0 <= k <= M
+Ranking Expression :
+    ((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + k) 
+
+Case no. 2
+----------
+Validity domain :
+    i = 0 and j = 0 and N > 0 and 0 <= k <= M 
+Ranking Expression :
+    (1 + k) 
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M] -> {  : N >= 2 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (3 + 2 * M) : i = 1 and j = 1 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = -1 + N and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (sqrt((8*M+8)*pc-7*M^2-22*M-15)-M-1)/(2*M+2)
+Valid if :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M] -> {  : N >= 2 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (2 + M) : i = 1 and j = 0 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1 - 1/2 * N + 1/2 * N^2) + (1 - 1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = 0 and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (sqrt((8*M+8)*pc+M^2-6*M-7)-M-1)/(2*M+2)
+Valid if :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M] -> {  : N > 0 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 0 and N > 0 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (1 + M) : i = 0 and j = 0 and k = M and N > 0 and M >= 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i] -> {  : i = 0 and N > 0 and M >= 0 }
+
+==== j Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (3 + 2 * M) : i = 1 and j = 1 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = -1 + N and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (2*pc+(-M-1)*i^2+(-M-1)*i-2)/(2*M+2)
+Valid if :
+    [N, M, i, j] -> {  : M >= 0 and i < N and 0 < j <= i }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M, i] -> {  : M >= 0 and 0 < i < N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (2 + M) : i = 1 and j = 0 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1 - 1/2 * N + 1/2 * N^2) + (1 - 1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = 0 and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i, j] -> {  : j = 0 and M >= 0 and 0 < i < N }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M, i] -> {  : i = 0 and N > 0 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 0 and N > 0 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (1 + M) : i = 0 and j = 0 and k = M and N > 0 and M >= 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and N > 0 and M >= 0 }
+
+==== k Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N, M, i, j] -> {  : M >= 0 and i < N and 0 < j <= i }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (3 + 2 * M) : i = 1 and j = 1 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = -1 + N and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (2*pc+(-(2*M)-2)*j+(-M-1)*i^2+(-M-1)*i-2)/2
+Valid if :
+    [N, M, i, j, k] -> {  : i < N and 0 < j <= i and 0 <= k <= M }
+
+Case no. 1
+----------
+Validity domain :
+    [N, M, i, j] -> {  : j = 0 and M >= 0 and 0 < i < N }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> (2 + M) : i = 1 and j = 0 and k = 0 and N >= 2 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> ((1 - 1/2 * N + 1/2 * N^2) + (1 - 1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = 0 and k = M and N >= 2 and M >= 0 }
+Trahrhe Expression :
+    (2*pc+(-M-1)*i^2+(-M-1)*i-2)/2
+Valid if :
+    [N, M, i, j, k] -> {  : j = 0 and 0 < i < N and 0 <= k <= M }
+
+Case no. 2
+----------
+Validity domain :
+    [N, M, i, j] -> {  : i = 0 and j = 0 and N > 0 and M >= 0 }
+First rank (rank_min <= pc) :
+    [N, M] -> { [i, j, k] -> 1 : i = 0 and j = 0 and k = 0 and N > 0 and M >= 0 }
+Last rank (pc <= rank_max) :
+    [N, M] -> { [i, j, k] -> (1 + M) : i = 0 and j = 0 and k = M and N > 0 and M >= 0 }
+Trahrhe Expression :
+    pc-1
+Valid if :
+    [N, M, i, j, k] -> {  : i = 0 and j = 0 and N > 0 and 0 <= k <= M }
+

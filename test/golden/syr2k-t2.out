@@ -1,0 +1,86 @@
+Trahrhe computations:
+Domain:
+[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }
+
+Tiling level 0:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    _PB_N > 0 and _PB_M > 0 
+Ehrhart Expression :
+    (1/2 * _PB_N + 1/2 * _PB_N^2) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    _PB_M > 0 and 0 < t1 < _PB_N and 0 <= t2 <= t1
+Ranking Expression :
+    ((1 + 1/2 * t1 + 1/2 * t1^2) + t2) 
+
+Case no. 1
+----------
+Validity domain :
+    _PB_M > 0 and t1 <= 0 and t1 < _PB_N and 0 <= t2 <= t1 
+Ranking Expression :
+    (1 + t2) 
+
+
+Tiling level 1:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    _PB_M > 0 and lbt1 >= 0 and lbt1 <= ubt1 < _PB_N 
+Ehrhart Expression :
+    ((1 - 1/2 * lbt1 - 1/2 * lbt1^2) + 3/2 * ubt1 + 1/2 * ubt1^2) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    _PB_M > 0 and lbt1 >= 0 and ubt1 < _PB_N and t2 >= 2 + lbt1 and t2 <= t1 <= ubt1
+Ranking Expression :
+    (((1 - 1/2 * lbt1 - 1/2 * lbt1^2) + (1/2 + ubt1) * t2 - 1/2 * t2^2) + t1) 
+
+Case no. 1
+----------
+Validity domain :
+    _PB_M > 0 and ubt1 < _PB_N and 0 < t2 < lbt1 and t1 >= lbt1 and t2 <= t1 <= ubt1
+Ranking Expression :
+    (((1 - lbt1) + ((1 - lbt1) + ubt1) * t2) + t1) 
+
+Case no. 2
+----------
+Validity domain :
+    _PB_M > 0 and lbt1 >= 0 and ubt1 < _PB_N and t2 >= lbt1 and 0 < t2 <= 1 + lbt1 and t1 >= lbt1 and t2 <= t1 <= ubt1
+Ranking Expression :
+    ((1 + (-lbt1 + ubt1) * t2) + t1) 
+
+Case no. 3
+----------
+Validity domain :
+    t2 = 0 and _PB_M > 0 and lbt1 > 0 and ubt1 < _PB_N and lbt1 <= t1 <= ubt1
+Ranking Expression :
+    ((1 - lbt1) + t1) 
+
+Case no. 4
+----------
+Validity domain :
+    _PB_M > 0 and lbt1 >= 0 and ubt1 < _PB_N and lbt1 <= t2 <= 0 and t2 <= 1 + lbt1 and t2 <= t1 <= ubt1 
+Ranking Expression :
+    ((1 - t2) + t1) 
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)

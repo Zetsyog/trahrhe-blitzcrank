@@ -1,0 +1,209 @@
+Trahrhe computations:
+Domain:
+[NMAX] -> { [t1, t2, t3] : NMAX > 0 and 0 <= t1 < NMAX and 0 <= t2 < NMAX and t1 <= t3 < NMAX }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    NMAX > 0 
+Ehrhart Expression :
+    (1/2 * NMAX^2 + 1/2 * NMAX^3) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    t1 > 0 and 0 < t2 < NMAX and t1 <= t3 < NMAX
+Ranking Expression :
+    (((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + (NMAX - t1) * t2) + t3) 
+
+Case no. 1
+----------
+Validity domain :
+    t2 = 0 and t1 > 0 and t1 <= t3 < NMAX
+Ranking Expression :
+    ((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + t3) 
+
+Case no. 2
+----------
+Validity domain :
+    t1 = 0 and 0 < t2 < NMAX and 0 <= t3 < NMAX
+Ranking Expression :
+    ((1 + NMAX * t2) + t3) 
+
+Case no. 3
+----------
+Validity domain :
+    t1 = 0 and t2 = 0 and 0 <= t3 < NMAX 
+Ranking Expression :
+    ((1 - t1) + t3) 
+
+Trahrhe expressions:
+==== t1 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (NMAX + NMAX^2) : t1 = 1 and t2 = 1 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+4*NMAX+4)-2*NMAX^2-NMAX+2)/(2*NMAX))
+Valid if :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+
+Case no. 1
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX^2) : t1 = 1 and t2 = 0 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1 - NMAX + 1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = 0 and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+8*NMAX)-2*NMAX^2-NMAX)/(2*NMAX))
+Valid if :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+
+Case no. 2
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX) : t1 = 0 and t2 = 1 and t3 = 0 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX^2 : t1 = 0 and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX >= 2 }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX] -> {  : NMAX > 0 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> 1 : t1 = 0 and t2 = 0 and t3 = 0 and NMAX > 0 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX : t1 = 0 and t2 = 0 and t3 = -1 + NMAX and NMAX > 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX > 0 }
+
+==== t2 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (NMAX + NMAX^2) : t1 = 1 and t2 = 1 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    -((NMAX*t1^2+(-(2*NMAX^2)-NMAX)*t1+2*pc-2)/(2*t1-2*NMAX))
+Valid if :
+    [NMAX, t1, t2] -> {  : 0 < t1 < NMAX and 0 < t2 < NMAX }
+
+Case no. 1
+----------
+Validity domain :
+    [NMAX, t1] -> {  : 0 < t1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX^2) : t1 = 1 and t2 = 0 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1 - NMAX + 1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = 0 and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1, t2] -> {  : t2 = 0 and 0 < t1 < NMAX }
+
+Case no. 2
+----------
+Validity domain :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX >= 2 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX) : t1 = 0 and t2 = 1 and t3 = 0 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX^2 : t1 = 0 and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    (pc-1)/NMAX
+Valid if :
+    [NMAX, t1, t2] -> {  : t1 = 0 and 0 < t2 < NMAX }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX, t1] -> {  : t1 = 0 and NMAX > 0 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> 1 : t1 = 0 and t2 = 0 and t3 = 0 and NMAX > 0 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX : t1 = 0 and t2 = 0 and t3 = -1 + NMAX and NMAX > 0 }
+Trahrhe Expression :
+    0
+Valid if :
+    [NMAX, t1, t2] -> {  : t1 = 0 and t2 = 0 and NMAX > 0 }
+
+==== t3 Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [NMAX, t1, t2] -> {  : 0 < t1 < NMAX and 0 < t2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (NMAX + NMAX^2) : t1 = 1 and t2 = 1 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    ((2*t1-2*NMAX)*t2+NMAX*t1^2+(-(2*NMAX^2)-NMAX+2)*t1+2*pc-2)/2
+Valid if :
+    [NMAX, t1, t2, t3] -> {  : t1 > 0 and 0 < t2 < NMAX and t1 <= t3 < NMAX }
+
+Case no. 1
+----------
+Validity domain :
+    [NMAX, t1, t2] -> {  : t2 = 0 and 0 < t1 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX^2) : t1 = 1 and t2 = 0 and t3 = 1 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> (1 - NMAX + 1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = 0 and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    (NMAX*t1^2+(-(2*NMAX^2)-NMAX+2)*t1+2*pc-2)/2
+Valid if :
+    [NMAX, t1, t2, t3] -> {  : t2 = 0 and t1 > 0 and t1 <= t3 < NMAX }
+
+Case no. 2
+----------
+Validity domain :
+    [NMAX, t1, t2] -> {  : t1 = 0 and 0 < t2 < NMAX }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> (1 + NMAX) : t1 = 0 and t2 = 1 and t3 = 0 and NMAX >= 2 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX^2 : t1 = 0 and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
+Trahrhe Expression :
+    -(NMAX*t2)+pc-1
+Valid if :
+    [NMAX, t1, t2, t3] -> {  : t1 = 0 and 0 < t2 < NMAX and 0 <= t3 < NMAX }
+
+Case no. 3
+----------
+Validity domain :
+    [NMAX, t1, t2] -> {  : t1 = 0 and t2 = 0 and NMAX > 0 }
+First rank (rank_min <= pc) :
+    [NMAX] -> { [t1, t2, t3] -> 1 : t1 = 0 and t2 = 0 and t3 = 0 and NMAX > 0 }
+Last rank (pc <= rank_max) :
+    [NMAX] -> { [t1, t2, t3] -> NMAX : t1 = 0 and t2 = 0 and t3 = -1 + NMAX and NMAX > 0 }
+Trahrhe Expression :
+    t1+pc-1
+Valid if :
+    [NMAX, t1, t2, t3] -> {  : t1 = 0 and t2 = 0 and 0 <= t3 < NMAX }
+

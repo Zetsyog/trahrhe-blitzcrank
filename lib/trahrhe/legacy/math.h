@@ -17,6 +17,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+#include <trahrhe/trahrhe.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -66,10 +68,10 @@ isl_pw_qpolynomial *transform_ranking_polynomials_for_pc_minmax(
 isl_stat solve_qpolynomial(__isl_take isl_set *set,
 						   __isl_take isl_qpolynomial *qp, void *user);
 
-char *transform_ranking_polynomials_into_trahrhe_expressions(
+trahrhe_expr_t *transform_ranking_polynomials_into_trahrhe_expressions(
 	__isl_take isl_set *input_set,
 	__isl_keep isl_pw_qpolynomial *ranking_pw_qpolynomial, int dimension,
-	size_t tiling_level);
+	size_t tiling_level, bool *error);
 
 typedef struct {
 	int out_pos; // Position of the isl_dim_out
@@ -111,7 +113,10 @@ typedef struct {
 	int orig_nb_param;
 	int dimension;
 	size_t tile_level;
-	char *trahrhe_expressions;
+	/* pieces computed so far */
+	trahrhe_expr_t *expr;
+	/* set when an expression could not be computed */
+	bool error;
 } trahrhe_solve_data;
 
 typedef struct {

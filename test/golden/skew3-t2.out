@@ -1,0 +1,128 @@
+Trahrhe computations:
+Domain:
+{ [x, y, z] : 0 <= x <= 19 and x <= 2y <= 50 + x and x <= 2z <= 38 + x }
+
+Tiling level 0:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 1
+----------
+Validity domain :
+    Whole domain
+Ehrhart Expression :
+     9950 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    0 < x <= 19 and 2 + x <= 2y <= 50 + x and x <= 2z <= 38 + x
+Ranking Expression :
+    ((((1 + 499 * x + x^2) + (20 - x) * y) + z) + ((-24 - 3 * x) + 2 * y) * floor((x)/2) + 2 * floor((x)/2)^2) 
+
+Case no. 1
+----------
+Validity domain :
+    0 < x <= 19 and x <= 2y <= 1 + x and x <= 2z <= 38 + x
+Ranking Expression :
+    (((1 + 475 * x) + 44 * y) + z) 
+
+Case no. 2
+----------
+Validity domain :
+    x = 0 and 0 < y <= 25 and 0 <= z <= 19
+Ranking Expression :
+    ((1 + 20 * y) + z) 
+
+Case no. 3
+----------
+Validity domain :
+    x = 0 and y = 0 and 0 <= z <= 19 
+Ranking Expression :
+    (((1 - x) + z) + floor((x)/2)) 
+
+
+Tiling level 1:
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbx >= 0 and lbx <= ubx <= 19 
+Ehrhart Expression :
+    ((((520 - 520 * lbx) + 475 * ubx) + 45 * floor((lbx)/2)) + 45 * floor((ubx)/2)) 
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 19 and 2y >= 53 + lbx and x >= lbx and -49 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 38 + x
+Ranking Expression :
+    (((((((-11699 - 520 * lbx) - 115/8 * ubx - 37/8 * ubx^2) + (1951/2 + 19 * ubx) * y - 39/2 * y^2) + 19 * x) + z) + 45 * floor((lbx)/2)) + ((37/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+
+Case no. 1
+----------
+Validity domain :
+    x = -50 + 2y and lbx >= 0 and ubx <= 19 and 53 + lbx <= 2y <= 50 + ubx and -25 + y <= z <= -6 + y
+Ranking Expression :
+    ((((((-12649 - 520 * lbx) - 115/8 * ubx - 37/8 * ubx^2) + (2027/2 + 19 * ubx) * y - 39/2 * y^2) + z) + 45 * floor((lbx)/2)) + ((37/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+
+Case no. 2
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 19 and 2 + ubx <= 2y <= 50 + lbx and x > lbx and -50 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 38 + x
+Ranking Expression :
+    (((((((1 - 201/8 * lbx + 41/8 * lbx^2) - 115/8 * ubx - 37/8 * ubx^2) + ((20 - 20 * lbx) + 19 * ubx) * y) + 19 * x) + z) + ((43/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((37/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+
+Case no. 3
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 19 and 51 + lbx <= 2y <= 52 + lbx and x >= lbx and -49 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 38 + x
+Ranking Expression :
+    ((((((1445/2 + 63/8 * lbx + 41/8 * lbx^2) - 115/8 * ubx - 37/8 * ubx^2) + ((-141/4 - 41/2 * lbx) + 19 * ubx) * y + y^2) + 19 * x) + z) + ((37/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+
+Case no. 4
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 19 and lbx <= 2y <= 52 + lbx and ((x = lbx and ubx >= lbx and 2 + ubx <= 2y <= 50 + lbx and lbx <= 2z <= 38 + lbx) or (x = -50 + 2y and 51 + lbx <= 2y <= 50 + ubx and -25 + y <= z <= -6 + y))
+Ranking Expression :
+    ((((((((1 - 41/8 * lbx + 41/8 * lbx^2) - 115/8 * ubx - 37/8 * ubx^2) + ((20 - 20 * lbx) + 19 * ubx) * y) - x) + z) + ((39/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((37/4 - 1/2 * ubx) + y) * floor((ubx)/2)) + floor((x)/2)) 
+
+Case no. 5
+----------
+Validity domain :
+    lbx >= 0 and ubx <= 19 and 2 + lbx <= 2y <= 1 + ubx and x > lbx and -50 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 38 + x
+Ranking Expression :
+    (((((1 - 201/8 * lbx + 41/8 * lbx^2) + (1/2 - 20 * lbx) * y + 39/2 * y^2) + 19 * x) + z) + ((43/4 - 1/2 * lbx) + y) * floor((lbx)/2)) 
+
+Case no. 6
+----------
+Validity domain :
+    x = lbx and lbx >= 0 and lbx <= ubx <= 19 and 2 + lbx <= 2y <= 1 + ubx and 2y <= 50 + lbx and lbx <= 2z <= 38 + lbx
+Ranking Expression :
+    ((((1 - 49/8 * lbx + 41/8 * lbx^2) + (1/2 - 20 * lbx) * y + 39/2 * y^2) + z) + ((43/4 - 1/2 * lbx) + y) * floor((lbx)/2)) 
+
+Case no. 7
+----------
+Validity domain :
+    2y = 1 + lbx and x = 1 + lbx and lbx >= 0 and lbx < ubx <= 19 and lbx < 2z <= 39 + lbx
+Ranking Expression :
+    ((39/2 - 1/2 * lbx) + z) 
+
+Case no. 8
+----------
+Validity domain :
+    x = lbx and lbx >= 0 and lbx <= ubx <= 19 and lbx <= 2y <= 1 + lbx and lbx <= 2z <= 38 + lbx 
+Ranking Expression :
+    (((1 - x) + z) + floor((x)/2)) 
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)

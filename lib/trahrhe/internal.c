@@ -68,7 +68,7 @@ void trahrhe_compute_tiling_set(trahrhe_context_t *context) {
 	}
 
 	context->tiling_set_list = set_list;
-	context->npolynomials = nset;
+	context->ntiling_sets = nset;
 }
 
 __isl_keep isl_set **trahrhe_get_tiling_set_list(trahrhe_context_t *context,
@@ -81,7 +81,7 @@ __isl_keep isl_set **trahrhe_get_tiling_set_list(trahrhe_context_t *context,
 		trahrhe_compute_tiling_set(context);
 	}
 
-	*len = context->npolynomials;
+	*len = context->ntiling_sets;
 	return context->tiling_set_list;
 }
 
@@ -142,7 +142,7 @@ void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context) {
 	}
 
 	context->ehrhart_polynomials = ehrhart_polynomials;
-	context->npolynomials = nset;
+	context->nehrhart = nset;
 }
 
 void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
@@ -210,35 +210,7 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 	}
 
 	context->ranking_polynomials = ranking_polynomials;
-}
-
-void trahrhe_generate_c_header(trahrhe_context_t *context,
-							   char *const output_file) {
-	assert(context && "Context is nullptr");
-	FILE *header_file = fopen(output_file, "w");
-	if (!header_file) {
-		TRAHRHE_LOG_ERROR(context, "Failed to open output file");
-		return;
-	}
-
-	size_t npolynomials = 0;
-	isl_pw_qpolynomial **ehrhart_polynomials =
-		trahrhe_get_ehrhart_polynomials(context, &npolynomials);
-	if (ehrhart_polynomials == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute Ehrhart polynomials");
-		fclose(header_file);
-		return;
-	}
-	size_t nranking = 0;
-	isl_pw_qpolynomial **ranking_polynomials =
-		trahrhe_get_ranking_polynomials(context, &nranking);
-	if (ranking_polynomials == nullptr) {
-		TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials");
-		fclose(header_file);
-		return;
-	}
-
-	fclose(header_file);
+	context->nranking = nranking;
 }
 
 bool trahrhe_is_str_blank(const char *str) {
@@ -300,7 +272,7 @@ static isl_stat trahrhe_bset_decomposition(__isl_take isl_set *domain,
 		isl_pw_qpolynomial *card_trans_set = isl_set_card(trans_set);
 
 		DataForChamberDecomposition decompose_data = {
-			.domain = set, piece, nullptr};
+			.domain = set, .original_qp = piece, .result = nullptr};
 		isl_pw_qpolynomial_foreach_piece(
 			card_trans_set, trahrhe_chamber_decompose, &decompose_data);
 

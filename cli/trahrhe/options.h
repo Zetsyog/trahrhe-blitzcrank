@@ -15,6 +15,7 @@ struct trahrhe_options {
 	bool gen_header;
 	bool use_dichotomy;
 	bool quiet;
+	bool verbose;
 	bool print_results;
 };
 typedef struct trahrhe_options trahrhe_options_t;
@@ -23,7 +24,7 @@ typedef struct trahrhe_options trahrhe_options_t;
  * @brief Allocate memory for the options structure.
  * @return Pointer to the allocated options structure.
  */
-trahrhe_options_t *trahrhe_options_alloc();
+trahrhe_options_t *trahrhe_options_alloc(void);
 
 /**
  * @brief Free the memory allocated for the options structure.

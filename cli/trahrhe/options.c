@@ -14,14 +14,36 @@
 #include <errno.h>
 #include <getopt.h>
 #include <limits.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include <trahrhe/version.h>
 
 #include "options.h"
 
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
 	fprintf(stderr, "\t%-35s%s", option, description)
+
+/* getopt value of long options without a short form */
+#define TRAHRHE_OPT_GEN_HEADER_LEVEL 1000
+#define TRAHRHE_OPT_VERSION 1001
+
+/* Parse a whole decimal number in [min, max]. Returns false on error. */
+static bool parse_long(const char *str, long min, long max, long *out) {
+	if (str == nullptr || *str == '\0') {
+		return false;
+	}
+	char *endptr = nullptr;
+	errno = 0; /* strtol only sets errno on error */
+	long value = strtol(str, &endptr, 10);
+	if (errno != 0 || *endptr != '\0' || value < min || value > max) {
+		return false;
+	}
+	*out = value;
+	return true;
+}
 
 void usage(const char *binary_name) {
 	fprintf(stderr, "Usage: %s --domain <domain> [options]\n", binary_name);
@@ -36,16 +58,20 @@ void usage(const char *binary_name) {
 	TRAHRHE_USAGE_OPTION("-g, --gen-header", "Generate a C header file\n");
 	TRAHRHE_USAGE_OPTION("-o, --output <file>",
 						 "Specify the output file for the header\n");
+	TRAHRHE_USAGE_OPTION("--gen-header-level <level>",
+						 "Only generate the functions of one tiling level "
+						 "(-1: all levels, default)\n");
 	TRAHRHE_USAGE_OPTION("-n, --no-dichotomy",
 						 "Use exact inversed ranking polynomials for trahrhe "
 						 "expressions. Requires maxima\n");
 	TRAHRHE_USAGE_OPTION("-q, --quiet, --silent", "Do not print anything\n");
-	// TRAHRHE_USAGE_OPTION("-v, --version",
-	// 					 "Display the version of the program\n");
+	TRAHRHE_USAGE_OPTION("-v, --verbose",
+						 "Also print the debug messages of the library\n");
+	TRAHRHE_USAGE_OPTION("--version", "Display the version of the program\n");
 	TRAHRHE_USAGE_OPTION("-h, --help", "Display this help message\n");
 }
 
-trahrhe_options_t *trahrhe_options_alloc() {
+trahrhe_options_t *trahrhe_options_alloc(void) {
 	trahrhe_options_t *options = malloc(sizeof(trahrhe_options_t));
 	if (!options) {
 		fprintf(stderr, "Failed to allocate memory for options\n");
@@ -58,6 +84,7 @@ trahrhe_options_t *trahrhe_options_alloc() {
 	options->tile_level = 0;
 	options->use_dichotomy = true; // default to using dichotomy
 	options->quiet = false;
+	options->verbose = false;
 	options->gen_header_level = -1; // default to all header generation
 	return options;
 }
@@ -75,7 +102,7 @@ void trahrhe_options_free(trahrhe_options_t *options) {
 }
 
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
-	const char *optstring = "hpnqgo:d:t:";
+	const char *optstring = "hpnqvgo:d:t:";
 	struct option longopts[] = {{"domain", required_argument, nullptr, 'd'},
 								{"output", required_argument, nullptr, 'o'},
 								{"tile", required_argument, nullptr, 't'},
@@ -86,6 +113,10 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 								{"quiet", no_argument, nullptr, 'q'},
 								{"silent", no_argument, nullptr, 'q'},
 								{"help", no_argument, nullptr, 'h'},
+								{"verbose", no_argument, nullptr, 'v'},
+								{"version", no_argument, nullptr, TRAHRHE_OPT_VERSION},
+								{"gen-header-level", required_argument, nullptr,
+								 TRAHRHE_OPT_GEN_HEADER_LEVEL},
 								{nullptr, 0, nullptr, 0}};
 
 	int opt;
@@ -96,33 +127,19 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			break; // No more options
 		}
 		switch (opt) {
-		case 0:
-			if (strcmp(longopts[option_index].name, "gen-header-level") == 0) {
-				char *endptr;
-				options->gen_header_level = strtol(optarg, &endptr, 10);
-				if (errno != 0) {
-					if (errno == ERANGE) {
-						fprintf(stderr, "Error: Header generation level %s\n",
-								options->gen_header_level == INT_MIN
-									? "underflow"
-									: "overflow");
-					} else if (errno == EINVAL) {
-						fprintf(stderr, "Error: Header generation level must "
-										"be a valid number\n");
-					}
-					usage(argv[0]);
-					exit(EXIT_FAILURE);
-				}
-				if (*endptr != '\0') {
-					fprintf(stderr,
-							"Error: could not parse header generation level. "
-							"'%s' is not a valid number\n",
-							optarg);
-					usage(argv[0]);
-					exit(EXIT_FAILURE);
-				}
+		case TRAHRHE_OPT_GEN_HEADER_LEVEL: {
+			long level = 0;
+			if (!parse_long(optarg, -1, INT_MAX, &level)) {
+				fprintf(stderr,
+						"Error: could not parse header generation level. "
+						"'%s' is not a valid number >= -1\n",
+						optarg);
+				usage(argv[0]);
+				exit(EXIT_FAILURE);
 			}
+			options->gen_header_level = (int)level;
 			break;
+		}
 		case 'd':
 			if (options->domain) {
 				free(options->domain); // Free previously allocated memory
@@ -150,21 +167,8 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 			options->header_path = strdup(optarg); // Duplicate the string
 			break;
 		case 't': {
-			char *endptr;
-			options->tile_level = strtol(optarg, &endptr, 10);
-			if (errno != 0) {
-				if (errno == ERANGE) {
-					fprintf(stderr, "Error: Tile level %s\n",
-							options->tile_level == LONG_MIN ? "underflow"
-															: "overflow");
-				} else if (errno == EINVAL) {
-					fprintf(stderr,
-							"Error: Tile level must be a valid number\n");
-				}
-				usage(argv[0]);
-				exit(EXIT_FAILURE);
-			}
-			if (*endptr != '\0') {
+			/* negative values are parsed here and rejected after the loop */
+			if (!parse_long(optarg, LONG_MIN, LONG_MAX, &options->tile_level)) {
 				fprintf(stderr,
 						"Error: could not parse tile level. '%s' is not a "
 						"valid number\n",
@@ -172,7 +176,6 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 				usage(argv[0]);
 				exit(EXIT_FAILURE);
 			}
-
 			break;
 		}
 		case 'p':
@@ -184,6 +187,12 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		case 'q':
 			options->quiet = true;
 			break;
+		case 'v':
+			options->verbose = true;
+			break;
+		case TRAHRHE_OPT_VERSION:
+			printf("trahrhe %s\n", TRAHRHE_VERSION_STR);
+			exit(EXIT_SUCCESS);
 		case 'h':
 			usage(argv[0]);
 			exit(EXIT_SUCCESS);

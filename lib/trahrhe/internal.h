@@ -95,12 +95,14 @@ struct trahrhe_context {
 	isl_pw_qpolynomial **ranking_polynomials;
 
 	/**
-	 * @brief Number of Ehrhart polynomials.
-	 * Basically the size of the arrays tiling_set_list, ehrhart_polynomials,
-	 * ranking_polynomials, pcmin and pcmax.
-	 * Should be equal to max(1, tile_level)
+	 * @brief Number of elements of tiling_set_list, ehrhart_polynomials and
+	 * ranking_polynomials (0 while not computed). Each is max(1, tile_level)
+	 * once computed; they are kept separately so freeing one array never
+	 * depends on another one.
 	 */
-	size_t npolynomials;
+	size_t ntiling_sets;
+	size_t nehrhart;
+	size_t nranking;
 };
 
 typedef struct trahrhe_context trahrhe_context_t;
