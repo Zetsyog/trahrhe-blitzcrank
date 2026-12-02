@@ -273,6 +273,39 @@ target_link_libraries(trahrhe-test-real-roots m)
 add_test(NAME unit-real-roots COMMAND trahrhe-test-real-roots)
 set_tests_properties(unit-real-roots PROPERTIES LABELS unit)
 
+# C and isl text of the pieces of isl objects (lib/trahrhe/codegen/)
+add_executable(trahrhe-test-codegen codegen/test_codegen.c)
+target_include_directories(trahrhe-test-codegen
+                           PRIVATE ${PROJECT_SOURCE_DIR}/lib)
+target_compile_options(trahrhe-test-codegen PRIVATE ${TRAHRHE_WARNING_FLAGS})
+target_link_libraries(trahrhe-test-codegen trahrhe::trahrhe)
+add_test(NAME unit-codegen COMMAND trahrhe-test-codegen)
+set_tests_properties(unit-codegen PROPERTIES LABELS unit)
+if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
+  add_test(NAME memcheck-unit-codegen
+           COMMAND ${MEMCHECK_COMMAND} ${MEMCHECK_COMMAND_OPTIONS}
+                   $<TARGET_FILE:trahrhe-test-codegen>)
+  set_tests_properties(memcheck-unit-codegen PROPERTIES LABELS "memcheck;unit")
+endif()
+
+# ##############################################################################
+# Generated headers compile without warnings
+# ##############################################################################
+# The rank checks compile the generated headers with -w; these compile every
+# golden header with -Wall -Wextra -Werror, so invalid or sloppy generated C is
+# caught even for code paths the rank checks do not run.
+file(GLOB _golden_headers CONFIGURE_DEPENDS ${TRAHRHE_GOLDEN_DIR}/*.h)
+foreach(_header ${_golden_headers})
+  get_filename_component(_name ${_header} NAME_WE)
+  add_test(
+    NAME header-warnings-${_name}
+    COMMAND
+      ${CMAKE_COMMAND} -DCC=${CMAKE_C_COMPILER} -DHEADER=${_header}
+      -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/header-warnings -P
+      ${TRAHRHE_TEST_DIR}/cmake/run_header_warnings.cmake)
+  set_tests_properties(header-warnings-${_name} PROPERTIES LABELS golden)
+endforeach()
+
 # ##############################################################################
 # CLI options
 # ##############################################################################

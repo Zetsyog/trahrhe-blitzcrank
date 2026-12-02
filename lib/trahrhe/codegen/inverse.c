@@ -274,7 +274,7 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
  * C text of a rank bound: the value of the FIRST piece of pwqp, as
  * " (<value>) ". The other pieces are ignored (see TODO.md, 1.).
  */
-static char *rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
+char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
 	trahrhe_c_pieces_t pieces;
 	if (trahrhe_pw_qp_to_c_pieces(pwqp, &pieces) != 0) {
 		return nullptr;
@@ -285,7 +285,7 @@ static char *rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
 }
 
 /* C condition equivalent to the parameter set `set`, as "(<cond>) " */
-static char *set_to_c_cond(__isl_keep isl_set *set) {
+char *trahrhe_set_to_c_cond(__isl_keep isl_set *set) {
 	char *cond = trahrhe_set_to_c(set);
 	if (cond == nullptr) {
 		return nullptr;
@@ -305,10 +305,10 @@ static int emit_closed_form_function(FILE *f, const inverse_t *inv,
 	int rc = 0;
 	for (size_t i = 0; i < trahrhe_expr_n_piece(expr) && rc == 0; i++) {
 		const trahrhe_expr_piece_t *piece = trahrhe_expr_get_piece(expr, i);
-		char *rank_min = rank_bound_to_c(piece->rank_min);
-		char *rank_max = rank_bound_to_c(piece->rank_max);
-		char *domain = set_to_c_cond(piece->domain);
-		char *check = set_to_c_cond(piece->check);
+		char *rank_min = trahrhe_rank_bound_to_c(piece->rank_min);
+		char *rank_max = trahrhe_rank_bound_to_c(piece->rank_max);
+		char *domain = trahrhe_set_to_c_cond(piece->domain);
+		char *check = trahrhe_set_to_c_cond(piece->check);
 		if (rank_min == nullptr || rank_max == nullptr || domain == nullptr ||
 			check == nullptr) {
 			fprintf(stderr, "Error: Failed to print a trahrhe expression\n");

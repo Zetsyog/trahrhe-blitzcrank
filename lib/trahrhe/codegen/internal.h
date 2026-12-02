@@ -66,6 +66,14 @@ int trahrhe_emit_assign(FILE *f, const char *var, __isl_keep isl_pw_aff *pa);
 int trahrhe_emit_inverse(FILE *f, __isl_keep isl_set *set,
 						 const trahrhe_expr_t *expr, unsigned mode);
 
+/* C text of a rank bound of a closed form: the value of the FIRST piece of
+ * pwqp (see TODO.md, 1.). malloc'd, NULL on error. */
+char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp);
+
+/* C condition equivalent to the parameter set `set` ("1" for the universe).
+ * malloc'd, NULL on error. */
+char *trahrhe_set_to_c_cond(__isl_keep isl_set *set);
+
 #ifdef __cplusplus
 } // extern "C"
 #endif
