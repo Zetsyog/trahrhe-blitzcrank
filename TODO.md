@@ -30,7 +30,9 @@ slice when the slice spans several pieces. E.g. `tri3 -t0n`, `trahrhe_i` at
 the first rank of `i`: the piece `j > 0` matches the rank range but its
 polynomial is the rank of `(i, 1, 0)`, so it returns `i - 1`, which passes
 the domain check. Also, a lexmin that is itself piecewise only keeps its
-last piece.
+last piece, and the guard of a closed form uses only the first piece of its
+`rank_min` / `rank_max` (`rank_bound_to_c` in
+`lib/trahrhe/codegen/inverse.c`).
 
 Use `TRAHRHE_FALLBACK` / the fallback count printed by the rank tests to
 measure progress. Add a mode to `EXACT_CLOSED_FORM` once it reaches 0.
@@ -41,7 +43,8 @@ The generated `Ehrhart`, `Ranking`, `Ehrhart_max` and dichotomy functions print
 "no corresponding domain" and call `exit(1)` when no case matches. They should
 return a sentinel (as `*_closed_form` does with `TRAHRHE_NO_SOLUTION`) or
 call an overridable hook. This changes every generated header: review the
-golden diff.
+golden diff. The code is emitted in one place, `emit_no_domain` in
+`lib/trahrhe/codegen/pw.c`.
 
 ## 3. Test coverage
 
@@ -100,9 +103,14 @@ Steps:
 1. ~~**Solver**~~ (done in `feat/native-roots`): `solve_qpolynomial`, Maxima and
    Maxima2Cfloat are replaced by `lib/trahrhe/solver/`, which finds the roots
    of the univariate polynomial in C and chooses the root at runtime.
-2. **Codegen** (`legacy/codegen.c`): emit the pieces with
-   `isl_pw_*_foreach_piece` instead of splitting the printed text. The goldens
-   must stay byte-identical.
+2. ~~**Codegen**~~ (done in `refactor/codegen`): `lib/trahrhe/codegen/`
+   emits every piece from isl objects (`foreach_piece`, the AST of a pw_aff)
+   instead of splitting the printed text, and `Ehrhart_max` restricts the
+   bands with isl instead of renaming `ub` in the text and parsing it back.
+   The only golden change is the order of the two (disjoint) cases of the
+   nm3 `Ehrhart_max` functions. The odd spacing of the generated code
+   (`if((c) )`, `x =  v ;`) is kept on purpose; normalising it is a separate,
+   golden-changing commit.
 3. **Domain transformations** (`legacy/math.c`:
    `transform_domain_for_ranking_polynomials`,
    `transform_domain_for_tiling_level`, `rename_constraint_var`, bound
