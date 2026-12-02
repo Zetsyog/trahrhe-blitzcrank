@@ -29,7 +29,6 @@
 #include <trahrhe/trahrhe.h>
 
 #include <trahrhe/codegen/codegen.h>
-#include <trahrhe/legacy/math.h>
 #include <trahrhe/solver/solve.h>
 
 /* Drop every result computed from the input domain and the options */
