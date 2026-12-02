@@ -71,12 +71,12 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 		}
 
 		fprintf(fp, "Ehrhart polynomial:\n");
-		trahrhe_legacy_print_pw_qpolynomial(
-			fp, ehrhart_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
+		trahrhe_print_polynomial(fp, ehrhart_polynomials[i],
+								 TRAHRHE_POLYNOMIAL_EHRHART);
 		fprintf(fp, "\n");
 		fprintf(fp, "Ranking polynomial:\n");
-		trahrhe_legacy_print_pw_qpolynomial(
-			fp, ranking_polynomials[i], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING);
+		trahrhe_print_polynomial(fp, ranking_polynomials[i],
+								 TRAHRHE_POLYNOMIAL_RANKING);
 	}
 
 	/* one expression per tiling level (or per dimension): print them once */
@@ -84,7 +84,7 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 	if (options->use_dichotomy) {
 		fprintf(fp, "(no trahrhe expressions when dichotomy is enabled)\n");
 	} else {
-		trahrhe_legacy_print_inverted_expr(fp, context, trahrhe_expressions);
+		trahrhe_print_expr_list(context, fp, trahrhe_expressions);
 	}
 
 	isl_set_free(domain);

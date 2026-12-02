@@ -281,26 +281,50 @@ const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece);
 /**
  * @brief Generate a C header file that contains all the trahrhe computations
  * @param context Pointer to the context.
- * @param output_path Stream the header is written to.
+ * @param fp Stream the header is written to.
  * @param trahrhe_expressions Expressions returned by
  * trahrhe_get_inverted_polynomials_expr() for this context. They are not
  * modified: the header can be generated several times.
  * @return 0 on success, -1 on error.
  */
-int trahrhe_generate_header(trahrhe_context_t *context, FILE *const output_path,
+int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							const trahrhe_expr_list_t *trahrhe_expressions);
 
 /**************************************************************************
  *                        Printing functions
+ *
+ * Human-readable output, as printed by the CLI's -p option. The format may
+ * change between versions: do not parse it.
  ************************************************************************ */
-#define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART 0
-#define TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING 1
-void trahrhe_legacy_print_pw_qpolynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
-										 int polynomial_type);
 
-void trahrhe_legacy_print_inverted_expr(
-	FILE *fp, trahrhe_context_t *ctx,
-	const trahrhe_expr_list_t *trahrhe_expressions);
+/* Kind of polynomial printed by trahrhe_print_polynomial() */
+typedef enum {
+	TRAHRHE_POLYNOMIAL_EHRHART = 0,
+	TRAHRHE_POLYNOMIAL_RANKING = 1
+} trahrhe_polynomial_type_t;
+
+/**
+ * @brief Print each piece of a polynomial (validity domain and expression).
+ * @param fp Stream to print to.
+ * @param pwqp Polynomial to print, for example an entry of
+ * trahrhe_get_ehrhart_polynomials(). It is not freed.
+ * @param type Selects the titles (Ehrhart or ranking).
+ * @return 0 on success, -1 if an argument is NULL, type is unknown or the
+ * stream has an error.
+ */
+int trahrhe_print_polynomial(FILE *fp, __isl_keep isl_pw_qpolynomial *pwqp,
+							 trahrhe_polynomial_type_t type);
+
+/**
+ * @brief Print a list of trahrhe expressions, one section per dimension.
+ * @param context Context the list was computed with.
+ * @param fp Stream to print to.
+ * @param list List returned by trahrhe_get_inverted_polynomials_expr().
+ * @return 0 on success, -1 if an argument is NULL, the context has no input
+ * domain, the list does not match it or the stream has an error.
+ */
+int trahrhe_print_expr_list(trahrhe_context_t *context, FILE *fp,
+							const trahrhe_expr_list_t *list);
 
 #ifdef __cplusplus
 }

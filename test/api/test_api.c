@@ -338,6 +338,66 @@ static void test_expr_exact(const char *domain, const char *params) {
 	trahrhe_context_free(ctx);
 }
 
+/* Size of what was written to a tmpfile */
+static long written(FILE *f) {
+	fflush(f);
+	return ftell(f);
+}
+
+/* Printing functions: output on success, errors instead of crashes */
+static void test_print(void) {
+	FILE *f = tmpfile();
+	CHECK(f != NULL);
+	if (f == NULL) {
+		return;
+	}
+
+	trahrhe_context_t *ctx = new_context();
+	trahrhe_expr_list_t *empty = NULL;
+
+	trahrhe_context_parse_input_domain(ctx, RECT2);
+	size_t n = 0;
+	isl_pw_qpolynomial **e = trahrhe_get_ehrhart_polynomials(ctx, &n);
+	CHECK(e != NULL);
+	if (e != NULL) {
+		CHECK(trahrhe_print_polynomial(f, e[0], TRAHRHE_POLYNOMIAL_EHRHART) ==
+			  0);
+		CHECK(written(f) > 0);
+		CHECK(trahrhe_print_polynomial(NULL, e[0],
+									   TRAHRHE_POLYNOMIAL_EHRHART) != 0);
+		CHECK(trahrhe_print_polynomial(f, e[0],
+									   (trahrhe_polynomial_type_t)42) != 0);
+	}
+	CHECK(trahrhe_print_polynomial(f, NULL, TRAHRHE_POLYNOMIAL_RANKING) != 0);
+
+	trahrhe_context_use_dichotomy(ctx, false);
+	trahrhe_expr_list_t *exprs = trahrhe_get_inverted_polynomials_expr(ctx);
+	CHECK(exprs != NULL);
+	if (exprs != NULL) {
+		long before = written(f);
+		CHECK(trahrhe_print_expr_list(ctx, f, exprs) == 0);
+		CHECK(written(f) > before);
+		CHECK(trahrhe_print_expr_list(NULL, f, exprs) != 0);
+		CHECK(trahrhe_print_expr_list(ctx, NULL, exprs) != 0);
+
+		/* a list computed for another domain */
+		trahrhe_context_parse_input_domain(ctx, TRI3);
+		CHECK(trahrhe_print_expr_list(ctx, f, exprs) != 0);
+	}
+	CHECK(trahrhe_print_expr_list(ctx, f, empty) != 0);
+
+	/* a context without an input domain */
+	trahrhe_context_t *no_domain = new_context();
+	if (exprs != NULL) {
+		CHECK(trahrhe_print_expr_list(no_domain, f, exprs) != 0);
+	}
+	trahrhe_context_free(no_domain);
+
+	trahrhe_expr_list_free(exprs);
+	trahrhe_context_free(ctx);
+	fclose(f);
+}
+
 /* Changing options after a computation must not return stale results */
 static void test_options_invalidate(void) {
 	trahrhe_context_t *ctx = new_context();
@@ -361,6 +421,7 @@ int main(void) {
 	test_reset_domain(0);
 	test_reset_domain(2);
 	test_getters();
+	test_print();
 	test_expr_dichotomy();
 	test_expr_exact(RECT2, "[N, M] -> { : N = 3 and M = 5 }");
 	test_expr_exact(TRI3, "[N] -> { : N = 4 }");

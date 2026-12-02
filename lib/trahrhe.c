@@ -295,12 +295,15 @@ trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context) {
 	return expr_list;
 }
 
-void trahrhe_legacy_print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *pwqp,
-										 int polynomial_type) {
-	if (!fd || !pwqp) {
-		return;
+int trahrhe_print_polynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
+							 trahrhe_polynomial_type_t type) {
+	if (fp == nullptr || pwqp == nullptr ||
+		(type != TRAHRHE_POLYNOMIAL_EHRHART &&
+		 type != TRAHRHE_POLYNOMIAL_RANKING)) {
+		return -1;
 	}
-	print_pw_qpolynomial(fd, pwqp, polynomial_type);
+	print_pw_qpolynomial(fp, pwqp, (int)type);
+	return ferror(fp) ? -1 : 0;
 }
 
 int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
@@ -378,19 +381,25 @@ int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 	return ferror(fp) ? -1 : 0;
 }
 
-void trahrhe_legacy_print_inverted_expr(
-	FILE *fp, trahrhe_context_t *ctx,
-	const trahrhe_expr_list_t *trahrhe_expressions) {
-	assert(ctx != nullptr && "Context is null");
-	assert(fp != nullptr && "File pointer is null");
-	assert(trahrhe_expressions != nullptr && "Expressions are null");
+int trahrhe_print_expr_list(trahrhe_context_t *context, FILE *fp,
+							const trahrhe_expr_list_t *list) {
+	if (context == nullptr || fp == nullptr || list == nullptr) {
+		return -1;
+	}
+	if (context->input_domain == nullptr) {
+		TRAHRHE_LOG_ERROR(context, "no input domain");
+		return -1;
+	}
+	isl_size ndim = isl_set_dim(context->input_domain, isl_dim_set);
+	if (ndim < 0 || trahrhe_expr_list_size(list) != (size_t)ndim) {
+		TRAHRHE_LOG_ERROR(context,
+						  "the trahrhe expressions were not computed for "
+						  "this input domain");
+		return -1;
+	}
 
-	isl_set *input_domain = trahrhe_context_get_input_domain(ctx);
-	assert(input_domain != nullptr && "Input domain is null");
-
-	print_trahrhe_expressions(fp, trahrhe_expressions, input_domain,
-							  (int)trahrhe_expr_list_size(trahrhe_expressions));
-	isl_set_free(input_domain);
+	print_trahrhe_expressions(fp, list, context->input_domain, (int)ndim);
+	return ferror(fp) ? -1 : 0;
 }
 
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,

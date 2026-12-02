@@ -69,8 +69,7 @@ int main(void) {
         trahrhe_context_free(ctx);
         return EXIT_FAILURE;
     }
-    trahrhe_legacy_print_pw_qpolynomial(
-        stdout, ehrhart[0], TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART);
+    trahrhe_print_polynomial(stdout, ehrhart[0], TRAHRHE_POLYNOMIAL_EHRHART);
 
     /* C functions to invert the ranking: Ehrhart, Ranking, trahrhe_i, ... */
     trahrhe_expr_list_t *exprs = trahrhe_get_inverted_polynomials_expr(ctx);
@@ -426,11 +425,11 @@ computed the list. `NULL` is accepted.
 #### `trahrhe_generate_header`
 
 ```c
-int trahrhe_generate_header(trahrhe_context_t *context, FILE *const output_path,
+int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
                             const trahrhe_expr_list_t *trahrhe_expressions);
 ```
 
-Writes a C header to the stream `output_path`, see
+Writes a C header to the stream `fp`, see
 [The generated header](#the-generated-header). `trahrhe_expressions` is the
 list returned by `trahrhe_get_inverted_polynomials_expr()` for the current
 settings of the context. It is not modified, so several headers can be
@@ -447,27 +446,37 @@ stream. The stream is neither flushed nor closed: check the result of
 These functions print in the human-readable format of the CLI's `-p` option.
 The format may change between versions: do not parse it.
 
-#### `trahrhe_legacy_print_pw_qpolynomial`
+#### `trahrhe_print_polynomial`
 
 ```c
-void trahrhe_legacy_print_pw_qpolynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
-                                         int polynomial_type);
+typedef enum {
+    TRAHRHE_POLYNOMIAL_EHRHART = 0,
+    TRAHRHE_POLYNOMIAL_RANKING = 1
+} trahrhe_polynomial_type_t;
+
+int trahrhe_print_polynomial(FILE *fp, __isl_keep isl_pw_qpolynomial *pwqp,
+                             trahrhe_polynomial_type_t type);
 ```
 
-Prints each piece of `pwqp` (validity domain and expression).
-`polynomial_type` is `TRAHRHE_LEGACY_POLYNOMIAL_TYPE_EHRHART` or
-`TRAHRHE_LEGACY_POLYNOMIAL_TYPE_RANKING` and selects the titles. Does nothing
-if `fp` or `pwqp` is `NULL`. `pwqp` is not freed.
+Prints each piece of `pwqp` (validity domain and expression). `type` selects
+the titles. `pwqp` is not freed.
 
-#### `trahrhe_legacy_print_inverted_expr`
+Returns 0, or -1 if `fp` or `pwqp` is `NULL`, `type` is not one of the
+constants, or the stream has an error.
+
+#### `trahrhe_print_expr_list`
 
 ```c
-void trahrhe_legacy_print_inverted_expr(FILE *fp, trahrhe_context_t *ctx,
-                                        const trahrhe_expr_list_t *trahrhe_expressions);
+int trahrhe_print_expr_list(trahrhe_context_t *context, FILE *fp,
+                            const trahrhe_expr_list_t *list);
 ```
 
-Prints the trahrhe expressions of `ctx`. The arguments must not be `NULL`, and
-`ctx` must have an input domain.
+Prints the trahrhe expressions of `list`, one section per dimension of the
+input domain of `context` (empty for the entries without a closed form).
+
+Returns 0, or -1 if an argument is `NULL`, `context` has no input domain,
+the size of `list` differs from its number of dimensions, or the stream has
+an error.
 
 ### Version
 
