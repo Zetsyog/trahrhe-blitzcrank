@@ -902,6 +902,31 @@ int isl_set_and_trahrhe_expressions_to_c_function_str(
 	return 0;
 }
 
+/*
+ * C text of a rank bound: the value of the FIRST piece of pwqp, as
+ * " (<value>) ". The other pieces are ignored (see TODO.md, 1.).
+ */
+static char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
+	trahrhe_c_pieces_t pieces;
+	if (trahrhe_pw_qp_to_c_pieces(pwqp, &pieces) != 0) {
+		return nullptr;
+	}
+	char *res = trahrhe_asprintf(" (%s) ", pieces.p[0].value);
+	trahrhe_c_pieces_clear(&pieces);
+	return res;
+}
+
+/* C condition equivalent to the parameter set `set`, as "(<cond>) " */
+static char *trahrhe_set_to_c_cond(__isl_keep isl_set *set) {
+	char *cond = trahrhe_set_to_c(set);
+	if (cond == nullptr) {
+		return nullptr;
+	}
+	char *res = trahrhe_asprintf("(%s) ", cond[0] == '\0' ? "1" : cond);
+	free(cond);
+	return res;
+}
+
 static int trahrhe_emit_closed_form_function(isl_set *input_set,
 											 const trahrhe_expr_t *expr,
 											 FILE *input_header_file,

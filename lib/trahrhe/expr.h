@@ -90,20 +90,6 @@ trahrhe_expr_list_t *trahrhe_expr_list_alloc(size_t n);
 /* true if one of the expressions of the list has a closed form */
 bool trahrhe_expr_list_has_expr(const trahrhe_expr_list_t *list);
 
-/*
- * C text of a rank bound: the expression of the first piece of pwqp printed
- * in C format, i.e. between its first '?' and the next ':'.
- * Returns a malloc'd string, or NULL.
- */
-char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp);
-
-/*
- * C condition equivalent to set: the guard of isl_set_card(set) printed in C
- * format, i.e. the text before its first '?'.
- * Returns a malloc'd string, or NULL.
- */
-char *trahrhe_set_to_c_cond(__isl_keep isl_set *set);
-
 #ifdef __cplusplus
 }
 #endif

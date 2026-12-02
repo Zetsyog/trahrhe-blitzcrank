@@ -5,7 +5,6 @@
 #include <barvinok/isl.h>
 #include <isl/ctx.h>
 #include <isl/polynomial.h>
-#include <isl/printer.h>
 #include <isl/set.h>
 
 #include <trahrhe/expr.h>
@@ -146,66 +145,6 @@ void trahrhe_expr_list_free(trahrhe_expr_list_t *list) {
 	}
 	free(list->exprs);
 	free(list);
-}
-
-/* print pwqp in C format */
-static char *trahrhe_pw_qpolynomial_to_c_str(isl_pw_qpolynomial *pwqp) {
-	isl_printer *p = isl_printer_to_str(isl_pw_qpolynomial_get_ctx(pwqp));
-	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
-	p = isl_printer_print_pw_qpolynomial(p, pwqp);
-	char *str = isl_printer_get_str(p);
-	isl_printer_free(p);
-	return str;
-}
-
-static char *trahrhe_strdup_or_null(const char *str) {
-	if (str == nullptr) {
-		return nullptr;
-	}
-	char *dup = trahrhe_expr_xrealloc(nullptr, strlen(str) + 1);
-	memcpy(dup, str, strlen(str) + 1);
-	return dup;
-}
-
-char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
-	if (pwqp == nullptr) {
-		return nullptr;
-	}
-	char *str = trahrhe_pw_qpolynomial_to_c_str(pwqp);
-	if (str == nullptr) {
-		return nullptr;
-	}
-	char *ctx = nullptr;
-	char *first = strtok_r(str, ":", &ctx);
-	if (first == nullptr) {
-		free(str);
-		return nullptr;
-	}
-	ctx = nullptr;
-	strtok_r(first, "?", &ctx);
-	char *res = trahrhe_strdup_or_null(strtok_r(nullptr, "?", &ctx));
-	free(str);
-	return res;
-}
-
-char *trahrhe_set_to_c_cond(__isl_keep isl_set *set) {
-	if (set == nullptr) {
-		return nullptr;
-	}
-	/* a fake piecewise polynomial (= 1) prints the constraints in C */
-	isl_pw_qpolynomial *card = isl_set_card(isl_set_copy(set));
-	if (card == nullptr) {
-		return nullptr;
-	}
-	char *str = trahrhe_pw_qpolynomial_to_c_str(card);
-	isl_pw_qpolynomial_free(card);
-	if (str == nullptr) {
-		return nullptr;
-	}
-	char *ctx = nullptr;
-	char *res = trahrhe_strdup_or_null(strtok_r(str, "?", &ctx));
-	free(str);
-	return res;
 }
 
 /**************************************************************************
