@@ -40,9 +40,12 @@
           src = self;
           buildInputs = buildDeps;
           nativeBuildInputs = nativeDeps ++ [ pkgs.makeWrapper ];
-          # `-n` shells out to maxima at runtime
+          # `-n` shells out to maxima at runtime; maxima's launcher script
+          # itself needs sed and coreutils (missing in the Docker image)
           postInstall = ''
-            wrapProgram $out/bin/trahrhe --prefix PATH : ${pkgs.maxima}/bin
+            wrapProgram $out/bin/trahrhe --prefix PATH : ${
+              pkgs.lib.makeBinPath [ pkgs.maxima pkgs.gnused pkgs.coreutils ]
+            }
           '';
           # the test suite compiles generated headers and needs maxima
           doCheck = true;
