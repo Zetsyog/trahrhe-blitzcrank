@@ -50,6 +50,34 @@ need() {
 		die "$1 not found (run in the dev shell: nix develop)"
 }
 
+# Insert release-notes/X.Y.Z.md (written by hand) at the top of the X.Y.Z
+# section of CHANGELOG.md, before the entries generated from the commits.
+# Fails if the section does not exist.
+insert_notes() {
+	local version="$1" notes="release-notes/$1.md"
+	[[ -f "$notes" ]] || return 0
+	local tmp
+	tmp="$(mktemp)"
+	if ! awk -v heading="## [$version]" -v notes="$notes" '
+		!done && index($0, heading) == 1 {
+			print
+			print ""
+			while ((getline line < notes) > 0) print line
+			done = 1
+			next
+		}
+		{ print }
+		END { exit !done }
+	' CHANGELOG.md >"$tmp"; then
+		rm -f "$tmp"
+		return 1
+	fi
+	# keep the permissions of CHANGELOG.md (mktemp creates 0600 files)
+	cat "$tmp" >CHANGELOG.md
+	rm -f "$tmp"
+	echo "release: inserted $notes into CHANGELOG.md"
+}
+
 prepare() {
 	local version="$1" tag="v$1"
 	check_version "$version"
@@ -79,6 +107,8 @@ prepare() {
 	echo "$version" >VERSION
 	git-cliff --tag "$tag" -o CHANGELOG.md ||
 		{ restore; die "git-cliff failed"; }
+	insert_notes "$version" ||
+		{ restore; die "no '## [$version]' section in CHANGELOG.md"; }
 
 	# The $tag section of CHANGELOG.md becomes the tag message and the GitLab
 	# release notes: add the breaking changes or any explanation now.

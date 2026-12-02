@@ -138,7 +138,9 @@ file), declare it with `trahrhe_test_domain()` and record its golden files.
 ## Releases
 
 The version is in the `VERSION` file and changes are listed in `CHANGELOG.md`.
-To make a release, follow [RELEASING.md](RELEASING.md).
+The upgrade notes of each version, written by hand, are in
+[release-notes/](release-notes/). To make a release, follow
+[RELEASING.md](RELEASING.md).
 
 ## API documentation
 
