@@ -67,6 +67,8 @@ check:
   stage: test
   tags:
     - ci.inria.fr
+    - medium
+    - large
   script:
     - nix flake check -L
     # reuses the trahrhe that flake check just built and tested
@@ -76,6 +78,8 @@ sanitize:
   stage: test
   tags:
     - ci.inria.fr
+    - medium
+    - large
   variables:
     # the ci.inria.fr runners preload a library ahead of the ASan runtime,
     # which makes every instrumented binary abort at startup ("ASan runtime
@@ -94,6 +98,8 @@ memcheck:
   stage: test
   tags:
     - ci.inria.fr
+    - medium
+    - large
   script:
     - >
       nix develop -c bash -c '
