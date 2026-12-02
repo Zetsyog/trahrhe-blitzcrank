@@ -7,6 +7,9 @@
 #             (leak detection on), whole test suite
 #   memcheck  valgrind tests
 #
+# `check` also builds the Docker image (.#dockerImage), so a broken image shows
+# up before a release is tagged.
+#
 # Pipelines run for merge requests, for the default branch and for tags. A
 # vX.Y.Z tag also runs the release stage (see the end of this file).
 #
@@ -62,12 +65,24 @@ stages:
 
 check:
   stage: test
+  tags:
+    - ci.inria.fr
   script:
     - nix flake check -L
+    # reuses the trahrhe that flake check just built and tested
+    - nix build -L --no-link .#dockerImage
 
 sanitize:
   stage: test
+  tags:
+    - ci.inria.fr
+  variables:
+    # the ci.inria.fr runners preload a library ahead of the ASan runtime,
+    # which makes every instrumented binary abort at startup ("ASan runtime
+    # does not come first in initial library list")
+    ASAN_OPTIONS: verify_asan_link_order=0
   script:
+    - 'echo "LD_PRELOAD=${LD_PRELOAD:-}"; cat /etc/ld.so.preload 2>/dev/null || true'
     - >
       nix develop -c bash -c '
       cmake -B build-asan -DCMAKE_BUILD_TYPE=Debug -DTRAHRHE_SANITIZE=ON
@@ -77,6 +92,8 @@ sanitize:
 
 memcheck:
   stage: test
+  tags:
+    - ci.inria.fr
   script:
     - >
       nix develop -c bash -c '
@@ -86,7 +103,8 @@ memcheck:
 
 # ##############################################################################
 # Release: a vX.Y.Z tag (pushed by scripts/release.sh, see RELEASING.md) runs
-# the jobs above, then publishes a GitLab release with the source tarball.
+# the jobs above, then publishes a GitLab release with the source tarball and
+# pushes the Docker image to the project's container registry.
 # ##############################################################################
 .release-rules:
   rules:
@@ -94,6 +112,8 @@ memcheck:
 
 release-tarball:
   stage: release
+  tags:
+    - ci.inria.fr
   extends: .release-rules
   needs: [check, sanitize, memcheck]
   # no nix store to keep
@@ -118,10 +138,37 @@ release-tarball:
       # RELEASE_VERSION (X.Y.Z) for the release job
       dotenv: release.env
 
+release-docker:
+  stage: release
+  tags:
+    - ci.inria.fr
+  extends: .release-rules
+  needs: [check, sanitize, memcheck]
+  variables:
+    # skopeo unpacks the archive in TMPDIR (default /var/tmp)
+    TMPDIR: "$CI_PROJECT_DIR/.tmp"
+  script:
+    - mkdir -p "$TMPDIR"
+    - >
+      nix shell nixpkgs#skopeo nixpkgs#bash nixpkgs#coreutils -c bash -euo pipefail -c '
+      version="${CI_COMMIT_TAG#v}";
+      [[ "$(cat VERSION)" == "$version" ]] ||
+      { echo "VERSION ($(cat VERSION)) does not match the tag $CI_COMMIT_TAG" >&2; exit 1; };
+      nix build -L --out-link image.tar.gz .#dockerImage;
+      creds="$CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD";
+      skopeo --insecure-policy copy --dest-creds "$creds"
+      docker-archive:image.tar.gz "docker://$CI_REGISTRY_IMAGE:$version";
+      for tag in "${version%.*}" latest; do
+      skopeo --insecure-policy copy --src-creds "$creds" --dest-creds "$creds"
+      "docker://$CI_REGISTRY_IMAGE:$version" "docker://$CI_REGISTRY_IMAGE:$tag";
+      done'
+
 release:
   stage: release
+  tags:
+    - ci.inria.fr
   extends: .release-rules
-  needs: [release-tarball]
+  needs: [release-tarball, release-docker]
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   # the defaults above need nix
   before_script: []
@@ -141,3 +188,6 @@ release:
         - name: trahrhe-$RELEASE_VERSION.tar.gz.sha256
           url: $CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/trahrhe/$RELEASE_VERSION/trahrhe-$RELEASE_VERSION.tar.gz.sha256
           link_type: other
+        - name: Docker image $CI_REGISTRY_IMAGE:$RELEASE_VERSION
+          url: $CI_PROJECT_URL/container_registry
+          link_type: image

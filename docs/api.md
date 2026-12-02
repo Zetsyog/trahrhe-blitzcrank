@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="assets/trahrhe-horizontal-light.svg#gitlab-light-mode-only" alt="Trahrhe Blitzcrank" width="420">
+  <img src="assets/trahrhe-horizontal-dark.svg#gitlab-dark-mode-only" alt="Trahrhe Blitzcrank" width="420">
+</p>
+
 # Library API
 
 The `trahrhe` library computes, for a parametric polyhedral domain (the
@@ -36,9 +41,6 @@ Point CMake at the install prefix with `-DCMAKE_PREFIX_PATH=<prefix>`. The
 library can also be used as a subproject (`add_subdirectory` or
 `FetchContent`): the target is the same, and only the library is built. A
 parent project may define `barvinok::barvinok` itself before adding trahrhe.
-
-Exact mode (see [Dichotomy or exact closed forms](#dichotomy-or-exact-closed-forms))
-also needs `maxima` at run time.
 
 ## Quick start
 
@@ -149,13 +151,13 @@ The inverse of the ranking polynomial can be computed in two ways:
 - **dichotomy** (default, `trahrhe_context_use_dichotomy(ctx, true)`): the
   generated `trahrhe_<x>` functions run a binary search on the generated
   `Ranking` function. Nothing is solved at generation time.
-- **exact** (`false`, CLI option `-n`): the library solves
-  `Ranking(...) = pc` symbolically with
-  [maxima](https://maxima.sourceforge.io/), which must be in the `PATH`
-  (or set the `TRAHRHE_MAXIMA` environment variable to the program to run).
-  The generated functions evaluate the closed form, check it exactly against
-  the ranking polynomial, and fall back to the binary search when the closed
-  form is wrong or missing. The result is the same as with dichotomy, and
+- **exact** (`false`, CLI option `-n`): on each piece of the ranking
+  polynomial, the library writes the rank of the first point where the
+  dimension takes the value `x` as a polynomial in `x` (degree up to 4).
+  The generated functions find the real roots of `polynomial(x) = pc` in
+  closed form (quadratic formula, Cardano, Ferrari), keep the one that lies
+  in the domain, check it exactly against the ranking polynomial, and fall
+  back to the binary search when the closed form is wrong or missing. The result is the same as with dichotomy, and
   faster when the closed form is right (often not yet the case on 3D
   domains, see [TODO.md](../TODO.md)).
 
@@ -409,7 +411,9 @@ for each piece:
 | `__isl_give isl_pw_qpolynomial *trahrhe_expr_piece_get_rank_max(const trahrhe_expr_piece_t *piece)` | highest rank of the piece: the ranking polynomial at its lexmax (a copy) |
 | `__isl_give isl_set *trahrhe_expr_piece_get_domain(const trahrhe_expr_piece_t *piece)` | constraints on the parameters and outer dimensions under which the piece applies (a copy) |
 | `__isl_give isl_set *trahrhe_expr_piece_get_check(const trahrhe_expr_piece_t *piece)` | constraints the computed value must satisfy: the domain constraints, including the inverted dimension (a copy) |
-| `const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece)` | closed form of the inverted dimension as a function of `pc`, in maxima syntax, owned by the piece |
+| `const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece)` | value of the inverted dimension when it is constant on the piece, as a C expression owned by the piece; `NULL` for a polynomial piece |
+| `int trahrhe_expr_piece_get_degree(const trahrhe_expr_piece_t *piece)` | degree `d >= 1` of the polynomial whose real roots `x` give the inverted dimension (`floor(x)`, for `sum(coeff_k * x^k) = pc`); 0 for a piece of constant value; -1 if `piece` is `NULL` |
+| `const char *trahrhe_expr_piece_get_coeff(const trahrhe_expr_piece_t *piece, int k)` | coefficient of `x^k`, `0 <= k <= degree`, as a C expression of type `long double` over the parameters and outer dimensions, owned by the piece; `NULL` otherwise |
 
 The piece getters return `NULL` when `piece` is `NULL`.
 
@@ -532,7 +536,8 @@ enclosing level).
 ### Exact mode
 
 With dichotomy disabled, each `trahrhe_<x>` is split into
-`trahrhe_<x>_closed_form` (the maxima closed form),
+`trahrhe_<x>_closed_form` (the closed form, using the `trahrhe_real_roots`
+helper emitted once at the top of the header),
 `trahrhe_<x>_dichotomy` (the binary search) and `trahrhe_<x>`, which
 returns the closed form when it is checked to be correct and the binary
 search otherwise. Two macros can be defined before including the header:

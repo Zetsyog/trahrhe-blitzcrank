@@ -6,12 +6,12 @@ Tiling level 0:
 Ehrhart polynomial:
 ==== Ehrhart Polynomials ====
 -----------------------------
-Case no. 1
+Case no. 0
 ----------
 Validity domain :
     Whole domain
 Ehrhart Expression :
-     10395401000 
+    10395401000
 
 
 Ranking polynomial:
@@ -22,28 +22,28 @@ Case no. 0
 Validity domain :
     0 < x <= 1999 and 2 + x <= 2y <= 5198 + x and x <= 2z <= 3998 + x
 Ranking Expression :
-    ((((1 + 5197999 * x + x^2) + (2000 - x) * y) + z) + ((-2598 - 3 * x) + 2 * y) * floor((x)/2) + 2 * floor((x)/2)^2) 
+    ((((1 + 5197999 * x + x^2) + (2000 - x) * y) + z) + ((-2598 - 3 * x) + 2 * y) * floor((x)/2) + 2 * floor((x)/2)^2)
 
 Case no. 1
 ----------
 Validity domain :
     0 < x <= 1999 and x <= 2y <= 1 + x and x <= 2z <= 3998 + x
 Ranking Expression :
-    (((1 + 5195401 * x) + 4598 * y) + z) 
+    (((1 + 5195401 * x) + 4598 * y) + z)
 
 Case no. 2
 ----------
 Validity domain :
     x = 0 and 0 < y <= 2599 and 0 <= z <= 1999
 Ranking Expression :
-    ((1 + 2000 * y) + z) 
+    ((1 + 2000 * y) + z)
 
 Case no. 3
 ----------
 Validity domain :
-    x = 0 and y = 0 and 0 <= z <= 1999 
+    x = 0 and y = 0 and 0 <= z <= 1999
 Ranking Expression :
-    (((1 - x) + z) + floor((x)/2)) 
+    (((1 - x) + z) + floor((x)/2))
 
 
 Tiling level 1:
@@ -53,9 +53,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    lbx >= 0 and lbx <= ubx <= 1999 
+    lbx >= 0 and lbx <= ubx <= 1999
 Ehrhart Expression :
-    ((((5200000 - 5200000 * lbx) + 5195401 * ubx) + 4599 * floor((lbx)/2)) + 4599 * floor((ubx)/2)) 
+    ((((5200000 - 5200000 * lbx) + 5195401 * ubx) + 4599 * floor((lbx)/2)) + 4599 * floor((ubx)/2))
 
 
 Ranking polynomial:
@@ -66,63 +66,63 @@ Case no. 0
 Validity domain :
     lbx >= 0 and ubx <= 1999 and 2y >= 5201 + lbx and x >= lbx and -5197 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 3998 + x
 Ranking Expression :
-    (((((((-13501027898 - 5200000 * lbx) - 11995/8 * ubx - 3997/8 * ubx^2) + (20786803/2 + 1999 * ubx) * y - 3999/2 * y^2) + 1999 * x) + z) + 4599 * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+    (((((((-13501027898 - 5200000 * lbx) - 11995/8 * ubx - 3997/8 * ubx^2) + (20786803/2 + 1999 * ubx) * y - 3999/2 * y^2) + 1999 * x) + z) + 4599 * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2))
 
 Case no. 1
 ----------
 Validity domain :
     x = -5198 + 2y and lbx >= 0 and ubx <= 1999 and 5201 + lbx <= 2y <= 5198 + ubx and -2599 + y <= z <= -600 + y
 Ranking Expression :
-    ((((((-13511418700 - 5200000 * lbx) - 11995/8 * ubx - 3997/8 * ubx^2) + (20794799/2 + 1999 * ubx) * y - 3999/2 * y^2) + z) + 4599 * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+    ((((((-13511418700 - 5200000 * lbx) - 11995/8 * ubx - 3997/8 * ubx^2) + (20794799/2 + 1999 * ubx) * y - 3999/2 * y^2) + z) + 4599 * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2))
 
 Case no. 2
 ----------
 Validity domain :
     lbx >= 0 and ubx <= 1999 and 2 + ubx <= 2y <= 5198 + lbx and x > lbx and -5198 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 3998 + x
 Ranking Expression :
-    (((((((1 - 20001/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((2000 - 2000 * lbx) + 1999 * ubx) * y) + 1999 * x) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+    (((((((1 - 20001/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((2000 - 2000 * lbx) + 1999 * ubx) * y) + 1999 * x) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2))
 
 Case no. 3
 ----------
 Validity domain :
     lbx >= 0 and ubx <= 1999 and 5199 + lbx <= 2y <= 5200 + lbx and x >= lbx and -5197 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 3998 + x
 Ranking Expression :
-    ((((((7794052 + 6399/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((-14397/4 - 4001/2 * lbx) + 1999 * ubx) * y + y^2) + 1999 * x) + z) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) 
+    ((((((7794052 + 6399/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((-14397/4 - 4001/2 * lbx) + 1999 * ubx) * y + y^2) + 1999 * x) + z) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2))
 
 Case no. 4
 ----------
 Validity domain :
     lbx >= 0 and ubx <= 1999 and lbx <= 2y <= 5200 + lbx and ((x = lbx and ubx >= lbx and 2 + ubx <= 2y <= 5198 + lbx and lbx <= 2z <= 3998 + lbx) or (x = -5198 + 2y and 5199 + lbx <= 2y <= 5198 + ubx and -2599 + y <= z <= -600 + y))
 Ranking Expression :
-    ((((((((1 - 4001/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((2000 - 2000 * lbx) + 1999 * ubx) * y) - x) + z) + ((3999/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) + floor((x)/2)) 
+    ((((((((1 - 4001/8 * lbx + 4001/8 * lbx^2) - 11995/8 * ubx - 3997/8 * ubx^2) + ((2000 - 2000 * lbx) + 1999 * ubx) * y) - x) + z) + ((3999/4 - 1/2 * lbx) + y) * floor((lbx)/2)) + ((3997/4 - 1/2 * ubx) + y) * floor((ubx)/2)) + floor((x)/2))
 
 Case no. 5
 ----------
 Validity domain :
     lbx >= 0 and ubx <= 1999 and 2 + lbx <= 2y <= 1 + ubx and x > lbx and -5198 + 2y <= x <= 2y and x <= ubx and x <= 2z <= 3998 + x
 Ranking Expression :
-    (((((1 - 20001/8 * lbx + 4001/8 * lbx^2) + (1/2 - 2000 * lbx) * y + 3999/2 * y^2) + 1999 * x) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2)) 
+    (((((1 - 20001/8 * lbx + 4001/8 * lbx^2) + (1/2 - 2000 * lbx) * y + 3999/2 * y^2) + 1999 * x) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2))
 
 Case no. 6
 ----------
 Validity domain :
     x = lbx and lbx >= 0 and lbx <= ubx <= 1999 and 2 + lbx <= 2y <= 1 + ubx and 2y <= 5198 + lbx and lbx <= 2z <= 3998 + lbx
 Ranking Expression :
-    ((((1 - 4009/8 * lbx + 4001/8 * lbx^2) + (1/2 - 2000 * lbx) * y + 3999/2 * y^2) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2)) 
+    ((((1 - 4009/8 * lbx + 4001/8 * lbx^2) + (1/2 - 2000 * lbx) * y + 3999/2 * y^2) + z) + ((4003/4 - 1/2 * lbx) + y) * floor((lbx)/2))
 
 Case no. 7
 ----------
 Validity domain :
     2y = 1 + lbx and x = 1 + lbx and lbx >= 0 and lbx < ubx <= 1999 and lbx < 2z <= 3999 + lbx
 Ranking Expression :
-    ((3999/2 - 1/2 * lbx) + z) 
+    ((3999/2 - 1/2 * lbx) + z)
 
 Case no. 8
 ----------
 Validity domain :
-    x = lbx and lbx >= 0 and lbx <= ubx <= 1999 and lbx <= 2y <= 1 + lbx and lbx <= 2z <= 3998 + lbx 
+    x = lbx and lbx >= 0 and lbx <= ubx <= 1999 and lbx <= 2y <= 1 + lbx and lbx <= 2z <= 3998 + lbx
 Ranking Expression :
-    (((1 - x) + z) + floor((x)/2)) 
+    (((1 - x) + z) + floor((x)/2))
 
 Trahrhe expressions:
 (no trahrhe expressions when dichotomy is enabled)

@@ -9,9 +9,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    N > 0 and M >= 0 
+    N > 0 and M >= 0
 Ehrhart Expression :
-    ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) 
+    ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M)
 
 
 Ranking polynomial:
@@ -22,21 +22,21 @@ Case no. 0
 Validity domain :
     i < N and 0 < j <= i and 0 <= k <= M
 Ranking Expression :
-    (((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + (1 + M) * j) + k) 
+    (((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + (1 + M) * j) + k)
 
 Case no. 1
 ----------
 Validity domain :
     j = 0 and 0 < i < N and 0 <= k <= M
 Ranking Expression :
-    ((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + k) 
+    ((1 + (1/2 + 1/2 * M) * i + (1/2 + 1/2 * M) * i^2) + k)
 
 Case no. 2
 ----------
 Validity domain :
-    i = 0 and j = 0 and N > 0 and 0 <= k <= M 
+    i = 0 and j = 0 and N > 0 and 0 <= k <= M
 Ranking Expression :
-    (1 + k) 
+    (1 + k)
 
 
 Tiling level 1:
@@ -46,9 +46,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and lbi <= ubi < N 
+    M >= 0 and lbi >= 0 and lbi <= ubi < N
 Ehrhart Expression :
-    (((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) 
+    (((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2)
 
 
 Ranking polynomial:
@@ -59,112 +59,112 @@ Case no. 0
 Validity domain :
     lbi >= 0 and ubi < N and j >= 2 + lbi and j < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    ((((1 + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * j + (-1/2 - 1/2 * M) * j^2) + (1 + M) * i) + k) 
+    ((((1 + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * j + (-1/2 - 1/2 * M) * j^2) + (1 + M) * i) + k)
 
 Case no. 1
 ----------
 Validity domain :
     i = j and lbi >= 0 and ubi < N and 2 + lbi <= j <= ubi and 0 <= k <= M
 Ranking Expression :
-    (((1 + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + ((3/2 + 3/2 * M) + (1 + M) * ubi) * j + (-1/2 - 1/2 * M) * j^2) + k) 
+    (((1 + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + ((3/2 + 3/2 * M) + (1 + M) * ubi) * j + (-1/2 - 1/2 * M) * j^2) + k)
 
 Case no. 2
 ----------
 Validity domain :
     ubi < N and 0 < j < lbi and lbi < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    ((((1 + (-1 - M) * lbi) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + (1 + M) * i) + k) 
+    ((((1 + (-1 - M) * lbi) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + (1 + M) * i) + k)
 
 Case no. 3
 ----------
 Validity domain :
     lbi > 0 and 3 + lbi <= ubi < N and lbi <= j <= 1 + lbi and j < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k) 
+    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k)
 
 Case no. 4
 ----------
 Validity domain :
     lbi = 0 and j = 1 and 3 <= ubi < N and 2 <= i <= ubi and 0 <= k <= M
 Ranking Expression :
-    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k) 
+    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k)
 
 Case no. 5
 ----------
 Validity domain :
     lbi > 0 and ubi <= 2 + lbi and ubi < N and j >= lbi and j < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k) 
+    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k)
 
 Case no. 6
 ----------
 Validity domain :
     lbi = 0 and ubi = 2 and j = 1 and i = 2 and N >= 3 and 0 <= k <= M
 Ranking Expression :
-    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k) 
+    (((1 + ((-1 - M) * lbi + (1 + M) * ubi) * j) + (1 + M) * i) + k)
 
 Case no. 7
 ----------
 Validity domain :
     i = lbi and lbi <= ubi < N and 0 < j < lbi and 0 <= k <= M
 Ranking Expression :
-    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k) 
+    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k)
 
 Case no. 8
 ----------
 Validity domain :
     ubi = lbi and j = lbi and i = lbi and 2 <= lbi < N and 0 <= k <= M
 Ranking Expression :
-    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k) 
+    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k)
 
 Case no. 9
 ----------
 Validity domain :
     i = j and lbi >= 2 and lbi < ubi < N and lbi <= j <= 1 + lbi and 0 <= k <= M
 Ranking Expression :
-    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k) 
+    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k)
 
 Case no. 10
 ----------
 Validity domain :
     lbi = 1 and ubi = 1 and j = 1 and i = 1 and N >= 2 and 0 <= k <= M
 Ranking Expression :
-    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k) 
+    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k)
 
 Case no. 11
 ----------
 Validity domain :
     i = j and lbi <= 1 and lbi < ubi < N and 0 < j <= 1 + lbi and 0 <= k <= M
 Ranking Expression :
-    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k) 
+    ((1 + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * j) + k)
 
 Case no. 12
 ----------
 Validity domain :
     j = 0 and lbi > 0 and ubi < N and lbi < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    (((1 + (-1 - M) * lbi) + (1 + M) * i) + k) 
+    (((1 + (-1 - M) * lbi) + (1 + M) * i) + k)
 
 Case no. 13
 ----------
 Validity domain :
     lbi = 0 and j = 0 and ubi < N and 0 < i <= ubi and 0 <= k <= M
 Ranking Expression :
-    ((1 + (1 + M) * i) + k) 
+    ((1 + (1 + M) * i) + k)
 
 Case no. 14
 ----------
 Validity domain :
     j = 0 and i = lbi and lbi > 0 and lbi <= ubi < N and 0 <= k <= M
 Ranking Expression :
-    (1 + k) 
+    (1 + k)
 
 Case no. 15
 ----------
 Validity domain :
-    lbi = 0 and j = 0 and i = 0 and 0 <= ubi < N and 0 <= k <= M 
+    lbi = 0 and j = 0 and i = 0 and 0 <= ubi < N and 0 <= k <= M
 Ranking Expression :
-    (1 + k) 
+    (1 + k)
 
 
 Tiling level 2:
@@ -174,37 +174,37 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and 0 <= lbj <= ubi and ubi < ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi and ubj < N
 Ehrhart Expression :
-    (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) 
+    (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj)
 
 Case no. 1
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 0 and lbj <= ubj <= ubi and ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubj > ubi and lbj <= ubj < N
 Ehrhart Expression :
-    ((((1 + M) + (1 + M) * ubi) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2) 
+    ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj)
 
 Case no. 2
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubi < ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubj >= lbi and lbj <= ubj <= ubi and ubj < N
 Ehrhart Expression :
-    ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) 
+    (((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
 
 Case no. 3
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and 0 <= lbj <= lbi and lbi <= ubj <= ubi and ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj > lbi and lbj >= 0 and lbj <= ubj <= ubi and ubj < N
 Ehrhart Expression :
-    (((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2) 
+    ((((1 + M) + (1 + M) * ubi) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
 
 Case no. 4
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi and ubj < N 
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj > lbi and 0 <= lbj <= ubi and ubj > ubi and lbj <= ubj < N
 Ehrhart Expression :
-    (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj) 
+    (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2)
 
 
 Ranking polynomial:
@@ -215,252 +215,252 @@ Case no. 0
 Validity domain :
     lbi >= 0 and ubi < N and lbj > lbi and 0 < k <= M and 2 + ubj <= i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    (((((1 - 3/2 * lbj + 1/2 * lbj^2) - 1/2 * ubj - 1/2 * ubj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j) 
+    (((((1 - 3/2 * lbj + 1/2 * lbj^2) - 1/2 * ubj - 1/2 * ubj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 1
 ----------
 Validity domain :
     lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi and 0 < k <= M and lbj < i <= 1 + ubj and lbj <= j <= i and j <= ubj
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 2
 ----------
 Validity domain :
     lbi >= 0 and ubi < N and lbj > lbi and ubj <= 1 + lbj and ubj < ubi and 0 < k <= M and lbj < i <= 1 + ubj and lbj <= j <= ubj
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 3
 ----------
 Validity domain :
     ubj = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi and 0 < k <= M and lbj < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 4
 ----------
 Validity domain :
     lbj = -1 + ubi and ubj = ubi and i = ubi and lbi >= 0 and 2 + lbi <= ubi < N and 0 < k <= M and -1 + ubi <= j <= ubi
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 5
 ----------
 Validity domain :
     i = lbj and j = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi and 0 < k <= M
 Ranking Expression :
-    (1 + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) 
+    (1 + (((1 + ubi) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k)
 
 Case no. 6
 ----------
 Validity domain :
     ubi < N and 0 <= lbj <= lbi and ubj >= lbi and 0 < k <= M and 2 + ubj <= i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    ((((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) - 1/2 * ubj - 1/2 * ubj^2) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j) 
+    ((((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) - 1/2 * ubj - 1/2 * ubj^2) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 7
 ----------
 Validity domain :
     ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj < ubi and 0 < k <= M and lbi < i <= 1 + ubj and lbj <= j <= i and j <= ubj
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 8
 ----------
 Validity domain :
     ubi < N and 0 <= lbj <= lbi and ubj < ubi and ubj <= 1 + lbi and 0 < k <= M and lbi < i <= 1 + ubj and lbj <= j <= ubj
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 9
 ----------
 Validity domain :
     ubj = ubi and 2 + lbi <= ubi < N and 0 <= lbj <= lbi and 0 < k <= M and lbi < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 10
 ----------
 Validity domain :
     ubi = 1 + lbi and ubj = 1 + lbi and i = 1 + lbi and lbi <= -2 + N and 0 <= lbj <= lbi and 0 < k <= M and lbj <= j <= 1 + lbi
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 11
 ----------
 Validity domain :
     i = lbi and ubi < N and lbj >= 0 and lbi <= ubj <= ubi and 0 < k <= M and lbj <= j <= lbi
 Ranking Expression :
-    (((1 - lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + j) 
+    (((1 - lbj) + ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + ((-1 + lbi) - ubi) * lbj) + (1/2 + ubi) * ubj - 1/2 * ubj^2) * k) + j)
 
 Case no. 12
 ----------
 Validity domain :
     lbi >= 0 and lbj > lbi and ubi < ubj < N and 0 < k <= M and lbj < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) + ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 13
 ----------
 Validity domain :
     i = lbj and j = lbj and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N and 0 < k <= M
 Ranking Expression :
-    (1 + ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) * k) 
+    (1 + ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-3/2 - ubi) * lbj + 1/2 * lbj^2) * k)
 
 Case no. 14
 ----------
 Validity domain :
     0 <= lbj <= lbi and ubi < ubj < N and 0 < k <= M and lbi < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((-1 + lbi) - ubi) * lbj) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((-1 + lbi) - ubi) * lbj) * k) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 15
 ----------
 Validity domain :
     i = lbi and ubi >= lbi and lbj >= 0 and ubi < ubj < N and 0 < k <= M and lbj <= j <= lbi
 Ranking Expression :
-    (((1 - lbj) + (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((-1 + lbi) - ubi) * lbj) * k) + j) 
+    (((1 - lbj) + (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((-1 + lbi) - ubi) * lbj) * k) + j)
 
 Case no. 16
 ----------
 Validity domain :
     ubi < N and lbj >= 0 and ubj < lbi and 0 < k <= M and lbi < i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    ((((((1 - lbi) + (-1 + lbi) * lbj) + -lbi * ubj) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j) 
+    ((((((1 - lbi) + (-1 + lbi) * lbj) + -lbi * ubj) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 17
 ----------
 Validity domain :
     i = lbi and lbi <= ubi < N and lbj >= 0 and ubj < lbi and 0 < k <= M and lbj <= j <= ubj
 Ranking Expression :
-    (((1 - lbj) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + j) 
+    (((1 - lbj) + ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj) + ((1 - lbi) + ubi) * ubj) * k) + j)
 
 Case no. 18
 ----------
 Validity domain :
     k = 0 and M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and 2 + ubj <= i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    ((((1 - 3/2 * lbj + 1/2 * lbj^2) - 1/2 * ubj - 1/2 * ubj^2) + ((1 - lbj) + ubj) * i) + j) 
+    ((((1 - 3/2 * lbj + 1/2 * lbj^2) - 1/2 * ubj - 1/2 * ubj^2) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 19
 ----------
 Validity domain :
     k = 0 and M >= 0 and ubi < N and 0 <= lbj <= lbi and ubj >= lbi and 2 + ubj <= i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) - 1/2 * ubj - 1/2 * ubj^2) + ((1 - lbj) + ubj) * i) + j) 
+    (((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) - 1/2 * ubj - 1/2 * ubj^2) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 20
 ----------
 Validity domain :
     k = 0 and M >= 0 and lbi >= 0 and lbj > lbi and ubi < ubj < N and lbj < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 21
 ----------
 Validity domain :
     k = 0 and M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi and lbj < i <= 1 + ubj and lbj <= j <= i and j <= ubj
 Ranking Expression :
-    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 22
 ----------
 Validity domain :
     k = 0 and M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and ubj <= 1 + lbj and ubj < ubi and lbj < i <= 1 + ubj and lbj <= j <= ubj
 Ranking Expression :
-    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 23
 ----------
 Validity domain :
     ubj = ubi and k = 0 and M >= 0 and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi and lbj < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 24
 ----------
 Validity domain :
     lbj = -1 + ubi and ubj = ubi and k = 0 and i = ubi and M >= 0 and lbi >= 0 and 2 + lbi <= ubi < N and -1 + ubi <= j <= ubi
 Ranking Expression :
-    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    (((1 - 3/2 * lbj + 1/2 * lbj^2) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 25
 ----------
 Validity domain :
     k = 0 and M >= 0 and 0 <= lbj <= lbi and ubi < ubj < N and lbi < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 26
 ----------
 Validity domain :
     k = 0 and M >= 0 and ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj < ubi and lbi < i <= 1 + ubj and lbj <= j <= i and j <= ubj
 Ranking Expression :
-    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 27
 ----------
 Validity domain :
     k = 0 and M >= 0 and ubi < N and 0 <= lbj <= lbi and ubj < ubi and ubj <= 1 + lbi and lbi < i <= 1 + ubj and lbj <= j <= ubj
 Ranking Expression :
-    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 28
 ----------
 Validity domain :
     ubj = ubi and k = 0 and M >= 0 and 2 + lbi <= ubi < N and 0 <= lbj <= lbi and lbi < i <= ubi and lbj <= j <= i
 Ranking Expression :
-    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 29
 ----------
 Validity domain :
     ubi = 1 + lbi and ubj = 1 + lbi and k = 0 and i = 1 + lbi and M >= 0 and lbi <= -2 + N and 0 <= lbj <= lbi and lbj <= j <= 1 + lbi
 Ranking Expression :
-    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j) 
+    ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (-1 + lbi) * lbj) + (1/2 - lbj) * i + 1/2 * i^2) + j)
 
 Case no. 30
 ----------
 Validity domain :
     k = 0 and M >= 0 and ubi < N and lbj >= 0 and ubj < lbi and lbi < i <= ubi and lbj <= j <= ubj
 Ranking Expression :
-    (((((1 - lbi) + (-1 + lbi) * lbj) + -lbi * ubj) + ((1 - lbj) + ubj) * i) + j) 
+    (((((1 - lbi) + (-1 + lbi) * lbj) + -lbi * ubj) + ((1 - lbj) + ubj) * i) + j)
 
 Case no. 31
 ----------
 Validity domain :
     k = 0 and i = lbi and M >= 0 and lbi <= ubi < N and lbj >= 0 and ubj < lbi and lbj <= j <= ubj
 Ranking Expression :
-    ((1 - lbj) + j) 
+    ((1 - lbj) + j)
 
 Case no. 32
 ----------
 Validity domain :
     k = 0 and i = lbi and M >= 0 and ubi < N and lbj >= 0 and lbi <= ubj <= ubi and lbj <= j <= lbi
 Ranking Expression :
-    ((1 - lbj) + j) 
+    ((1 - lbj) + j)
 
 Case no. 33
 ----------
 Validity domain :
     k = 0 and i = lbi and M >= 0 and ubi >= lbi and lbj >= 0 and ubi < ubj < N and lbj <= j <= lbi
 Ranking Expression :
-    ((1 - lbj) + j) 
+    ((1 - lbj) + j)
 
 Case no. 34
 ----------
 Validity domain :
     k = 0 and i = lbj and j = lbj and M >= 0 and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N
 Ranking Expression :
-    ((1 - lbj) + j) 
+    ((1 - lbj) + j)
 
 Case no. 35
 ----------
 Validity domain :
-    k = 0 and i = lbj and j = lbj and M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi 
+    k = 0 and i = lbj and j = lbj and M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi
 Ranking Expression :
-    ((1 - lbj) + j) 
+    ((1 - lbj) + j)
 
 Trahrhe expressions:
 ==== i Trahrhe expressions ====
@@ -474,7 +474,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M] -> { [i, j, k] -> ((1/2 * N + 1/2 * N^2) + (1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = -1 + N and k = M and N >= 2 and M >= 0 }
 Trahrhe Expression :
-    (sqrt((8*M+8)*pc-7*M^2-22*M-15)-M-1)/(2*M+2)
+    i such that (2.0L + (long double)M) + (1.0L/2.0L + 1.0L/2.0L*(long double)M)*i + (1.0L/2.0L + 1.0L/2.0L*(long double)M)*i^2 = pc
 Valid if :
     [N, M, i] -> {  : M >= 0 and 0 < i < N }
 
@@ -487,7 +487,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M] -> { [i, j, k] -> ((1 - 1/2 * N + 1/2 * N^2) + (1 - 1/2 * N + 1/2 * N^2) * M) : i = -1 + N and j = 0 and k = M and N >= 2 and M >= 0 }
 Trahrhe Expression :
-    (sqrt((8*M+8)*pc+M^2-6*M-7)-M-1)/(2*M+2)
+    i such that (1.0L) + (1.0L/2.0L + 1.0L/2.0L*(long double)M)*i + (1.0L/2.0L + 1.0L/2.0L*(long double)M)*i^2 = pc
 Valid if :
     [N, M, i] -> {  : M >= 0 and 0 < i < N }
 
@@ -515,7 +515,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) : j = -1 + ubi and i = ubi and k = M and M >= 0 and lbi >= 0 and 3 + lbi <= ubi < N }
 Trahrhe Expression :
-    -((sqrt((4*M^2+8*M+4)*ubi^2+(12*M^2+24*M+12)*ubi+(-(8*M)-8)*pc+(-(4*M^2)-8*M-4)*lbi^2+(-(4*M^2)-8*M-4)*lbi+17*M^2+42*M+25)+(-(2*M)-2)*ubi-3*M-3)/(2*M+2))
+    j such that (2.0L + (long double)M - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)M*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)M*(long double)lbi*(long double)lbi) + (3.0L/2.0L + 3.0L/2.0L*(long double)M + (long double)ubi + (long double)M*(long double)ubi)*j + (-1.0L/2.0L - 1.0L/2.0L*(long double)M)*j^2 = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 0 and ubi < N and 2 + lbi <= j < ubi }
 
@@ -528,7 +528,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) : j = ubi and i = ubi and k = M and M >= 0 and lbi >= 0 and 2 + lbi <= ubi < N }
 Trahrhe Expression :
-    -((sqrt((4*M^2+8*M+4)*ubi^2+(12*M^2+24*M+12)*ubi+(-(8*M)-8)*pc+(-(4*M^2)-8*M-4)*lbi^2+(-(4*M^2)-8*M-4)*lbi+9*M^2+26*M+17)+(-(2*M)-2)*ubi-3*M-3)/(2*M+2))
+    j such that (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)M*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)M*(long double)lbi*(long double)lbi) + (3.0L/2.0L + 3.0L/2.0L*(long double)M + (long double)ubi + (long double)M*(long double)ubi)*j + (-1.0L/2.0L - 1.0L/2.0L*(long double)M)*j^2 = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 0 and ubi < N and 2 + lbi <= j <= ubi }
 
@@ -541,7 +541,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) * lbi + (-1 - M) * lbi^2) + (1 + M) * lbi * ubi) : j = -1 + lbi and i = ubi and k = M and M >= 0 and lbi >= 2 and lbi < ubi < N }
 Trahrhe Expression :
-    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (2.0L + (long double)M) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi < ubi < N and 0 < j < lbi }
 
@@ -554,7 +554,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (-1 - M) * lbi + (-1 - M) * lbi^2) + ((2 + 2 * M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = ubi and k = M and M >= 0 and lbi > 0 and 3 + lbi <= ubi < N }
 Trahrhe Expression :
-    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (2.0L + (long double)M) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi > 0 and 3 + lbi <= ubi < N and lbi <= j <= 1 + lbi }
 
@@ -580,7 +580,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((1 + M) + (1 + M) * lbi) + (-1 - M) * lbi * ubi + (1 + M) * ubi^2) : j = -1 + ubi and i = ubi and k = M and M >= 0 and lbi > 0 and lbi < ubi <= 2 + lbi and ubi < N }
 Trahrhe Expression :
-    (pc-M-2)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (2.0L + (long double)M) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi > 0 and ubi <= 2 + lbi and ubi < N and lbi <= j < ubi }
 
@@ -606,7 +606,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) * lbi + (-1 - M) * lbi^2) + ((-1 - M) + (1 + M) * lbi) * ubi) : j = -1 + lbi and i = lbi and k = M and M >= 0 and lbi >= 2 and lbi <= ubi < N }
 Trahrhe Expression :
-    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (1.0L) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi <= ubi < N and 0 < j < lbi }
 
@@ -619,7 +619,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> ((1 + M) + (1 + M) * lbi) : ubi = lbi and j = lbi and i = lbi and k = M and M >= 0 and 2 <= lbi < N }
 Trahrhe Expression :
-    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (1.0L) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : ubi = lbi and j = lbi and M >= 0 and 2 <= lbi < N }
 
@@ -632,7 +632,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) + (-1 - M) * lbi^2) + ((1 + M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = 1 + lbi and k = M and M >= 0 and lbi >= 2 and lbi < ubi < N }
 Trahrhe Expression :
-    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (1.0L) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi >= 2 and lbi < ubi < N and lbi <= j <= 1 + lbi }
 
@@ -658,7 +658,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i, k] -> (((2 + 2 * M) + (-1 - M) * lbi^2) + ((1 + M) + (1 + M) * lbi) * ubi) : j = 1 + lbi and i = 1 + lbi and k = M and M >= 0 and 0 <= lbi <= 1 and lbi < ubi < N }
 Trahrhe Expression :
-    (pc-1)/((M+1)*ubi+(-M-1)*lbi+M+1)
+    j such that (1.0L) + (1.0L + (long double)M - (long double)lbi - (long double)M*(long double)lbi + (long double)ubi + (long double)M*(long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : M >= 0 and lbi <= 1 and lbi < ubi < N and 0 < j <= 1 + lbi }
 
@@ -725,7 +725,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + M) + (1 + M) * ubi) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2) : k = M and i = ubi and j = ubj and M > 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (ubj^2+(5-2*lbj)*ubj-2*pc+lbj^2-5*lbj+6)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2)
+    k such that (3.0L - 5.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= -2 + ubi and 0 < k <= M }
 
@@ -738,7 +738,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((2 + M) + M * ubi) + ((-5/2 - 3/2 * M) + -M * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + (((5/2 + 1/2 * M) + M * ubi) - lbj) * ubj + (1/2 - 1/2 * M) * ubj^2) : k = M and i = 1 + ubj and j = ubj and M > 0 and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi and 0 < k <= M }
 
@@ -751,7 +751,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((2 + M) + M * ubi) + ((-5/2 - 3/2 * M) + -M * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + (((5/2 + 1/2 * M) + M * ubi) - lbj) * ubj + (1/2 - 1/2 * M) * ubj^2) : k = M and i = 1 + ubj and j = ubj and M > 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= 1 + lbj and ubj < ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= 1 + lbj and ubj < ubi and 0 < k <= M }
 
@@ -764,7 +764,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) : ubj = ubi and k = M and i = ubi and j = ubi and M > 0 and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi and 0 < k <= M }
 
@@ -777,7 +777,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (3 + 3 * M) : lbj = -1 + ubi and ubj = ubi and k = M and i = ubi and j = ubi and M > 0 and lbi >= 0 and 2 + lbi <= ubi < N }
 Trahrhe Expression :
-    (ubi^2+(3-2*lbj)*ubi-2*pc+lbj^2-3*lbj)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2)
+    k such that (-3.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 3.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbj = -1 + ubi and ubj = ubi and lbi >= 0 and 2 + lbi <= ubi < N and 0 < k <= M }
 
@@ -790,7 +790,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + M) + M * ubi) + (-3/2 * M + -M * ubi) * lbj + 1/2 * M * lbj^2) + (1/2 * M + M * ubi) * ubj + -1/2 * M * ubj^2) : k = M and i = lbj and j = lbj and M > 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (1.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi and 0 < k <= M }
 
@@ -803,7 +803,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2) : k = M and i = ubi and j = ubj and M > 0 and ubi < N and 0 <= lbj <= lbi and ubj >= lbi and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (ubj^2+(5-2*lbj)*ubj-2*pc+(2*lbi-4)*lbj-lbi^2-lbi+6)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2)
+    k such that (3.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 2.0L*(long double)lbj + (long double)lbi*(long double)lbj + 5.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and lbi <= ubj <= -2 + ubi and 0 < k <= M }
 
@@ -816,7 +816,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((2 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + M * ubi) + (((-2 - M) + (1 + M) * lbi) + -M * ubi) * lbj) + (((5/2 + 1/2 * M) + M * ubi) - lbj) * ubj + (1/2 - 1/2 * M) * ubj^2) : k = M and i = 1 + ubj and j = ubj and M > 0 and ubi < N and 0 <= lbj <= lbi and ubj >= 2 + lbi and lbj <= ubj < ubi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj < ubi and 0 < k <= M }
 
@@ -829,7 +829,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((2 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + M * ubi) + (((-2 - M) + (1 + M) * lbi) + -M * ubi) * lbj) + (((5/2 + 1/2 * M) + M * ubi) - lbj) * ubj + (1/2 - 1/2 * M) * ubj^2) : k = M and i = 1 + ubj and j = ubj and M > 0 and ubi < N and 0 <= lbj <= lbi and ubj >= lbi and lbj <= ubj < ubi and ubj <= 1 + lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and lbi <= ubj < ubi and ubj <= 1 + lbi and 0 < k <= M }
 
@@ -842,7 +842,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) : ubj = ubi and k = M and i = ubi and j = ubi and M > 0 and 2 + lbi <= ubi < N and 0 <= lbj <= ubi and lbj <= lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and 2 + lbi <= ubi < N and 0 <= lbj <= lbi and 0 < k <= M }
 
@@ -855,7 +855,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((3 + 3 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * lbj) : ubi = 1 + lbi and ubj = 1 + lbi and k = M and i = 1 + lbi and j = 1 + lbi and M > 0 and lbi <= -2 + N and 0 <= lbj <= lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)lbi*(long double)lbj + 1.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi = 1 + lbi and ubj = 1 + lbi and lbi <= -2 + N and 0 <= lbj <= lbi and 0 < k <= M }
 
@@ -868,7 +868,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((1 + M) + (1 - 1/2 * M) * lbi + -1/2 * M * lbi^2) + M * ubi) + (((-1 - M) + M * lbi) + -M * ubi) * lbj) + (1/2 * M + M * ubi) * ubj + -1/2 * M * ubj^2) : k = M and i = lbi and j = lbi and M > 0 and ubi < N and 0 <= lbj <= lbi and lbi <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and lbi <= ubj <= ubi and 0 < k <= M }
 
@@ -881,7 +881,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) : k = M and i = ubi and j = ubi and M > 0 and lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-4)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (2.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N and 0 < k <= M }
 
@@ -894,7 +894,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + M) + 3/2 * M * ubi + 1/2 * M * ubi^2) + (-3/2 * M + -M * ubi) * lbj + 1/2 * M * lbj^2) : k = M and i = lbj and j = lbj and M > 0 and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (1.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N and 0 < k <= M }
 
@@ -907,7 +907,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) : k = M and i = ubi and j = ubi and M > 0 and ubi > lbi and 0 <= lbj <= ubi and lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc+2*lbj-2*lbi-4)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi+2)
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi > lbi and 0 <= lbj <= lbi and ubi < ubj < N and 0 < k <= M }
 
@@ -920,7 +920,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + M) + (1 - 1/2 * M) * lbi + -1/2 * M * lbi^2) + 3/2 * M * ubi + 1/2 * M * ubi^2) + (((-1 - M) + M * lbi) + -M * ubi) * lbj) : k = M and i = lbi and j = lbi and M > 0 and ubi >= lbi and 0 <= lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi+2)
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : ubi >= lbi and 0 <= lbj <= lbi and ubi < ubj < N and 0 < k <= M }
 
@@ -933,7 +933,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj) : k = M and i = ubi and j = ubj and M > 0 and lbi < ubi < N and lbj >= 0 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    -((ubj-pc-lbj+2)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi+1))
+    k such that (2.0L - (long double)lbj + (long double)ubj) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi < ubi < N and lbj >= 0 and lbj <= ubj < lbi and 0 < k <= M }
 
@@ -946,7 +946,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((((1 + M) + -M * lbi) + M * ubi) + (((-1 - M) + M * lbi) + -M * ubi) * lbj) + (((1 + M) + -M * lbi) + M * ubi) * ubj) : k = M and i = lbi and j = ubj and M > 0 and lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    (pc-1)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi+1)
+    k such that (1.0L) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, M, lbi, ubi, lbj, ubj, k] -> {  : lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi and 0 < k <= M }
 

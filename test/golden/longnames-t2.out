@@ -9,9 +9,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    LONG_PARAMETER_NAME > 0 
+    LONG_PARAMETER_NAME > 0
 Ehrhart Expression :
-    (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2) 
+    (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2)
 
 
 Ranking polynomial:
@@ -22,14 +22,14 @@ Case no. 0
 Validity domain :
     0 < very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a
 Ranking Expression :
-    ((1 + 1/2 * very_long_iterator_a + 1/2 * very_long_iterator_a^2) + very_long_iterator_b) 
+    ((1 + 1/2 * very_long_iterator_a + 1/2 * very_long_iterator_a^2) + very_long_iterator_b)
 
 Case no. 1
 ----------
 Validity domain :
-    very_long_iterator_a <= 0 and very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a 
+    very_long_iterator_a <= 0 and very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a
 Ranking Expression :
-    (1 + very_long_iterator_b) 
+    (1 + very_long_iterator_b)
 
 
 Tiling level 1:
@@ -39,9 +39,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    lbvery_long_iterator_a >= 0 and lbvery_long_iterator_a <= ubvery_long_iterator_a < LONG_PARAMETER_NAME 
+    lbvery_long_iterator_a >= 0 and lbvery_long_iterator_a <= ubvery_long_iterator_a < LONG_PARAMETER_NAME
 Ehrhart Expression :
-    ((1 - 1/2 * lbvery_long_iterator_a - 1/2 * lbvery_long_iterator_a^2) + 3/2 * ubvery_long_iterator_a + 1/2 * ubvery_long_iterator_a^2) 
+    ((1 - 1/2 * lbvery_long_iterator_a - 1/2 * lbvery_long_iterator_a^2) + 3/2 * ubvery_long_iterator_a + 1/2 * ubvery_long_iterator_a^2)
 
 
 Ranking polynomial:
@@ -52,35 +52,35 @@ Case no. 0
 Validity domain :
     lbvery_long_iterator_a >= 0 and ubvery_long_iterator_a < LONG_PARAMETER_NAME and very_long_iterator_b >= 2 + lbvery_long_iterator_a and very_long_iterator_b <= very_long_iterator_a <= ubvery_long_iterator_a
 Ranking Expression :
-    (((1 - 1/2 * lbvery_long_iterator_a - 1/2 * lbvery_long_iterator_a^2) + (1/2 + ubvery_long_iterator_a) * very_long_iterator_b - 1/2 * very_long_iterator_b^2) + very_long_iterator_a) 
+    (((1 - 1/2 * lbvery_long_iterator_a - 1/2 * lbvery_long_iterator_a^2) + (1/2 + ubvery_long_iterator_a) * very_long_iterator_b - 1/2 * very_long_iterator_b^2) + very_long_iterator_a)
 
 Case no. 1
 ----------
 Validity domain :
     ubvery_long_iterator_a < LONG_PARAMETER_NAME and 0 < very_long_iterator_b < lbvery_long_iterator_a and very_long_iterator_a >= lbvery_long_iterator_a and very_long_iterator_b <= very_long_iterator_a <= ubvery_long_iterator_a
 Ranking Expression :
-    (((1 - lbvery_long_iterator_a) + ((1 - lbvery_long_iterator_a) + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a) 
+    (((1 - lbvery_long_iterator_a) + ((1 - lbvery_long_iterator_a) + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a)
 
 Case no. 2
 ----------
 Validity domain :
     lbvery_long_iterator_a >= 0 and ubvery_long_iterator_a < LONG_PARAMETER_NAME and very_long_iterator_b >= lbvery_long_iterator_a and 0 < very_long_iterator_b <= 1 + lbvery_long_iterator_a and very_long_iterator_a >= lbvery_long_iterator_a and very_long_iterator_b <= very_long_iterator_a <= ubvery_long_iterator_a
 Ranking Expression :
-    ((1 + (-lbvery_long_iterator_a + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a) 
+    ((1 + (-lbvery_long_iterator_a + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a)
 
 Case no. 3
 ----------
 Validity domain :
     very_long_iterator_b = 0 and lbvery_long_iterator_a > 0 and ubvery_long_iterator_a < LONG_PARAMETER_NAME and lbvery_long_iterator_a <= very_long_iterator_a <= ubvery_long_iterator_a
 Ranking Expression :
-    ((1 - lbvery_long_iterator_a) + very_long_iterator_a) 
+    ((1 - lbvery_long_iterator_a) + very_long_iterator_a)
 
 Case no. 4
 ----------
 Validity domain :
-    lbvery_long_iterator_a >= 0 and ubvery_long_iterator_a < LONG_PARAMETER_NAME and lbvery_long_iterator_a <= very_long_iterator_b <= 0 and very_long_iterator_b <= 1 + lbvery_long_iterator_a and very_long_iterator_b <= very_long_iterator_a <= ubvery_long_iterator_a 
+    lbvery_long_iterator_a >= 0 and ubvery_long_iterator_a < LONG_PARAMETER_NAME and lbvery_long_iterator_a <= very_long_iterator_b <= 0 and very_long_iterator_b <= 1 + lbvery_long_iterator_a and very_long_iterator_b <= very_long_iterator_a <= ubvery_long_iterator_a
 Ranking Expression :
-    ((1 - very_long_iterator_b) + very_long_iterator_a) 
+    ((1 - very_long_iterator_b) + very_long_iterator_a)
 
 Trahrhe expressions:
 (no trahrhe expressions when dichotomy is enabled)

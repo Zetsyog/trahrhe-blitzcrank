@@ -4,170 +4,138 @@
 #include <complex.h>
 
 #ifndef ceild
-#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define ceild(n, d) (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
 #endif
 #ifndef floord
-#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : (n) / (d))
 #endif
 #ifndef max
-#define max(x,y)    ((x) > (y)? (x) : (y))
+#define max(x, y) ((x) > (y) ? (x) : (y))
 #endif
 #ifndef min
-#define min(x,y)    ((x) < (y)? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
 #endif
 
 /******************************** very_long_iterator_a_Ehrhart Polynomials ********************************/
 static inline long int very_long_iterator_a_Ehrhart(long int LONG_PARAMETER_NAME)
 {
-    if((-1 + LONG_PARAMETER_NAME >= 0) )
-    {
-        return (((LONG_PARAMETER_NAME + LONG_PARAMETER_NAME*LONG_PARAMETER_NAME))/2) ;
-    }
-    fprintf(stderr,"Error very_long_iterator_a_Ehrhart: no corresponding domain: (,LONG_PARAMETER_NAME) = (,%ld)\n",LONG_PARAMETER_NAME);
-    exit(1);
-}  /* end very_long_iterator_a_Ehrhart */
+	if (-1 + LONG_PARAMETER_NAME >= 0)
+		return ((LONG_PARAMETER_NAME + LONG_PARAMETER_NAME*LONG_PARAMETER_NAME))/2;
+	fprintf(stderr, "Error very_long_iterator_a_Ehrhart: no corresponding domain: (LONG_PARAMETER_NAME) = (%ld)\n", LONG_PARAMETER_NAME);
+	exit(1);
+}
 
 /******************************** very_long_iterator_a_Ranking Polynomials ********************************/
-static inline long int very_long_iterator_a_Ranking(long int very_long_iterator_a,long int very_long_iterator_b,long int LONG_PARAMETER_NAME)
+static inline long int very_long_iterator_a_Ranking(long int very_long_iterator_a, long int very_long_iterator_b, long int LONG_PARAMETER_NAME)
 {
-    if((-1 + very_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - very_long_iterator_a >= 0 && very_long_iterator_b >= 0 && very_long_iterator_a - very_long_iterator_b >= 0) )
-    {
-        return ((((2 + very_long_iterator_a + very_long_iterator_a*very_long_iterator_a) + 2 * very_long_iterator_b))/2) ;
-    }
-    if((-1 + LONG_PARAMETER_NAME - very_long_iterator_a >= 0 && very_long_iterator_b >= 0 && very_long_iterator_a - very_long_iterator_b >= 0 && -very_long_iterator_a >= 0) )
-    {
-        return ((1 + very_long_iterator_b)) ;
-    }
-    fprintf(stderr,"Error very_long_iterator_a_Ranking: no corresponding domain: (very_long_iterator_a,very_long_iterator_b,LONG_PARAMETER_NAME) = (%ld,%ld,%ld)\n",very_long_iterator_a,very_long_iterator_b,LONG_PARAMETER_NAME);
-    exit(1);
-}  /* end very_long_iterator_a_Ranking */
+	if (-1 + very_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - very_long_iterator_a >= 0 && very_long_iterator_b >= 0 && very_long_iterator_a - very_long_iterator_b >= 0)
+		return (((2 + very_long_iterator_a + very_long_iterator_a*very_long_iterator_a) + 2 * very_long_iterator_b))/2;
+	if (-1 + LONG_PARAMETER_NAME - very_long_iterator_a >= 0 && very_long_iterator_b >= 0 && very_long_iterator_a - very_long_iterator_b >= 0 && -very_long_iterator_a >= 0)
+		return (1 + very_long_iterator_b);
+	fprintf(stderr, "Error very_long_iterator_a_Ranking: no corresponding domain: (very_long_iterator_a, very_long_iterator_b, LONG_PARAMETER_NAME) = (%ld, %ld, %ld)\n", very_long_iterator_a, very_long_iterator_b, LONG_PARAMETER_NAME);
+	exit(1);
+}
 
 /************************************** very_long_iterator_a_trahrhe_very_long_iterator_a **************************************/
-static inline long int very_long_iterator_a_trahrhe_very_long_iterator_a(long int pc,long int LONG_PARAMETER_NAME)
+static inline long int very_long_iterator_a_trahrhe_very_long_iterator_a(long int pc, long int LONG_PARAMETER_NAME)
 {
 	long int very_long_iterator_a, very_long_iterator_b;
-	long int upper_bound;
-	long int fixed_upper_bound;
+	long int upper_bound, fixed_upper_bound;
 	long int m, rank;
 
-    very_long_iterator_a = 0;
+	very_long_iterator_a = 0;
+	upper_bound = LONG_PARAMETER_NAME - 1;
+	fixed_upper_bound = LONG_PARAMETER_NAME - 1;
 
-    upper_bound = LONG_PARAMETER_NAME - 1;
-    fixed_upper_bound = LONG_PARAMETER_NAME - 1;
-
-	while (very_long_iterator_a+1 < upper_bound)
-	{
-		m = (very_long_iterator_a + upper_bound)/2;
-
-    very_long_iterator_b = 0;
-
+	while (very_long_iterator_a + 1 < upper_bound) {
+		m = (very_long_iterator_a + upper_bound) / 2;
+		very_long_iterator_b = 0;
 		rank = very_long_iterator_a_Ranking(m, very_long_iterator_b, LONG_PARAMETER_NAME);
-
-		if (rank <= pc) {
+		if (rank <= pc)
 			very_long_iterator_a = m;
-		} else {
+		else
 			upper_bound = m;
-		}
 	}
-	if (very_long_iterator_a+1==fixed_upper_bound) {
-		m=very_long_iterator_a+1;
-
-    very_long_iterator_b = 0;
+	if (very_long_iterator_a + 1 == fixed_upper_bound) {
+		m = very_long_iterator_a + 1;
+		very_long_iterator_b = 0;
 		rank = very_long_iterator_a_Ranking(m, very_long_iterator_b, LONG_PARAMETER_NAME);
-		if (rank<=pc) very_long_iterator_a++;
+		if (rank <= pc)
+			very_long_iterator_a++;
 	}
 	return very_long_iterator_a;
 }
+
 /******************************** very_long_iterator_b_Ehrhart Polynomials ********************************/
-static inline long int very_long_iterator_b_Ehrhart(long int LONG_PARAMETER_NAME,long int lbvery_long_iterator_a,long int ubvery_long_iterator_a)
+static inline long int very_long_iterator_b_Ehrhart(long int LONG_PARAMETER_NAME, long int lbvery_long_iterator_a, long int ubvery_long_iterator_a)
 {
-    if((-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && lbvery_long_iterator_a >= 0) )
-    {
-        return ((((2 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + 3 * ubvery_long_iterator_a + ubvery_long_iterator_a*ubvery_long_iterator_a))/2) ;
-    }
-    fprintf(stderr,"Error very_long_iterator_b_Ehrhart: no corresponding domain: (,LONG_PARAMETER_NAME,lbvery_long_iterator_a,ubvery_long_iterator_a) = (,%ld,%ld,%ld)\n",LONG_PARAMETER_NAME,lbvery_long_iterator_a,ubvery_long_iterator_a);
-    exit(1);
-}  /* end very_long_iterator_b_Ehrhart */
+	if (-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + ubvery_long_iterator_a >= 0 && lbvery_long_iterator_a >= 0)
+		return (((2 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + 3 * ubvery_long_iterator_a + ubvery_long_iterator_a*ubvery_long_iterator_a))/2;
+	fprintf(stderr, "Error very_long_iterator_b_Ehrhart: no corresponding domain: (LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a) = (%ld, %ld, %ld)\n", LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a);
+	exit(1);
+}
 
 /**************** very_long_iterator_b_Ehrhart_max : max Ehrhart over width-1 bands (lb == ub at every enclosing level) ****************/
 static inline long int very_long_iterator_b_Ehrhart_max(long int LONG_PARAMETER_NAME)
 {
-    if((-1 + LONG_PARAMETER_NAME >= 0) )
-    {
-        return (LONG_PARAMETER_NAME) ;
-    }
-    fprintf(stderr,"Error very_long_iterator_b_Ehrhart_max: no corresponding domain\n");
-    exit(1);
-}  /* end very_long_iterator_b_Ehrhart_max */
+	if (-1 + LONG_PARAMETER_NAME >= 0)
+		return LONG_PARAMETER_NAME;
+	fprintf(stderr, "Error very_long_iterator_b_Ehrhart_max: no corresponding domain\n");
+	exit(1);
+}
 
 /******************************** very_long_iterator_b_Ranking Polynomials ********************************/
-static inline long int very_long_iterator_b_Ranking(long int very_long_iterator_b,long int very_long_iterator_a,long int LONG_PARAMETER_NAME,long int lbvery_long_iterator_a,long int ubvery_long_iterator_a)
+static inline long int very_long_iterator_b_Ranking(long int very_long_iterator_b, long int very_long_iterator_a, long int LONG_PARAMETER_NAME, long int lbvery_long_iterator_a, long int ubvery_long_iterator_a)
 {
-    if((lbvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + very_long_iterator_b >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0) )
-    {
-        return (((((2 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + (1 + 2 * ubvery_long_iterator_a) * very_long_iterator_b - very_long_iterator_b*very_long_iterator_b) + 2 * very_long_iterator_a))/2) ;
-    }
-    if((-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -1 + very_long_iterator_b >= 0 && -1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0) )
-    {
-        return ((((1 - lbvery_long_iterator_a) + ((1 - lbvery_long_iterator_a) + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a)) ;
-    }
-    if((-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -1 + very_long_iterator_b >= 0 && 1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0) )
-    {
-        return (((1 + (-lbvery_long_iterator_a + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a)) ;
-    }
-    if((very_long_iterator_b == 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && -1 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0) )
-    {
-        return (((1 - lbvery_long_iterator_a) + very_long_iterator_a)) ;
-    }
-    if((lbvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0 && 1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && -very_long_iterator_b >= 0) )
-    {
-        return (((1 - very_long_iterator_b) + very_long_iterator_a)) ;
-    }
-    fprintf(stderr,"Error very_long_iterator_b_Ranking: no corresponding domain: (very_long_iterator_b,very_long_iterator_a,LONG_PARAMETER_NAME,lbvery_long_iterator_a,ubvery_long_iterator_a) = (%ld,%ld,%ld,%ld,%ld)\n",very_long_iterator_b,very_long_iterator_a,LONG_PARAMETER_NAME,lbvery_long_iterator_a,ubvery_long_iterator_a);
-    exit(1);
-}  /* end very_long_iterator_b_Ranking */
+	if (lbvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -2 - lbvery_long_iterator_a + very_long_iterator_b >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0)
+		return ((((2 - lbvery_long_iterator_a - lbvery_long_iterator_a*lbvery_long_iterator_a) + (1 + 2 * ubvery_long_iterator_a) * very_long_iterator_b - very_long_iterator_b*very_long_iterator_b) + 2 * very_long_iterator_a))/2;
+	if (-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -1 + very_long_iterator_b >= 0 && -1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0)
+		return (((1 - lbvery_long_iterator_a) + ((1 - lbvery_long_iterator_a) + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a);
+	if (-1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -1 + very_long_iterator_b >= 0 && 1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0)
+		return ((1 + (-lbvery_long_iterator_a + ubvery_long_iterator_a) * very_long_iterator_b) + very_long_iterator_a);
+	if (very_long_iterator_b == 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && -1 + lbvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_a >= 0)
+		return ((1 - lbvery_long_iterator_a) + very_long_iterator_a);
+	if (lbvery_long_iterator_a >= 0 && -1 + LONG_PARAMETER_NAME - ubvery_long_iterator_a >= 0 && -lbvery_long_iterator_a + very_long_iterator_b >= 0 && 1 + lbvery_long_iterator_a - very_long_iterator_b >= 0 && -very_long_iterator_b + very_long_iterator_a >= 0 && ubvery_long_iterator_a - very_long_iterator_a >= 0 && -very_long_iterator_b >= 0)
+		return ((1 - very_long_iterator_b) + very_long_iterator_a);
+	fprintf(stderr, "Error very_long_iterator_b_Ranking: no corresponding domain: (very_long_iterator_b, very_long_iterator_a, LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a) = (%ld, %ld, %ld, %ld, %ld)\n", very_long_iterator_b, very_long_iterator_a, LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a);
+	exit(1);
+}
 
 /************************************** very_long_iterator_b_trahrhe_very_long_iterator_b **************************************/
-static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b(long int pc,long int LONG_PARAMETER_NAME,long int lbvery_long_iterator_a,long int ubvery_long_iterator_a)
+static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b(long int pc, long int LONG_PARAMETER_NAME, long int lbvery_long_iterator_a, long int ubvery_long_iterator_a)
 {
 	long int very_long_iterator_b, very_long_iterator_a;
-	long int upper_bound;
-	long int fixed_upper_bound;
+	long int upper_bound, fixed_upper_bound;
 	long int m, rank;
 
-    very_long_iterator_b = 0;
+	very_long_iterator_b = 0;
+	upper_bound = ubvery_long_iterator_a;
+	fixed_upper_bound = ubvery_long_iterator_a;
 
-    upper_bound = ubvery_long_iterator_a;
-    fixed_upper_bound = ubvery_long_iterator_a;
-
-	while (very_long_iterator_b+1 < upper_bound)
-	{
-		m = (very_long_iterator_b + upper_bound)/2;
-
-    if(lbvery_long_iterator_a >= m ){
-        very_long_iterator_a =  lbvery_long_iterator_a ;
-    }else{
-        very_long_iterator_a =  m;
-}
-
-		rank = very_long_iterator_b_Ranking(m, very_long_iterator_a, LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a);
-
-		if (rank <= pc) {
-			very_long_iterator_b = m;
+	while (very_long_iterator_b + 1 < upper_bound) {
+		m = (very_long_iterator_b + upper_bound) / 2;
+		if (lbvery_long_iterator_a >= m + 1) {
+			very_long_iterator_a = lbvery_long_iterator_a;
 		} else {
-			upper_bound = m;
+			very_long_iterator_a = m;
 		}
-	}
-	if (very_long_iterator_b+1==fixed_upper_bound) {
-		m=very_long_iterator_b+1;
-
-    if(lbvery_long_iterator_a >= m ){
-        very_long_iterator_a =  lbvery_long_iterator_a ;
-    }else{
-        very_long_iterator_a =  m;
-}
 		rank = very_long_iterator_b_Ranking(m, very_long_iterator_a, LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a);
-		if (rank<=pc) very_long_iterator_b++;
+		if (rank <= pc)
+			very_long_iterator_b = m;
+		else
+			upper_bound = m;
+	}
+	if (very_long_iterator_b + 1 == fixed_upper_bound) {
+		m = very_long_iterator_b + 1;
+		if (lbvery_long_iterator_a >= m + 1) {
+			very_long_iterator_a = lbvery_long_iterator_a;
+		} else {
+			very_long_iterator_a = m;
+		}
+		rank = very_long_iterator_b_Ranking(m, very_long_iterator_a, LONG_PARAMETER_NAME, lbvery_long_iterator_a, ubvery_long_iterator_a);
+		if (rank <= pc)
+			very_long_iterator_b++;
 	}
 	return very_long_iterator_b;
 }
+

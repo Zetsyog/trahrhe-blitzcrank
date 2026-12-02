@@ -1,0 +1,41 @@
+Trahrhe computations:
+Domain:
+[N] -> { [i] : 3 <= i <= 2 + N }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N > 0
+Ehrhart Expression :
+    N
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N > 0 and 3 <= i <= 2 + N
+Ranking Expression :
+    (-2 + i)
+
+Trahrhe expressions:
+==== i Trahrhe expressions ====
+-------------------------------
+Case no. 0
+----------
+Validity domain :
+    [N] -> {  : N > 0 }
+First rank (rank_min <= pc) :
+    [N] -> { [i] -> 1 : i = 3 and N > 0 }
+Last rank (pc <= rank_max) :
+    [N] -> { [i] -> N : i = 2 + N and N > 0 }
+Trahrhe Expression :
+    i such that (-2.0L) + (1.0L)*i = pc
+Valid if :
+    [N, i] -> {  : N > 0 and 3 <= i <= 2 + N }
+

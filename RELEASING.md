@@ -25,6 +25,10 @@ Release files:
   It carries the version's `CHANGELOG.md` section, `trahrhe-X.Y.Z.tar.gz`
   (`git archive` of the tag) and its sha256, both stored in the project's
   package registry.
+- The `release-docker` job: pushes the Docker image (`.#dockerImage` of
+  `flake.nix`, the same `trahrhe` the checks test) to the project's container
+  registry as `X.Y.Z`, `X.Y` and `latest`. It fails if `VERSION` differs from
+  the tag. The `check` job builds the image on every pipeline, without pushing.
 
 When the major version changes, also update `find_package(trahrhe N REQUIRED)`
 in `test/package/CMakeLists.txt`. The package accepts only the same major
@@ -33,6 +37,8 @@ version (`SameMajorVersion`), so the `package-consumer` test fails until then.
 ## Before the first release (once)
 
 - Protect the `v*` tags on GitLab (Settings → Repository → Protected tags).
+- Enable the container registry (Settings → General → Visibility, project
+  features, permissions → Container registry).
 - Check that the pipeline passes on `main` (see `TODO.md`, CI).
 
 ## Making a release
@@ -76,7 +82,8 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    ```
 
    The tag pipeline runs `check`, `sanitize` and `memcheck`, then
-   `release-tarball` and `release`. Check the release page on GitLab.
+   `release-tarball`, `release-docker` and `release`. Check the release page
+   and the container registry on GitLab.
 
 4. Start the next version on `dev`. This merges `main` (release commit and tag)
    into `dev` and sets `VERSION` to `7.1.0-dev`:

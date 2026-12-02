@@ -222,6 +222,8 @@ static void test_expr_dichotomy(void) {
 	CHECK(trahrhe_expr_piece_get_domain(NULL) == NULL);
 	CHECK(trahrhe_expr_piece_get_check(NULL) == NULL);
 	CHECK(trahrhe_expr_piece_get_value(NULL) == NULL);
+	CHECK(trahrhe_expr_piece_get_degree(NULL) == -1);
+	CHECK(trahrhe_expr_piece_get_coeff(NULL, 0) == NULL);
 	trahrhe_expr_list_free(NULL);
 
 	trahrhe_expr_list_free(exprs);
@@ -279,9 +281,23 @@ static void test_expr_exact(const char *domain, const char *params) {
 			isl_set *dom = trahrhe_expr_piece_get_domain(piece);
 			isl_set *check = trahrhe_expr_piece_get_check(piece);
 			const char *value = trahrhe_expr_piece_get_value(piece);
+			int degree = trahrhe_expr_piece_get_degree(piece);
 			CHECK(rank_min != NULL && rank_max != NULL);
 			CHECK(dom != NULL && check != NULL);
-			CHECK(value != NULL && value[0] != '\0');
+			/* either a constant value or a polynomial, never both */
+			CHECK(degree >= 0);
+			if (degree == 0) {
+				CHECK(value != NULL && value[0] != '\0');
+				CHECK(trahrhe_expr_piece_get_coeff(piece, 0) == NULL);
+			} else {
+				CHECK(value == NULL);
+				for (int k = 0; k <= degree; k++) {
+					const char *coeff = trahrhe_expr_piece_get_coeff(piece, k);
+					CHECK(coeff != NULL && coeff[0] != '\0');
+				}
+				CHECK(trahrhe_expr_piece_get_coeff(piece, degree + 1) == NULL);
+				CHECK(trahrhe_expr_piece_get_coeff(piece, -1) == NULL);
+			}
 
 			if (i == 0 && dom != NULL) {
 				/* the outermost dimension only depends on the parameters */

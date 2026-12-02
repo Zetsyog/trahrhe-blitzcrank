@@ -1,0 +1,27 @@
+Trahrhe computations:
+Domain:
+[N] -> { [i] : 3 <= i <= 2 + N }
+
+Ehrhart polynomial:
+==== Ehrhart Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    N > 0
+Ehrhart Expression :
+    N
+
+
+Ranking polynomial:
+==== Ranking Polynomials ====
+-----------------------------
+Case no. 0
+----------
+Validity domain :
+    3 <= i <= 2 + N
+Ranking Expression :
+    (-2 + i)
+
+Trahrhe expressions:
+(no trahrhe expressions when dichotomy is enabled)

@@ -8,9 +8,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    _PB_N > 0 and _PB_M > 0 
+    _PB_N > 0 and _PB_M > 0
 Ehrhart Expression :
-    (1/2 * _PB_N + 1/2 * _PB_N^2) 
+    (1/2 * _PB_N + 1/2 * _PB_N^2)
 
 
 Ranking polynomial:
@@ -21,14 +21,14 @@ Case no. 0
 Validity domain :
     _PB_M > 0 and 0 < t1 < _PB_N and 0 <= t2 <= t1
 Ranking Expression :
-    ((1 + 1/2 * t1 + 1/2 * t1^2) + t2) 
+    ((1 + 1/2 * t1 + 1/2 * t1^2) + t2)
 
 Case no. 1
 ----------
 Validity domain :
-    t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0 
+    t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0
 Ranking Expression :
-    (1 + t2) 
+    (1 + t2)
 
 Trahrhe expressions:
 ==== t1 Trahrhe expressions ====
@@ -42,7 +42,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [_PB_N, _PB_M] -> { [t1, t2] -> (1/2 * _PB_N + 1/2 * _PB_N^2) : t1 = -1 + _PB_N and t2 = -1 + _PB_N and _PB_N >= 2 and _PB_M > 0 }
 Trahrhe Expression :
-    (sqrt(8*pc-7)-1)/2
+    t1 such that (1.0L) + (1.0L/2.0L)*t1 + (1.0L/2.0L)*t1^2 = pc
 Valid if :
     [_PB_N, _PB_M, t1] -> {  : _PB_M > 0 and 0 < t1 < _PB_N }
 
@@ -70,7 +70,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [_PB_N, _PB_M] -> { [t1, t2] -> (1/2 * _PB_N + 1/2 * _PB_N^2) : t1 = -1 + _PB_N and t2 = -1 + _PB_N and _PB_N >= 2 and _PB_M > 0 }
 Trahrhe Expression :
-    -((t1^2+t1-2*pc+2)/2)
+    t2 such that (1.0L + 1.0L/2.0L*(long double)t1 + 1.0L/2.0L*(long double)t1*(long double)t1) + (1.0L)*t2 = pc
 Valid if :
     [_PB_N, _PB_M, t1, t2] -> {  : _PB_M > 0 and 0 < t1 < _PB_N and 0 <= t2 <= t1 }
 

@@ -5,12 +5,12 @@ Domain:
 Ehrhart polynomial:
 ==== Ehrhart Polynomials ====
 -----------------------------
-Case no. 1
+Case no. 0
 ----------
 Validity domain :
     Whole domain
 Ehrhart Expression :
-     5202596701 
+    5202596701
 
 
 Ranking polynomial:
@@ -21,98 +21,98 @@ Case no. 0
 Validity domain :
     x >= 1501 and y >= -1997 + 2x and 3y <= 5199 + 2x and 2x - y <= 2z <= 3999 + 2x - y
 Ranking Expression :
-    ((((((-5246734500 + 7461998 * x) + 2000 * y) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) + floor((y)/2)) 
+    ((((((-5246734500 + 7461998 * x) + 2000 * y) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) + floor((y)/2))
 
 Case no. 1
 ----------
 Validity domain :
     y = -1998 + 2x and 1501 <= x <= 2798 and 999 <= z <= 2998
 Ranking Expression :
-    ((((-5250731499 + 7465999 * x) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) 
+    ((((-5250731499 + 7465999 * x) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3)
 
 Case no. 2
 ----------
 Validity domain :
     x = 1500 and 1003 <= y <= 2733 and 3000 - y <= 2z <= 6999 - y
 Ranking Expression :
-    (((2947262500 + 2000 * y) + z) + floor((y)/2)) 
+    (((2947262500 + 2000 * y) + z) + floor((y)/2))
 
 Case no. 3
 ----------
 Validity domain :
     x = 1500 and y = 1002 and 999 <= z <= 2998
 Ranking Expression :
-    (2949267001 + z) 
+    (2949267001 + z)
 
 Case no. 4
 ----------
 Validity domain :
     0 < x <= 1298 and y <= 1 + 2x and 3y >= 3 + 2x and 2x - y <= 2z <= 3999 + 2x - y
 Ranking Expression :
-    ((((((1 + 11993/6 * x - 1/2 * x^2 + 2/3 * x^3) + 2000 * y) + z) + (-5995/6 + 8001/2 * x - 3 * x^2) * floor((x)/3) + (-5999/2 + 9/2 * x) * floor((x)/3)^2 - 7/3 * floor((x)/3)^3) + ((-9001/3 + 8005/2 * x - 3 * x^2) + (-12005/2 + 9 * x) * floor((x)/3) - 13/2 * floor((x)/3)^2) * floor((1 + x)/3) + ((-6005/2 + 9/2 * x) - 7 * floor((x)/3)) * floor((1 + x)/3)^2 - 13/6 * floor((1 + x)/3)^3) + floor((y)/2)) 
+    ((((((1 + 11993/6 * x - 1/2 * x^2 + 2/3 * x^3) + 2000 * y) + z) + (-5995/6 + 8001/2 * x - 3 * x^2) * floor((x)/3) + (-5999/2 + 9/2 * x) * floor((x)/3)^2 - 7/3 * floor((x)/3)^3) + ((-9001/3 + 8005/2 * x - 3 * x^2) + (-12005/2 + 9 * x) * floor((x)/3) - 13/2 * floor((x)/3)^2) * floor((1 + x)/3) + ((-6005/2 + 9/2 * x) - 7 * floor((x)/3)) * floor((1 + x)/3)^2 - 13/6 * floor((1 + x)/3)^3) + floor((y)/2))
 
 Case no. 5
 ----------
 Validity domain :
     0 < x <= 1298 and 2x <= 3y <= 2 + 2x and 2x - y <= 2z <= 3999 + 2x - y
 Ranking Expression :
-    ((((1 + 2996/3 * x + 1999/2 * x^2 - 1/6 * x^3) + (11/6 + 3/2 * x + 1/2 * x^2) * y + (-3/2 - x) * y^2 + 2/3 * y^3) + z) + ((8995/3 + 2000 * x + 1/2 * x^2) + (3/2 + x) * y - y^2) * floor((2 + x)/3) + ((-6003/2 - 5/2 * x) + 1/2 * y) * floor((2 + x)/3)^2 + 13/6 * floor((2 + x)/3)^3) 
+    ((((1 + 2996/3 * x + 1999/2 * x^2 - 1/6 * x^3) + (11/6 + 3/2 * x + 1/2 * x^2) * y + (-3/2 - x) * y^2 + 2/3 * y^3) + z) + ((8995/3 + 2000 * x + 1/2 * x^2) + (3/2 + x) * y - y^2) * floor((2 + x)/3) + ((-6003/2 - 5/2 * x) + 1/2 * y) * floor((2 + x)/3)^2 + 13/6 * floor((2 + x)/3)^3)
 
 Case no. 6
 ----------
 Validity domain :
     1300 <= x <= 1499 and 3 + 2x <= 3y <= 5199 + 2x and 2x - y <= 2z <= 3999 + 2x - y
 Ranking Expression :
-    ((((((-2250733999 + 20795993/6 * x - 1/2 * x^2 + 2/3 * x^3) + 2000 * y) + z) + (1 + 1/2 * x - 3 * x^2) * floor((x)/3) + (1/2 + 9/2 * x) * floor((x)/3)^2 - 5/2 * floor((x)/3)^3) + ((-4001/2 + 5/2 * x - 3 * x^2) + (-5/2 + 9 * x) * floor((x)/3) - 6 * floor((x)/3)^2) * floor((1 + x)/3) + ((-5/2 + 9/2 * x) - 15/2 * floor((x)/3)) * floor((1 + x)/3)^2 - 2 * floor((1 + x)/3)^3) + floor((y)/2)) 
+    ((((((-2250733999 + 20795993/6 * x - 1/2 * x^2 + 2/3 * x^3) + 2000 * y) + z) + (1 + 1/2 * x - 3 * x^2) * floor((x)/3) + (1/2 + 9/2 * x) * floor((x)/3)^2 - 5/2 * floor((x)/3)^3) + ((-4001/2 + 5/2 * x - 3 * x^2) + (-5/2 + 9 * x) * floor((x)/3) - 6 * floor((x)/3)^2) * floor((1 + x)/3) + ((-5/2 + 9/2 * x) - 15/2 * floor((x)/3)) * floor((1 + x)/3)^2 - 2 * floor((1 + x)/3)^3) + floor((y)/2))
 
 Case no. 7
 ----------
 Validity domain :
     1300 <= x <= 1499 and 2x <= 3y <= 2 + 2x and 2x - y <= 2z <= 3999 + 2x - y
 Ranking Expression :
-    ((((-2250733999 + 20795993/6 * x - 1/2 * x^2 - 1/3 * x^3) + (2000 + 3/2 * x + 3/2 * x^2) * y + (-3/2 - 3 * x) * y^2 + 5/2 * y^3) + z) + (-3997/2 + (3/2 + 3 * x) * y - 6 * y^2) * floor((1 + x)/3) + ((-3/2 - 3 * x) + 15/2 * y) * floor((1 + x)/3)^2 - 2 * floor((1 + x)/3)^3) 
+    ((((-2250733999 + 20795993/6 * x - 1/2 * x^2 - 1/3 * x^3) + (2000 + 3/2 * x + 3/2 * x^2) * y + (-3/2 - 3 * x) * y^2 + 5/2 * y^3) + z) + (-3997/2 + (3/2 + 3 * x) * y - 6 * y^2) * floor((1 + x)/3) + ((-3/2 - 3 * x) + 15/2 * y) * floor((1 + x)/3)^2 - 2 * floor((1 + x)/3)^3)
 
 Case no. 8
 ----------
 Validity domain :
     x = 1299 and 867 <= y <= 2599 and 2598 - y <= 2z <= 6597 - y
 Ranking Expression :
-    (((2250732702 + 2000 * y) + z) + floor((y)/2)) 
+    (((2250732702 + 2000 * y) + z) + floor((y)/2))
 
 Case no. 9
 ----------
 Validity domain :
     x = 1299 and y = 866 and 866 <= z <= 2865
 Ranking Expression :
-    (2252465135 + z) 
+    (2252465135 + z)
 
 Case no. 10
 ----------
 Validity domain :
     x = 0 and y = 1 and 0 <= z <= 1999
 Ranking Expression :
-    (2001 + z) 
+    (2001 + z)
 
 Case no. 11
 ----------
 Validity domain :
     y = -1999 + 2x and 1501 <= x <= 2798 and 1000 <= z <= 2998
 Ranking Expression :
-    ((((-5250733499 + 7465999 * x) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3) 
+    ((((-5250733499 + 7465999 * x) + z) + (6001/6 - 4000 * x) * floor((x)/3) + 3000 * floor((x)/3)^2 - 1/6 * floor((x)/3)^3) + ((5999/6 - 4000 * x) + 6000 * floor((x)/3) + 1/2 * floor((x)/3)^2) * floor((1 + x)/3) + (3000 - 1/2 * floor((x)/3)) * floor((1 + x)/3)^2 + 1/6 * floor((1 + x)/3)^3)
 
 Case no. 12
 ----------
 Validity domain :
     x = 1500 and y = 1001 and 1000 <= z <= 2998
 Ranking Expression :
-    (2949265001 + z) 
+    (2949265001 + z)
 
 Case no. 13
 ----------
 Validity domain :
-    x = 0 and y = 0 and 0 <= z <= 1999 
+    x = 0 and y = 0 and 0 <= z <= 1999
 Ranking Expression :
-    (((1 - x) + z) + floor((y)/2)) 
+    (((1 - x) + z) + floor((y)/2))
 
 Trahrhe expressions:
 (no trahrhe expressions when dichotomy is enabled)

@@ -32,33 +32,52 @@
         };
 
         buildDeps = [ barvinok pkgs.gmp pkgs.ntl ];
-        nativeDeps = with pkgs; [ cmake pkg-config bison flex ];
+        nativeDeps = with pkgs; [ cmake pkg-config ];
 
         trahrhe = pkgs.stdenv.mkDerivation {
           pname = "trahrhe";
           version = pkgs.lib.fileContents ./VERSION;
           src = self;
           buildInputs = buildDeps;
-          nativeBuildInputs = nativeDeps ++ [ pkgs.makeWrapper ];
-          # `-n` shells out to maxima at runtime
-          postInstall = ''
-            wrapProgram $out/bin/trahrhe --prefix PATH : ${pkgs.maxima}/bin
-          '';
-          # the test suite compiles generated headers and needs maxima
+          nativeBuildInputs = nativeDeps;
+          # the test suite compiles and runs the generated headers
           doCheck = true;
-          nativeCheckInputs = [ pkgs.maxima ];
           checkPhase = ''
             runHook preCheck
             ctest --output-on-failure -j $NIX_BUILD_CORES -E '^memcheck-'
             runHook postCheck
           '';
         };
+        # Release image (pushed by the release-docker CI job). It holds the
+        # exact trahrhe store path that the checks test.
+        #   docker run --rm -v "$PWD:/work" trahrhe:X.Y.Z -d "..." -g -o out.h
+        dockerImage = pkgs.dockerTools.buildLayeredImage {
+          name = "trahrhe";
+          tag = trahrhe.version;
+          contents = [ trahrhe pkgs.bashInteractive pkgs.coreutils ];
+          # a writable /tmp for programs run in the image
+          extraCommands = ''
+            mkdir -p work tmp
+            chmod 1777 tmp
+          '';
+          config = {
+            Entrypoint = [ "${trahrhe}/bin/trahrhe" ];
+            WorkingDir = "/work";
+            Env = [ "HOME=/tmp" "TMPDIR=/tmp" ];
+            Labels = {
+              "org.opencontainers.image.title" = "trahrhe";
+              "org.opencontainers.image.version" = trahrhe.version;
+              "org.opencontainers.image.licenses" = "MIT";
+            };
+          };
+        };
       in
       {
         packages = {
           inherit barvinok trahrhe;
           default = trahrhe;
-        };
+        }
+        // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux { inherit dockerImage; };
 
         checks = {
           # build + test suite
@@ -79,7 +98,6 @@
         devShells.default = pkgs.mkShell {
           inputsFrom = [ trahrhe ];
           packages = with pkgs; [
-            maxima
             valgrind
             gdb
             clang-tools # clang-format / clang-tidy / clangd

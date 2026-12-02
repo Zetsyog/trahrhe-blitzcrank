@@ -1,3 +1,12 @@
+<p align="center">
+  <img src="docs/assets/trahrhe-horizontal-light.svg#gitlab-light-mode-only" alt="Trahrhe Blitzcrank" width="420">
+  <img src="docs/assets/trahrhe-horizontal-dark.svg#gitlab-dark-mode-only" alt="Trahrhe Blitzcrank" width="420">
+</p>
+
+<p align="center">
+  <a href="https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/-/pipelines"><img src="https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/badges/main/pipeline.svg" alt="pipeline status"></a>
+</p>
+
 # Trahrhe-blitzcrank
 
 Lightning Fast Inverted ranking Ehrhart polynomial calculator written in C
@@ -8,8 +17,7 @@ Requirements:
 
 - `barvinok`, see [https://barvinok.sourceforge.io/](https://barvinok.sourceforge.io/) (brings `isl`)
 - `NTL` and `GMP`
-- `cmake`, `bison`, `flex`, `pkg-config`, a C23 compiler
-- `maxima`, solver used to compute exact trahrhe expressions (`-n`), at runtime
+- `cmake`, `pkg-config`, a C23 compiler
 
 With Nix, `nix develop` opens a shell with every dependency (barvinok is built
 from source the first time), `nix build` builds the CLI and `nix flake check`
@@ -23,6 +31,20 @@ cmake --build . -j
 # to install
 cmake --install . --prefix /your/install/path
 ```
+
+## Docker
+
+Each release is published as a Docker image (the CLI) in the
+GitLab container registry, tagged `X.Y.Z`, `X.Y` and `latest`. The working
+directory is `/work`: mount the current directory there to read and write files.
+
+```bash
+docker run --rm -v "$PWD:/work" --user "$(id -u):$(id -g)" \
+  registry.gitlab.inria.fr/crossett/trahrhe-blitzcrank:latest \
+  -d "[N] -> { [i, j] : 0 <= i < N and 0 <= j <= i }" -g -o header.h -t2
+```
+
+To build the image locally: `nix build .#dockerImage && docker load < result`.
 
 ## CLI usage
 
@@ -112,6 +134,15 @@ several kinds, selectable with `ctest -L <label>`:
   must give back the loop indices, and `Ehrhart(...)` must equal the number of
   iterations. With tiling, every level is checked on many `[lb, ub]` slices,
   together with `<x>_Ehrhart_max`. See [test/rank/rank_check.h](test/rank/rank_check.h).
+- `tiled`: the same loop nests, tiled with the generated functions as a user
+  program does (`lb = <x>_trahrhe_<x>(t * vol + 1, ...)`, level by level), with
+  several tile volumes: every point must be visited exactly once, tiles must
+  be contiguous and their sizes within one index width of the volume.
+- `roundtrip`: large parameters (Ehrhart up to ~1e14), without enumerating
+  the domain: for many ranks `pc`, `trahrhe_<x>(pc, ...)` must give a point of
+  the domain whose `Ranking` is `pc`.
+- `split`: the rank check against one header per level
+  (`--gen-header-level`), all included in the same program.
 - `golden`: the `-p` output and the generated header must be byte-identical to
   the reference files in [test/golden/](test/golden/). When a change of output
   is intended, regenerate them and review the diff:
@@ -119,11 +150,14 @@ several kinds, selectable with `ctest -L <label>`:
 - `error`: invalid inputs must fail with an error code, never crash.
 - `cli`: command line options (`--gen-header-level`, ...).
 - `api`: the library API ([test/api/test_api.c](test/api/test_api.c)).
+- `unit`: internal code, e.g. the root finder copied into the generated
+  headers ([test/solver/](test/solver/)).
 - `memcheck`: CLI and API under valgrind.
 
-With `-n`, each generated `trahrhe_x` first evaluates the closed form computed
-with maxima, checks it exactly against the ranking polynomial and falls back to
-the dichotomic search when it is wrong or missing. Define
+With `-n`, each generated `trahrhe_x` first evaluates the closed form (the
+root of the ranking polynomial, see [lib/trahrhe/solver/](lib/trahrhe/solver/)),
+checks it exactly against the ranking polynomial and falls back to the
+dichotomic search when it is wrong or missing. Define
 `TRAHRHE_FALLBACK(name)` before including the header to trace those fallbacks;
 the rank tests print their count, and modes listed in `EXACT_CLOSED_FORM` must
 have none.
