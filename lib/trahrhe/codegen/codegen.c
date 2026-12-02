@@ -34,6 +34,7 @@
 #include <trahrhe/expr.h>
 #include <trahrhe/internal.h>
 #include <trahrhe/codegen/codegen.h>
+#include <trahrhe/codegen/isl_c.h>
 #include <trahrhe/legacy/math.h>
 #include <trahrhe/solver/emit.h>
 
@@ -79,8 +80,6 @@ int isl_pw_qpolynomial_to_c_function_str(
 		snprintf(function_name, function_name_len, "%s_Ranking", dim_name);
 	}
 
-	int nb_case = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
-
 	fprintf(input_header_file,
 			"/******************************** %s Polynomials "
 			"********************************/\n"
@@ -123,50 +122,29 @@ int isl_pw_qpolynomial_to_c_function_str(
 	}
 	fprintf(input_header_file, ")\n{\n");
 
-	// Copy the input string to a modifiable buffer
-	p = isl_printer_flush(p);
-	p = isl_printer_print_pw_qpolynomial(p, input_pw_qpolynomial);
-	char *str_pw_qpolynomial_input = isl_printer_get_str(p);
-	p = isl_printer_flush(p);
-
-	char *start_expr;
-	char *start_cond;
-	char *context = nullptr; // For strtok_r
-	char *token;
-	char *token_ctx = nullptr;
-
-	token = strtok_r(str_pw_qpolynomial_input, ":", &context);
-
-	if (!strchr(token, '?')) {
+	trahrhe_c_pieces_t pieces;
+	if (trahrhe_pw_qp_to_c_pieces(input_pw_qpolynomial, &pieces) != 0) {
+		free(function_name);
+		isl_printer_free(p);
+		return -1;
+	}
+	if (pieces.p[0].cond == nullptr) {
 		fprintf(input_header_file,
 				"    return %s;\n"
 				"}\n",
-				token);
+				pieces.p[0].value);
+		trahrhe_c_pieces_clear(&pieces);
 		goto _isl_pw_qpolynomial_to_c_fun_exit;
-	} else {
-		// Loop through the polynomials
-		for (int i = 0; i < nb_case; i++) {
-			// Split the token into expression and condition based on '?'
-			start_cond = strtok_r(token, "?", &token_ctx);
-			start_expr = strtok_r(nullptr, "?", &token_ctx);
-
-			// Trim spaces
-			while (*start_expr == ' ')
-				start_expr++;
-			while (*start_cond == ' ')
-				start_cond++;
-
-			fprintf(input_header_file,
-					"    if(%s)\n"
-					"    {\n"
-					"        return %s;\n"
-					"    }\n",
-					start_cond, start_expr);
-
-			// Get the next token for the loop
-			token = strtok_r(nullptr, ":", &context);
-		}
 	}
+	for (size_t i = 0; i < pieces.n; i++) {
+		fprintf(input_header_file,
+				"    if((%s) )\n"
+				"    {\n"
+				"        return (%s) ;\n"
+				"    }\n",
+				pieces.p[i].cond, pieces.p[i].value);
+	}
+	trahrhe_c_pieces_clear(&pieces);
 
 	fprintf(input_header_file,
 			"    fprintf(stderr,\"Error %s: no corresponding domain: (",
@@ -228,7 +206,6 @@ int isl_pw_qpolynomial_to_c_function_str(
 			"}  /* end %s */\n\n",
 			function_name);
 _isl_pw_qpolynomial_to_c_fun_exit:
-	free(str_pw_qpolynomial_input);
 	free(function_name);
 
 	isl_printer_free(p);

@@ -27,6 +27,7 @@ set(TRAHRHE_OWN_SOURCES
     trahrhe.c
     trahrhe/legacy/math.c
     trahrhe/codegen/codegen.c
+    trahrhe/codegen/isl_c.c
     trahrhe/solver/emit.c
     trahrhe/solver/poly.c
     trahrhe/solver/solve.c
