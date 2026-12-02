@@ -107,10 +107,10 @@ Steps:
    emits every piece from isl objects (`foreach_piece`, the AST of a pw_aff)
    instead of splitting the printed text, and `Ehrhart_max` restricts the
    bands with isl instead of renaming `ub` in the text and parsing it back.
-   The only golden change is the order of the two (disjoint) cases of the
-   nm3 `Ehrhart_max` functions. The odd spacing of the generated code
-   (`if((c) )`, `x =  v ;`) is kept on purpose; normalising it is a separate,
-   golden-changing commit.
+   The generated code is then reformatted (tabs, `else if` chains).
+   `unit-codegen` tests the piece printers on hand-written isl objects
+   (`exists` conditions, universe, no piece), and `header-warnings-*`
+   compiles every golden header with `-Wall -Wextra -Werror`.
 3. **Domain transformations** (`legacy/math.c`:
    `transform_domain_for_ranking_polynomials`,
    `transform_domain_for_tiling_level`, `rename_constraint_var`, bound
