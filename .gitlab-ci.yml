@@ -76,7 +76,13 @@ sanitize:
   stage: test
   tags:
     - ci.inria.fr
+  variables:
+    # the ci.inria.fr runners preload a library ahead of the ASan runtime,
+    # which makes every instrumented binary abort at startup ("ASan runtime
+    # does not come first in initial library list")
+    ASAN_OPTIONS: verify_asan_link_order=0
   script:
+    - 'echo "LD_PRELOAD=${LD_PRELOAD:-}"; cat /etc/ld.so.preload 2>/dev/null || true'
     - >
       nix develop -c bash -c '
       cmake -B build-asan -DCMAKE_BUILD_TYPE=Debug -DTRAHRHE_SANITIZE=ON
