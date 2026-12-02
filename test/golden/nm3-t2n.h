@@ -452,13 +452,13 @@ static inline long int j_Ehrhart(long int N,long int M,long int lbi,long int ubi
 /**************** j_Ehrhart_max : max Ehrhart over width-1 bands (lb == ub at every enclosing level) ****************/
 static inline long int j_Ehrhart_max(long int N,long int M)
 {
-    if((-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0) )
-    {
-        return (((-N + N*N))/2) ;
-    }
     if((-101 + M >= 0 && -1 + N - M >= 0) )
     {
         return ((((-1 + 2 * N) * M - M*M))/2) ;
+    }
+    if((-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0) )
+    {
+        return (((-N + N*N))/2) ;
     }
     fprintf(stderr,"Error j_Ehrhart_max: no corresponding domain\n");
     exit(1);

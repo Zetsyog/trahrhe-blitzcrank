@@ -212,6 +212,29 @@ _isl_pw_qpolynomial_to_c_fun_exit:
 	return 0;
 }
 
+/*
+ * The tiling Ehrhart polynomial (params [prog..., lb0, ub0, lb1, ub1, ...])
+ * restricted to width-1 bands: lb<d> and ub<d> become the domain
+ * [lb0, ub0, lb1, ub1, ...] (parameters [prog...]), restricted to
+ * ub<d> = lb<d>. ub<d> cannot be substituted away: isl only substitutes in
+ * quasi-polynomials without integer divisions.
+ */
+static __isl_give isl_pw_qpolynomial *
+trahrhe_width_one_band_volume(__isl_keep isl_pw_qpolynomial *ehrhart,
+							  int nb_prog_param, int nb_pairs) {
+	isl_pw_qpolynomial *pw = isl_pw_qpolynomial_move_dims(
+		isl_pw_qpolynomial_copy(ehrhart), isl_dim_in, 0, isl_dim_param,
+		nb_prog_param, 2 * nb_pairs);
+	isl_set *bands =
+		isl_set_universe(isl_pw_qpolynomial_get_domain_space(pw));
+	for (int i = 0; i < nb_pairs; i++) {
+		bands = isl_set_equate(bands, isl_dim_set, 2 * i, isl_dim_set,
+							   2 * i + 1);
+	}
+	return isl_pw_qpolynomial_intersect_domain(pw, bands);
+}
+
+
 // ============================================================================
 // Generate a C function returning the MAXIMUM of a tiling Ehrhart polynomial
 // over all width-1 bands (lb<dim> == ub<dim>).
@@ -255,131 +278,20 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	const int nb_param = isl_set_dim(input_set, isl_dim_param);
 	const int nb_pairs = (nb_param - nb_prog_param) / 2;
 
-	const char **lb_names = calloc(nb_pairs ? nb_pairs : 1, sizeof(char *));
-	const char **ub_names = calloc(nb_pairs ? nb_pairs : 1, sizeof(char *));
-	for (int i = 0; i < nb_pairs; i++) {
-		lb_names[i] = isl_set_get_dim_name(input_set, isl_dim_param, nb_prog_param + 2 * i);
-		ub_names[i] = isl_set_get_dim_name(input_set, isl_dim_param, nb_prog_param + 2 * i + 1);
-	}
-
-	// --- 1. Sérialiser le pw_qpolynomial ------------------------------------
-	//   format : "[p..., lb<d>, ub<d>] -> { expr : cond; expr : cond }"
-	char *src = isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
-
-	// Corps : tout ce qui suit la première '{' (accolade fermante incluse)
-	char *brace = strchr(src, '{');
-	if (brace == nullptr) {
-		fprintf(stderr, "Error %s: unexpected pw_qpolynomial format\n",
-				function_name);
-		free(src);
-		free(function_name);
-		free(lb_names);
-		free(ub_names);
-		return -1;
-	}
-	char *body = brace + 1;
-
-	// --- 2. Substituer ub<d> -> lb<d> (bande de largeur 1) -------------------
-	//   lb_name et ub_name ont la MEME longueur ("lb"+d / "ub"+d) : on peut
-	//   réécrire sur place. On vérifie qu'il s'agit bien d'un token entier.
-	for (int i = 0; i < nb_pairs; i++) {
-		size_t nlen = strlen(ub_names[i]);
-		for (char *q = body; (q = strstr(q, ub_names[i])) != nullptr; q += nlen) {
-			/* isl writes coefficients glued to the parameter ("32ub..."), so a
-			 * digit run is a boundary unless it is itself the tail of an
-			 * identifier. */
-			const char *p = q;
-			while (p > body && isdigit((unsigned char)*(p - 1)))
-				p--;
-			char before = (p == body) ? ' ' : *(p - 1);
-			char after = *(q + nlen);
-			if (isalpha((unsigned char)before) || before == '_' ||
-				isalnum((unsigned char)after) || after == '_')
-				continue;
-			memcpy(q, lb_names[i], nlen);
-		}
-	}
-
-	// --- 3. Reconstruire : lb<d> devient une dimension de DOMAINE ------------
-	//   ISL exige que CHAQUE morceau répète le tuple : "[lb] -> expr : cond"
-	int nb_piece = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
-
-	// Each piece now repeats the whole tuple, so every lb name counts once per
-	// piece, plus its separator.
-	size_t cap = strlen(body) + 128;
-	for (int i = 0; i < nb_pairs; i++)
-		cap += (size_t)nb_piece * (strlen(lb_names[i]) + 4);
-	cap += (size_t)nb_piece * 8;   // les "[", "] -> " et "; " de chaque morceau
-	for (int i = 0; i < nb_prog_param; i++)
-		cap += strlen(isl_set_get_dim_name(input_set, isl_dim_param, i)) + 4;
-
-	char *newstr = calloc(cap, sizeof(char));
-	if (newstr == nullptr) {
-		fprintf(stderr, "Error: allocation failed\n");
-		exit(EXIT_FAILURE);
-	}
-
-	// Retirer l'accolade fermante finale du corps
-	char *end = strrchr(body, '}');
-	if (end != nullptr)
-		*end = '\0';
-
-	// Liste des paramètres du programme (lb/ub disparaissent)
-	if (nb_prog_param > 0) {
-		trahrhe_safe_strcat(newstr, "[", cap);
-		for (int i = 0; i < nb_prog_param; i++) {
-			if (i > 0)
-				trahrhe_safe_strcat(newstr, ", ", cap);
-			trahrhe_safe_strcat(
-				newstr, isl_set_get_dim_name(input_set, isl_dim_param, i), cap);
-		}
-		trahrhe_safe_strcat(newstr, "] -> ", cap);
-	}
-
-	trahrhe_safe_strcat(newstr, "{ ", cap);
-
-	char *saveptr = nullptr;
-	char *piece = strtok_r(body, ";", &saveptr);
-	int first = 1;
-	while (piece != nullptr) {
-		if (!first) {
-			trahrhe_safe_strcat(newstr, "; ", cap);
-		}
-		trahrhe_safe_strcat(newstr, "[", cap);
-		for (int i = 0; i < nb_pairs; i++) {
-			if (i > 0)
-				trahrhe_safe_strcat(newstr, ", ", cap);
-			trahrhe_safe_strcat(newstr, lb_names[i], cap);
-		}
-		trahrhe_safe_strcat(newstr, "] -> ", cap);
-		while (*piece == ' ')
-			piece++;
-		trahrhe_safe_strcat(newstr, piece, cap);
-		first = 0;
-		piece = strtok_r(nullptr, ";", &saveptr);
-	}
-
-	trahrhe_safe_strcat(newstr, " }", cap);
-
-	isl_pw_qpolynomial *pwqp = isl_pw_qpolynomial_read_from_str(ctx, newstr);
+	isl_pw_qpolynomial *pwqp =
+		trahrhe_width_one_band_volume(input_pw_qpolynomial, nb_prog_param,
+									  nb_pairs);
 	if (pwqp == nullptr) {
-		fprintf(stderr, "Error %s: failed to parse:\n%s\n", function_name,
-				newstr);
-		free(src);
-		free(newstr);
+		fprintf(stderr, "Error %s: failed to restrict to width-1 bands\n",
+				function_name);
 		free(function_name);
-		free(lb_names);
-		free(ub_names);
 		return -1;
 	}
 
-	// --- 4. `ub` de barvinok : max sur la dimension de domaine lb<d> ---------
+	// barvinok's `ub`: max over the domain dimensions lb<d>
 	isl_bool tight;
 	isl_pw_qpolynomial_fold *fold =
 		isl_pw_qpolynomial_bound(pwqp, isl_fold_max, &tight);
-
-	free(src);
-	free(newstr);
 
 	// --- 5. Emit the C function ---------------------------------------------
 	isl_printer *p = isl_printer_to_str(ctx);
@@ -430,8 +342,6 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 
 	trahrhe_c_pieces_clear(&pieces);
 	free(function_name);
-	free(lb_names);
-	free(ub_names);
 	isl_printer_free(p);
 	isl_pw_qpolynomial_fold_free(fold);
 
