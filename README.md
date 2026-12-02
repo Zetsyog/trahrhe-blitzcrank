@@ -3,6 +3,10 @@
   <img src="docs/assets/trahrhe-horizontal-dark.svg#gitlab-dark-mode-only" alt="Trahrhe Blitzcrank" width="420">
 </p>
 
+<p align="center">
+  <a href="https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/-/pipelines"><img src="https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/badges/main/pipeline.svg" alt="pipeline status"></a>
+</p>
+
 # Trahrhe-blitzcrank
 
 Lightning Fast Inverted ranking Ehrhart polynomial calculator written in C
