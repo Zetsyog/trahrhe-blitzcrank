@@ -174,37 +174,37 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and 0 <= lbj <= ubi and ubi < ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi and ubj < N
 Ehrhart Expression :
-    (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2)
+    (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj)
 
 Case no. 1
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 0 and lbj <= ubj <= ubi and ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubj > ubi and lbj <= ubj < N
 Ehrhart Expression :
-    ((((1 + M) + (1 + M) * ubi) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
+    ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj)
 
 Case no. 2
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubi < ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and 0 <= lbj <= lbi and ubj >= lbi and lbj <= ubj <= ubi and ubj < N
 Ehrhart Expression :
-    ((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj)
+    (((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
 
 Case no. 3
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and ubi < N and 0 <= lbj <= lbi and lbi <= ubj <= ubi and ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj > lbi and lbj >= 0 and lbj <= ubj <= ubi and ubj < N
 Ehrhart Expression :
-    (((((1 + M) + (-1/2 - 1/2 * M) * lbi + (-1/2 - 1/2 * M) * lbi^2) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
+    ((((1 + M) + (1 + M) * ubi) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2) + ((1/2 + 1/2 * M) + (1 + M) * ubi) * ubj + (-1/2 - 1/2 * M) * ubj^2)
 
 Case no. 4
 ----------
 Validity domain :
-    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj >= 0 and lbj <= ubj < lbi and ubj < N
+    M >= 0 and lbi >= 0 and lbi <= ubi < N and lbj > lbi and 0 <= lbj <= ubi and ubj > ubi and lbj <= ubj < N
 Ehrhart Expression :
-    (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj)
+    (((1 + M) + (3/2 + 3/2 * M) * ubi + (1/2 + 1/2 * M) * ubi^2) + ((-3/2 - 3/2 * M) + (-1 - M) * ubi) * lbj + (1/2 + 1/2 * M) * lbj^2)
 
 
 Ranking polynomial:

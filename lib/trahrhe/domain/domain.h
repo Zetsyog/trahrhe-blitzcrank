@@ -21,7 +21,10 @@
 extern "C" {
 #endif
 
-typedef enum { TRAHRHE_LOWER_BOUND = 0, TRAHRHE_UPPER_BOUND = 1 } trahrhe_bound_t;
+typedef enum {
+	TRAHRHE_LOWER_BOUND = 0,
+	TRAHRHE_UPPER_BOUND = 1
+} trahrhe_bound_t;
 
 /* Position of the param lb<x_i> or ub<x_i> in a tiling domain */
 static inline int trahrhe_tiling_param_pos(int nb_param, int i,
@@ -55,7 +58,9 @@ __isl_give isl_set *trahrhe_ranking_domain(__isl_take isl_set *domain);
  * points of `domain` in the tile lb<x_i> <= x_i <= ub<x_i> (i < level), with
  * the bounds of each tile within those of the domain:
  *
- *   lb<x_i> <= ub<x_i>, dim_min_i(domain) <= lb<x_i>, ub<x_i> <= dim_max_i(domain)
+ *   lb<x_i> <= ub<x_i>
+ *   dim_min_i(domain) <= lb<x_i>
+ *   ub<x_i> <= dim_max_i(domain)
  *
  * and x_level moved to the first var, so that the ranking counts on it.
  *

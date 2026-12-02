@@ -73,7 +73,7 @@ static inline long int i_trahrhe_i(long int pc, long int N, long int M)
 /******************************** j_Ehrhart Polynomials ********************************/
 static inline long int j_Ehrhart(long int N, long int M, long int lbi, long int ubi)
 {
-	if (lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && M >= 0)
+	if (M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0)
 		return ((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi))/2;
 	fprintf(stderr, "Error j_Ehrhart: no corresponding domain: (N, M, lbi, ubi) = (%ld, %ld, %ld, %ld)\n", N, M, lbi, ubi);
 	exit(1);
@@ -154,16 +154,16 @@ static inline long int j_trahrhe_j(long int pc, long int N, long int M, long int
 /******************************** k_Ehrhart Polynomials ********************************/
 static inline long int k_Ehrhart(long int N, long int M, long int lbi, long int ubi, long int lbj, long int ubj)
 {
-	if (lbi >= 0 && -1 - lbi + lbj >= 0 && ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && M >= 0 && lbj >= 0 && -1 + N - ubi >= 0)
-		return ((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2;
-	if (lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && ubi - ubj >= 0 && M >= 0 && -1 + N - ubj >= 0 && lbj >= 0)
-		return (((((2 + 2 * M) + (2 + 2 * M) * ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2;
-	if (-lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && M >= 0 && lbi >= 0 && -1 + N - ubi >= 0)
-		return (((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2;
-	if (-1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && ubi - ubj >= 0 && M >= 0 && lbi >= 0 && -1 + N - ubj >= 0)
-		return ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (2 + 2 * M) * ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2;
-	if (-lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0 && M >= 0 && lbi >= 0 && -1 + N - ubj >= 0)
+	if (M >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && -lbj + ubj >= 0 && -1 + lbi - ubj >= 0 && -1 + N - ubj >= 0 && lbi >= 0)
 		return (((((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) + (((-1 - M) + (1 + M) * lbi) + (-1 - M) * ubi) * lbj) + (((1 + M) + (-1 - M) * lbi) + (1 + M) * ubi) * ubj);
+	if (M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -lbj + ubj >= 0 && lbi >= 0 && -1 + N - ubi >= 0)
+		return (((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj))/2;
+	if (M >= 0 && -1 + N - ubi >= 0 && lbj >= 0 && lbi - lbj >= 0 && -lbi + ubj >= 0 && ubi - ubj >= 0 && -1 + N - ubj >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -lbj + ubj >= 0)
+		return ((((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (2 + 2 * M) * ubi) + (((-2 - 2 * M) + (2 + 2 * M) * lbi) + (-2 - 2 * M) * ubi) * lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2;
+	if (M >= 0 && lbi >= 0 && -1 + N - ubi >= 0 && -1 - lbi + lbj >= 0 && -lbj + ubj >= 0 && ubi - ubj >= 0 && -1 + N - ubj >= 0 && lbj >= 0 && -lbi + ubi >= 0)
+		return (((((2 + 2 * M) + (2 + 2 * M) * ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj) + ((1 + M) + (2 + 2 * M) * ubi) * ubj + (-1 - M) * ubj*ubj))/2;
+	if (M >= 0 && lbi >= 0 && -1 - lbi + lbj >= 0 && ubi - lbj >= 0 && -1 - ubi + ubj >= 0 && -1 + N - ubj >= 0 && -lbj + ubj >= 0 && lbj >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0)
+		return ((((2 + 2 * M) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi) + ((-3 - 3 * M) + (-2 - 2 * M) * ubi) * lbj + (1 + M) * lbj*lbj))/2;
 	fprintf(stderr, "Error k_Ehrhart: no corresponding domain: (N, M, lbi, ubi, lbj, ubj) = (%ld, %ld, %ld, %ld, %ld, %ld)\n", N, M, lbi, ubi, lbj, ubj);
 	exit(1);
 }
@@ -235,7 +235,7 @@ static inline long int k_trahrhe_k(long int pc, long int N, long int M, long int
 
 	while (k + 1 < upper_bound) {
 		m = (k + upper_bound) / 2;
-		if (lbi >= lbj) {
+		if (lbi >= lbj + 1) {
 			i = lbi;
 		} else {
 			i = lbj;
@@ -249,7 +249,7 @@ static inline long int k_trahrhe_k(long int pc, long int N, long int M, long int
 	}
 	if (k + 1 == fixed_upper_bound) {
 		m = k + 1;
-		if (lbi >= lbj) {
+		if (lbi >= lbj + 1) {
 			i = lbi;
 		} else {
 			i = lbj;

@@ -209,70 +209,70 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj <= -2 + N
+    101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj < M
 Ehrhart Expression :
     ((((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 1
 ----------
 Validity domain :
-    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj <= -2 + N
+    101 <= M < N and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj < M
 Ehrhart Expression :
     (((((-1 + N) + (1 - N) * lbi) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 2
 ----------
 Validity domain :
-    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj <= -2 + N
+    101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj < M
 Ehrhart Expression :
     (((((-1 + N) + (1 - N) * lbi) + (-1 + N) * ubi) + (((1/2 - N) + (-1/2 + N) * lbi) + (1/2 - N) * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 3
 ----------
 Validity domain :
-    N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and lbi <= ubj < ubi
+    101 <= M < N and ubi < M and 0 <= lbj < lbi and lbi <= ubj < ubi
 Ehrhart Expression :
     (((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3)
 
 Case no. 4
 ----------
 Validity domain :
-    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and lbj <= ubj < ubi
+    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and lbj <= ubj < ubi
 Ehrhart Expression :
     ((((-1 + N) + (1 - N) * lbi) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3)
 
 Case no. 5
 ----------
 Validity domain :
-    101 <= M < N and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj < M
+    N >= 11 and M >= N and M >= 101 and ubi >= lbi and 0 <= lbj < lbi and ubi <= ubj <= -2 + N
 Ehrhart Expression :
     ((((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 6
 ----------
 Validity domain :
-    101 <= M < N and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj < M
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and lbi <= lbj <= ubi and ubi <= ubj <= -2 + N
 Ehrhart Expression :
     (((((-1 + N) + (1 - N) * lbi) + (-2/3 + 1/2 * N) * ubi + (1/2 - 1/2 * N) * ubi^2 + 1/6 * ubi^3) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 7
 ----------
 Validity domain :
-    101 <= M < N and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj < M
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi >= lbi and lbj > ubi and lbj <= ubj <= -2 + N
 Ehrhart Expression :
     (((((-1 + N) + (1 - N) * lbi) + (-1 + N) * ubi) + (((1/2 - N) + (-1/2 + N) * lbi) + (1/2 - N) * ubi) * lbj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * lbj^2) + (((-3/2 + N) + (3/2 - N) * lbi) + (-3/2 + N) * ubi) * ubj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * ubj^2)
 
 Case no. 8
 ----------
 Validity domain :
-    101 <= M < N and ubi < M and 0 <= lbj < lbi and lbi <= ubj < ubi
+    N >= 11 and M >= N and M >= 101 and ubi <= -2 + N and 0 <= lbj < lbi and lbi <= ubj < ubi
 Ehrhart Expression :
     (((-1 + N) + (7/6 - 3/2 * N) * lbi + 1/2 * N * lbi^2 - 1/6 * lbi^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3)
 
 Case no. 9
 ----------
 Validity domain :
-    101 <= M < N and lbi >= 0 and ubi < M and lbj >= lbi and lbj <= ubj < ubi
+    N >= 11 and M >= N and M >= 101 and lbi >= 0 and ubi <= -2 + N and lbj >= lbi and lbj <= ubj < ubi
 Ehrhart Expression :
     ((((-1 + N) + (1 - N) * lbi) + ((1/6 - 1/2 * N) + (-1/2 + N) * lbi) * lbj + ((1/2 - 1/2 * N) - 1/2 * lbi) * lbj^2 + 1/3 * lbj^3) + ((-13/6 + 3/2 * N) + (3/2 - N) * lbi) * ubj + ((-3/2 + 1/2 * N) + 1/2 * lbi) * ubj^2 - 1/3 * ubj^3)
 

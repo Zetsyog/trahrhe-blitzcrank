@@ -114,7 +114,7 @@ static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b(long in
 
 	while (very_long_iterator_b + 1 < upper_bound) {
 		m = (very_long_iterator_b + upper_bound) / 2;
-		if (lbvery_long_iterator_a >= m) {
+		if (lbvery_long_iterator_a >= m + 1) {
 			very_long_iterator_a = lbvery_long_iterator_a;
 		} else {
 			very_long_iterator_a = m;
@@ -127,7 +127,7 @@ static inline long int very_long_iterator_b_trahrhe_very_long_iterator_b(long in
 	}
 	if (very_long_iterator_b + 1 == fixed_upper_bound) {
 		m = very_long_iterator_b + 1;
-		if (lbvery_long_iterator_a >= m) {
+		if (lbvery_long_iterator_a >= m + 1) {
 			very_long_iterator_a = lbvery_long_iterator_a;
 		} else {
 			very_long_iterator_a = m;

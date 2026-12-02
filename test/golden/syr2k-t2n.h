@@ -465,7 +465,7 @@ static inline long int t2_trahrhe_t2_dichotomy(long int pc, long int _PB_N, long
 
 	while (t2 + 1 < upper_bound) {
 		m = (t2 + upper_bound) / 2;
-		if (lbt1 >= m) {
+		if (lbt1 >= m + 1) {
 			t1 = lbt1;
 		} else {
 			t1 = m;
@@ -478,7 +478,7 @@ static inline long int t2_trahrhe_t2_dichotomy(long int pc, long int _PB_N, long
 	}
 	if (t2 + 1 == fixed_upper_bound) {
 		m = t2 + 1;
-		if (lbt1 >= m) {
+		if (lbt1 >= m + 1) {
 			t1 = lbt1;
 		} else {
 			t1 = m;
@@ -493,7 +493,7 @@ static inline long int t2_trahrhe_t2_dichotomy(long int pc, long int _PB_N, long
 static inline long int t2_trahrhe_t2_first_rank(long int m, long int _PB_N, long int _PB_M, long int lbt1, long int ubt1)
 {
 	long int t1;
-	if (lbt1 >= m) {
+	if (lbt1 >= m + 1) {
 		t1 = lbt1;
 	} else {
 		t1 = m;

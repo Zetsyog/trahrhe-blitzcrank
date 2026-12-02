@@ -296,6 +296,12 @@ target_compile_options(trahrhe-test-domain PRIVATE ${TRAHRHE_WARNING_FLAGS})
 target_link_libraries(trahrhe-test-domain trahrhe::trahrhe)
 add_test(NAME unit-domain COMMAND trahrhe-test-domain)
 set_tests_properties(unit-domain PROPERTIES LABELS unit)
+if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
+  add_test(NAME memcheck-unit-domain
+           COMMAND ${MEMCHECK_COMMAND} ${MEMCHECK_COMMAND_OPTIONS}
+                   $<TARGET_FILE:trahrhe-test-domain>)
+  set_tests_properties(memcheck-unit-domain PROPERTIES LABELS "memcheck;unit")
+endif()
 
 # ##############################################################################
 # Generated headers compile without warnings

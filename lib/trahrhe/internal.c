@@ -28,7 +28,7 @@
 #include <trahrhe/internal.h>
 #include <trahrhe/trahrhe.h>
 
-#include <trahrhe/legacy/math.h>
+#include <trahrhe/domain/domain.h>
 
 #define TRAHRHE_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -50,8 +50,8 @@ void trahrhe_compute_tiling_set(trahrhe_context_t *context) {
 	for (size_t i = 0; i < nset; i++) {
 		isl_set *tiling_set = nullptr;
 		if (i >= 1) {
-			tiling_set = transform_domain_for_tiling_level(
-				isl_set_copy(context->input_domain), i);
+			tiling_set =
+				trahrhe_tiling_domain(isl_set_copy(context->input_domain), i);
 		} else {
 			tiling_set = isl_set_copy(context->input_domain);
 		}
@@ -189,9 +189,8 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 	}
 
 	for (size_t i = 0; i < nranking; i++) {
-		isl_pw_qpolynomial *p =
-			isl_set_card(transform_domain_for_ranking_polynomials(
-				isl_set_copy(context->tiling_set_list[i])));
+		isl_pw_qpolynomial *p = isl_set_card(
+			trahrhe_ranking_domain(isl_set_copy(context->tiling_set_list[i])));
 
 		if (p == nullptr) {
 			TRAHRHE_LOG_ERROR(context, "Failed to compute ranking polynomials");
@@ -225,6 +224,18 @@ bool trahrhe_is_str_blank(const char *str) {
 	}
 	return true;
 }
+
+typedef struct {
+	size_t tiling_level;
+	isl_size orig_nb_param;
+	isl_pw_qpolynomial *decomposed_qp;
+} DataForRankingPolOnChambers;
+
+typedef struct {
+	isl_set *domain;
+	isl_qpolynomial *original_qp;
+	isl_pw_qpolynomial *result;
+} DataForChamberDecomposition;
 
 static isl_stat trahrhe_chamber_decompose(__isl_take isl_set *chamber,
 										  __isl_take isl_qpolynomial *nullcard,
@@ -263,11 +274,13 @@ static isl_stat trahrhe_bset_decomposition(__isl_take isl_set *domain,
 		isl_set *set = isl_set_from_basic_set(
 			__isl_take isl_basic_set_list_get_at(bset_list, i));
 
-		isl_set *trans_set = isl_set_move_dims(
-			isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
-			data->orig_nb_param + 2 * data->tiling_level,
-			isl_set_dim(set, isl_dim_param) -
-				(data->orig_nb_param + 2 * data->tiling_level));
+		/* the reference point of the ranking domain (the params after
+		 * those of the tiling domain) back to vars */
+		int ref = trahrhe_tiling_nb_params(data->orig_nb_param,
+										   (int)data->tiling_level);
+		isl_set *trans_set =
+			isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
+							  ref, isl_set_dim(set, isl_dim_param) - ref);
 
 		isl_pw_qpolynomial *card_trans_set = isl_set_card(trans_set);
 

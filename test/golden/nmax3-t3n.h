@@ -342,7 +342,7 @@ static inline long int t1_trahrhe_t1(long int pc, long int NMAX)
 /******************************** t2_Ehrhart Polynomials ********************************/
 static inline long int t2_Ehrhart(long int NMAX, long int lbt1, long int ubt1)
 {
-	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + NMAX >= 0)
+	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0)
 		return (((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2;
 	fprintf(stderr, "Error t2_Ehrhart: no corresponding domain: (NMAX, lbt1, ubt1) = (%ld, %ld, %ld)\n", NMAX, lbt1, ubt1);
 	exit(1);
@@ -489,7 +489,7 @@ static inline long int t2_trahrhe_t2(long int pc, long int NMAX, long int lbt1, 
 /******************************** t3_Ehrhart Polynomials ********************************/
 static inline long int t3_Ehrhart(long int NMAX, long int lbt1, long int ubt1, long int lbt2, long int ubt2)
 {
-	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -1 + NMAX - ubt2 >= 0 && -lbt2 + ubt2 >= 0)
+	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && lbt2 >= 0 && -lbt2 + ubt2 >= 0 && -1 + NMAX - ubt2 >= 0)
 		return (((((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) + ((-2 * NMAX + (1 + 2 * NMAX) * lbt1 - lbt1*lbt1) + (1 - 2 * NMAX) * ubt1 + ubt1*ubt1) * lbt2) + ((2 * NMAX + (-1 - 2 * NMAX) * lbt1 + lbt1*lbt1) + (-1 + 2 * NMAX) * ubt1 - ubt1*ubt1) * ubt2))/2;
 	fprintf(stderr, "Error t3_Ehrhart: no corresponding domain: (NMAX, lbt1, ubt1, lbt2, ubt2) = (%ld, %ld, %ld, %ld, %ld)\n", NMAX, lbt1, ubt1, lbt2, ubt2);
 	exit(1);

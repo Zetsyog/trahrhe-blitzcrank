@@ -53,7 +53,7 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    NMAX > 0 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX
+    lbt1 >= 0 and lbt1 <= ubt1 < NMAX
 Ehrhart Expression :
     ((NMAX^2 + (-1/2 * NMAX - NMAX^2) * lbt1 + 1/2 * NMAX * lbt1^2) + (-1/2 * NMAX + NMAX^2) * ubt1 + -1/2 * NMAX * ubt1^2)
 

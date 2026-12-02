@@ -114,7 +114,7 @@ static inline long int t2_trahrhe_t2(long int pc, long int _PB_N, long int _PB_M
 
 	while (t2 + 1 < upper_bound) {
 		m = (t2 + upper_bound) / 2;
-		if (lbt1 >= m) {
+		if (lbt1 >= m + 1) {
 			t1 = lbt1;
 		} else {
 			t1 = m;
@@ -127,7 +127,7 @@ static inline long int t2_trahrhe_t2(long int pc, long int _PB_N, long int _PB_M
 	}
 	if (t2 + 1 == fixed_upper_bound) {
 		m = t2 + 1;
-		if (lbt1 >= m) {
+		if (lbt1 >= m + 1) {
 			t1 = lbt1;
 		} else {
 			t1 = m;

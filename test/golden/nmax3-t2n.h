@@ -342,7 +342,7 @@ static inline long int t1_trahrhe_t1(long int pc, long int NMAX)
 /******************************** t2_Ehrhart Polynomials ********************************/
 static inline long int t2_Ehrhart(long int NMAX, long int lbt1, long int ubt1)
 {
-	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0 && -1 + NMAX >= 0)
+	if (lbt1 >= 0 && -lbt1 + ubt1 >= 0 && -1 + NMAX - ubt1 >= 0)
 		return (((2 * NMAX*NMAX + (-NMAX - 2 * NMAX*NMAX) * lbt1 + NMAX * lbt1*lbt1) + (-NMAX + 2 * NMAX*NMAX) * ubt1 + -NMAX * ubt1*ubt1))/2;
 	fprintf(stderr, "Error t2_Ehrhart: no corresponding domain: (NMAX, lbt1, ubt1) = (%ld, %ld, %ld)\n", NMAX, lbt1, ubt1);
 	exit(1);

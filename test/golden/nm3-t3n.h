@@ -763,16 +763,6 @@ static inline long int j_trahrhe_j(long int pc, long int N, long int M, long int
 /******************************** k_Ehrhart Polynomials ********************************/
 static inline long int k_Ehrhart(long int N, long int M, long int lbi, long int ubi, long int lbj, long int ubj)
 {
-	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -2 + N - ubj >= 0)
-		return (((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6;
-	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -lbi + lbj >= 0 && ubi - lbj >= 0 && -ubi + ubj >= 0 && -2 + N - ubj >= 0)
-		return ((((((-6 + 6 * N) + (6 - 6 * N) * lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + ((1 - 3 * N) + (-3 + 6 * N) * lbi) * lbj + ((3 - 3 * N) - 3 * lbi) * lbj*lbj + 2 * lbj*lbj*lbj) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6;
-	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -1 - ubi + lbj >= 0 && -lbj + ubj >= 0 && -2 + N - ubj >= 0)
-		return ((((((-2 + 2 * N) + (2 - 2 * N) * lbi) + (-2 + 2 * N) * ubi) + (((1 - 2 * N) + (-1 + 2 * N) * lbi) + (1 - 2 * N) * ubi) * lbj + ((1 - lbi) + ubi) * lbj*lbj) + (((-3 + 2 * N) + (3 - 2 * N) * lbi) + (-3 + 2 * N) * ubi) * ubj + ((-1 + lbi) - ubi) * ubj*ubj))/2;
-	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && -2 + N - ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -lbi + ubj >= 0 && -1 + ubi - ubj >= 0)
-		return ((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
-	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -2 + N - ubi >= 0 && -lbi + lbj >= 0 && -lbj + ubj >= 0 && -1 + ubi - ubj >= 0)
-		return (((((-6 + 6 * N) + (6 - 6 * N) * lbi) + ((1 - 3 * N) + (-3 + 6 * N) * lbi) * lbj + ((3 - 3 * N) - 3 * lbi) * lbj*lbj + 2 * lbj*lbj*lbj) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
 	if (-101 + M >= 0 && -1 + N - M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -1 + M - ubj >= 0)
 		return (((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6;
 	if (-101 + M >= 0 && -1 + N - M >= 0 && lbi >= 0 && -lbi + lbj >= 0 && ubi - lbj >= 0 && -ubi + ubj >= 0 && -1 + M - ubj >= 0)
@@ -783,6 +773,16 @@ static inline long int k_Ehrhart(long int N, long int M, long int lbi, long int 
 		return ((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
 	if (-101 + M >= 0 && -1 + N - M >= 0 && lbi >= 0 && -1 + M - ubi >= 0 && -lbi + lbj >= 0 && -lbj + ubj >= 0 && -1 + ubi - ubj >= 0)
 		return (((((-6 + 6 * N) + (6 - 6 * N) * lbi) + ((1 - 3 * N) + (-3 + 6 * N) * lbi) * lbj + ((3 - 3 * N) - 3 * lbi) * lbj*lbj + 2 * lbj*lbj*lbj) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
+	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && -lbi + ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -ubi + ubj >= 0 && -2 + N - ubj >= 0)
+		return (((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6;
+	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -lbi + lbj >= 0 && ubi - lbj >= 0 && -ubi + ubj >= 0 && -2 + N - ubj >= 0)
+		return ((((((-6 + 6 * N) + (6 - 6 * N) * lbi) + (-4 + 3 * N) * ubi + (3 - 3 * N) * ubi*ubi + ubi*ubi*ubi) + ((1 - 3 * N) + (-3 + 6 * N) * lbi) * lbj + ((3 - 3 * N) - 3 * lbi) * lbj*lbj + 2 * lbj*lbj*lbj) + (((-9 + 6 * N) + (9 - 6 * N) * lbi) + (-9 + 6 * N) * ubi) * ubj + ((-3 + 3 * lbi) - 3 * ubi) * ubj*ubj))/6;
+	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -1 - ubi + lbj >= 0 && -lbj + ubj >= 0 && -2 + N - ubj >= 0)
+		return ((((((-2 + 2 * N) + (2 - 2 * N) * lbi) + (-2 + 2 * N) * ubi) + (((1 - 2 * N) + (-1 + 2 * N) * lbi) + (1 - 2 * N) * ubi) * lbj + ((1 - lbi) + ubi) * lbj*lbj) + (((-3 + 2 * N) + (3 - 2 * N) * lbi) + (-3 + 2 * N) * ubi) * ubj + ((-1 + lbi) - ubi) * ubj*ubj))/2;
+	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && -2 + N - ubi >= 0 && lbj >= 0 && -1 + lbi - lbj >= 0 && -lbi + ubj >= 0 && -1 + ubi - ubj >= 0)
+		return ((((-6 + 6 * N) + (7 - 9 * N) * lbi + 3 * N * lbi*lbi - lbi*lbi*lbi) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
+	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0 && lbi >= 0 && -2 + N - ubi >= 0 && -lbi + lbj >= 0 && -lbj + ubj >= 0 && -1 + ubi - ubj >= 0)
+		return (((((-6 + 6 * N) + (6 - 6 * N) * lbi) + ((1 - 3 * N) + (-3 + 6 * N) * lbi) * lbj + ((3 - 3 * N) - 3 * lbi) * lbj*lbj + 2 * lbj*lbj*lbj) + ((-13 + 9 * N) + (9 - 6 * N) * lbi) * ubj + ((-9 + 3 * N) + 3 * lbi) * ubj*ubj - 2 * ubj*ubj*ubj))/6;
 	fprintf(stderr, "Error k_Ehrhart: no corresponding domain: (N, M, lbi, ubi, lbj, ubj) = (%ld, %ld, %ld, %ld, %ld, %ld)\n", N, M, lbi, ubi, lbj, ubj);
 	exit(1);
 }
@@ -790,9 +790,9 @@ static inline long int k_Ehrhart(long int N, long int M, long int lbi, long int 
 /**************** k_Ehrhart_max : max Ehrhart over width-1 bands (lb == ub at every enclosing level) ****************/
 static inline long int k_Ehrhart_max(long int N, long int M)
 {
-	if (-101 + M >= 0 && -1 + N - M >= 0)
-		return (-1 + N);
 	if (-11 + N >= 0 && -N + M >= 0 && -101 + M >= 0)
+		return (-1 + N);
+	if (-101 + M >= 0 && -1 + N - M >= 0)
 		return (-1 + N);
 	fprintf(stderr, "Error k_Ehrhart_max: no corresponding domain\n");
 	exit(1);

@@ -59,8 +59,7 @@ static void check_set(int line, isl_set *actual, const char *expected,
 	isl_set *want = set(expected);
 	if (isl_set_is_equal(actual, want) != isl_bool_true) {
 		char *a = isl_set_to_str(actual);
-		fprintf(stderr,
-				"%s:%d: wrong set\n  expected: %s\n  actual:   %s\n",
+		fprintf(stderr, "%s:%d: wrong set\n  expected: %s\n  actual:   %s\n",
 				__FILE__, line, expected, a);
 		free(a);
 		failures++;
@@ -74,8 +73,8 @@ static void check_set(int line, isl_set *actual, const char *expected,
 	}
 	dim_names(actual, isl_dim_set, names, sizeof(names));
 	if (strcmp(names, vars) != 0) {
-		fprintf(stderr, "%s:%d: vars \"%s\", expected \"%s\"\n", __FILE__,
-				line, names, vars);
+		fprintf(stderr, "%s:%d: vars \"%s\", expected \"%s\"\n", __FILE__, line,
+				names, vars);
 		failures++;
 	}
 	isl_set_free(want);
@@ -87,17 +86,16 @@ static void check_set(int line, isl_set *actual, const char *expected,
 
 static void test_ranking(void) {
 	CHECK_SET(trahrhe_ranking_domain(set("[N] -> { [i] : 0 <= i < N }")),
-			  "[N, i] -> { [a] : 0 <= a < N and 0 <= i < N and a <= i }",
-			  "N,i", "i");
+			  "[N, i] -> { [a] : 0 <= a < N and 0 <= i < N and a <= i }", "N,i",
+			  "i");
 
-	CHECK_SET(
-		trahrhe_ranking_domain(
-			set("[N] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and "
-				"0 <= k <= j }")),
-		"[N, i, j, k] -> { [a, b, c] : 0 <= a < N and 0 <= b <= a and "
-		"0 <= c <= b and 0 <= i < N and 0 <= j <= i and 0 <= k <= j and "
-		"(a < i or (a = i and b < j) or (a = i and b = j and c <= k)) }",
-		"N,i,j,k", "i,j,k");
+	CHECK_SET(trahrhe_ranking_domain(
+				  set("[N] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and "
+					  "0 <= k <= j }")),
+			  "[N, i, j, k] -> { [a, b, c] : 0 <= a < N and 0 <= b <= a and "
+			  "0 <= c <= b and 0 <= i < N and 0 <= j <= i and 0 <= k <= j and "
+			  "(a < i or (a = i and b < j) or (a = i and b = j and c <= k)) }",
+			  "N,i,j,k", "i,j,k");
 
 	/* no params */
 	CHECK_SET(
@@ -116,14 +114,13 @@ static void test_ranking(void) {
 			  "N,i,j", "i,j");
 
 	/* existential variables (floord) */
-	CHECK_SET(
-		trahrhe_ranking_domain(
-			set("{ [x, y] : 0 <= x <= 5 and floord(x + 1, 2) <= y <= "
-				"floord(x + 6, 2) }")),
-		"[x, y] -> { [a, b] : 0 <= a <= 5 and floord(a + 1, 2) <= b <= "
-		"floord(a + 6, 2) and 0 <= x <= 5 and floord(x + 1, 2) <= y <= "
-		"floord(x + 6, 2) and (a < x or (a = x and b <= y)) }",
-		"x,y", "x,y");
+	CHECK_SET(trahrhe_ranking_domain(
+				  set("{ [x, y] : 0 <= x <= 5 and floord(x + 1, 2) <= y <= "
+					  "floord(x + 6, 2) }")),
+			  "[x, y] -> { [a, b] : 0 <= a <= 5 and floord(a + 1, 2) <= b <= "
+			  "floord(a + 6, 2) and 0 <= x <= 5 and floord(x + 1, 2) <= y <= "
+			  "floord(x + 6, 2) and (a < x or (a = x and b <= y)) }",
+			  "x,y", "x,y");
 
 	isl_set *s = set("[N] -> { : N > 0 }");
 	CHECK(trahrhe_ranking_domain(s) == NULL);
@@ -181,6 +178,19 @@ static void test_tiling(void) {
 			  "lby <= y <= uby and 0 <= lby <= uby <= 34 }",
 			  "lbx,ubx,lby,uby", "z,x,y");
 
+	/* not convex (the legacy code appended the bounds to the printed set,
+	 * so they only applied to its last disjunct). For N <= 5, i >= 5 is
+	 * impossible: the max of j is 2. */
+	const char *holes = "[N] -> { [i, j, k] : 0 <= i < N and 0 <= j < N and "
+						"0 <= k < N and (j <= 2 or i >= 5) }";
+	CHECK_SET(trahrhe_tiling_domain(set(holes), 2),
+			  "[N, lbi, ubi, lbj, ubj] -> { [k, i, j] : 0 <= i < N and "
+			  "0 <= j < N and 0 <= k < N and (j <= 2 or i >= 5) and "
+			  "lbi <= i <= ubi and 0 <= lbi <= ubi <= N - 1 and "
+			  "lbj <= j <= ubj and 0 <= lbj <= ubj <= N - 1 and "
+			  "(N >= 6 or ubj <= 2) }",
+			  "N,lbi,ubi,lbj,ubj", "k,i,j");
+
 	/* not convex, with tiling level 1 */
 	CHECK_SET(trahrhe_tiling_domain(
 				  set("[N] -> { [i, j] : 0 <= i < N and 0 <= j < N and "
@@ -193,6 +203,7 @@ static void test_tiling(void) {
 
 	/* out of range */
 	CHECK(trahrhe_tiling_domain(set(TRI3), 0) == NULL);
+	CHECK(trahrhe_tiling_domain(set(TRI3), 3) == NULL);
 }
 
 int main(void) {

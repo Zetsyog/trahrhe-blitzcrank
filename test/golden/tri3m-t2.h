@@ -73,7 +73,7 @@ static inline long int i_trahrhe_i(long int pc, long int N, long int M)
 /******************************** j_Ehrhart Polynomials ********************************/
 static inline long int j_Ehrhart(long int N, long int M, long int lbi, long int ubi)
 {
-	if (lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0 && M >= 0)
+	if (M >= 0 && lbi >= 0 && -lbi + ubi >= 0 && -1 + N - ubi >= 0)
 		return ((((2 + 2 * M) + (-1 - M) * lbi + (-1 - M) * lbi*lbi) + (3 + 3 * M) * ubi + (1 + M) * ubi*ubi))/2;
 	fprintf(stderr, "Error j_Ehrhart: no corresponding domain: (N, M, lbi, ubi) = (%ld, %ld, %ld, %ld)\n", N, M, lbi, ubi);
 	exit(1);
