@@ -78,10 +78,10 @@ on `vX.Y.Z` tags and have never run. On the first release, check that the
 generic package registry is enabled on gitlab.inria.fr. If it is not, link the
 `dist/` job artifacts from the release (`expire_in: never`) instead.
 
-## 6. Rewrite `lib/trahrhe/legacy/`
+## 6. ~~Rewrite `lib/trahrhe/legacy/`~~ (done)
 
-The legacy sources were kept as-is because they work, but they should be
-rewritten, one branch per step. Each step must keep the rank checks passing
+The legacy sources were kept as-is because they worked, then rewritten, one
+branch per step. Each step must keep the rank checks passing
 and the goldens unchanged (or reviewed when a change of output is intended).
 
 Recurring problems:
@@ -111,8 +111,11 @@ Steps:
    `unit-codegen` tests the piece printers on hand-written isl objects
    (`exists` conditions, universe, no piece), and `header-warnings-*`
    compiles every golden header with `-Wall -Wextra -Werror`.
-3. **Domain transformations** (`legacy/math.c`:
-   `transform_domain_for_ranking_polynomials`,
-   `transform_domain_for_tiling_level`, `rename_constraint_var`, bound
-   helpers): rewrite them on isl objects, verified by the rank checks. Remove
-   `legacy/` afterwards.
+3. ~~**Domain transformations**~~ (done in `refactor/domain`):
+   `lib/trahrhe/domain/` builds the ranking and tiling domains with isl
+   (`isl_pw_aff_ge_set` for the tile bounds, `move_dims` for the inverted
+   dimension) instead of appending text to the printed set, which bounded the
+   tiles on the last disjunct only (skew3b: tiles with `lbx < 0`). The param
+   layout is named (`trahrhe_tiling_param_pos`). `unit-domain` compares the
+   results with sets written from the definition, including non-convex
+   domains. `legacy/` is removed.
