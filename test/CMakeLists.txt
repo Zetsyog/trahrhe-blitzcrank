@@ -288,6 +288,15 @@ if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
   set_tests_properties(memcheck-unit-codegen PROPERTIES LABELS "memcheck;unit")
 endif()
 
+# domain transformations (lib/trahrhe/domain/)
+add_executable(trahrhe-test-domain domain/test_domain.c)
+target_include_directories(trahrhe-test-domain
+                           PRIVATE ${PROJECT_SOURCE_DIR}/lib)
+target_compile_options(trahrhe-test-domain PRIVATE ${TRAHRHE_WARNING_FLAGS})
+target_link_libraries(trahrhe-test-domain trahrhe::trahrhe)
+add_test(NAME unit-domain COMMAND trahrhe-test-domain)
+set_tests_properties(unit-domain PROPERTIES LABELS unit)
+
 # ##############################################################################
 # Generated headers compile without warnings
 # ##############################################################################

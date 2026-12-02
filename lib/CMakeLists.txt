@@ -26,6 +26,7 @@ set_source_files_properties(${TRAHRHE_REAL_ROOTS_TEXT_C}
 set(TRAHRHE_OWN_SOURCES
     trahrhe.c
     trahrhe/legacy/math.c
+    trahrhe/domain/legacy_shim.c
     trahrhe/codegen/header.c
     trahrhe/codegen/inverse.c
     trahrhe/codegen/pw.c
