@@ -51,6 +51,12 @@ int trahrhe_pw_fold_to_c_pieces(__isl_keep isl_pw_qpolynomial_fold *pwf,
 								trahrhe_c_pieces_t *out);
 void trahrhe_c_pieces_clear(trahrhe_c_pieces_t *pieces);
 
+/* The same in isl's own format (as in isl_pw_qpolynomial_to_str): value
+ * ("[i, j] -> " included when the domain has dimensions) and condition of
+ * each piece. The parameters, braces and separators are not included. */
+int trahrhe_pw_qp_to_isl_pieces(__isl_keep isl_pw_qpolynomial *pwqp,
+								trahrhe_c_pieces_t *out);
+
 /* The C expression isl prints for pa (built as isl_printer_print_pw_aff
  * does in C format), NULL on error. */
 __isl_give isl_ast_expr *trahrhe_pw_aff_to_ast(__isl_keep isl_pw_aff *pa);

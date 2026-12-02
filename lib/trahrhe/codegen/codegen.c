@@ -1137,74 +1137,45 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 // for ranking and 0 for Ehrhart
 void print_pw_qpolynomial(FILE *fd, isl_pw_qpolynomial *input_pw_qpolynomial,
 						  int polynomial_type) {
-	int nb_poly = isl_pw_qpolynomial_n_piece(input_pw_qpolynomial);
+	const char *str_polynomial_type =
+		polynomial_type == 0 ? "Ehrhart" : "Ranking";
 
-	const char *str_polynomial_type;
-
-	if (polynomial_type == 0) {
-		str_polynomial_type = "Ehrhart";
-	} else {
-		str_polynomial_type = "Ranking";
+	trahrhe_c_pieces_t pieces;
+	if (trahrhe_pw_qp_to_isl_pieces(input_pw_qpolynomial, &pieces) != 0) {
+		fprintf(fd, "Error: failed to print the %s polynomial\n",
+				str_polynomial_type);
+		return;
 	}
-
-	// Copy the input string to a modifiable buffer
-	char *str_input_pw_qpolynomial =
-		isl_pw_qpolynomial_to_str(input_pw_qpolynomial);
-	char *str_input_pw_qpolynomial_ptr = str_input_pw_qpolynomial;
-	char *start_expr;
-	char *start_cond;
-	char *context = nullptr; // For strtok_r
-	char *token;
-
-	// Remove the enclosing brackets and split by semicolon first
-	str_input_pw_qpolynomial = strchr(str_input_pw_qpolynomial, '{') + 1;
-	char *end_brace = strrchr(str_input_pw_qpolynomial, '}');
-	*end_brace = '\0'; // Terminate string before the last closing brace
-
-	token = strtok_r(str_input_pw_qpolynomial, ";", &context);
 
 	fprintf(fd,
 			"==== %s Polynomials ====\n"
 			"-----------------------------\n",
 			str_polynomial_type);
 
-	if (!strchr(token, ':')) {
+	/* The spacing is the historical output (goldens). */
+	if (pieces.p[0].cond == nullptr) {
 		fprintf(fd,
 				"Case no. 1\n"
 				"----------\n"
 				"Validity domain :\n"
 				"    Whole domain\n"
 				"%s Expression :\n"
-				"    %s\n\n",
-				str_polynomial_type, token);
+				"     %s \n\n",
+				str_polynomial_type, pieces.p[0].value);
 	} else {
-		// Loop through the Ehrhart polynomials
-		for (int i = 0; i < nb_poly; i++) {
-
-			// Split the token into expression and condition based on ':'
-			start_expr = strtok_r(token, ":", &token);
-			start_cond = strtok_r(nullptr, ":", &token);
-
-			// Trim spaces
-			while (*start_expr == ' ')
-				start_expr++;
-			while (*start_cond == ' ')
-				start_cond++;
-
+		for (size_t i = 0; i < pieces.n; i++) {
 			fprintf(fd,
-					"Case no. %d\n"
+					"Case no. %zu\n"
 					"----------\n"
 					"Validity domain :\n"
-					"    %s\n"
+					"    %s%s\n"
 					"%s Expression :\n"
-					"    %s\n\n",
-					i, start_cond, str_polynomial_type, start_expr);
-
-			// Get the next token for the loop
-			token = strtok_r(nullptr, ";", &context);
+					"    %s \n\n",
+					i, pieces.p[i].cond, i + 1 == pieces.n ? " " : "",
+					str_polynomial_type, pieces.p[i].value);
 		}
 	}
-	free(str_input_pw_qpolynomial_ptr);
+	trahrhe_c_pieces_clear(&pieces);
 }
 
 // Proper print to display the Trahrhe expressions

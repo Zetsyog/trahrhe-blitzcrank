@@ -11,6 +11,7 @@
 
 #include <isl/ast_build.h>
 #include <isl/printer.h>
+#include <isl/space.h>
 
 #include <trahrhe/codegen/isl_c.h>
 
@@ -196,6 +197,108 @@ int trahrhe_pw_fold_to_c_pieces(__isl_keep isl_pw_qpolynomial_fold *pwf,
 	}
 	return finish_pieces(
 		out, isl_pw_qpolynomial_fold_foreach_piece(pwf, &fold_piece, out));
+}
+
+/* "{ " <body> " }" of pwqp printed in isl format, after the parameters */
+static char *isl_body(__isl_take isl_pw_qpolynomial *pwqp) {
+	char *str = isl_pw_qpolynomial_to_str(pwqp);
+	isl_pw_qpolynomial_free(pwqp);
+	if (str == nullptr) {
+		return nullptr;
+	}
+	const char *open = strstr(str, "{ ");
+	size_t len = strlen(str);
+	if (open == nullptr || len < 2 || strcmp(str + len - 2, " }") != 0 ||
+		open + 2 > str + len - 2) {
+		fprintf(stderr, "Error: unexpected isl output: %s\n", str);
+		free(str);
+		return nullptr;
+	}
+	char *res = dup_range(open + 2, (size_t)(str + len - 2 - (open + 2)));
+	free(str);
+	return res;
+}
+
+static __isl_give isl_pw_qpolynomial *one_piece(__isl_take isl_set *set,
+											   __isl_take isl_qpolynomial *qp) {
+	return isl_pw_qpolynomial_alloc(set, qp);
+}
+
+/* Condition of a piece in isl format: what print_disjuncts adds after the
+ * value, i.e. the body of (set, 1) minus the body of (universe, 1) and
+ * " : ". NULL on error, "" for the universe. */
+static char *isl_cond(__isl_keep isl_set *set) {
+	isl_size n = isl_set_n_basic_set(set);
+	isl_bool universe = isl_set_plain_is_universe(set);
+	if (n < 0 || universe < 0) {
+		return nullptr;
+	}
+	if (universe) {
+		return dup_range("", 0);
+	}
+	if (n == 0) {
+		return dup_range("false", 5);
+	}
+	isl_space *space = isl_set_get_space(set);
+	char *with = isl_body(one_piece(
+		isl_set_copy(set),
+		isl_qpolynomial_one_on_domain(isl_space_copy(space))));
+	char *without = isl_body(
+		one_piece(isl_set_universe(isl_space_copy(space)),
+				  isl_qpolynomial_one_on_domain(isl_space_copy(space))));
+	isl_space_free(space);
+	char *res = nullptr;
+	if (with != nullptr && without != nullptr) {
+		size_t lw = strlen(without);
+		if (strncmp(with, without, lw) == 0 &&
+			strncmp(with + lw, " : ", 3) == 0) {
+			res = dup_range(with + lw + 3, strlen(with + lw + 3));
+		} else {
+			fprintf(stderr, "Error: unexpected isl output for a set: %s\n",
+					with);
+		}
+	}
+	free(with);
+	free(without);
+	return res;
+}
+
+static isl_stat isl_piece(__isl_take isl_set *set,
+						  __isl_take isl_qpolynomial *qp, void *user) {
+	char *cond = isl_cond(set);
+	char *value = isl_body(
+		one_piece(isl_set_universe(isl_set_get_space(set)), qp));
+	isl_set_free(set);
+	if (cond == nullptr || value == nullptr) {
+		free(cond);
+		free(value);
+		return isl_stat_error;
+	}
+	pieces_push(user, cond, value);
+	return isl_stat_ok;
+}
+
+int trahrhe_pw_qp_to_isl_pieces(__isl_keep isl_pw_qpolynomial *pwqp,
+								trahrhe_c_pieces_t *out) {
+	out->n = 0;
+	out->p = nullptr;
+	if (pwqp == nullptr) {
+		return -1;
+	}
+	isl_size n = isl_pw_qpolynomial_n_piece(pwqp);
+	if (n < 0) {
+		return -1;
+	}
+	if (n == 0) {
+		char *value = isl_body(isl_pw_qpolynomial_copy(pwqp));
+		if (value == nullptr) {
+			return -1;
+		}
+		pieces_push(out, nullptr, value);
+		return 0;
+	}
+	return finish_pieces(
+		out, isl_pw_qpolynomial_foreach_piece(pwqp, &isl_piece, out));
 }
 
 __isl_give isl_ast_expr *trahrhe_pw_aff_to_ast(__isl_keep isl_pw_aff *pa) {
