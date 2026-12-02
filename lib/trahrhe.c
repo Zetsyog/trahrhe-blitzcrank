@@ -408,3 +408,8 @@ void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
 		context->gen_header_level = gen_header_level;
 	}
 }
+
+int trahrhe_context_get_gen_header_level(trahrhe_context_t *context) {
+	assert(context && "Context is null");
+	return context->gen_header_level;
+}

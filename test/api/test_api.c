@@ -124,6 +124,9 @@ static void test_getters(void) {
 	trahrhe_context_use_dichotomy(ctx, false);
 	CHECK(trahrhe_context_get_use_dichotomy(ctx) == false);
 	CHECK(trahrhe_context_get_isl_ctx(ctx) != NULL);
+	CHECK(trahrhe_context_get_gen_header_level(ctx) == -1);
+	trahrhe_context_set_gen_header_level(ctx, 1);
+	CHECK(trahrhe_context_get_gen_header_level(ctx) == 1);
 
 	trahrhe_context_parse_input_domain(ctx, (char *)RECT2);
 	isl_set *d = trahrhe_context_get_input_domain(ctx);

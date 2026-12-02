@@ -155,6 +155,14 @@ __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
 										  int gen_header_level);
 
+/**
+ * @brief Get the header generation level of the context.
+ * @param context Pointer to the context.
+ * @return The level set with trahrhe_context_set_gen_header_level() (-1 by
+ * default).
+ */
+int trahrhe_context_get_gen_header_level(trahrhe_context_t *context);
+
 /**************************************************************************
  *                  	   Computation functions
  ************************************************************************ */

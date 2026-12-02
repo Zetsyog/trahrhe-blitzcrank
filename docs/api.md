@@ -210,7 +210,8 @@ the program only when memory allocation fails.
 
 Most functions accept `NULL` arguments and return an error. The getters
 `trahrhe_context_get_verbosity`, `_get_tile_level`, `_get_use_dichotomy`,
-`_get_input_domain` and `_get_isl_ctx` require a non-`NULL` context.
+`_get_gen_header_level`, `_get_input_domain` and `_get_isl_ctx` require a
+non-`NULL` context.
 
 ## Reference
 
@@ -307,11 +308,12 @@ __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context);
 The `isl_ctx` of the context, to build or evaluate isl objects. Do not free
 it.
 
-#### `trahrhe_context_set_gen_header_level`
+#### `trahrhe_context_set_gen_header_level` / `trahrhe_context_get_gen_header_level`
 
 ```c
 void trahrhe_context_set_gen_header_level(trahrhe_context_t *context,
                                           int gen_header_level);
+int trahrhe_context_get_gen_header_level(trahrhe_context_t *context);
 ```
 
 Restricts `trahrhe_generate_header()` to one tiling level, to split the
