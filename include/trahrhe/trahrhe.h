@@ -278,10 +278,31 @@ __isl_give isl_set *
 trahrhe_expr_piece_get_check(const trahrhe_expr_piece_t *piece);
 
 /**
- * @brief Closed form of the main variable for a piece, in maxima syntax.
- * @return A string owned by the piece, or NULL if piece is NULL.
+ * @brief Value of the main variable when it is constant on the piece, as a C
+ * expression.
+ * @return A string owned by the piece, or NULL if piece is NULL or if the
+ * main variable is given by a polynomial (see
+ * trahrhe_expr_piece_get_degree()).
  */
 const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Degree of the polynomial whose roots give the main variable: on the
+ * piece, the main variable is the floor of a real root x of
+ * sum(coeff_k * x^k, k = 0..degree) = pc.
+ * @return The degree (>= 1), 0 for a piece of constant value
+ * (trahrhe_expr_piece_get_value()), or -1 if piece is NULL.
+ */
+int trahrhe_expr_piece_get_degree(const trahrhe_expr_piece_t *piece);
+
+/**
+ * @brief Coefficient k (of x^k) of the polynomial of a piece, as a C
+ * expression of type long double.
+ * @return A string owned by the piece, or NULL if piece is NULL, of constant
+ * value, or if k is not in [0, degree].
+ */
+const char *trahrhe_expr_piece_get_coeff(const trahrhe_expr_piece_t *piece,
+										 int k);
 
 /**************************************************************************
  *                        Codegen functions

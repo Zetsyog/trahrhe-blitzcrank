@@ -166,7 +166,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX] -> { [t1, t2, t3] -> (1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = -1 + NMAX and t3 = -1 + NMAX and NMAX >= 2 }
 Trahrhe Expression :
-    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+4*NMAX+4)-2*NMAX^2-NMAX+2)/(2*NMAX))
+    t1 such that (1.0L + (long double)NMAX) + (-1.0L + 1.0L/2.0L*(long double)NMAX + (long double)NMAX*(long double)NMAX)*t1 + (-1.0L/2.0L*(long double)NMAX)*t1^2 = pc
 Valid if :
     [NMAX, t1] -> {  : 0 < t1 < NMAX }
 
@@ -179,7 +179,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX] -> { [t1, t2, t3] -> (1 - NMAX + 1/2 * NMAX^2 + 1/2 * NMAX^3) : t1 = -1 + NMAX and t2 = 0 and t3 = -1 + NMAX and NMAX >= 2 }
 Trahrhe Expression :
-    -((sqrt(-(8*NMAX*pc)+4*NMAX^4+4*NMAX^3+NMAX^2+8*NMAX)-2*NMAX^2-NMAX)/(2*NMAX))
+    t1 such that (1.0L) + (1.0L/2.0L*(long double)NMAX + (long double)NMAX*(long double)NMAX)*t1 + (-1.0L/2.0L*(long double)NMAX)*t1^2 = pc
 Valid if :
     [NMAX, t1] -> {  : 0 < t1 < NMAX }
 
@@ -220,7 +220,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((NMAX^2 + (-1/2 * NMAX - NMAX^2) * lbt1 + 1/2 * NMAX * lbt1^2) + (-1/2 * NMAX + NMAX^2) * ubt1 + -1/2 * NMAX * ubt1^2) : t2 = -1 + NMAX and t1 = ubt1 and t3 = -1 + NMAX and NMAX >= 2 and lbt1 >= 0 and lbt1 < ubt1 < NMAX }
 Trahrhe Expression :
-    -((2*pc+2*lbt1-2*NMAX-2)/(ubt1^2+(1-2*NMAX)*ubt1-lbt1^2+(2*NMAX+1)*lbt1-2*NMAX))
+    t2 such that (1.0L + (long double)NMAX - (long double)lbt1) + ((long double)NMAX - 1.0L/2.0L*(long double)lbt1 - (long double)NMAX*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - 1.0L/2.0L*(long double)ubt1 + (long double)NMAX*(long double)ubt1 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1)*t2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, t2] -> {  : lbt1 >= 0 and lbt1 < ubt1 < NMAX and 0 < t2 < NMAX }
 
@@ -233,7 +233,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1] -> { [t2, t1, t3] -> ((NMAX^2 + (-1/2 + 1/2 * NMAX - NMAX^2) * lbt1 + (-1/2 + 1/2 * NMAX) * lbt1^2) + (1/2 - 3/2 * NMAX + NMAX^2) * ubt1 + (1/2 - 1/2 * NMAX) * ubt1^2) : t2 = -1 + NMAX and t1 = lbt1 and t3 = -1 + NMAX and NMAX >= 2 and 0 <= lbt1 < NMAX and lbt1 <= ubt1 < NMAX }
 Trahrhe Expression :
-    -((2*pc-2)/(ubt1^2+(1-2*NMAX)*ubt1-lbt1^2+(2*NMAX+1)*lbt1-2*NMAX))
+    t2 such that (1.0L) + ((long double)NMAX - 1.0L/2.0L*(long double)lbt1 - (long double)NMAX*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - 1.0L/2.0L*(long double)ubt1 + (long double)NMAX*(long double)ubt1 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1)*t2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, t2] -> {  : lbt1 >= 0 and lbt1 <= ubt1 < NMAX and 0 < t2 < NMAX }
 
@@ -274,7 +274,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) + ((-NMAX + (1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) + (1/2 - NMAX) * ubt1 + 1/2 * ubt1^2) * lbt2) + ((NMAX + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-1/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * ubt2) : t3 = -1 + NMAX and t1 = ubt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 < ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    ((ubt1^2+ubt1-lbt1^2+lbt1-2)*ubt2+(1-lbt2)*ubt1^2+(1-lbt2)*ubt1+2*pc+(lbt1^2-lbt1+2)*lbt2-lbt1^2+lbt1-4)/((2*ubt1-2*lbt1+2)*ubt2+(2-2*lbt2)*ubt1+(2*lbt1-2)*lbt2-2*lbt1+2)
+    t3 such that (2.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - 1.0L/2.0L*(long double)ubt1 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1 - (long double)lbt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt1*(long double)ubt1*(long double)lbt2 + (long double)ubt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2 - 1.0L/2.0L*(long double)ubt1*(long double)ubt2 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1*(long double)ubt2) + (1.0L - (long double)lbt1 + (long double)ubt1 - (long double)lbt2 + (long double)lbt1*(long double)lbt2 - (long double)ubt1*(long double)lbt2 + (long double)ubt2 - (long double)lbt1*(long double)ubt2 + (long double)ubt1*(long double)ubt2)*t3 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 > lbt1 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX }
 
@@ -287,7 +287,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((NMAX + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-3/2 + NMAX) * ubt1 - 1/2 * ubt1^2) + ((-NMAX + (-1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) + (3/2 - NMAX) * ubt1 + 1/2 * ubt1^2) * lbt2) + ((NMAX + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + (-3/2 + NMAX) * ubt1 - 1/2 * ubt1^2) * ubt2) : t3 = -1 + NMAX and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    ((ubt1^2+ubt1-lbt1^2+lbt1)*ubt2+(1-lbt2)*ubt1^2+(1-lbt2)*ubt1+2*pc+(lbt1^2-lbt1)*lbt2-lbt1^2+lbt1-2)/((2*ubt1-2*lbt1+2)*ubt2+(2-2*lbt2)*ubt1+(2*lbt1-2)*lbt2-2*lbt1+2)
+    t3 such that (1.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - 1.0L/2.0L*(long double)ubt1 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt1*(long double)ubt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2 - 1.0L/2.0L*(long double)ubt1*(long double)ubt2 - 1.0L/2.0L*(long double)ubt1*(long double)ubt1*(long double)ubt2) + (1.0L - (long double)lbt1 + (long double)ubt1 - (long double)lbt2 + (long double)lbt1*(long double)lbt2 - (long double)ubt1*(long double)lbt2 + (long double)ubt2 - (long double)lbt1*(long double)ubt2 + (long double)ubt1*(long double)ubt2)*t3 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 >= lbt1 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and 2 + ubt1 <= t3 < NMAX }
 
@@ -300,7 +300,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((1/2 * NMAX + 1/2 * NMAX^2) + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + ((-1/2 * NMAX - 1/2 * NMAX^2) + (1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) * lbt2) + ((1/2 * NMAX + 1/2 * NMAX^2) + (-1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) * ubt2) : ubt1 = -1 + NMAX and t3 = -1 + NMAX and t1 = -1 + NMAX and t2 = ubt2 and 0 <= lbt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    (sqrt(-(7*ubt2^2)+(8*pc+14*lbt2-22)*ubt2+(8-8*lbt2)*pc-7*lbt2^2+22*lbt2-15)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+    t3 such that (2.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - (long double)lbt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 + (long double)ubt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2) + (1.0L/2.0L - (long double)lbt1 - 1.0L/2.0L*(long double)lbt2 + (long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2 - (long double)lbt1*(long double)ubt2)*t3 + (1.0L/2.0L - 1.0L/2.0L*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2)*t3^2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : ubt1 = -1 + NMAX and lbt1 >= 0 and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 < NMAX }
 
@@ -313,7 +313,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((2 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-2 + 5/2 * lbt1 - 1/2 * lbt1^2) + (-5/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((2 - 5/2 * lbt1 + 1/2 * lbt1^2) + (5/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 1 + ubt1 and t1 = ubt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    (sqrt(-(7*ubt2^2)+(8*pc+14*lbt2-22)*ubt2+(8-8*lbt2)*pc-7*lbt2^2+22*lbt2-15)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+    t3 such that (2.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 - (long double)lbt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 + (long double)ubt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2) + (1.0L/2.0L - (long double)lbt1 - 1.0L/2.0L*(long double)lbt2 + (long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2 - (long double)lbt1*(long double)ubt2)*t3 + (1.0L/2.0L - 1.0L/2.0L*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2)*t3^2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and lbt1 < ubt1 <= -2 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 <= 1 + ubt1 }
 
@@ -326,7 +326,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((2 - 3/2 * lbt1 + 1/2 * lbt1^2) + (3/2 - lbt1) * ubt1 + 1/2 * ubt1^2) + ((-2 + 3/2 * lbt1 - 1/2 * lbt1^2) + (-3/2 + lbt1) * ubt1 - 1/2 * ubt1^2) * lbt2) + ((2 - 3/2 * lbt1 + 1/2 * lbt1^2) + (3/2 - lbt1) * ubt1 + 1/2 * ubt1^2) * ubt2) : t3 = 1 + ubt1 and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    (sqrt(ubt2^2+(8*pc-2*lbt2-6)*ubt2+(8-8*lbt2)*pc+lbt2^2+6*lbt2-7)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+    t3 such that (1.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2) + (1.0L/2.0L - (long double)lbt1 - 1.0L/2.0L*(long double)lbt2 + (long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2 - (long double)lbt1*(long double)ubt2)*t3 + (1.0L/2.0L - 1.0L/2.0L*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2)*t3^2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and ubt1 <= -3 + NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 <= 1 + ubt1 }
 
@@ -339,7 +339,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((((1 - 1/2 * NMAX + 1/2 * NMAX^2) + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) + ((-1 + 1/2 * NMAX - 1/2 * NMAX^2) + (-1/2 + NMAX) * lbt1 - 1/2 * lbt1^2) * lbt2) + ((1 - 1/2 * NMAX + 1/2 * NMAX^2) + (1/2 - NMAX) * lbt1 + 1/2 * lbt1^2) * ubt2) : t3 = -1 + NMAX and t1 = lbt1 and t2 = ubt2 and 0 <= lbt1 <= -2 + NMAX and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    (sqrt(ubt2^2+(8*pc-2*lbt2-6)*ubt2+(8-8*lbt2)*pc+lbt2^2+6*lbt2-7)+(2*lbt1-1)*ubt2+(1-2*lbt1)*lbt2+2*lbt1-1)/(2*ubt2-2*lbt2+2)
+    t3 such that (1.0L - 1.0L/2.0L*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1 + 1.0L/2.0L*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)lbt2 - 1.0L/2.0L*(long double)lbt1*(long double)ubt2 + 1.0L/2.0L*(long double)lbt1*(long double)lbt1*(long double)ubt2) + (1.0L/2.0L - (long double)lbt1 - 1.0L/2.0L*(long double)lbt2 + (long double)lbt1*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2 - (long double)lbt1*(long double)ubt2)*t3 + (1.0L/2.0L - 1.0L/2.0L*(long double)lbt2 + 1.0L/2.0L*(long double)ubt2)*t3^2 = pc
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : lbt1 >= 0 and -2 + NMAX <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX and lbt1 < t3 < NMAX }
 
@@ -352,7 +352,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [NMAX, lbt1, ubt1, lbt2, ubt2] -> { [t3, t1, t2] -> ((1 - lbt2) + ubt2) : t3 = lbt1 and t1 = lbt1 and t2 = ubt2 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 Trahrhe Expression :
-    (lbt1)
+    lbt1
 Valid if :
     [NMAX, lbt1, ubt1, lbt2, ubt2, t3] -> {  : t3 = lbt1 and lbt1 >= 0 and lbt1 <= ubt1 < NMAX and lbt2 >= 0 and lbt2 <= ubt2 < NMAX }
 

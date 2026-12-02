@@ -35,8 +35,7 @@
 #include <trahrhe/internal.h>
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
-#include <trahrhe/legacy/maxima2cfloat/lexer.h>
-#include <trahrhe/legacy/maxima2cfloat/parser.h>
+#include <trahrhe/solver/emit.h>
 
 #define STR_EXPAND(tok) #tok
 #define STR(tok) STR_EXPAND(tok)
@@ -939,9 +938,10 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 											 unsigned mode);
 
 /*
- * Exact inversion (-n). The closed forms computed with maxima are not always
- * right (wrong root branch, off-by-one lexmin of a ranking piece, pieces
- * maxima cannot solve...), so the generated function is:
+ * Exact inversion (-n). The closed forms (roots of the ranking polynomial,
+ * see lib/trahrhe/solver/) are not always right (off-by-one lexmin of a
+ * ranking piece, rounding, pieces with no closed form...), so the generated
+ * function is:
  *
  *   <f>(pc, ...):
  *       c = <f>_closed_form(pc, ...)
@@ -1094,60 +1094,13 @@ static int trahrhe_emit_closed_form_function(isl_set *input_set,
 		}
 
 		const char *start_check = check;
-		const char *start_expr = piece->value;
 		while (*start_check == ' ')
 			start_check++;
-		while (*start_expr == ' ')
-			start_expr++;
 
-		/* the value converted to C */
-		char *buffer = nullptr;
-		if (strlen(start_expr) ==
-			1) // test to exclude the "0" case that the parser doesnt handle
-			   // (may be too general but works fine)
-		{
-			buffer = strdup(start_expr);
-		} else {
-			// Use Maxima2Cfloat parser to convert Maxima syntax to C
-			// syntax
-			char *input_str = calloc(strlen(start_expr) + 2, sizeof(char));
-			snprintf(input_str, strlen(start_expr) + 2, "%s;", start_expr);
+		trahrhe_emit_closed_form_piece(input_header_file, piece, main_var,
+									   rank_min, rank_max, domain,
+									   start_check);
 
-			YY_BUFFER_STATE buf = maxima2cfloat__scan_string(input_str);
-			int rv = maxima2cfloat_parse(&buffer);
-			maxima2cfloat__delete_buffer(buf);
-			maxima2cfloat_lex_destroy();
-			if (rv != 0) {
-				fprintf(stderr, "Error parsing input string: %s\n%s\n",
-						rv == 1	  ? "syntax error"
-						: rv == 2 ? "memory exhaustion"
-								  : "unknown error",
-						input_str);
-				free(input_str);
-				free(buffer);
-				free(rank_min);
-				free(rank_max);
-				free(domain);
-				free(check);
-				free(function_name);
-				free(ranking_function_name);
-				isl_printer_free(p);
-				return -1;
-			}
-			free(input_str);
-		}
-
-		fprintf(input_header_file,
-				"    if((%s <= pc) && (pc <= %s) && (%s) )\n"
-				"    {\n"
-				"        %s = %s;\n"
-				"        if %s \n"
-				"          return %s;\n"
-				"    }\n",
-				rank_min, rank_max, domain, main_var, buffer, start_check,
-				main_var);
-
-		free(buffer);
 		free(rank_min);
 		free(rank_max);
 		free(domain);
@@ -1197,6 +1150,10 @@ int generate_header(__isl_keep isl_set *input_set,
 			"#ifndef min\n"
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
+
+	if (trahrhe_expr_list_has_expr(trahrhe_expressions)) {
+		trahrhe_emit_closed_form_support(header_file);
+	}
 
 	int rc = 0;
 	rc |= isl_pw_qpolynomial_to_c_function_str(input_ehrhart, input_set, 0,
@@ -1248,6 +1205,10 @@ int generate_tiling_header(__isl_keep isl_set *input_set,
 			"#ifndef min\n"
 			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
 			"#endif\n\n");
+
+	if (trahrhe_expr_list_has_expr(trahrhe_expressions)) {
+		trahrhe_emit_closed_form_support(header_file);
+	}
 
 	int rc = 0;
 	if (gen_header_level <= 0) {
@@ -1386,9 +1347,8 @@ void print_trahrhe_expressions(FILE *fd,
 			char *rank_min = isl_pw_qpolynomial_to_str(piece->rank_min);
 			char *rank_max = isl_pw_qpolynomial_to_str(piece->rank_max);
 			char *check = isl_set_to_str(piece->check);
-			const char *value = piece->value;
-			while (*value == ' ')
-				value++;
+			char *value = trahrhe_piece_value_str(
+				piece, isl_set_get_dim_name(set, isl_dim_set, i));
 			fprintf(fd,
 					"Case no. %zu\n"
 					"----------\n"
@@ -1403,6 +1363,7 @@ void print_trahrhe_expressions(FILE *fd,
 					"Valid if :\n"
 					"    %s\n\n",
 					j, domain, rank_min, rank_max, value, check);
+			free(value);
 			free(domain);
 			free(rank_min);
 			free(rank_max);

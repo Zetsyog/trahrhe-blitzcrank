@@ -62,8 +62,8 @@ void usage(const char *binary_name) {
 						 "Only generate the functions of one tiling level "
 						 "(-1: all levels, default)\n");
 	TRAHRHE_USAGE_OPTION("-n, --no-dichotomy",
-						 "Use exact inversed ranking polynomials for trahrhe "
-						 "expressions. Requires maxima\n");
+						 "Use closed forms of the inverted ranking polynomials "
+						 "(the dichotomic search remains the fallback)\n");
 	TRAHRHE_USAGE_OPTION("-q, --quiet, --silent", "Do not print anything\n");
 	TRAHRHE_USAGE_OPTION("-v, --verbose",
 						 "Also print the debug messages of the library\n");

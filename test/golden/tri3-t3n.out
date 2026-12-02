@@ -1090,7 +1090,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N] -> { [i, j, k] -> (1/3 * N + 1/2 * N^2 + 1/6 * N^3) : i = -1 + N and j = -1 + N and k = -1 + N and N >= 2 }
 Trahrhe Expression :
-    (sqrt(243*pc^2-972*pc+971)/3^(3/2)+(6-3*(-(6*pc)+12))/6-1)^(1/3)+1/(3*(sqrt(243*pc^2-972*pc+971)/3^(3/2)+(6-3*(-(6*pc)+12))/6-1)^(1/3))-1
+    i such that (2.0L) + (1.0L/3.0L)*i + (1.0L/2.0L)*i^2 + (1.0L/6.0L)*i^3 = pc
 Valid if :
     [N, i] -> {  : 0 < i < N }
 
@@ -1103,7 +1103,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N] -> { [i, j, k] -> (1 - 1/6 * N + 1/6 * N^3) : i = -1 + N and j = 0 and k = 0 and N >= 2 }
 Trahrhe Expression :
-    (sqrt(243*pc^2-486*pc+242)/3^(3/2)+(6-3*(-(6*pc)+6))/6-1)^(1/3)+1/(3*(sqrt(243*pc^2-486*pc+242)/3^(3/2)+(6-3*(-(6*pc)+6))/6-1)^(1/3))-1
+    i such that (1.0L) + (1.0L/3.0L)*i + (1.0L/2.0L)*i^2 + (1.0L/6.0L)*i^3 = pc
 Valid if :
     [N, i] -> {  : 0 < i < N }
 
@@ -1131,7 +1131,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((-1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + 5/6 * ubi + ubi^2 + 1/6 * ubi^3) : j = -1 + ubi and i = ubi and k = -1 + ubi and lbi >= 0 and ubi >= 3 + lbi and 0 < ubi < N }
 Trahrhe Expression :
-    (-1/2-(sqrt(3)*%i)/2)*(sqrt(-(81*ubi^4)-(648*pc+108*lbi^3+324*lbi^2+216*lbi-324)*ubi^3-(3888*pc+648*lbi^3+1944*lbi^2+1296*lbi-3042)*ubi^2-(11016*pc+1836*lbi^3+5508*lbi^2+3672*lbi-10548)*ubi+3888*pc^2-(-(1296*lbi^3)-3888*lbi^2-2592*lbi+23328)*pc+108*lbi^6+648*lbi^5+1404*lbi^4-2592*lbi^3-11232*lbi^2-7776*lbi+19367)/(8*3^(3/2))+(3*ubi+3)^3/216+(((3*ubi+3)*(3*ubi+11))/4-(3*(lbi^3+3*lbi^2+2*lbi+6*pc-12))/2)/6)^(1/3)-((-((3*ubi+3)^2/36)-(3*ubi+11)/6)*((sqrt(3)*%i)/2+(-1)/2))/(sqrt(-(81*ubi^4)-(648*pc+108*lbi^3+324*lbi^2+216*lbi-324)*ubi^3-(3888*pc+648*lbi^3+1944*lbi^2+1296*lbi-3042)*ubi^2-(11016*pc+1836*lbi^3+5508*lbi^2+3672*lbi-10548)*ubi+3888*pc^2-(-(1296*lbi^3)-3888*lbi^2-2592*lbi+23328)*pc+108*lbi^6+648*lbi^5+1404*lbi^4-2592*lbi^3-11232*lbi^2-7776*lbi+19367)/(8*3^(3/2))+(3*ubi+3)^3/216+(((3*ubi+3)*(3*ubi+11))/4-(3*(lbi^3+3*lbi^2+2*lbi+6*pc-12))/2)/6)^(1/3)+(3*ubi+3)/6
+    j such that (2.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi) + (11.0L/6.0L + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L + 1.0L/2.0L*(long double)ubi)*j^2 + (-1.0L/3.0L)*j^3 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi >= 0 and ubi < N and 2 + lbi <= j < ubi }
 
@@ -1144,7 +1144,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((1 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + 11/6 * ubi + ubi^2 + 1/6 * ubi^3) : j = ubi and i = ubi and k = ubi and lbi >= 0 and ubi >= 2 + lbi and 0 <= ubi < N }
 Trahrhe Expression :
-    (-1/2-(sqrt(3)*%i)/2)*(sqrt(-(81*ubi^4)-(648*pc+108*lbi^3+324*lbi^2+216*lbi)*ubi^3-(3888*pc+648*lbi^3+1944*lbi^2+1296*lbi-1962)*ubi^2-(7128*pc+1188*lbi^3+3564*lbi^2+2376*lbi-4608)*ubi+3888*pc^2-(-(1296*lbi^3)-3888*lbi^2-2592*lbi+11664)*pc+108*lbi^6+648*lbi^5+1404*lbi^4-648*lbi^3-5400*lbi^2-3888*lbi+6551)/(8*3^(3/2))+(3*ubi+3)^3/216+(((3*ubi+3)*(3*ubi+5))/4-(3*(lbi^3+3*lbi^2+2*lbi+6*pc-6))/2)/6)^(1/3)-((-((3*ubi+3)^2/36)-(3*ubi+5)/6)*((sqrt(3)*%i)/2+(-1)/2))/(sqrt(-(81*ubi^4)-(648*pc+108*lbi^3+324*lbi^2+216*lbi)*ubi^3-(3888*pc+648*lbi^3+1944*lbi^2+1296*lbi-1962)*ubi^2-(7128*pc+1188*lbi^3+3564*lbi^2+2376*lbi-4608)*ubi+3888*pc^2-(-(1296*lbi^3)-3888*lbi^2-2592*lbi+11664)*pc+108*lbi^6+648*lbi^5+1404*lbi^4-648*lbi^3-5400*lbi^2-3888*lbi+6551)/(8*3^(3/2))+(3*ubi+3)^3/216+(((3*ubi+3)*(3*ubi+5))/4-(3*(lbi^3+3*lbi^2+2*lbi+6*pc-6))/2)/6)^(1/3)+(3*ubi+3)/6
+    j such that (1.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi) + (5.0L/6.0L + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L + 1.0L/2.0L*(long double)ubi)*j^2 + (-1.0L/3.0L)*j^3 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi >= 0 and ubi < N and 2 + lbi <= j <= ubi }
 
@@ -1157,7 +1157,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((1/2 * lbi - 1/2 * lbi^3) + (1/2 * lbi + 1/2 * lbi^2) * ubi) : j = -1 + lbi and i = ubi and k = -1 + lbi and lbi >= 2 and lbi < ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-10)*ubi+(8-8*lbi)*pc+lbi^2+10*lbi-7)-ubi+lbi-3)/(2*ubi-2*lbi+2)
+    j such that (2.0L) + (3.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi < ubi < N and 0 < j < lbi }
 
@@ -1170,7 +1170,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((1 - 3/2 * lbi - 2 * lbi^2 - 1/2 * lbi^3) + (3 + 5/2 * lbi + 1/2 * lbi^2) * ubi) : j = 1 + lbi and i = ubi and k = 1 + lbi and lbi > 0 and 3 + lbi <= ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-10)*ubi+(8-8*lbi)*pc+lbi^2+10*lbi-7)-ubi+lbi-3)/(2*ubi-2*lbi+2)
+    j such that (2.0L) + (3.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi > 0 and 3 + lbi <= ubi < N and lbi <= j <= 1 + lbi }
 
@@ -1196,7 +1196,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((3/2 + 1/2 * lbi) * ubi + -1/2 * lbi * ubi^2 + 1/2 * ubi^3) : j = -1 + ubi and i = ubi and k = -1 + ubi and lbi > 0 and ubi > lbi and 0 < ubi <= 2 + lbi and ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-10)*ubi+(8-8*lbi)*pc+lbi^2+10*lbi-7)-ubi+lbi-3)/(2*ubi-2*lbi+2)
+    j such that (2.0L) + (3.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi > 0 and ubi <= 2 + lbi and ubi < N and lbi <= j < ubi }
 
@@ -1222,7 +1222,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((1/2 * lbi + lbi^2 - 1/2 * lbi^3) + (-1/2 * lbi + 1/2 * lbi^2) * ubi) : j = -1 + lbi and i = lbi and k = -1 + lbi and lbi >= 2 and lbi <= ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-6)*ubi+(8-8*lbi)*pc+lbi^2+6*lbi-7)-ubi+lbi-1)/(2*ubi-2*lbi+2)
+    j such that (1.0L) + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi <= ubi < N and 0 < j < lbi }
 
@@ -1235,7 +1235,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> (1 + (3/2 - 1/2 * lbi) * ubi + (1 - 1/2 * lbi) * ubi^2 + 1/2 * ubi^3) : j = ubi and i = ubi and k = ubi and lbi > 0 and ubi >= lbi and 0 <= ubi <= 1 + lbi and ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-6)*ubi+(8-8*lbi)*pc+lbi^2+6*lbi-7)-ubi+lbi-1)/(2*ubi-2*lbi+2)
+    j such that (1.0L) + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi > 0 and ubi <= 1 + lbi and ubi < N and lbi <= j <= ubi }
 
@@ -1261,7 +1261,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi] -> { [j, i, k] -> ((3 + 3/2 * lbi - lbi^2 - 1/2 * lbi^3) + (1 + 3/2 * lbi + 1/2 * lbi^2) * ubi) : j = 1 + lbi and i = 1 + lbi and k = 1 + lbi and lbi > 0 and 2 + lbi <= ubi < N }
 Trahrhe Expression :
-    (sqrt(ubi^2+(8*pc-2*lbi-6)*ubi+(8-8*lbi)*pc+lbi^2+6*lbi-7)-ubi+lbi-1)/(2*ubi-2*lbi+2)
+    j such that (1.0L) + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j + (1.0L/2.0L - 1.0L/2.0L*(long double)lbi + 1.0L/2.0L*(long double)ubi)*j^2 = pc
 Valid if :
     [N, lbi, ubi, j] -> {  : lbi > 0 and 2 + lbi <= ubi < N and lbi <= j <= 1 + lbi }
 
@@ -1341,7 +1341,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) + (5/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = ubi and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(324-648*ubi)*ubj^5-(1377*ubi^2-1620*ubi+1080)*ubj^4-(-(1188*ubi^3)+3726*ubi^2-2376*ubi+1620)*ubj^3-(324*ubi^4-3726*ubi^3+(-(486*lbj^2)-486*lbj+2187)*ubi^2+(-(972*pc)+324*lbj^3-486*lbj^2-810*lbj-4860)*ubi-1368)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-3186)*ubi^3+(1944*pc-648*lbj^3+1458*lbj^2+2106*lbj-810)*ubi^2+(972*pc-324*lbj^3+2430*lbj^2+2754*lbj-6336)*ubi+3888*pc-1296*lbj^3+1944*lbj^2+3240*lbj-6012)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3+162*lbj^2-54*lbj-162)*ubi^3-(972*pc-243*lbj^4-810*lbj^3+81*lbj^2+648*lbj+549)*ubi^2-((-(972*lbj^2)-972*lbj-324)*pc+324*lbj^5-162*lbj^4-1188*lbj^3+972*lbj^2+1674*lbj-1116)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+2516)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+(((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)*(-(3*ubi)-3)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+3*ubj^2+15*ubj+18))/6)^(1/3)-(((-1*(-(3*ubi)-3)^2)/9+((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(324-648*ubi)*ubj^5-(1377*ubi^2-1620*ubi+1080)*ubj^4-(-(1188*ubi^3)+3726*ubi^2-2376*ubi+1620)*ubj^3-(324*ubi^4-3726*ubi^3+(-(486*lbj^2)-486*lbj+2187)*ubi^2+(-(972*pc)+324*lbj^3-486*lbj^2-810*lbj-4860)*ubi-1368)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-3186)*ubi^3+(1944*pc-648*lbj^3+1458*lbj^2+2106*lbj-810)*ubi^2+(972*pc-324*lbj^3+2430*lbj^2+2754*lbj-6336)*ubi+3888*pc-1296*lbj^3+1944*lbj^2+3240*lbj-6012)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3+162*lbj^2-54*lbj-162)*ubi^3-(972*pc-243*lbj^4-810*lbj^3+81*lbj^2+648*lbj+549)*ubi^2-((-(972*lbj^2)-972*lbj-324)*pc+324*lbj^5-162*lbj^4-1188*lbj^3+972*lbj^2+1674*lbj-1116)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+2516)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+(((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)*(-(3*ubi)-3)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+3*ubj^2+15*ubj+18))/6)^(1/3)+(-1*(-(3*ubi)-3))/3
+    k such that (3.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (-2.0L/3.0L + 3.0L/2.0L*(long double)ubi - 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and ubj <= -2 + ubi and 2 + lbj <= k <= ubj }
 
@@ -1354,7 +1354,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (-11 + 10 * ubi) : lbj = -3 + ubi and ubj = ubi and k = -1 + ubi and i = ubi and j = ubi and lbi >= 0 and 4 + lbi <= ubi < N }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+1134*ubi+189)*ubj^4-(-(1188*ubi^3)-810*ubi^2+216*ubi+162)*ubj^3-(324*ubi^4+(-(486*lbj^2)-486*lbj+729)*ubi^2+(-(972*pc)+324*lbj^3-972*lbj^2-1296*lbj+810)*ubi-972*pc+324*lbj^3-486*lbj^2-810*lbj-99)*ubj^2-(-(648*ubi^4)+(972*lbj^2+972*lbj-3996)*ubi^3+(1944*pc-648*lbj^3+2430*lbj^2+3078*lbj-4860)*ubi^2+(2916*pc-972*lbj^3+1944*lbj^2+2916*lbj-1584)*ubi+972*pc-324*lbj^3+486*lbj^2+810*lbj-36)*ubj-324*ubi^5-(-(324*lbj^2)-324*lbj+1296)*ubi^4-(-(648*pc)+216*lbj^3-324*lbj^2-540*lbj+324)*ubi^3-(-(243*lbj^4)-486*lbj^3+1053*lbj^2+1296*lbj-1584)*ubi^2-((-(972*lbj^2)-972*lbj+2592)*pc+324*lbj^5-162*lbj^4-2160*lbj^3+486*lbj^2+2160*lbj+36)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj)*pc+108*lbj^6-324*lbj^5-297*lbj^4+810*lbj^3+675*lbj^2-4)/(2*3^(3/2))+((-(3*ubi)-3)*((6*ubj+3)*ubi-3*ubj^2+3*ubj+2)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+3*ubi^2+9*ubi))/6+(-1*(-(3*ubi)-3)^3)/27)^(1/3)-(((-1*(-(3*ubi)-3)^2)/9+((6*ubj+3)*ubi-3*ubj^2+3*ubj+2)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+1134*ubi+189)*ubj^4-(-(1188*ubi^3)-810*ubi^2+216*ubi+162)*ubj^3-(324*ubi^4+(-(486*lbj^2)-486*lbj+729)*ubi^2+(-(972*pc)+324*lbj^3-972*lbj^2-1296*lbj+810)*ubi-972*pc+324*lbj^3-486*lbj^2-810*lbj-99)*ubj^2-(-(648*ubi^4)+(972*lbj^2+972*lbj-3996)*ubi^3+(1944*pc-648*lbj^3+2430*lbj^2+3078*lbj-4860)*ubi^2+(2916*pc-972*lbj^3+1944*lbj^2+2916*lbj-1584)*ubi+972*pc-324*lbj^3+486*lbj^2+810*lbj-36)*ubj-324*ubi^5-(-(324*lbj^2)-324*lbj+1296)*ubi^4-(-(648*pc)+216*lbj^3-324*lbj^2-540*lbj+324)*ubi^3-(-(243*lbj^4)-486*lbj^3+1053*lbj^2+1296*lbj-1584)*ubi^2-((-(972*lbj^2)-972*lbj+2592)*pc+324*lbj^5-162*lbj^4-2160*lbj^3+486*lbj^2+2160*lbj+36)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj)*pc+108*lbj^6-324*lbj^5-297*lbj^4+810*lbj^3+675*lbj^2-4)/(2*3^(3/2))+((-(3*ubi)-3)*((6*ubj+3)*ubi-3*ubj^2+3*ubj+2)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+3*ubi^2+9*ubi))/6+(-1*(-(3*ubi)-3)^3)/27)^(1/3)+(-1*(-(3*ubi)-3))/3
+    k such that (9.0L + 11.0L/3.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (-8.0L/3.0L + 3.0L/2.0L*(long double)ubi - (long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = -3 + ubi and ubj = ubi and k = -1 + ubi and lbi >= 0 and 4 + lbi <= ubi < N }
 
@@ -1367,7 +1367,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((11/6 * ubi + ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) : ubj = ubi and k = -1 + ubi and i = ubi and j = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -4 + ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -4 + ubi and 2 + lbj <= k < ubi }
 
@@ -1380,7 +1380,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 4 + lbj <= ubj < ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and 4 + lbj <= ubj < ubi and 2 + lbj <= k <= ubj }
 
@@ -1393,7 +1393,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj <= 3 + lbj and ubj < ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj+648)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-9882)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-16488)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+3078)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+2916*lbj^2+4266*lbj-4824)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and ubj <= 3 + lbj and ubj < ubi and 2 + lbj <= k <= ubj }
 
@@ -1406,7 +1406,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj <= ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj-324)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+3060)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-7938)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-11628)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-3924)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+2430)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+1413)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+1944*lbj^2+3294*lbj-3204)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+6))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+324*lbj^3-1458*lbj^2-1782*lbj-324)*ubi-1944*pc+648*lbj^3-972*lbj^2-1620*lbj+3060)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc-648*lbj^3+3402*lbj^2+4050*lbj-7938)*ubi^2+(4860*pc-1620*lbj^3+3402*lbj^2+5022*lbj-11628)*ubi+1944*pc-648*lbj^3+972*lbj^2+1620*lbj-3924)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+216*lbj^3-810*lbj^2-1026*lbj+2430)*ubi^3-(-(972*pc)-243*lbj^4-162*lbj^3+81*lbj^2+1413)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+324*lbj^5-162*lbj^4-1836*lbj^3+1944*lbj^2+3294*lbj-3204)*ubi+972*pc^2-(648*lbj^3-972*lbj^2-1620*lbj+3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+6))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (1.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and ubj <= ubi and 2 + lbj <= k <= ubj }
 
@@ -1419,7 +1419,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + (5/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = ubi and j = ubj and ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(324-648*ubi)*ubj^5-(1377*ubi^2-1620*ubi+1080)*ubj^4-(-(1188*ubi^3)+3726*ubi^2-2376*ubi+1620)*ubj^3-(324*ubi^4-3726*ubi^3+(-(486*lbj^2)-486*lbj+2187)*ubi^2+(-(972*pc)+(486*lbi-486)*lbj^2+(486*lbi-486)*lbj-162*lbi^3-486*lbi^2-324*lbi-4860)*ubi-1368)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-3186)*ubi^3+(1944*pc+(1458-972*lbi)*lbj^2+(1458-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-810)*ubi^2+(972*pc+(2430-486*lbi)*lbj^2+(2430-486*lbi)*lbj+162*lbi^3+486*lbi^2+324*lbi-6336)*ubi+3888*pc+(1944-1944*lbi)*lbj^2+(1944-1944*lbi)*lbj+648*lbi^3+1944*lbi^2+1296*lbi-6012)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi+162)*lbj^2+(324*lbi+162)*lbj-108*lbi^3-324*lbi^2-216*lbi-162)*ubi^3-(972*pc-243*lbj^4-486*lbj^3+(81-486*lbi)*lbj^2+(324-486*lbi)*lbj+162*lbi^3+486*lbi^2+324*lbi+549)*ubi^2-((-(972*lbj^2)-972*lbj-324)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2+324*lbi+1296)*lbj^2+(-(162*lbi^3)-486*lbi^2-162*lbi+1782)*lbj-54*lbi^3-162*lbi^2-108*lbi-1116)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3888)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-1782*lbi+1701)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-2268*lbi+1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+2516)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+(((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)*(-(3*ubi)-3)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+3*ubj^2+15*ubj+18))/6)^(1/3)-(((-1*(-(3*ubi)-3)^2)/9+((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(324-648*ubi)*ubj^5-(1377*ubi^2-1620*ubi+1080)*ubj^4-(-(1188*ubi^3)+3726*ubi^2-2376*ubi+1620)*ubj^3-(324*ubi^4-3726*ubi^3+(-(486*lbj^2)-486*lbj+2187)*ubi^2+(-(972*pc)+(486*lbi-486)*lbj^2+(486*lbi-486)*lbj-162*lbi^3-486*lbi^2-324*lbi-4860)*ubi-1368)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-3186)*ubi^3+(1944*pc+(1458-972*lbi)*lbj^2+(1458-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-810)*ubi^2+(972*pc+(2430-486*lbi)*lbj^2+(2430-486*lbi)*lbj+162*lbi^3+486*lbi^2+324*lbi-6336)*ubi+3888*pc+(1944-1944*lbi)*lbj^2+(1944-1944*lbi)*lbj+648*lbi^3+1944*lbi^2+1296*lbi-6012)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi+162)*lbj^2+(324*lbi+162)*lbj-108*lbi^3-324*lbi^2-216*lbi-162)*ubi^3-(972*pc-243*lbj^4-486*lbj^3+(81-486*lbi)*lbj^2+(324-486*lbi)*lbj+162*lbi^3+486*lbi^2+324*lbi+549)*ubi^2-((-(972*lbj^2)-972*lbj-324)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2+324*lbi+1296)*lbj^2+(-(162*lbi^3)-486*lbi^2-162*lbi+1782)*lbj-54*lbi^3-162*lbi^2-108*lbi-1116)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3888)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-1782*lbi+1701)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-2268*lbi+1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+2516)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+(((6*ubj+9)*ubi-3*ubj^2-3*ubj-4)*(-(3*ubi)-3)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+3*ubj^2+15*ubj+18))/6)^(1/3)+(-1*(-(3*ubi)-3))/3
+    k such that (3.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (-2.0L/3.0L + 3.0L/2.0L*(long double)ubi - 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and ubj <= -2 + ubi and 2 + lbi <= k <= ubj }
 
@@ -1432,7 +1432,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((19 + 12 * lbi + 2 * lbi^2) - 2 * lbj - 2 * lbj^2) : ubi = 3 + lbi and ubj = 3 + lbi and k = 2 + lbi and i = 3 + lbi and j = 3 + lbi and lbi <= -4 + N and 0 <= lbj <= lbi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+486*ubi+648*lbi+2133)*ubj^4-(-(1188*ubi^3)+1782*ubi^2+(-(2592*lbi)-6264)*ubi-1296*lbi-3726)*ubj^3-(324*ubi^4-3402*ubi^3+(-(486*lbj^2)-486*lbj+2916*lbi+6885)*ubi^2+(-(972*pc)+(486*lbi-972)*lbj^2+(486*lbi-972)*lbj-162*lbi^3+3402*lbi+6048)*ubi-972*pc+(486*lbi-486)*lbj^2+(486*lbi-486)*lbj-162*lbi^3+1296*lbi^2+11934*lbi+20637)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-648*lbi-5130)*ubi^3+(1944*pc+(2430-972*lbi)*lbj^2+(2430-972*lbi)*lbj+324*lbi^3-1944*lbi-2052)*ubi^2+(2916*pc+(1944-1458*lbi)*lbj^2+(1944-1458*lbi)*lbj+486*lbi^3-2592*lbi^2-23382*lbi-37278)*ubi+972*pc+(486-486*lbi)*lbj^2+(486-486*lbi)*lbj+162*lbi^3-1296*lbi^2-11286*lbi-18828)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi+162)*lbj^2+(324*lbi+162)*lbj-108*lbi^3+1728*lbi+1782)*ubi^3-(972*pc-243*lbj^4-486*lbj^3+(-(1458*lbi)-1863)*lbj^2+(-(1458*lbi)-1620)*lbj+162*lbi^3+324*lbi^2+1566*lbi+4653)*ubi^2-((-(972*lbj^2)-972*lbj-1944*lbi-4212)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)+972*lbi^2+4698*lbi+3240)*lbj^2+(-(162*lbi^3)+972*lbi^2+4212*lbi+3726)*lbj-324*lbi^4-702*lbi^3+4860*lbi^2+16794*lbi+12276)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3+6156*lbi+11664)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4-162*lbi^3-3321*lbi^2-2268*lbi+5589)*lbj^2-(162*lbi^4-162*lbi^3-3078*lbi^2-2754*lbi+5832)*lbj+27*lbi^6-1026*lbi^4-2808*lbi^3+1539*lbi^2+10944*lbi+7556)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+((-(6*lbi)+(6*ubj+9)*ubi-3*ubj^2+3*ubj-16)*(-(3*ubi)-3)-3*(-lbi^3+(3*lbj^2+3*lbj+25)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+54))/6)^(1/3)-(((-1*(-(3*ubi)-3)^2)/9+(-(6*lbi)+(6*ubj+9)*ubi-3*ubj^2+3*ubj-16)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+486*ubi+648*lbi+2133)*ubj^4-(-(1188*ubi^3)+1782*ubi^2+(-(2592*lbi)-6264)*ubi-1296*lbi-3726)*ubj^3-(324*ubi^4-3402*ubi^3+(-(486*lbj^2)-486*lbj+2916*lbi+6885)*ubi^2+(-(972*pc)+(486*lbi-972)*lbj^2+(486*lbi-972)*lbj-162*lbi^3+3402*lbi+6048)*ubi-972*pc+(486*lbi-486)*lbj^2+(486*lbi-486)*lbj-162*lbi^3+1296*lbi^2+11934*lbi+20637)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-648*lbi-5130)*ubi^3+(1944*pc+(2430-972*lbi)*lbj^2+(2430-972*lbi)*lbj+324*lbi^3-1944*lbi-2052)*ubi^2+(2916*pc+(1944-1458*lbi)*lbj^2+(1944-1458*lbi)*lbj+486*lbi^3-2592*lbi^2-23382*lbi-37278)*ubi+972*pc+(486-486*lbi)*lbj^2+(486-486*lbi)*lbj+162*lbi^3-1296*lbi^2-11286*lbi-18828)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi+162)*lbj^2+(324*lbi+162)*lbj-108*lbi^3+1728*lbi+1782)*ubi^3-(972*pc-243*lbj^4-486*lbj^3+(-(1458*lbi)-1863)*lbj^2+(-(1458*lbi)-1620)*lbj+162*lbi^3+324*lbi^2+1566*lbi+4653)*ubi^2-((-(972*lbj^2)-972*lbj-1944*lbi-4212)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)+972*lbi^2+4698*lbi+3240)*lbj^2+(-(162*lbi^3)+972*lbi^2+4212*lbi+3726)*lbj-324*lbi^4-702*lbi^3+4860*lbi^2+16794*lbi+12276)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3+6156*lbi+11664)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4-162*lbi^3-3321*lbi^2-2268*lbi+5589)*lbj^2-(162*lbi^4-162*lbi^3-3078*lbi^2-2754*lbi+5832)*lbj+27*lbi^6-1026*lbi^4-2808*lbi^3+1539*lbi^2+10944*lbi+7556)/(2*3^(3/2))+(-1*(-(3*ubi)-3)^3)/27+((-(6*lbi)+(6*ubj+9)*ubi-3*ubj^2+3*ubj-16)*(-(3*ubi)-3)-3*(-lbi^3+(3*lbj^2+3*lbj+25)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+54))/6)^(1/3)+(-1*(-(3*ubi)-3))/3
+    k such that (-1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (1.0L/3.0L + 1.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 3 + lbi and ubj = 3 + lbi and k = 2 + lbi and lbi <= -4 + N and 0 <= lbj <= lbi }
 
@@ -1445,7 +1445,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((-1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + 11/6 * ubi + ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : ubj = ubi and k = -1 + ubi and i = ubi and j = ubi and 4 + lbi <= ubi < N and 0 <= lbj <= lbi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and 4 + lbi <= ubi < N and 0 <= lbj <= lbi and 2 + lbi <= k < ubi }
 
@@ -1458,7 +1458,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj <= lbi and 4 + lbi <= ubj < ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and 4 + lbi <= ubj < ubi and 2 + lbi <= k <= ubj }
 
@@ -1471,7 +1471,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj < ubi and ubj <= 3 + lbi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi+648)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5004)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-9882)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-16488)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5868)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+3078)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+2385)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+3240)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+3726)*lbj+270*lbi^3+810*lbi^2+540*lbi-4824)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+5832)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-2754*lbi+2673)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-3240*lbi+2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and ubj < ubi and ubj <= 3 + lbi and 2 + lbi <= k <= ubj }
 
@@ -1484,7 +1484,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + (11/6 + 3/2 * ubi) * ubj + (-1/2 + 1/2 * ubi) * ubj^2 - 1/3 * ubj^3) : k = ubj and i = ubj and j = ubj and ubi < N and 0 <= lbj <= lbi and 2 + lbi <= ubj <= ubi }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi-324)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3060)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-7938)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-11628)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-3924)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+2430)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+1413)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+2268)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+2754)*lbj+270*lbi^3+810*lbi^2+540*lbi-3204)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3888)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-1782*lbi+1701)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-2268*lbi+1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+6))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(-(108*ubj^6)-(-(648*ubi)-324)*ubj^5-(1377*ubi^2+648*ubi-540)*ubj^4-(-(1188*ubi^3)+1134*ubi^2+4104*ubi+1620)*ubj^3-(324*ubi^4-2754*ubi^3+(-(486*lbj^2)-486*lbj-5589)*ubi^2+(-(972*pc)+(486*lbi-1458)*lbj^2+(486*lbi-1458)*lbj-162*lbi^3-486*lbi^2-324*lbi-324)*ubi-1944*pc+(972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3060)*ubj^2-(972*ubi^4+(972*lbj^2+972*lbj-270)*ubi^3+(1944*pc+(3402-972*lbi)*lbj^2+(3402-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-7938)*ubi^2+(4860*pc+(3402-2430*lbi)*lbj^2+(3402-2430*lbi)*lbj+810*lbi^3+2430*lbi^2+1620*lbi-11628)*ubi+1944*pc+(972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-3924)*ubj-(-(324*lbj^2)-324*lbj+729)*ubi^4-(-(648*pc)+(324*lbi-810)*lbj^2+(324*lbi-810)*lbj-108*lbi^3-324*lbi^2-216*lbi+2430)*ubi^3-(-(972*pc)-243*lbj^4-486*lbj^3+(486*lbi+81)*lbj^2+(486*lbi+324)*lbj-162*lbi^3-486*lbi^2-324*lbi+1413)*ubi^2-((-(972*lbj^2)-972*lbj+1620)*pc+(486*lbi-486)*lbj^4+(972*lbi-972)*lbj^3+(-(162*lbi^3)-486*lbi^2-648*lbi+2268)*lbj^2+(-(162*lbi^3)-486*lbi^2-1134*lbi+2754)*lbj+270*lbi^3+810*lbi^2+540*lbi-3204)*ubi+972*pc^2-((972*lbi-972)*lbj^2+(972*lbi-972)*lbj-324*lbi^3-972*lbi^2-648*lbi+3888)*pc-(-(243*lbi^2)+486*lbi-243)*lbj^4-(-(486*lbi^2)+972*lbi-486)*lbj^3-(162*lbi^4+324*lbi^3-405*lbi^2-1782*lbi+1701)*lbj^2-(162*lbi^4+324*lbi^3-162*lbi^2-2268*lbi+1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*((6*ubj+9)*ubi-3*ubj^2+3*ubj+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+6))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (1.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and 0 <= lbj <= lbi and ubj <= ubi and 2 + lbi <= k <= ubj }
 
@@ -1497,7 +1497,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 1/2 * lbi - 1/2 * lbi^2) + (1 - 1/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((1 + 1/2 * lbi) + (2 + lbi) * ubi) * ubj + (-1 - 1/2 * lbi) * ubj^2) : k = 1 + lbi and i = ubi and j = ubj and ubi < N and 0 <= lbj < lbi and lbi < ubj <= -2 + ubi }
 Trahrhe Expression :
-    (1 + lbi)
+    k such that (1.0L - 5.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 2.0L*(long double)ubj - 1.0L/2.0L*(long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj + (long double)lbi*(long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)lbi*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi < N and 0 <= lbj < lbi and lbi < ubj <= -2 + ubi }
 
@@ -1510,7 +1510,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi^2) + (1 + 1/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((1/2 + 1/2 * lbi) + (1 + lbi) * ubi) * ubj + (-1/2 - 1/2 * lbi) * ubj^2) : k = lbi and i = ubi and j = ubj and ubi < N and 0 <= lbj <= -2 + lbi and lbi <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(2-4*ubi)*ubj^3+(4*ubi^2-6*ubi+2*lbi^2-4*lbi+7)*ubj^2+(12*ubi^2+(10-4*lbi^2)*ubi+2*lbi^2-20*lbi+22)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-10*lbi^2-4*lbi+18)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3+2*lbi^2-28*lbi+25)+ubj^2+(1-2*ubi)*ubj-3*ubi+lbi^2+1)/(2*ubi-2*lbi+2))
+    k such that (3.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (-1.0L/2.0L - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi - 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj >= 0 and lbi <= ubj <= -2 + ubi and 2 + lbj <= k <= lbi }
 
@@ -1523,7 +1523,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 3/2 * lbi - 1/2 * lbi^2) + (1 + 1/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((2 - 1/2 * lbi) + (1 + lbi) * ubi) * ubj + -1/2 * lbi * ubj^2) : k = 1 + lbi and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj < lbi and 3 + lbi <= ubj < ubi }
 Trahrhe Expression :
-    (1 + lbi)
+    k such that (1.0L - 3.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj + (long double)lbi*(long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbi*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbi)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi < N and 0 <= lbj < lbi and 3 + lbi <= ubj < ubi }
 
@@ -1536,7 +1536,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 3/2 * lbi - 1/2 * lbi^2) + (1 + 1/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((2 - 1/2 * lbi) + (1 + lbi) * ubi) * ubj + -1/2 * lbi * ubj^2) : k = 1 + lbi and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj < lbi and lbi < ubj < ubi and ubj <= 2 + lbi }
 Trahrhe Expression :
-    (1 + lbi)
+    k such that (1.0L - 3.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj + (long double)lbi*(long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbi*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbi)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi < N and 0 <= lbj < lbi and lbi < ubj < ubi and ubj <= 2 + lbi }
 
@@ -1549,7 +1549,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + (2 - 1/2 * lbi^2) * ubi + (1 + 1/2 * lbi) * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : ubj = ubi and k = 1 + lbi and i = ubi and j = ubi and 3 + lbi <= ubi < N and 0 <= lbj < lbi }
 Trahrhe Expression :
-    (1 + lbi)
+    k such that (1.0L - 3.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj + (long double)lbi*(long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbi*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbi)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and k = 1 + lbi and 3 + lbi <= ubi < N and 0 <= lbj < lbi }
 
@@ -1562,7 +1562,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((9 + 15/2 * lbi + 3/2 * lbi^2) - 3/2 * lbj - 3/2 * lbj^2) : ubi = 2 + lbi and ubj = 2 + lbi and k = 1 + lbi and i = 2 + lbi and j = 2 + lbi and lbi <= -3 + N and 0 <= lbj < lbi }
 Trahrhe Expression :
-    (-1 + ubi)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 2 + lbi and ubj = 2 + lbi and k = 1 + lbi and lbi <= -3 + N and 0 <= lbj < lbi }
 
@@ -1575,7 +1575,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((2 - lbi - lbi^2) + (3/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((5/2 - 1/2 * lbi) + lbi * ubi) * ubj + (1/2 - 1/2 * lbi) * ubj^2) : k = lbi and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj <= -2 + lbi and 2 + lbi <= ubj < ubi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-1)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+10)*ubi-2*lbi^2-4*lbi+2)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-4*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (2.0L + (long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (1.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj >= 0 and 2 + lbi <= ubj < ubi and 2 + lbj <= k <= lbi }
 
@@ -1588,7 +1588,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((2 - lbi - lbi^2) + (3/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((5/2 - 1/2 * lbi) + lbi * ubi) * ubj + (1/2 - 1/2 * lbi) * ubj^2) : k = lbi and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj <= -2 + lbi and lbi <= ubj < ubi and ubj <= 1 + lbi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-1)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+10)*ubi-2*lbi^2-4*lbi+2)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-4*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (2.0L + (long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (1.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj >= 0 and lbi <= ubj < ubi and ubj <= 1 + lbi and 2 + lbj <= k <= lbi }
 
@@ -1601,7 +1601,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - lbi^2) + (3/2 + lbi - 1/2 * lbi^2) * ubi + (1/2 + 1/2 * lbi) * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : ubj = ubi and k = lbi and i = ubi and j = ubi and 2 + lbi <= ubi < N and 0 <= lbj <= -2 + lbi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-1)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+10)*ubi-2*lbi^2-4*lbi+2)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-4*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (2.0L + (long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (1.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and 2 + lbi <= ubi < N and lbj >= 0 and 2 + lbj <= k <= lbi }
 
@@ -1614,7 +1614,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((3 + 4 * lbi + lbi^2) - lbj - lbj^2) : ubi = 1 + lbi and ubj = 1 + lbi and k = lbi and i = 1 + lbi and j = 1 + lbi and lbi <= -2 + N and 0 <= lbj <= -2 + lbi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-1)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+10)*ubi-2*lbi^2-4*lbi+2)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-4*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (3.0L/2.0L - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi - 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 1 + lbi and ubj = 1 + lbi and lbi <= -2 + N and lbj >= 0 and 2 + lbj <= k <= lbi }
 
@@ -1627,7 +1627,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + 3/2 * lbi - 3/2 * lbi^2) + (3/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + (1/2 * lbi + lbi * ubi) * ubj + -1/2 * lbi * ubj^2) : k = lbi and i = lbi and j = lbi and ubi < N and 0 <= lbj <= -2 + lbi and lbi <= ubj <= ubi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-5)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+18)*ubi-2*lbi^2-4*lbi+6)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-12*lbi+26)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-2*lbi^2-20*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-3)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj >= 0 and lbi <= ubj <= ubi and 2 + lbj <= k <= lbi }
 
@@ -1640,7 +1640,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((2 - lbi^2) + (1 + 1/2 * lbi - 1/2 * lbi^2) * ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((1/2 + 1/2 * lbi) + (1 + lbi) * ubi) * ubj + (-1/2 - 1/2 * lbi) * ubj^2) : k = 1 + lbi and i = 1 + lbi and j = 1 + lbi and ubi < N and 0 <= lbj < lbi and lbi < ubj <= ubi }
 Trahrhe Expression :
-    -((sqrt(ubj^4+(-(4*ubi)-2)*ubj^3+(4*ubi^2-2*ubi+2*lbi^2+4*lbi-1)*ubj^2+(12*ubi^2+(-(4*lbi^2)-8*lbi+10)*ubi-2*lbi^2-4*lbi+2)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-6*lbi^2-4*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)+ubj^2+(-(2*ubi)-1)*ubj-3*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi < N and 0 <= lbj < lbi and lbi < ubj <= ubi }
 
@@ -1653,7 +1653,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi) + ubi) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((3/2 - 3/2 * lbi) + 3/2 * ubi) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) : k = ubj and i = ubi and j = ubj and lbi < ubi < N and lbj >= 0 and 2 + lbj <= ubj < lbi }
 Trahrhe Expression :
-    -((sqrt((4*ubi^2+(8-8*lbi)*ubi+4*lbi^2-8*lbi+4)*ubj^2+(12*ubi^2+(24-24*lbi)*ubi+12*lbi^2-24*lbi+12)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-18*lbi+22)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+9*lbi^2-22*lbi+17)+(-(2*ubi)+2*lbi-2)*ubj-3*ubi+3*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (2.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + (long double)ubj) + (1.0L/2.0L - 3.0L/2.0L*(long double)lbi + 3.0L/2.0L*(long double)ubi + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi < ubi < N and lbj >= 0 and ubj < lbi and 2 + lbj <= k <= ubj }
 
@@ -1666,7 +1666,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) + ((3/2 - 3/2 * lbi) + 3/2 * ubi) * ubj + ((1/2 - 1/2 * lbi) + 1/2 * ubi) * ubj^2) : k = ubj and i = lbi and j = ubj and lbi <= ubi < N and lbj >= 0 and 2 + lbj <= ubj < lbi }
 Trahrhe Expression :
-    -((sqrt((4*ubi^2+(8-8*lbi)*ubi+4*lbi^2-8*lbi+4)*ubj^2+(12*ubi^2+(24-24*lbi)*ubi+12*lbi^2-24*lbi+12)*ubj+(-(4*lbj^2)-4*lbj+9)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-18*lbi+26)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+9*lbi^2-26*lbi+17)+(-(2*ubi)+2*lbi-2)*ubj-3*ubi+3*lbi-3)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - 3.0L/2.0L*(long double)lbi + 3.0L/2.0L*(long double)ubi + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi <= ubi < N and lbj >= 0 and ubj < lbi and 2 + lbj <= k <= ubj }
 
@@ -1679,7 +1679,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) + (1/2 + ubi) * lbj * ubj + -1/2 * lbj * ubj^2) : k = -1 + lbj and i = ubi and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 2 and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (ubj^2+(5-2*lbj)*ubj-2*pc+lbj^2-5*lbj+6)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2)
+    k such that (3.0L - 5.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= -2 + ubi and 0 < k < lbj }
 
@@ -1692,7 +1692,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) - 1/2 * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) + ((1/2 + ubi) + (1/2 + ubi) * lbj) * ubj + (-1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = ubi and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (3.0L - 5.0L/2.0L*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= -2 + ubi }
 
@@ -1705,7 +1705,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) + (-1 - ubi) * lbj + (-1/2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((1 + 2 * ubi) + (1/2 + ubi) * lbj) * ubj + (-1 - 1/2 * lbj) * ubj^2) : k = 1 + lbj and i = ubi and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= -2 + ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + (long double)ubi - 3.0L*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= -2 + ubi }
 
@@ -1718,7 +1718,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) - 2 * lbj + (-1/2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((2 + ubi) + (-1/2 + ubi) * lbj) * ubj + -1/2 * lbj * ubj^2) : k = 1 + lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 3 + lbj <= ubj < ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + (long double)ubi - 2.0L*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and ubi < N and lbj > lbi and 3 + lbj <= ubj < ubi }
 
@@ -1731,7 +1731,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + ubi) - 2 * lbj + (-1/2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((2 + ubi) + (-1/2 + ubi) * lbj) * ubj + -1/2 * lbj * ubj^2) : k = 1 + lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= 2 + lbj and ubj < ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + (long double)ubi - 2.0L*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= 2 + lbj and ubj < ubi }
 
@@ -1744,7 +1744,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 2 * ubi + ubi^2) + (-1 - 1/2 * ubi + 1/2 * ubi^2) * lbj + (-1/2 - ubi) * lbj^2 + 1/2 * lbj^3) : ubj = ubi and k = 1 + lbj and i = ubi and j = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -3 + ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + (long double)ubi - 2.0L*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (3.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and k = 1 + lbj and lbi >= 0 and ubi < N and lbi < lbj <= -3 + ubi }
 
@@ -1757,7 +1757,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (-3 + 6 * ubi) : lbj = -2 + ubi and ubj = ubi and k = -1 + ubi and i = ubi and j = ubi and lbi >= 0 and 3 + lbi <= ubi < N }
 Trahrhe Expression :
-    (1 + lbj)
+    ubi - 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = -2 + ubi and ubj = ubi and k = -1 + ubi and lbi >= 0 and 3 + lbi <= ubi < N }
 
@@ -1770,7 +1770,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - ubi) + 2 * ubi * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((2 - ubi) + (-1/2 + ubi) * lbj) * ubj + (1 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 2 and 2 + lbj <= ubj < ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi and 0 < k < lbj }
 
@@ -1783,7 +1783,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - ubi) + 2 * ubi * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((2 - ubi) + (-1/2 + ubi) * lbj) * ubj + (1 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 2 and lbj <= ubj <= 1 + lbj and ubj < ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= 1 + lbj and ubj < ubi and 0 < k < lbj }
 
@@ -1796,7 +1796,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 3/2 * ubi + 1/2 * ubi^2) * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) : ubj = ubi and k = -1 + lbj and i = ubi and j = ubi and lbi >= 0 and ubi < N and lbj > lbi and 2 <= lbj <= -2 + ubi }
 Trahrhe Expression :
-    -((2*pc-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (2.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi and 0 < k < lbj }
 
@@ -1809,7 +1809,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (-3 + 3 * ubi) : lbj = -1 + ubi and ubj = ubi and k = -2 + ubi and i = ubi and j = ubi and lbi >= 0 and ubi >= 2 + lbi and 3 <= ubi < N }
 Trahrhe Expression :
-    (ubi^2+(3-2*lbj)*ubi-2*pc+lbj^2-3*lbj)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2)
+    k such that (-3.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 3.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = -1 + ubi and ubj = ubi and lbi >= 0 and 2 + lbi <= ubi < N and 0 < k <= -2 + ubi }
 
@@ -1822,7 +1822,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 + (-3/2 + ubi) * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) + (5/2 + (-1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L - 3.0L/2.0L*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (5.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and ubi < N and lbj > lbi and 2 + lbj <= ubj < ubi }
 
@@ -1835,7 +1835,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 + (-3/2 + ubi) * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) + (5/2 + (-1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= 1 + lbj and ubj < ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L - 3.0L/2.0L*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (5.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= 1 + lbj and ubj < ubi }
 
@@ -1848,7 +1848,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-1/2 + 1/2 * ubi + 1/2 * ubi^2) * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) : ubj = ubi and k = lbj and i = ubi and j = ubi and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L - 3.0L/2.0L*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (5.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and k = lbj and lbi >= 0 and ubi < N and lbi < lbj <= -2 + ubi }
 
@@ -1861,7 +1861,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> 3 * ubi : lbj = -1 + ubi and ubj = ubi and k = -1 + ubi and i = ubi and j = ubi and lbi >= 0 and 2 + lbi <= ubi < N }
 Trahrhe Expression :
-    (lbj)
+    ubi - 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = -1 + ubi and ubj = ubi and k = -1 + ubi and lbi >= 0 and 2 + lbi <= ubi < N }
 
@@ -1874,7 +1874,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((-ubi + (5/2 + 2 * ubi) * lbj + (-2 - ubi) * lbj^2 + 1/2 * lbj^3) + ((-1/2 - ubi) + (1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = lbj and j = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj >= 2 and lbj <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (1.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi and 0 < k < lbj }
 
@@ -1887,7 +1887,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + (1 + ubi) * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) + (1/2 + ubi) * lbj * ubj + -1/2 * lbj * ubj^2) : k = lbj and i = lbj and j = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (1.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj <= ubj <= ubi }
 
@@ -1900,7 +1900,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 + ubi) - 1/2 * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) + ((1/2 + ubi) + (1/2 + ubi) * lbj) * ubj + (-1/2 - 1/2 * lbj) * ubj^2) : k = 1 + lbj and i = 1 + lbj and j = 1 + lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi-lbj^2+3*lbj-2))
+    k such that (1.0L) + (1.0L + (long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and ubi < N and lbj > lbi and lbj < ubj <= ubi }
 
@@ -1913,7 +1913,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (1/2 + ubi) * lbj * ubj + -1/2 * lbj * ubj^2) : k = -1 + lbj and i = ubi and j = ubj and ubi < N and 2 <= lbj <= lbi and ubj >= lbi and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (ubj^2+(5-2*lbj)*ubj-2*pc+(2*lbi-4)*lbj-lbi^2-lbi+6)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2)
+    k such that (3.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 2.0L*(long double)lbj + (long double)lbi*(long double)lbj + 5.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj <= lbi and lbi <= ubj <= -2 + ubi and 0 < k < lbj }
 
@@ -1926,7 +1926,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - 1/2 * lbi - 1/2 * lbi^2) + ubi) + (1/2 * lbi - 1/2 * lbi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((1/2 + ubi) + (1/2 + ubi) * lbj) * ubj + (-1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = ubi and j = ubj and ubi < N and 0 < lbj <= lbi and ubj >= lbi and lbj <= ubj <= -2 + ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (3.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 5.0L/2.0L*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi < N and 0 < lbj <= lbi and lbi <= ubj <= -2 + ubi }
 
@@ -1939,7 +1939,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - lbi - 1/2 * lbi^2 + 1/2 * lbi^3) + (1 - lbi - lbi^2) * ubi) + ((1 + 1/2 * lbi) + (2 + lbi) * ubi) * ubj + (-1 - 1/2 * lbi) * ubj^2) : lbj = lbi and k = 1 + lbi and i = ubi and j = ubj and lbi >= 0 and ubi < N and lbi < ubj <= -2 + ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi < N and lbi < ubj <= -2 + ubi }
 
@@ -1952,7 +1952,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi^2) + ubi) + ((-1 + 3/2 * lbi - 1/2 * lbi^2) - ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((1 + 2 * ubi) + (1/2 + ubi) * lbj) * ubj + (-1 - 1/2 * lbj) * ubj^2) : k = 1 + lbj and i = ubi and j = ubj and ubi < N and 0 <= lbj < lbi and ubj >= lbi and lbj < ubj <= -2 + ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L - (long double)lbi*(long double)lbi + (long double)ubi - 3.0L*(long double)lbj + 3.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi < N and 0 <= lbj < lbi and lbi <= ubj <= -2 + ubi }
 
@@ -1965,7 +1965,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 2 * lbi - 1/2 * lbi^2 + 1/2 * lbi^3) + (1 - lbi^2) * ubi) + ((2 - 1/2 * lbi) + (1 + lbi) * ubi) * ubj + -1/2 * lbi * ubj^2) : lbj = lbi and k = 1 + lbi and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and 3 + lbi <= ubj < ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi < N and 3 + lbi <= ubj < ubi }
 
@@ -1978,7 +1978,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 2 * lbi - 1/2 * lbi^2 + 1/2 * lbi^3) + (1 - lbi^2) * ubi) + ((2 - 1/2 * lbi) + (1 + lbi) * ubi) * ubj + -1/2 * lbi * ubj^2) : lbj = lbi and k = 1 + lbi and i = 1 + ubj and j = ubj and lbi >= 0 and ubi < N and lbi < ubj < ubi and ubj <= 2 + lbi }
 Trahrhe Expression :
-    (1 + lbj)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi < N and lbi < ubj < ubi and ubj <= 2 + lbi }
 
@@ -1991,7 +1991,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 - lbi - 1/2 * lbi^2 + 1/2 * lbi^3) + (2 - 1/2 * lbi - lbi^2) * ubi + (1 + 1/2 * lbi) * ubi^2) : lbj = lbi and ubj = ubi and k = 1 + lbi and i = ubi and j = ubi and lbi >= 0 and 3 + lbi <= ubi < N }
 Trahrhe Expression :
-    (1 + lbj)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and ubj = ubi and k = 1 + lbi and lbi >= 0 and 3 + lbi <= ubi < N }
 
@@ -2004,7 +2004,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (9 + 6 * lbi) : ubi = 2 + lbi and lbj = lbi and ubj = 2 + lbi and k = 1 + lbi and i = 2 + lbi and j = 2 + lbi and 0 <= lbi <= -3 + N }
 Trahrhe Expression :
-    (-1 + ubi)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 2 + lbi and lbj = lbi and ubj = 2 + lbi and k = 1 + lbi and 0 <= lbi <= -3 + N }
 
@@ -2017,7 +2017,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi^2) + ubi) + (-2 + 3/2 * lbi - 1/2 * lbi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((2 + ubi) + (-1/2 + ubi) * lbj) * ubj + -1/2 * lbj * ubj^2) : k = 1 + lbj and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj < lbi and ubj >= 2 + lbi and lbj < ubj < ubi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi < N and 0 <= lbj < lbi and 2 + lbi <= ubj < ubi }
 
@@ -2030,7 +2030,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi^2) + ubi) + (-2 + 3/2 * lbi - 1/2 * lbi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((2 + ubi) + (-1/2 + ubi) * lbj) * ubj + -1/2 * lbj * ubj^2) : k = 1 + lbj and i = 1 + ubj and j = ubj and ubi < N and 0 <= lbj < lbi and ubj >= lbi and lbj < ubj < ubi and ubj <= 1 + lbi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi < N and 0 <= lbj < lbi and lbi <= ubj < ubi and ubj <= 1 + lbi }
 
@@ -2043,7 +2043,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - lbi^2) + 2 * ubi + ubi^2) + ((-1 + 3/2 * lbi - 1/2 * lbi^2) - 1/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : ubj = ubi and k = 1 + lbj and i = ubi and j = ubi and 2 + lbi <= ubi < N and 0 <= lbj < ubi and lbj < lbi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and k = 1 + lbj and 2 + lbi <= ubi < N and 0 <= lbj < lbi }
 
@@ -2056,7 +2056,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((4 + 4 * lbi) + (-1 + 2 * lbi) * lbj - 2 * lbj^2) : ubi = 1 + lbi and ubj = 1 + lbi and k = 1 + lbj and i = 1 + lbi and j = 1 + lbi and lbi <= -2 + N and 0 <= lbj < lbi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L - (long double)lbi*(long double)lbi + 1.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + 3.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 1 + lbi and ubj = 1 + lbi and k = 1 + lbj and lbi <= -2 + N and 0 <= lbj < lbi }
 
@@ -2069,7 +2069,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - ubi) + ((-1/2 * lbi - 1/2 * lbi^2) + 2 * ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((2 - ubi) + (-1/2 + ubi) * lbj) * ubj + (1 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = 1 + ubj and j = ubj and ubi < N and 2 <= lbj <= lbi and ubj >= 2 + lbi and lbj <= ubj < ubi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj <= lbi and 2 + lbi <= ubj < ubi and 0 < k < lbj }
 
@@ -2082,7 +2082,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - ubi) + ((-1/2 * lbi - 1/2 * lbi^2) + 2 * ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((2 - ubi) + (-1/2 + ubi) * lbj) * ubj + (1 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = 1 + ubj and j = ubj and ubi < N and 2 <= lbj <= lbi and ubj >= lbi and lbj <= ubj < ubi and ubj <= 1 + lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj <= lbi and lbi <= ubj < ubi and ubj <= 1 + lbi and 0 < k < lbj }
 
@@ -2095,7 +2095,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : ubj = ubi and k = -1 + lbj and i = ubi and j = ubi and 2 + lbi <= ubi < N and 2 <= lbj <= ubi and lbj <= lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and 2 + lbi <= ubi < N and lbj <= lbi and 0 < k < lbj }
 
@@ -2108,7 +2108,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((3 + 2 * lbi) * lbj - 2 * lbj^2) : ubi = 1 + lbi and ubj = 1 + lbi and k = -1 + lbj and i = 1 + lbi and j = 1 + lbi and lbi <= -2 + N and 2 <= lbj <= lbi }
 Trahrhe Expression :
-    -((2*pc+2*lbj-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)lbi*(long double)lbj + 1.0L/2.0L*(long double)ubj - (long double)lbj*(long double)ubj + 1.0L/2.0L*(long double)ubj*(long double)ubj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 1 + lbi and ubj = 1 + lbi and lbi <= -2 + N and lbj <= lbi and 0 < k < lbj }
 
@@ -2121,7 +2121,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - 1/2 * lbi - 1/2 * lbi^2) + ((-1 + 1/2 * lbi - 1/2 * lbi^2) + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (5/2 + (-1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = 1 + ubj and j = ubj and ubi < N and 0 < lbj <= lbi and ubj >= 2 + lbi and lbj <= ubj < ubi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L + (long double)lbi - (long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi < N and 0 < lbj <= lbi and 2 + lbi <= ubj < ubi }
 
@@ -2134,7 +2134,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - 1/2 * lbi - 1/2 * lbi^2) + ((-1 + 1/2 * lbi - 1/2 * lbi^2) + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (5/2 + (-1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = lbj and i = 1 + ubj and j = ubj and ubi < N and 0 < lbj <= lbi and ubj >= lbi and lbj <= ubj < ubi and ubj <= 1 + lbi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L + (long double)lbi - (long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi < N and 0 < lbj <= lbi and lbi <= ubj < ubi and ubj <= 1 + lbi }
 
@@ -2147,7 +2147,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((1/2 * lbi - 1/2 * lbi^2) + 1/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : ubj = ubi and k = lbj and i = ubi and j = ubi and 2 + lbi <= ubi < N and 0 < lbj <= ubi and lbj <= lbi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L + (long double)lbi - (long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubj = ubi and k = lbj and 2 + lbi <= ubi < N and 0 < lbj <= lbi }
 
@@ -2160,7 +2160,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((3 + 2 * lbi) + (1 + 2 * lbi) * lbj - 2 * lbj^2) : ubi = 1 + lbi and ubj = 1 + lbi and k = lbj and i = 1 + lbi and j = 1 + lbi and lbi <= -2 + N and 0 < lbj <= lbi }
 Trahrhe Expression :
-    (lbj)
+    k such that (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 1.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj - 1.0L/2.0L*(long double)lbj*(long double)ubj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi = 1 + lbi and ubj = 1 + lbi and k = lbj and lbi <= -2 + N and 0 < lbj <= lbi }
 
@@ -2173,7 +2173,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((3/2 * lbi + 1/2 * lbi^2) - ubi) + ((1 - 3/2 * lbi - 1/2 * lbi^2) + 2 * ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((-1/2 - ubi) + (1/2 + ubi) * lbj) * ubj + (1/2 - 1/2 * lbj) * ubj^2) : k = -1 + lbj and i = lbi and j = lbi and ubi < N and 2 <= lbj <= lbi and lbi <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi-2))
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi < N and lbj <= lbi and lbi <= ubj <= ubi and 0 < k < lbj }
 
@@ -2186,7 +2186,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + lbi) + ((-1/2 * lbi - 1/2 * lbi^2) + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (1/2 + ubi) * lbj * ubj + -1/2 * lbj * ubj^2) : k = lbj and i = lbi and j = lbi and ubi < N and 0 < lbj <= lbi and lbi <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2*lbj-2)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi))
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi < N and 0 < lbj <= lbi and lbi <= ubj <= ubi }
 
@@ -2199,7 +2199,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 + 1/2 * lbi - 1/2 * lbi^2) + ubi) + (-1 + 1/2 * lbi - 1/2 * lbi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((1/2 + ubi) + (1/2 + ubi) * lbj) * ubj + (-1/2 - 1/2 * lbj) * ubj^2) : k = 1 + lbj and i = lbi and j = lbi and ubi < N and 0 <= lbj < lbi and lbi <= ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2*lbj-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi))
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi < N and 0 <= lbj < lbi and lbi <= ubj <= ubi }
 
@@ -2212,7 +2212,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - 1/2 * lbi - lbi^2 + 1/2 * lbi^3) + (1 - lbi^2) * ubi) + ((1/2 + 1/2 * lbi) + (1 + lbi) * ubi) * ubj + (-1/2 - 1/2 * lbi) * ubj^2) : lbj = lbi and k = 1 + lbi and i = 1 + lbi and j = 1 + lbi and lbi >= 0 and ubi < N and lbi < ubj <= ubi }
 Trahrhe Expression :
-    -((2*pc-2*lbi-4)/(ubj^2+(-(2*ubi)-1)*ubj+(2*lbj-2)*ubi+(2-2*lbi)*lbj+lbi^2+lbi))
+    k such that (2.0L + (long double)lbj) + (-1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubj + (long double)ubi*(long double)ubj - 1.0L/2.0L*(long double)ubj*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi < N and lbi < ubj <= ubi }
 
@@ -2225,7 +2225,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 2 * ubi + ubi^2) + (-1 - 1/2 * ubi + 1/2 * ubi^2) * lbj + (-1/2 - ubi) * lbj^2 + 1/2 * lbj^3) : k = 1 + lbj and i = ubi and j = ubi and lbi >= 0 and lbi < lbj <= -2 + ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and lbi < lbj <= -2 + ubi and ubi < ubj < N }
 
@@ -2238,7 +2238,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 3/2 * ubi + 1/2 * ubi^2) * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) : k = -1 + lbj and i = ubi and j = ubi and lbi >= 0 and lbj > lbi and 2 <= lbj < ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-4)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (2.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N and 0 < k < lbj }
 
@@ -2251,7 +2251,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 3/2 * ubi + 1/2 * ubi^2) + (-1/2 + 1/2 * ubi + 1/2 * ubi^2) * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) : k = lbj and i = ubi and j = ubi and lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L - 3.0L/2.0L*(long double)lbj + 3.0L/2.0L*(long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (5.0L/2.0L - (long double)lbj)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N }
 
@@ -2264,7 +2264,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((-3/2 * ubi - 1/2 * ubi^2) + (5/2 + 5/2 * ubi + 1/2 * ubi^2) * lbj + (-2 - ubi) * lbj^2 + 1/2 * lbj^3) : k = -1 + lbj and i = lbj and j = lbj and lbi >= 0 and lbj > lbi and 2 <= lbj <= ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (1.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N and 0 < k < lbj }
 
@@ -2277,7 +2277,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (1 + (1 + 3/2 * ubi + 1/2 * ubi^2) * lbj + (-3/2 - ubi) * lbj^2 + 1/2 * lbj^3) : k = lbj and i = lbj and j = lbj and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (1.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi >= 0 and lbi < lbj <= ubi and ubi < ubj < N }
 
@@ -2290,7 +2290,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 + 3/2 * ubi + 1/2 * ubi^2) + (-1/2 + 1/2 * ubi + 1/2 * ubi^2) * lbj + (-1 - ubi) * lbj^2 + 1/2 * lbj^3) : k = 1 + lbj and i = 1 + lbj and j = 1 + lbj and lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+lbj^2-3*lbj+2)
+    k such that (1.0L) + (1.0L + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 3.0L/2.0L*(long double)lbj - (long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)lbj*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi >= 0 and lbi < lbj < ubi and ubi < ubj < N }
 
@@ -2303,7 +2303,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 - lbi - 1/2 * lbi^2 + 1/2 * lbi^3) + (2 - 1/2 * lbi - lbi^2) * ubi + (1 + 1/2 * lbi) * ubi^2) : lbj = lbi and k = 1 + lbi and i = ubi and j = ubi and lbi >= 0 and ubi >= 2 + lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (1 + lbj)
+    lbi + 1
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi >= 2 + lbi and ubi < ubj < N }
 
@@ -2316,7 +2316,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - lbi^2) + 2 * ubi + ubi^2) + ((-1 + 3/2 * lbi - 1/2 * lbi^2) - 1/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = 1 + lbj and i = ubi and j = ubi and ubi > lbi and 0 <= lbj < ubi and lbj < lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - 2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi > lbi and 0 <= lbj < lbi and ubi < ubj < N }
 
@@ -2329,7 +2329,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = -1 + lbj and i = ubi and j = ubi and ubi > lbi and 2 <= lbj <= ubi and lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc+2*lbj-2*lbi-4)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi+2)
+    k such that (2.0L + (long double)lbi - (long double)lbj) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi > lbi and lbj <= lbi and ubi < ubj < N and 0 < k < lbj }
 
@@ -2342,7 +2342,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((1/2 * lbi - 1/2 * lbi^2) + 1/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = lbj and i = ubi and j = ubi and ubi > lbi and 0 < lbj <= ubi and lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L + (long double)lbi - (long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)lbj + 3.0L/2.0L*(long double)ubi*(long double)lbj + 1.0L/2.0L*(long double)ubi*(long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi > lbi and 0 < lbj <= lbi and ubi < ubj < N }
 
@@ -2355,7 +2355,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((3/2 * lbi + 1/2 * lbi^2) - 3/2 * ubi - 1/2 * ubi^2) + ((1 - 3/2 * lbi - 1/2 * lbi^2) + 5/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = -1 + lbj and i = lbi and j = lbi and ubi >= lbi and 2 <= lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi+2)
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi >= lbi and lbj <= lbi and ubi < ubj < N and 0 < k < lbj }
 
@@ -2368,7 +2368,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + lbi) + ((-1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = lbj and i = lbi and j = lbi and ubi >= lbi and 0 < lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2*lbj-2)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi)
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and ubi >= lbi and 0 < lbj <= lbi and ubi < ubj < N }
 
@@ -2381,7 +2381,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + 1/2 * lbi - 1/2 * lbi^2) + 3/2 * ubi + 1/2 * ubi^2) + ((-1 + 1/2 * lbi - 1/2 * lbi^2) + 1/2 * ubi + 1/2 * ubi^2) * lbj + ((-1 + lbi) - ubi) * lbj^2) : k = 1 + lbj and i = lbi and j = lbi and ubi >= lbi and 0 <= lbj < lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2*lbj-4)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi)
+    k such that (1.0L) + (1.0L - 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and ubi >= lbi and 0 <= lbj < lbi and ubi < ubj < N }
 
@@ -2394,7 +2394,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((2 - 1/2 * lbi - lbi^2 + 1/2 * lbi^3) + (3/2 + 1/2 * lbi - lbi^2) * ubi + (1/2 + 1/2 * lbi) * ubi^2) : lbj = lbi and k = 1 + lbi and i = 1 + lbi and j = 1 + lbi and lbi >= 0 and ubi > lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (2*pc-2*lbi-4)/(ubi^2+(3-2*lbj)*ubi+(2*lbi-2)*lbj-lbi^2-lbi)
+    k such that (2.0L + (long double)lbj) + (-1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbj = lbi and k = 1 + lbi and lbi >= 0 and ubi > lbi and ubi < ubj < N }
 
@@ -2407,7 +2407,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi) + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((1 - lbi) + ubi) * lbj * ubj) : k = -1 + lbj and i = ubi and j = ubj and lbi < ubi < N and lbj >= 2 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    -((ubj-pc-lbj+2)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi+1))
+    k such that (2.0L - (long double)lbj + (long double)ubj) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi < ubi < N and lbj <= ubj < lbi and 0 < k < lbj }
 
@@ -2420,7 +2420,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj^2) + (((1 - lbi) + ubi) + ((1 - lbi) + ubi) * lbj) * ubj) : k = lbj and i = ubi and j = ubj and lbi < ubi < N and lbj > 0 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    (lbj)
+    k such that (2.0L - (long double)lbj - (long double)lbi*(long double)lbj + (long double)ubi*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + (long double)ubj + (long double)lbj*(long double)ubj - (long double)lbi*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi < ubi < N and lbj > 0 and lbj <= ubj < lbi }
 
@@ -2433,7 +2433,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi) + ubi) + ((-1 + lbi) - ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (((2 - 2 * lbi) + 2 * ubi) + ((1 - lbi) + ubi) * lbj) * ubj) : k = 1 + lbj and i = ubi and j = ubj and lbi < ubi < N and lbj >= 0 and lbj < ubj < lbi }
 Trahrhe Expression :
-    (1 + lbj)
+    k such that (1.0L - (long double)lbi + (long double)ubi - 2.0L*(long double)lbj - (long double)lbj*(long double)lbj + (long double)lbi*(long double)lbj*(long double)lbj - (long double)ubi*(long double)lbj*(long double)lbj + 2.0L*(long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj + (long double)lbj*(long double)ubj - (long double)lbi*(long double)lbj*(long double)ubj + (long double)ubi*(long double)lbj*(long double)ubj) + (1.0L)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi < ubi < N and lbj >= 0 and lbj < ubj < lbi }
 
@@ -2446,7 +2446,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((lbi - ubi) + ((1 - 2 * lbi) + 2 * ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + ((lbi - ubi) + ((1 - lbi) + ubi) * lbj) * ubj) : k = -1 + lbj and i = lbi and j = ubj and lbi <= ubi < N and lbj >= 2 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    (pc-1)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi+1)
+    k such that (1.0L) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi <= ubi < N and lbj <= ubj < lbi and 0 < k < lbj }
 
@@ -2459,7 +2459,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + (-lbi + ubi) * lbj + ((-1 + lbi) - ubi) * lbj^2) + (1 + ((1 - lbi) + ubi) * lbj) * ubj) : k = lbj and i = lbi and j = ubj and lbi <= ubi < N and lbj > 0 and lbj <= ubj < lbi }
 Trahrhe Expression :
-    (pc-lbj-1)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi)
+    k such that (1.0L) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = lbj and lbi <= ubi < N and lbj > 0 and lbj <= ubj < lbi }
 
@@ -2472,7 +2472,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((((1 - lbi) + ubi) - lbj + ((-1 + lbi) - ubi) * lbj^2) + (((2 - lbi) + ubi) + ((1 - lbi) + ubi) * lbj) * ubj) : k = 1 + lbj and i = lbi and j = ubj and lbi <= ubi < N and lbj >= 0 and lbj < ubj < lbi }
 Trahrhe Expression :
-    (pc-lbj-2)/((ubi-lbi+1)*ubj+(1-lbj)*ubi+(lbi-1)*lbj-lbi)
+    k such that (1.0L) + (1.0L - (long double)lbi + (long double)ubi - (long double)lbj + (long double)lbi*(long double)lbj - (long double)ubi*(long double)lbj + (long double)ubj - (long double)lbi*(long double)ubj + (long double)ubi*(long double)ubj)*k = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbj and lbi <= ubi < N and lbj >= 0 and lbj < ubj < lbi }
 
@@ -2485,7 +2485,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((11/6 * ubi + ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) : k = -1 + ubi and i = ubi and j = ubi and lbi >= 0 and lbi < lbj <= -3 + ubi and ubi < ubj < N }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+108*lbj^3-1134*lbj^2-1242*lbj+4536)*ubi^3+(-(1944*pc)+243*lbj^4+1134*lbj^3-2511*lbj^2-3402*lbj+9099)*ubi^2+((972*lbj^2+972*lbj-3564)*pc-324*lbj^5+162*lbj^4+2484*lbj^3-3888*lbj^2-5886*lbj+10692)*ubi+972*pc^2+(-(648*lbj^3)+972*lbj^2+1620*lbj-5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+(3*ubi^2+12*ubi+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+108*lbj^3-1134*lbj^2-1242*lbj+4536)*ubi^3+(-(1944*pc)+243*lbj^4+1134*lbj^3-2511*lbj^2-3402*lbj+9099)*ubi^2+((972*lbj^2+972*lbj-3564)*pc-324*lbj^5+162*lbj^4+2484*lbj^3-3888*lbj^2-5886*lbj+10692)*ubi+972*pc^2+(-(648*lbj^3)+972*lbj^2+1620*lbj-5832)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2754*lbj^3-2241*lbj^2-4860*lbj+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbj > lbi and ubi < ubj < N and 2 + lbj <= k < ubi }
 
@@ -2498,7 +2498,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> ((1 + 11/6 * ubi + ubi^2 + 1/6 * ubi^3) + (-5/6 - 1/2 * ubi) * lbj + (-1/2 - 1/2 * ubi) * lbj^2 + 1/3 * lbj^3) : k = ubi and i = ubi and j = ubi and lbi >= 0 and lbi < lbj <= -2 + ubi and ubi < ubj < N }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+108*lbj^3-1134*lbj^2-1242*lbj+4212)*ubi^3+(-(1944*pc)+243*lbj^4+1134*lbj^3-2511*lbj^2-3402*lbj+7155)*ubi^2+((972*lbj^2+972*lbj-3564)*pc-324*lbj^5+162*lbj^4+2484*lbj^3-2916*lbj^2-4914*lbj+7128)*ubi+972*pc^2+(-(648*lbj^3)+972*lbj^2+1620*lbj-3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+6))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+(3*ubi^2+12*ubi+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+108*lbj^3-1134*lbj^2-1242*lbj+4212)*ubi^3+(-(1944*pc)+243*lbj^4+1134*lbj^3-2511*lbj^2-3402*lbj+7155)*ubi^2+((972*lbj^2+972*lbj-3564)*pc-324*lbj^5+162*lbj^4+2484*lbj^3-2916*lbj^2-4914*lbj+7128)*ubi+972*pc^2+(-(648*lbj^3)+972*lbj^2+1620*lbj-3888)*pc+108*lbj^6-324*lbj^5-297*lbj^4+2106*lbj^3-1269*lbj^2-3240*lbj+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(2*lbj^3+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-5)*lbj-6*pc+6))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (1.0L - 5.0L/6.0L*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj + 1.0L/3.0L*(long double)lbj*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : lbi >= 0 and lbj > lbi and ubi < ubj < N and 2 + lbj <= k <= ubi }
 
@@ -2511,7 +2511,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((-1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + 11/6 * ubi + ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = -1 + ubi and i = ubi and j = ubi and ubi >= 3 + lbi and 0 <= lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+(162*lbi-1134)*lbj^2+(162*lbi-1134)*lbj-54*lbi^3-162*lbi^2-108*lbi+4536)*ubi^3+(-(1944*pc)+243*lbj^4+486*lbj^3+(972*lbi-2511)*lbj^2+(972*lbi-2754)*lbj-324*lbi^3-972*lbi^2-648*lbi+9099)*ubi^2+((972*lbj^2+972*lbj-3564)*pc+(486-486*lbi)*lbj^4+(972-972*lbi)*lbj^3+(162*lbi^3+486*lbi^2+1620*lbi-4212)*lbj^2+(162*lbi^3+486*lbi^2+2106*lbi-4698)*lbj-594*lbi^3-1782*lbi^2-1188*lbi+10692)*ubi+972*pc^2+((972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5832)*pc+(243*lbi^2-486*lbi+243)*lbj^4+(486*lbi^2-972*lbi+486)*lbj^3+(-(162*lbi^4)-324*lbi^3+405*lbi^2+2754*lbi-2673)*lbj^2+(-(162*lbi^4)-324*lbi^3+162*lbi^2+3240*lbi-2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+(3*ubi^2+12*ubi+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+(162*lbi-1134)*lbj^2+(162*lbi-1134)*lbj-54*lbi^3-162*lbi^2-108*lbi+4536)*ubi^3+(-(1944*pc)+243*lbj^4+486*lbj^3+(972*lbi-2511)*lbj^2+(972*lbi-2754)*lbj-324*lbi^3-972*lbi^2-648*lbi+9099)*ubi^2+((972*lbj^2+972*lbj-3564)*pc+(486-486*lbi)*lbj^4+(972-972*lbi)*lbj^3+(162*lbi^3+486*lbi^2+1620*lbi-4212)*lbj^2+(162*lbi^3+486*lbi^2+2106*lbi-4698)*lbj-594*lbi^3-1782*lbi^2-1188*lbi+10692)*ubi+972*pc^2+((972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-5832)*pc+(243*lbi^2-486*lbi+243)*lbj^4+(486*lbi^2-972*lbi+486)*lbj^3+(-(162*lbi^4)-324*lbi^3+405*lbi^2+2754*lbi-2673)*lbj^2+(-(162*lbi^4)-324*lbi^3+162*lbi^2+3240*lbi-2916)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-648*lbi^3-2808*lbi^2-1944*lbi+8744)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+12))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (2.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : 0 <= lbj <= lbi and ubi < ubj < N and 2 + lbi <= k < ubi }
 
@@ -2524,7 +2524,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/3 * lbi - 1/2 * lbi^2 - 1/6 * lbi^3) + 11/6 * ubi + ubi^2 + 1/6 * ubi^3) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = ubi and i = ubi and j = ubi and ubi >= 2 + lbi and 0 <= lbj <= lbi and ubi < ubj < N }
 Trahrhe Expression :
-    ((sqrt(3)*%i)/2+(-1)/2)*(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+(162*lbi-1134)*lbj^2+(162*lbi-1134)*lbj-54*lbi^3-162*lbi^2-108*lbi+4212)*ubi^3+(-(1944*pc)+243*lbj^4+486*lbj^3+(972*lbi-2511)*lbj^2+(972*lbi-2754)*lbj-324*lbi^3-972*lbi^2-648*lbi+7155)*ubi^2+((972*lbj^2+972*lbj-3564)*pc+(486-486*lbi)*lbj^4+(972-972*lbi)*lbj^3+(162*lbi^3+486*lbi^2+1620*lbi-3240)*lbj^2+(162*lbi^3+486*lbi^2+2106*lbi-3726)*lbj-594*lbi^3-1782*lbi^2-1188*lbi+7128)*ubi+972*pc^2+((972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-3888)*pc+(243*lbi^2-486*lbi+243)*lbj^4+(486*lbi^2-972*lbi+486)*lbj^3+(-(162*lbi^4)-324*lbi^3+405*lbi^2+1782*lbi-1701)*lbj^2+(-(162*lbi^4)-324*lbi^3+162*lbi^2+2268*lbi-1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+6))/6)^(1/3)-(((-1*(-(3*ubi)-6)^2)/9+(3*ubi^2+12*ubi+11)/3)*(-1/2-(sqrt(3)*%i)/2))/(sqrt(27*ubi^6+324*ubi^5+(-(162*lbj^2)-162*lbj+1566)*ubi^4+(-(324*pc)+(162*lbi-1134)*lbj^2+(162*lbi-1134)*lbj-54*lbi^3-162*lbi^2-108*lbi+4212)*ubi^3+(-(1944*pc)+243*lbj^4+486*lbj^3+(972*lbi-2511)*lbj^2+(972*lbi-2754)*lbj-324*lbi^3-972*lbi^2-648*lbi+7155)*ubi^2+((972*lbj^2+972*lbj-3564)*pc+(486-486*lbi)*lbj^4+(972-972*lbi)*lbj^3+(162*lbi^3+486*lbi^2+1620*lbi-3240)*lbj^2+(162*lbi^3+486*lbi^2+2106*lbi-3726)*lbj-594*lbi^3-1782*lbi^2-1188*lbi+7128)*ubi+972*pc^2+((972-972*lbi)*lbj^2+(972-972*lbi)*lbj+324*lbi^3+972*lbi^2+648*lbi-3888)*pc+(243*lbi^2-486*lbi+243)*lbj^4+(486*lbi^2-972*lbi+486)*lbj^3+(-(162*lbi^4)-324*lbi^3+405*lbi^2+1782*lbi-1701)*lbj^2+(-(162*lbi^4)-324*lbi^3+162*lbi^2+2268*lbi-1944)*lbj+27*lbi^6+162*lbi^5+351*lbi^4-324*lbi^3-1836*lbi^2-1296*lbi+3884)/(2*3^(3/2))+(-1*(-(3*ubi)-6)^3)/27+((-(3*ubi)-6)*(3*ubi^2+12*ubi+11)-3*(-lbi^3-3*lbi^2+(3*lbj^2+3*lbj-2)*lbi+(-(3*ubi)-3)*lbj^2+(-(3*ubi)-3)*lbj-6*pc+6))/6)^(1/3)+(-1*(-(3*ubi)-6))/3
+    k such that (1.0L - 1.0L/3.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi - 1.0L/6.0L*(long double)lbi*(long double)lbi*(long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (11.0L/6.0L + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L - 1.0L/2.0L*(long double)ubi)*k^2 + (1.0L/6.0L)*k^3 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : 0 <= lbj <= lbi and ubi < ubj < N and 2 + lbi <= k <= ubi }
 
@@ -2537,7 +2537,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - 1/2 * lbi - 1/2 * lbi^2) + (2 - 1/2 * lbi^2) * ubi + (1 + 1/2 * lbi) * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = 1 + lbi and i = ubi and j = ubi and ubi >= 2 + lbi and 0 <= lbj < lbi and ubi < ubj < N }
 Trahrhe Expression :
-    (1 + lbi)
+    k such that (1.0L - 3.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 3.0L/2.0L*(long double)ubi + (long double)lbi*(long double)ubi - 1.0L/2.0L*(long double)lbi*(long double)lbi*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi + 1.0L/2.0L*(long double)lbi*(long double)ubi*(long double)ubi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbi)*k + (1.0L/2.0L)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi >= 2 + lbi and 0 <= lbj < lbi and ubi < ubj < N }
 
@@ -2550,7 +2550,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 - lbi^2) + (3/2 + lbi - 1/2 * lbi^2) * ubi + (1/2 + 1/2 * lbi) * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = lbi and i = ubi and j = ubi and ubi > lbi and 0 <= lbj <= -2 + lbi and ubi < ubj < N }
 Trahrhe Expression :
-    -((sqrt(ubi^4+8*ubi^3+(-(4*lbj^2)-4*lbj-2*lbi^2-4*lbi+18)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-8*lbi^2-8*lbi+24)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)-ubi^2-4*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (2.0L + (long double)lbi - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (1.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi > lbi and lbj >= 0 and ubi < ubj < N and 2 + lbj <= k <= lbi }
 
@@ -2563,7 +2563,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((1 + 3/2 * lbi - 3/2 * lbi^2) + (2 * lbi - 1/2 * lbi^2) * ubi + 1/2 * lbi * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = lbi and i = lbi and j = lbi and ubi >= lbi and 0 <= lbj <= -2 + lbi and ubi < ubj < N }
 Trahrhe Expression :
-    -((sqrt(ubi^4+8*ubi^3+(-(4*lbj^2)-4*lbj-2*lbi^2-4*lbi+22)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-8*lbi^2-16*lbi+32)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-2*lbi^2-20*lbi+17)-ubi^2-4*ubi+lbi^2+2*lbi-3)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : ubi >= lbi and lbj >= 0 and ubi < ubj < N and 2 + lbj <= k <= lbi }
 
@@ -2576,7 +2576,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, lbi, ubi, lbj, ubj] -> { [k, i, j] -> (((2 - lbi^2) + (3/2 + lbi - 1/2 * lbi^2) * ubi + (1/2 + 1/2 * lbi) * ubi^2) + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj + ((-1/2 + 1/2 * lbi) - 1/2 * ubi) * lbj^2) : k = 1 + lbi and i = 1 + lbi and j = 1 + lbi and ubi > lbi and 0 <= lbj < lbi and ubi < ubj < N }
 Trahrhe Expression :
-    -((sqrt(ubi^4+8*ubi^3+(-(4*lbj^2)-4*lbj-2*lbi^2-4*lbi+18)*ubi^2+(-(8*pc)+(8*lbi-8)*lbj^2+(8*lbi-8)*lbj-8*lbi^2-8*lbi+24)*ubi+(8*lbi-8)*pc+(-(4*lbi^2)+8*lbi-4)*lbj^2+(-(4*lbi^2)+8*lbi-4)*lbj+lbi^4+4*lbi^3-6*lbi^2-12*lbi+17)-ubi^2-4*ubi+lbi^2+2*lbi-1)/(2*ubi-2*lbi+2))
+    k such that (1.0L - 1.0L/2.0L*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj - 1.0L/2.0L*(long double)lbj*(long double)lbj + 1.0L/2.0L*(long double)lbi*(long double)lbj*(long double)lbj - 1.0L/2.0L*(long double)ubi*(long double)lbj*(long double)lbj) + (3.0L/2.0L - (long double)lbi - 1.0L/2.0L*(long double)lbi*(long double)lbi + 2.0L*(long double)ubi + 1.0L/2.0L*(long double)ubi*(long double)ubi)*k + (-1.0L/2.0L + 1.0L/2.0L*(long double)lbi - 1.0L/2.0L*(long double)ubi)*k^2 = pc
 Valid if :
     [N, lbi, ubi, lbj, ubj, k] -> {  : k = 1 + lbi and ubi > lbi and 0 <= lbj < lbi and ubi < ubj < N }
 

@@ -2,7 +2,7 @@
 # trahrhe test suite
 #
 # Every domain is declared once with trahrhe_test_domain(). For each of its
-# modes (tN = `-tN`, a trailing `n` adds `-n`, i.e. no dichotomy / maxima):
+# modes (tN = `-tN`, a trailing `n` adds `-n`, i.e. closed forms):
 #
 #   golden-<domain>-<mode>  : `-p` output and generated header are compared to
 #                             the reference files in test/golden/ (regenerate
@@ -17,7 +17,7 @@
 #
 # FAIL_MODES are modes the CLI must reject with a clean error.
 #
-# Labels: golden, rank, memcheck, error, api. e.g. `ctest -LE memcheck`.
+# Labels: golden, rank, memcheck, error, api, unit. e.g. `ctest -LE memcheck`.
 # ##############################################################################
 
 set(TRAHRHE_TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR})
@@ -262,6 +262,18 @@ if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
 endif()
 
 # ##############################################################################
+# Unit tests of internal code
+# ##############################################################################
+# root finder copied into the generated headers (closed forms, -n)
+add_executable(trahrhe-test-real-roots solver/test_real_roots.c)
+target_include_directories(trahrhe-test-real-roots
+                           PRIVATE ${PROJECT_SOURCE_DIR}/lib)
+target_compile_options(trahrhe-test-real-roots PRIVATE ${TRAHRHE_WARNING_FLAGS})
+target_link_libraries(trahrhe-test-real-roots m)
+add_test(NAME unit-real-roots COMMAND trahrhe-test-real-roots)
+set_tests_properties(unit-real-roots PROPERTIES LABELS unit)
+
+# ##############################################################################
 # CLI options
 # ##############################################################################
 function(trahrhe_test_header name)
@@ -300,19 +312,6 @@ trahrhe_test_error(gen-header-level-too-low ARGS "-q --domain '${_tri3}' --gen-h
                    REGEX "not a valid number")
 trahrhe_test_error(gen-header-level-too-deep ARGS "-q -g -o /dev/null -t3 --gen-header-level 7 --domain '${_tri3}'")
 trahrhe_test_error(empty-tile ARGS "-q --domain '${_tri3}' --tile=" REGEX "not a valid number")
-
-# maxima is run without a shell; a missing or failing maxima is an error
-foreach(fake IN ITEMS /nonexistent/maxima false)
-  string(MAKE_C_IDENTIFIER "${fake}" fake_id)
-  add_test(
-    NAME error-maxima-${fake_id}
-    COMMAND
-      ${CMAKE_COMMAND} -E env TRAHRHE_MAXIMA=${fake} ${CMAKE_COMMAND}
-      -DCLI=$<TARGET_FILE:trahrhe-cli>
-      "-DARGS=-q -g -o /dev/null -n --domain '${_tri3}'" -P
-      ${TRAHRHE_TEST_DIR}/cmake/run_expect_error.cmake)
-  set_tests_properties(error-maxima-${fake_id} PROPERTIES LABELS error)
-endforeach()
 
 # ##############################################################################
 # CMake package: install and use it from another project

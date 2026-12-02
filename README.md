@@ -17,8 +17,7 @@ Requirements:
 
 - `barvinok`, see [https://barvinok.sourceforge.io/](https://barvinok.sourceforge.io/) (brings `isl`)
 - `NTL` and `GMP`
-- `cmake`, `bison`, `flex`, `pkg-config`, a C23 compiler
-- `maxima`, solver used to compute exact trahrhe expressions (`-n`), at runtime
+- `cmake`, `pkg-config`, a C23 compiler
 
 With Nix, `nix develop` opens a shell with every dependency (barvinok is built
 from source the first time), `nix build` builds the CLI and `nix flake check`
@@ -35,7 +34,7 @@ cmake --install . --prefix /your/install/path
 
 ## Docker
 
-Each release is published as a Docker image (CLI and maxima included) in the
+Each release is published as a Docker image (the CLI) in the
 GitLab container registry, tagged `X.Y.Z`, `X.Y` and `latest`. The working
 directory is `/work`: mount the current directory there to read and write files.
 
@@ -142,11 +141,14 @@ several kinds, selectable with `ctest -L <label>`:
 - `error`: invalid inputs must fail with an error code, never crash.
 - `cli`: command line options (`--gen-header-level`, ...).
 - `api`: the library API ([test/api/test_api.c](test/api/test_api.c)).
+- `unit`: internal code, e.g. the root finder copied into the generated
+  headers ([test/solver/](test/solver/)).
 - `memcheck`: CLI and API under valgrind.
 
-With `-n`, each generated `trahrhe_x` first evaluates the closed form computed
-with maxima, checks it exactly against the ranking polynomial and falls back to
-the dichotomic search when it is wrong or missing. Define
+With `-n`, each generated `trahrhe_x` first evaluates the closed form (the
+root of the ranking polynomial, see [lib/trahrhe/solver/](lib/trahrhe/solver/)),
+checks it exactly against the ranking polynomial and falls back to the
+dichotomic search when it is wrong or missing. Define
 `TRAHRHE_FALLBACK(name)` before including the header to trace those fallbacks;
 the rank tests print their count, and modes listed in `EXACT_CLOSED_FORM` must
 have none.

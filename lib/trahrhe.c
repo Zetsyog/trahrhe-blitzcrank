@@ -30,6 +30,7 @@
 
 #include <trahrhe/legacy/codegen.h>
 #include <trahrhe/legacy/math.h>
+#include <trahrhe/solver/solve.h>
 
 /* Drop every result computed from the input domain and the options */
 static void trahrhe_context_clear_cache(trahrhe_context_t *context) {
@@ -270,17 +271,15 @@ trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context) {
 	bool error = false;
 	if (context->tile_level == 0) {
 		for (size_t i = 0; i < ndim && !error; i++) {
-			expr_list->exprs[i] =
-				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(context->input_domain), ranking_polynomials[0],
-					i, context->tile_level, &error);
+			expr_list->exprs[i] = trahrhe_solve_ranking(
+				isl_set_copy(context->input_domain), ranking_polynomials[0], i,
+				context->tile_level, &error);
 		}
 	} else {
 		for (size_t i = 0; i < context->tile_level && !error; i++) {
-			expr_list->exprs[i] =
-				transform_ranking_polynomials_into_trahrhe_expressions(
-					isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
-					context->tile_level, &error);
+			expr_list->exprs[i] = trahrhe_solve_ranking(
+				isl_set_copy(tiling_set[i]), ranking_polynomials[i], 0,
+				context->tile_level, &error);
 		}
 	}
 

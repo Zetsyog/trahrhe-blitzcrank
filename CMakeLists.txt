@@ -81,8 +81,6 @@ endif()
 # ##############################################################################
 # Dependencies
 # ##############################################################################
-find_package(BISON REQUIRED)
-find_package(FLEX REQUIRED)
 # A parent project may provide barvinok::barvinok itself (e.g. built in-tree)
 if(NOT TARGET barvinok::barvinok)
   find_package(NTL REQUIRED)

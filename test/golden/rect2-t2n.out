@@ -73,7 +73,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M] -> { [i, j] -> N * M : i = -1 + N and j = -1 + M and N >= 2 and M > 0 }
 Trahrhe Expression :
-    (pc-1)/M
+    i such that (1.0L) + ((long double)M)*i = pc
 Valid if :
     [N, M, i] -> {  : M > 0 and 0 < i < N }
 
@@ -101,7 +101,7 @@ First rank (rank_min <= pc) :
 Last rank (pc <= rank_max) :
     [N, M, lbi, ubi] -> { [j, i] -> ((M + -M * lbi) + M * ubi) : j = -1 + M and i = ubi and M >= 2 and lbi >= 0 and lbi <= ubi < N }
 Trahrhe Expression :
-    (pc-1)/(ubi-lbi+1)
+    j such that (1.0L) + (1.0L - (long double)lbi + (long double)ubi)*j = pc
 Valid if :
     [N, M, lbi, ubi, j] -> {  : lbi >= 0 and lbi <= ubi < N and 0 < j < M }
 

@@ -6,29 +6,31 @@ Next steps. Before changing generated code, run the whole test suite
 ## 1. Exact closed forms (`-n`) for 3D domains
 
 Since `b2354f7`, `-n` never returns a wrong index: each generated
-`trahrhe_x` checks the maxima closed form against the ranking polynomial and
-falls back to the dichotomic search when it is wrong or missing. The closed
-forms are still often wrong on 3D domains, so `-n` loses its speed advantage
-there:
+`trahrhe_x` checks its closed form against the ranking polynomial and
+falls back to the dichotomic search when it is wrong or missing. Since the
+native solver (`lib/trahrhe/solver/`, which replaced maxima) the root is
+chosen at runtime, but the closed forms are still often wrong on 3D domains,
+so `-n` loses part of its speed advantage there:
 
-| domain (test) | rank checks | fallbacks |
-|---------------|------------:|----------:|
-| `nm3 -t3n`    | 275 073     | 74 267    |
-| `tri3 -t3n`   | 59 065      | 6 970     |
-| `tri3m -t0n`  | 3 847       | 1 642     |
+| domain (test) | rank checks | fallbacks (maxima) | fallbacks (now) |
+|---------------|------------:|-------------------:|----------------:|
+| `nm3 -t0n`    | 3 847       | 1 642              | 291             |
+| `nm3 -t3n`    | 275 073     | 74 267             | 34 989          |
+| `nmax3 -t3n`  | 65 062      | 24 803             | 5 798           |
+| `tri3 -t0n`   | 949         | 223                | 12              |
+| `tri3 -t3n`   | 59 065      | 6 970              | 6 319           |
+| `tri3m -t3n`  | 21 654      | 4 289              | 1 744           |
 
 The 2D domains have none (`EXACT_CLOSED_FORM` in `test/CMakeLists.txt`).
 
-Suspected causes, all in `solve_qpolynomial` (`lib/trahrhe/legacy/math.c`):
-
-- the equation is solved per ranking piece, using the lexmin of the inner
-  dimensions *within that piece*. That point is not the first point of the
-  slice when the slice spans several pieces (off-by-one ranks, e.g.
-  `tri3 trahrhe_i(4, N=2)`).
-- the choice of the root (`correct_root_rank`) relies on the real part of the
-  roots evaluated at a single point. Cardano formulas need a consistent
-  cube-root branch.
-- some pieces cannot be solved (`nm3`: `trahrhe_k` gets no case at all).
+Remaining cause, in `trahrhe_solve_piece` (`lib/trahrhe/solver/solve.c`):
+the equation is solved per ranking piece, using the lexmin of the inner
+dimensions *within that piece*. That point is not the first point of the
+slice when the slice spans several pieces. E.g. `tri3 -t0n`, `trahrhe_i` at
+the first rank of `i`: the piece `j > 0` matches the rank range but its
+polynomial is the rank of `(i, 1, 0)`, so it returns `i - 1`, which passes
+the domain check. Also, a lexmin that is itself piecewise only keeps its
+last piece.
 
 Use `TRAHRHE_FALLBACK` / the fallback count printed by the rank tests to
 measure progress. Add a mode to `EXACT_CLOSED_FORM` once it reaches 0.
@@ -72,3 +74,37 @@ The release jobs (`release-tarball`, `release`, see `RELEASING.md`) only run
 on `vX.Y.Z` tags and have never run. On the first release, check that the
 generic package registry is enabled on gitlab.inria.fr. If it is not, link the
 `dist/` job artifacts from the release (`expire_in: never`) instead.
+
+## 6. Rewrite `lib/trahrhe/legacy/`
+
+The legacy sources were kept as-is because they work, but they should be
+rewritten, one branch per step. Each step must keep the rank checks passing
+and the goldens unchanged (or reviewed when a change of output is intended).
+
+Recurring problems:
+
+- isl objects are printed and parsed back as text (`strtok_r` on `?`/`:`,
+  `[`…`]`, "take the last piece" of a conditional lexmin, constraints added
+  through `isl_basic_set_read_from_str`). This depends on isl's printer format
+  and silently drops pieces. Use `foreach_piece`, `foreach_term`, `substitute`
+  and `add_constraint` instead.
+- unnamed param-index arithmetic (`orig_nb_param + dimension (+1)`) around
+  every `move_dims`/`project_out`
+- hand-sized buffers (`strlen(...) + 16`), `sprintf`, many separate cleanup
+  paths
+- duplication (argument lists, "no corresponding domain" code, Ehrhart/Ranking
+  variants), magic `function_type == 1 || 3`
+
+Steps:
+
+1. ~~**Solver**~~ (done in `feat/native-roots`): `solve_qpolynomial`, Maxima and
+   Maxima2Cfloat are replaced by `lib/trahrhe/solver/`, which finds the roots
+   of the univariate polynomial in C and chooses the root at runtime.
+2. **Codegen** (`legacy/codegen.c`): emit the pieces with
+   `isl_pw_*_foreach_piece` instead of splitting the printed text. The goldens
+   must stay byte-identical.
+3. **Domain transformations** (`legacy/math.c`:
+   `transform_domain_for_ranking_polynomials`,
+   `transform_domain_for_tiling_level`, `rename_constraint_var`, bound
+   helpers): rewrite them on isl objects, verified by the rank checks. Remove
+   `legacy/` afterwards.

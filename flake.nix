@@ -32,24 +32,16 @@
         };
 
         buildDeps = [ barvinok pkgs.gmp pkgs.ntl ];
-        nativeDeps = with pkgs; [ cmake pkg-config bison flex ];
+        nativeDeps = with pkgs; [ cmake pkg-config ];
 
         trahrhe = pkgs.stdenv.mkDerivation {
           pname = "trahrhe";
           version = pkgs.lib.fileContents ./VERSION;
           src = self;
           buildInputs = buildDeps;
-          nativeBuildInputs = nativeDeps ++ [ pkgs.makeWrapper ];
-          # `-n` shells out to maxima at runtime; maxima's launcher script
-          # itself needs sed and coreutils (missing in the Docker image)
-          postInstall = ''
-            wrapProgram $out/bin/trahrhe --prefix PATH : ${
-              pkgs.lib.makeBinPath [ pkgs.maxima pkgs.gnused pkgs.coreutils ]
-            }
-          '';
-          # the test suite compiles generated headers and needs maxima
+          nativeBuildInputs = nativeDeps;
+          # the test suite compiles and runs the generated headers
           doCheck = true;
-          nativeCheckInputs = [ pkgs.maxima ];
           checkPhase = ''
             runHook preCheck
             ctest --output-on-failure -j $NIX_BUILD_CORES -E '^memcheck-'
@@ -57,14 +49,13 @@
           '';
         };
         # Release image (pushed by the release-docker CI job). It holds the
-        # exact trahrhe store path that the checks test; maxima comes with the
-        # wrapper's closure (`-n`).
+        # exact trahrhe store path that the checks test.
         #   docker run --rm -v "$PWD:/work" trahrhe:X.Y.Z -d "..." -g -o out.h
         dockerImage = pkgs.dockerTools.buildLayeredImage {
           name = "trahrhe";
           tag = trahrhe.version;
           contents = [ trahrhe pkgs.bashInteractive pkgs.coreutils ];
-          # maxima writes temporary files
+          # a writable /tmp for programs run in the image
           extraCommands = ''
             mkdir -p work tmp
             chmod 1777 tmp
@@ -107,7 +98,6 @@
         devShells.default = pkgs.mkShell {
           inputsFrom = [ trahrhe ];
           packages = with pkgs; [
-            maxima
             valgrind
             gdb
             clang-tools # clang-format / clang-tidy / clangd
