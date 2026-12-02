@@ -65,14 +65,12 @@ trahrhe -d "[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 
 
 trahrhe -d "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}" -g -t3 -n
 
-# phd perf study
+# rectangle, triangle × segment, 4D stencil
 trahrhe -d "[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }" -t1
 
 trahrhe -d "[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }" -g -t3 -n
 
 trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and 2 + 2t0 <= t1 < _PB_N + 2t0 and 2 + 2t0 <= t2 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0 }"
-
-
 ```
 
 ## CMake options
@@ -81,9 +79,14 @@ trahrhe -d "[_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS and
 - `-DISL_INSTALL_PATH=<path>`: Path to the isl installation (default: `None`, i.e., use system installation)
 - `-DBUILD_CLI=OFF`: only build the library (also disables the tests)
 - `-DTRAHRHE_BUILD_TESTS=OFF`: do not register the tests
+- `-DTRAHRHE_INSTALL=OFF`: do not install the library, headers, CLI and CMake package
 - `-DTRAHRHE_SANITIZE=ON`: build everything (and the test programs) with AddressSanitizer and UndefinedBehaviorSanitizer
 - `-DTRAHRHE_TEST_MEMCHECK=OFF`: do not add the valgrind tests
 - `-DTRAHRHE_ENABLE_CLANG_TIDY=ON`: run clang-tidy (see `.clang-tidy`) while compiling
+
+When trahrhe is a subproject (`add_subdirectory` or `FetchContent`),
+`BUILD_CLI`, `TRAHRHE_BUILD_TESTS` and `TRAHRHE_INSTALL` default to `OFF`: only
+the library is built.
 
 CMake 3.21 or newer is required. Once installed, use the library from
 another CMake project with `find_package(trahrhe 7 REQUIRED)` and
