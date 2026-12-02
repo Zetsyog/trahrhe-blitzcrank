@@ -55,14 +55,14 @@ static void inverse_clear(inverse_t *inv) {
 }
 
 /* The arguments after "pc" (or "m"): the enclosing dims (no tiling) then the
- * parameters, each as ",long int x" when `typed`, ", x" otherwise. */
+ * parameters, each as ", long int x" when `typed`, ", x" otherwise. */
 static void emit_outer_args(FILE *f, const inverse_t *inv, bool typed) {
-	const char *sep = typed ? "," : ", ";
 	const char *prefix = typed ? "long int " : "";
-	trahrhe_emit_names(f, inv->set, isl_dim_set, 0, inv->nb_outer, sep, prefix,
+	trahrhe_emit_names(f, inv->set, isl_dim_set, 0, inv->nb_outer, ", ", prefix,
 					   true);
 	trahrhe_emit_names(f, inv->set, isl_dim_param, 0,
-					   isl_set_dim(inv->set, isl_dim_param), sep, prefix, true);
+					   isl_set_dim(inv->set, isl_dim_param), ", ", prefix,
+					   true);
 }
 
 /* "<ranking>(dims with main replaced by `main_value`, params)" */
@@ -107,15 +107,16 @@ static __isl_give isl_pw_aff *main_var_bound(const inverse_t *inv, bool max) {
 static int emit_main_var_bound(FILE *f, const inverse_t *inv, bool max,
 							   const char *var) {
 	isl_pw_aff *bound = main_var_bound(inv, max);
-	int rc = trahrhe_emit_assign(f, var, bound);
+	int rc = trahrhe_emit_assign(f, 1, var, bound);
 	isl_pw_aff_free(bound);
 	return rc;
 }
 
 /* Emit the assignments of the dimensions inner to the main variable to the
  * lexicographically first point of the domain where main variable == m (a
- * variable named "m" must exist in the generated code). */
-static int emit_inner_lexmin(FILE *f, const inverse_t *inv) {
+ * variable named "m" must exist in the generated code), indented by
+ * `depth`. */
+static int emit_inner_lexmin(FILE *f, const inverse_t *inv, unsigned depth) {
 	isl_size nb_param = isl_set_dim(inv->set, isl_dim_param);
 
 	/* main variable = m, m a new parameter */
@@ -146,7 +147,7 @@ static int emit_inner_lexmin(FILE *f, const inverse_t *inv) {
 		for (unsigned j = 1; j < inv->nb_var && rc == 0; j++) {
 			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(lex), j);
 			rc = trahrhe_emit_assign(
-				f, isl_set_get_dim_name(set, isl_dim_set, j), dim_min);
+				f, depth, isl_set_get_dim_name(set, isl_dim_set, j), dim_min);
 			isl_pw_aff_free(dim_min);
 		}
 		isl_set_free(lex);
@@ -158,7 +159,7 @@ static int emit_inner_lexmin(FILE *f, const inverse_t *inv) {
 											   nb_param + 1, isl_dim_set, 0, k);
 			isl_pw_aff *dim_min = isl_set_dim_min(isl_set_copy(outer), 0);
 			rc = trahrhe_emit_assign(
-				f, isl_set_get_dim_name(outer, isl_dim_set, 0), dim_min);
+				f, depth, isl_set_get_dim_name(outer, isl_dim_set, 0), dim_min);
 			isl_pw_aff_free(dim_min);
 			isl_set_free(outer);
 		}
@@ -175,21 +176,20 @@ static int emit_first_rank_function(FILE *f, const inverse_t *inv) {
 	fprintf(f, ")\n{\n");
 
 	/* the inner dims */
-	for (unsigned d = inv->main + 1; d < inv->nb_var; d++) {
-		fprintf(f, "%s%s", d == inv->main + 1 ? "\tlong int " : ", ",
-				isl_set_get_dim_name(inv->set, isl_dim_set, d));
-	}
 	if (inv->main + 1 < inv->nb_var) {
+		fprintf(f, "\tlong int ");
+		trahrhe_emit_names(f, inv->set, isl_dim_set, inv->main + 1,
+						   inv->nb_var - inv->main - 1, ", ", "", false);
 		fprintf(f, ";\n");
 	}
 
-	if (emit_inner_lexmin(f, inv) != 0) {
+	if (emit_inner_lexmin(f, inv, 1) != 0) {
 		return -1;
 	}
 
 	fprintf(f, "\treturn ");
 	emit_ranking_call(f, inv, "m");
-	fprintf(f, ";\n}\n");
+	fprintf(f, ";\n}\n\n");
 	return 0;
 }
 
@@ -205,8 +205,7 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
 	trahrhe_emit_names(f, inv->set, isl_dim_set, inv->main,
 					   inv->nb_var - inv->main, ", ", "", false);
 	fprintf(f, ";\n"
-			   "\tlong int upper_bound;\n"
-			   "\tlong int fixed_upper_bound;\n"
+			   "\tlong int upper_bound, fixed_upper_bound;\n"
 			   "\tlong int m, rank;\n"
 			   "\n");
 
@@ -216,11 +215,10 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
 	if (emit_main_var_bound(f, inv, false, x) != 0) {
 		return -1;
 	}
-	fprintf(f, "\n");
 	isl_pw_aff *max = main_var_bound(inv, true);
-	int rc = trahrhe_emit_assign(f, "upper_bound", max);
+	int rc = trahrhe_emit_assign(f, 1, "upper_bound", max);
 	if (rc == 0) {
-		rc = trahrhe_emit_assign(f, "fixed_upper_bound", max);
+		rc = trahrhe_emit_assign(f, 1, "fixed_upper_bound", max);
 	}
 	isl_pw_aff_free(max);
 	if (rc != 0) {
@@ -229,70 +227,62 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
 
 	fprintf(f,
 			"\n"
-			"\twhile (%s+1 < upper_bound)\n"
-			"\t{\n"
-			"\t\tm = (%s + upper_bound)/2;\n\n",
+			"\twhile (%s + 1 < upper_bound) {\n"
+			"\t\tm = (%s + upper_bound) / 2;\n",
 			x, x);
-	if (emit_inner_lexmin(f, inv) != 0) {
-		return -1;
-	}
-	fprintf(f, "\n\t\trank = ");
-	emit_ranking_call(f, inv, "m");
-	fprintf(f,
-			";\n"
-			"\n"
-			"\t\tif (rank <= pc) {\n"
-			"\t\t\t%s = m;\n"
-			"\t\t} else {\n"
-			"\t\t\tupper_bound = m;\n"
-			"\t\t}\n"
-			"\t}\n"
-			"\tif (%s+1==fixed_upper_bound) {\n"
-			"\t\tm=%s+1;\n\n",
-			x, x, x);
-	if (emit_inner_lexmin(f, inv) != 0) {
+	if (emit_inner_lexmin(f, inv, 2) != 0) {
 		return -1;
 	}
 	fprintf(f, "\t\trank = ");
-	/* m == x + 1 here; the historical output says so differently when the
-	 * main variable is not dim 0 */
-	char *next =
-		inv->mode < 2 ? trahrhe_asprintf("m") : trahrhe_asprintf("%s+1", x);
-	emit_ranking_call(f, inv, next);
-	free(next);
+	emit_ranking_call(f, inv, "m");
 	fprintf(f,
 			";\n"
-			"\t\tif (rank<=pc) %s++;\n"
+			"\t\tif (rank <= pc)\n"
+			"\t\t\t%s = m;\n"
+			"\t\telse\n"
+			"\t\t\tupper_bound = m;\n"
+			"\t}\n"
+			"\tif (%s + 1 == fixed_upper_bound) {\n"
+			"\t\tm = %s + 1;\n",
+			x, x, x);
+	if (emit_inner_lexmin(f, inv, 2) != 0) {
+		return -1;
+	}
+	fprintf(f, "\t\trank = ");
+	emit_ranking_call(f, inv, "m");
+	fprintf(f,
+			";\n"
+			"\t\tif (rank <= pc)\n"
+			"\t\t\t%s++;\n"
 			"\t}\n"
 			"\treturn %s;\n"
-			"}\n",
+			"}\n\n",
 			x, x);
 	return 0;
 }
 
 /*
- * C text of a rank bound: the value of the FIRST piece of pwqp, as
- * " (<value>) ". The other pieces are ignored (see TODO.md, 1.).
+ * C text of a rank bound: the value of the FIRST piece of pwqp. The other
+ * pieces are ignored (see TODO.md, 1.).
  */
 char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
 	trahrhe_c_pieces_t pieces;
 	if (trahrhe_pw_qp_to_c_pieces(pwqp, &pieces) != 0) {
 		return nullptr;
 	}
-	char *res = trahrhe_asprintf(" (%s) ", pieces.p[0].value);
+	char *res = trahrhe_asprintf("%s", pieces.p[0].value);
 	trahrhe_c_pieces_clear(&pieces);
 	return res;
 }
 
-/* C condition equivalent to the parameter set `set`, as "(<cond>) " */
+/* C condition equivalent to the parameter set `set` ("1" for the universe) */
 char *trahrhe_set_to_c_cond(__isl_keep isl_set *set) {
 	char *cond = trahrhe_set_to_c(set);
-	if (cond == nullptr) {
-		return nullptr;
+	if (cond == nullptr || cond[0] != '\0') {
+		return cond;
 	}
-	char *res = trahrhe_asprintf("(%s) ", cond[0] == '\0' ? "1" : cond);
 	free(cond);
-	return res;
+	return trahrhe_asprintf("1");
 }
 
 static int emit_closed_form_function(FILE *f, const inverse_t *inv,
@@ -300,7 +290,7 @@ static int emit_closed_form_function(FILE *f, const inverse_t *inv,
 	char *name = trahrhe_asprintf("%s_closed_form", inv->base);
 	emit_pc_function_start(f, inv, name);
 	free(name);
-	fprintf(f, "    long int %s;\n\n", inv->main_var);
+	fprintf(f, "\tlong int %s;\n\n", inv->main_var);
 
 	int rc = 0;
 	for (size_t i = 0; i < trahrhe_expr_n_piece(expr) && rc == 0; i++) {
@@ -327,8 +317,8 @@ static int emit_closed_form_function(FILE *f, const inverse_t *inv,
 	}
 
 	/* no case applies: let the caller fall back to the dichotomic search */
-	fprintf(f, "    return TRAHRHE_NO_SOLUTION;\n"
-			   "}\n");
+	fprintf(f, "\treturn TRAHRHE_NO_SOLUTION;\n"
+			   "}\n\n");
 	return 0;
 }
 
@@ -374,7 +364,7 @@ static int emit_checked_closed_form(FILE *f, const inverse_t *inv,
 
 	const char *name = inv->base;
 	emit_pc_function_start(f, inv, name);
-	fprintf(f, "\tlong int trahrhe_lb = 1, trahrhe_ub = 0;\n");
+	fprintf(f, "\tlong int trahrhe_lb, trahrhe_ub;\n");
 	if (emit_main_var_bound(f, inv, false, "trahrhe_lb") != 0 ||
 		emit_main_var_bound(f, inv, true, "trahrhe_ub") != 0) {
 		return -1;
@@ -401,7 +391,7 @@ static int emit_checked_closed_form(FILE *f, const inverse_t *inv,
 			"\treturn %s_dichotomy(pc",
 			name, name);
 	emit_outer_args(f, inv, false);
-	fprintf(f, ");\n}\n");
+	fprintf(f, ");\n}\n\n");
 	return 0;
 }
 

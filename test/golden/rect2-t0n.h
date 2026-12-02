@@ -4,16 +4,16 @@
 #include <complex.h>
 
 #ifndef ceild
-#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define ceild(n, d) (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
 #endif
 #ifndef floord
-#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : (n) / (d))
 #endif
 #ifndef max
-#define max(x,y)    ((x) > (y)? (x) : (y))
+#define max(x, y) ((x) > (y) ? (x) : (y))
 #endif
 #ifndef min
-#define min(x,y)    ((x) < (y)? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
 #endif
 
 #ifndef TRAHRHE_REAL_ROOTS_H
@@ -200,30 +200,24 @@ static inline long double trahrhe_root_floor(int deg, const long double *c,
 #endif /* TRAHRHE_REAL_ROOTS_H */
 
 /******************************** Ehrhart Polynomials ********************************/
-static inline long int Ehrhart(long int N,long int M)
+static inline long int Ehrhart(long int N, long int M)
 {
-    if((-1 + N >= 0 && -1 + M >= 0) )
-    {
-        return (N * M) ;
-    }
-    fprintf(stderr,"Error Ehrhart: no corresponding domain: (,N,M) = (,%ld,%ld)\n",N,M);
-    exit(1);
-}  /* end Ehrhart */
+	if (-1 + N >= 0 && -1 + M >= 0)
+		return N * M;
+	fprintf(stderr, "Error Ehrhart: no corresponding domain: (N, M) = (%ld, %ld)\n", N, M);
+	exit(1);
+}
 
 /******************************** Ranking Polynomials ********************************/
-static inline long int Ranking(long int i,long int j,long int N,long int M)
+static inline long int Ranking(long int i, long int j, long int N, long int M)
 {
-    if((-1 + i >= 0 && -1 + N - i >= 0 && j >= 0 && -1 + M - j >= 0) )
-    {
-        return (((1 + M * i) + j)) ;
-    }
-    if((i == 0 && -1 + N >= 0 && j >= 0 && -1 + M - j >= 0) )
-    {
-        return ((1 + j)) ;
-    }
-    fprintf(stderr,"Error Ranking: no corresponding domain: (i,j,N,M) = (%ld,%ld,%ld,%ld)\n",i,j,N,M);
-    exit(1);
-}  /* end Ranking */
+	if (-1 + i >= 0 && -1 + N - i >= 0 && j >= 0 && -1 + M - j >= 0)
+		return ((1 + M * i) + j);
+	if (i == 0 && -1 + N >= 0 && j >= 0 && -1 + M - j >= 0)
+		return (1 + j);
+	fprintf(stderr, "Error Ranking: no corresponding domain: (i, j, N, M) = (%ld, %ld, %ld, %ld)\n", i, j, N, M);
+	exit(1);
+}
 
 #ifndef TRAHRHE_NO_SOLUTION
 #include <limits.h>
@@ -237,81 +231,76 @@ static inline long int Ranking(long int i,long int j,long int N,long int M)
 #endif
 
 /************************************** trahrhe_i_closed_form **************************************/
-static inline long int trahrhe_i_closed_form(long int pc,long int N,long int M)
+static inline long int trahrhe_i_closed_form(long int pc, long int N, long int M)
 {
-    long int i;
+	long int i;
 
-    if(( ((1 + M))  <= pc) && (pc <=  (N * M) ) && ((-2 + N >= 0 && -1 + M >= 0) ) )
-    {
-        const long double trahrhe_p[2] = {
-            -(long double)pc + (1.0L),
-            ((long double)M)};
-        long double trahrhe_x[TRAHRHE_MAX_DEGREE];
-        int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
-        for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
-            if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
-                continue;
-            i = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
-            if (-1 + M >= 0 && -1 + i >= 0 && -1 + N - i >= 0) 
-              return i;
-        }
-    }
-    if(( (1)  <= pc) && (pc <=  (M) ) && ((-1 + N >= 0 && -1 + M >= 0) ) )
-    {
-        i = 0;
-        if (i == 0 && -1 + N >= 0 && -1 + M >= 0) 
-          return i;
-    }
-    return TRAHRHE_NO_SOLUTION;
-}
-/************************************** trahrhe_i_dichotomy **************************************/
-static inline long int trahrhe_i_dichotomy(long int pc,long int N,long int M)
-{
-	long int i, j;
-	long int upper_bound;
-	long int fixed_upper_bound;
-	long int m, rank;
-
-    i = 0;
-
-    upper_bound = N - 1;
-    fixed_upper_bound = N - 1;
-
-	while (i+1 < upper_bound)
-	{
-		m = (i + upper_bound)/2;
-
-    j = 0;
-
-		rank = Ranking(m, j, N, M);
-
-		if (rank <= pc) {
-			i = m;
-		} else {
-			upper_bound = m;
+	if ((1 + M) <= pc && pc <= N * M && (-2 + N >= 0 && -1 + M >= 0)) {
+		const long double trahrhe_p[2] = {
+			-(long double)pc + (1.0L),
+			((long double)M)
+		};
+		long double trahrhe_x[TRAHRHE_MAX_DEGREE];
+		int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
+		for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
+			if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
+				continue;
+			i = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
+			if (-1 + M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)
+				return i;
 		}
 	}
-	if (i+1==fixed_upper_bound) {
-		m=i+1;
+	if (1 <= pc && pc <= M && (-1 + N >= 0 && -1 + M >= 0)) {
+		i = 0;
+		if (i == 0 && -1 + N >= 0 && -1 + M >= 0)
+			return i;
+	}
+	return TRAHRHE_NO_SOLUTION;
+}
 
-    j = 0;
+/************************************** trahrhe_i_dichotomy **************************************/
+static inline long int trahrhe_i_dichotomy(long int pc, long int N, long int M)
+{
+	long int i, j;
+	long int upper_bound, fixed_upper_bound;
+	long int m, rank;
+
+	i = 0;
+	upper_bound = N - 1;
+	fixed_upper_bound = N - 1;
+
+	while (i + 1 < upper_bound) {
+		m = (i + upper_bound) / 2;
+		j = 0;
 		rank = Ranking(m, j, N, M);
-		if (rank<=pc) i++;
+		if (rank <= pc)
+			i = m;
+		else
+			upper_bound = m;
+	}
+	if (i + 1 == fixed_upper_bound) {
+		m = i + 1;
+		j = 0;
+		rank = Ranking(m, j, N, M);
+		if (rank <= pc)
+			i++;
 	}
 	return i;
 }
-static inline long int trahrhe_i_first_rank(long int m,long int N,long int M)
+
+static inline long int trahrhe_i_first_rank(long int m, long int N, long int M)
 {
 	long int j;
-    j = 0;
+	j = 0;
 	return Ranking(m, j, N, M);
 }
+
 /************************************** trahrhe_i **************************************/
-static inline long int trahrhe_i(long int pc,long int N,long int M)
+static inline long int trahrhe_i(long int pc, long int N, long int M)
 {
-	long int trahrhe_lb = 1, trahrhe_ub = 0;
-    trahrhe_lb = 0;
-    trahrhe_ub = N - 1;
+	long int trahrhe_lb, trahrhe_ub;
+	trahrhe_lb = 0;
+	trahrhe_ub = N - 1;
 	long int trahrhe_c = trahrhe_i_closed_form(pc, N, M);
 	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
 	    && trahrhe_i_first_rank(trahrhe_c, N, M) <= pc
@@ -320,6 +309,7 @@ static inline long int trahrhe_i(long int pc,long int N,long int M)
 	TRAHRHE_FALLBACK("trahrhe_i");
 	return trahrhe_i_dichotomy(pc, N, M);
 }
+
 #ifndef TRAHRHE_NO_SOLUTION
 #include <limits.h>
 /* returned by the closed forms when no case applies */
@@ -332,86 +322,82 @@ static inline long int trahrhe_i(long int pc,long int N,long int M)
 #endif
 
 /************************************** trahrhe_j_closed_form **************************************/
-static inline long int trahrhe_j_closed_form(long int pc,long int i,long int N,long int M)
-{
-    long int j;
-
-    if(( ((1 + M))  <= pc) && (pc <=  (N * M) ) && ((-1 + M >= 0 && -1 + i >= 0 && -1 + N - i >= 0) ) )
-    {
-        const long double trahrhe_p[2] = {
-            -(long double)pc + (1.0L + (long double)M*(long double)i),
-            (1.0L)};
-        long double trahrhe_x[TRAHRHE_MAX_DEGREE];
-        int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
-        for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
-            if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
-                continue;
-            j = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
-            if (-1 + i >= 0 && -1 + N - i >= 0 && j >= 0 && -1 + M - j >= 0) 
-              return j;
-        }
-    }
-    if(( (1)  <= pc) && (pc <=  (M) ) && ((i == 0 && -1 + N >= 0 && -1 + M >= 0) ) )
-    {
-        const long double trahrhe_p[2] = {
-            -(long double)pc + (1.0L),
-            (1.0L)};
-        long double trahrhe_x[TRAHRHE_MAX_DEGREE];
-        int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
-        for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
-            if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
-                continue;
-            j = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
-            if (i == 0 && -1 + N >= 0 && j >= 0 && -1 + M - j >= 0) 
-              return j;
-        }
-    }
-    return TRAHRHE_NO_SOLUTION;
-}
-/************************************** trahrhe_j_dichotomy **************************************/
-static inline long int trahrhe_j_dichotomy(long int pc,long int i,long int N,long int M)
+static inline long int trahrhe_j_closed_form(long int pc, long int i, long int N, long int M)
 {
 	long int j;
-	long int upper_bound;
-	long int fixed_upper_bound;
-	long int m, rank;
 
-    j = 0;
-
-    upper_bound = M - 1;
-    fixed_upper_bound = M - 1;
-
-	while (j+1 < upper_bound)
-	{
-		m = (j + upper_bound)/2;
-
-
-		rank = Ranking(i, m, N, M);
-
-		if (rank <= pc) {
-			j = m;
-		} else {
-			upper_bound = m;
+	if ((1 + M) <= pc && pc <= N * M && (-1 + M >= 0 && -1 + i >= 0 && -1 + N - i >= 0)) {
+		const long double trahrhe_p[2] = {
+			-(long double)pc + (1.0L + (long double)M*(long double)i),
+			(1.0L)
+		};
+		long double trahrhe_x[TRAHRHE_MAX_DEGREE];
+		int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
+		for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
+			if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
+				continue;
+			j = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
+			if (-1 + i >= 0 && -1 + N - i >= 0 && j >= 0 && -1 + M - j >= 0)
+				return j;
 		}
 	}
-	if (j+1==fixed_upper_bound) {
-		m=j+1;
+	if (1 <= pc && pc <= M && (i == 0 && -1 + N >= 0 && -1 + M >= 0)) {
+		const long double trahrhe_p[2] = {
+			-(long double)pc + (1.0L),
+			(1.0L)
+		};
+		long double trahrhe_x[TRAHRHE_MAX_DEGREE];
+		int trahrhe_n = trahrhe_real_roots(1, trahrhe_p, trahrhe_x);
+		for (int trahrhe_k = 0; trahrhe_k < trahrhe_n; trahrhe_k++) {
+			if (!(fabsl(trahrhe_x[trahrhe_k]) < 1e18L))
+				continue;
+			j = (long int)trahrhe_root_floor(1, trahrhe_p, trahrhe_x[trahrhe_k]);
+			if (i == 0 && -1 + N >= 0 && j >= 0 && -1 + M - j >= 0)
+				return j;
+		}
+	}
+	return TRAHRHE_NO_SOLUTION;
+}
 
-		rank = Ranking(i, j+1, N, M);
-		if (rank<=pc) j++;
+/************************************** trahrhe_j_dichotomy **************************************/
+static inline long int trahrhe_j_dichotomy(long int pc, long int i, long int N, long int M)
+{
+	long int j;
+	long int upper_bound, fixed_upper_bound;
+	long int m, rank;
+
+	j = 0;
+	upper_bound = M - 1;
+	fixed_upper_bound = M - 1;
+
+	while (j + 1 < upper_bound) {
+		m = (j + upper_bound) / 2;
+		rank = Ranking(i, m, N, M);
+		if (rank <= pc)
+			j = m;
+		else
+			upper_bound = m;
+	}
+	if (j + 1 == fixed_upper_bound) {
+		m = j + 1;
+		rank = Ranking(i, m, N, M);
+		if (rank <= pc)
+			j++;
 	}
 	return j;
 }
-static inline long int trahrhe_j_first_rank(long int m,long int i,long int N,long int M)
+
+static inline long int trahrhe_j_first_rank(long int m, long int i, long int N, long int M)
 {
 	return Ranking(i, m, N, M);
 }
+
 /************************************** trahrhe_j **************************************/
-static inline long int trahrhe_j(long int pc,long int i,long int N,long int M)
+static inline long int trahrhe_j(long int pc, long int i, long int N, long int M)
 {
-	long int trahrhe_lb = 1, trahrhe_ub = 0;
-    trahrhe_lb = 0;
-    trahrhe_ub = M - 1;
+	long int trahrhe_lb, trahrhe_ub;
+	trahrhe_lb = 0;
+	trahrhe_ub = M - 1;
 	long int trahrhe_c = trahrhe_j_closed_form(pc, i, N, M);
 	if (trahrhe_c != TRAHRHE_NO_SOLUTION && trahrhe_lb <= trahrhe_c && trahrhe_c <= trahrhe_ub
 	    && trahrhe_j_first_rank(trahrhe_c, i, N, M) <= pc
@@ -420,3 +406,4 @@ static inline long int trahrhe_j(long int pc,long int i,long int N,long int M)
 	TRAHRHE_FALLBACK("trahrhe_j");
 	return trahrhe_j_dichotomy(pc, i, N, M);
 }
+

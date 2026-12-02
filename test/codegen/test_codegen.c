@@ -203,10 +203,35 @@ static void test_print_polynomial_exists(void) {
 			 "e1 >= 0); -N : N < 0 }");
 	output_t out;
 	CHECK(trahrhe_codegen_print_polynomial(output_open(&out), q, false) == 0);
-	char *text = output_close(&out);
-	CHECK(text != NULL &&
-		  strstr(text, "exists (e0: 3e0 >= N and 5e0 <= 2N)") != NULL);
-	free(text);
+	CHECK_STR(output_close(&out), "==== Ehrhart Polynomials ====\n"
+								  "-----------------------------\n"
+								  "Case no. 0\n"
+								  "----------\n"
+								  "Validity domain :\n"
+								  "    exists (e0: 3e0 >= N and 5e0 <= 2N)\n"
+								  "Ehrhart Expression :\n"
+								  "    N\n"
+								  "\n"
+								  "Case no. 1\n"
+								  "----------\n"
+								  "Validity domain :\n"
+								  "    N < 0\n"
+								  "Ehrhart Expression :\n"
+								  "    -N\n"
+								  "\n");
+	isl_pw_qpolynomial_free(q);
+
+	q = pwqp("[N] -> { N * N }");
+	CHECK(trahrhe_codegen_print_polynomial(output_open(&out), q, true) == 0);
+	CHECK_STR(output_close(&out), "==== Ranking Polynomials ====\n"
+								  "-----------------------------\n"
+								  "Case no. 0\n"
+								  "----------\n"
+								  "Validity domain :\n"
+								  "    Whole domain\n"
+								  "Ranking Expression :\n"
+								  "    N^2\n"
+								  "\n");
 	isl_pw_qpolynomial_free(q);
 }
 
@@ -214,30 +239,23 @@ static void test_print_polynomial_exists(void) {
  * universe */
 static void test_closed_form_text(void) {
 	isl_set *s = set("[N] -> { : }");
-	char *cond = trahrhe_set_to_c_cond(s);
-	CHECK(cond != NULL && strstr(cond, "1") != NULL);
-	free(cond);
+	CHECK_STR(trahrhe_set_to_c_cond(s), "1");
 	isl_set_free(s);
 
 	isl_pw_qpolynomial *q = pwqp("[N] -> { N * N }");
-	char *bound = trahrhe_rank_bound_to_c(q);
-	CHECK(bound != NULL && strstr(bound, "N*N") != NULL);
-	free(bound);
+	CHECK_STR(trahrhe_rank_bound_to_c(q), "N*N");
 	isl_pw_qpolynomial_free(q);
 
 	/* the first piece only (TODO.md, 1.) */
 	q = pwqp("[N] -> { N : N >= 0; -N : N < 0 }");
-	bound = trahrhe_rank_bound_to_c(q);
-	CHECK(bound != NULL && strstr(bound, "N") != NULL &&
-		  strstr(bound, "-N") == NULL);
-	free(bound);
+	CHECK_STR(trahrhe_rank_bound_to_c(q), "N");
 	isl_pw_qpolynomial_free(q);
 }
 
-static char *assign(const char *pa_str) {
+static char *assign(unsigned depth, const char *pa_str) {
 	isl_pw_aff *pa = isl_pw_aff_read_from_str(ctx, pa_str);
 	output_t out;
-	int rc = trahrhe_emit_assign(output_open(&out), "x", pa);
+	int rc = trahrhe_emit_assign(output_open(&out), depth, "x", pa);
 	char *text = output_close(&out);
 	isl_pw_aff_free(pa);
 	if (rc != 0) {
@@ -248,17 +266,75 @@ static char *assign(const char *pa_str) {
 }
 
 static void test_emit_assign(void) {
-	CHECK_STR(assign("[N] -> { [(N + 1)] }"), "    x = N + 1;\n");
-	CHECK_STR(assign("[N] -> { [(N)] : N >= 10; [(2N)] : 0 <= N < 10; "
-					 "[(0)] : N < 0 }"),
-			  "    if(N <= -1 ){\n"
-			  "        x =  0 ;\n"
-			  "    }else{\n"
-			  "    if( N >= 10 ){\n"
-			  "        x =  N ;\n"
-			  "    }else{\n"
-			  "        x =  2 * N;\n"
-			  "}}\n");
+	CHECK_STR(assign(1, "[N] -> { [(N + 1)] }"), "\tx = N + 1;\n");
+	CHECK_STR(assign(2, "[N] -> { [(N + 1)] }"), "\t\tx = N + 1;\n");
+	CHECK_STR(assign(1, "[N] -> { [(N)] : N >= 0; [(0)] : N < 0 }"),
+			  "\tif (N <= -1) {\n"
+			  "\t\tx = 0;\n"
+			  "\t} else {\n"
+			  "\t\tx = N;\n"
+			  "\t}\n");
+	const char *three =
+		"[N] -> { [(N)] : N >= 10; [(2N)] : 0 <= N < 10; [(0)] : N < 0 }";
+	CHECK_STR(assign(1, three), "\tif (N <= -1) {\n"
+								"\t\tx = 0;\n"
+								"\t} else if (N >= 10) {\n"
+								"\t\tx = N;\n"
+								"\t} else {\n"
+								"\t\tx = 2 * N;\n"
+								"\t}\n");
+	CHECK_STR(assign(2, three), "\t\tif (N <= -1) {\n"
+								"\t\t\tx = 0;\n"
+								"\t\t} else if (N >= 10) {\n"
+								"\t\t\tx = N;\n"
+								"\t\t} else {\n"
+								"\t\t\tx = 2 * N;\n"
+								"\t\t}\n");
+}
+
+/* a polynomial function with two pieces and its failure path */
+static void test_emit_polynomial(void) {
+	isl_set *s = set("[N] -> { [i, j] : 0 <= i < N and 0 <= j <= i }");
+	isl_pw_qpolynomial *q =
+		pwqp("[N] -> { [i, j] -> (i + j) : i >= 1; [i, j] -> 1 : i = 0 }");
+	output_t out;
+	CHECK(trahrhe_emit_polynomial(output_open(&out), TRAHRHE_POLY_RANKING,
+								  false, q, s) == 0);
+	CHECK_STR(output_close(&out),
+			  "/******************************** Ranking Polynomials "
+			  "********************************/\n"
+			  "static inline long int Ranking(long int i, long int j, long "
+			  "int N)\n"
+			  "{\n"
+			  "\tif (-1 + i >= 0)\n"
+			  "\t\treturn (i + j);\n"
+			  "\tif (i == 0)\n"
+			  "\t\treturn 1;\n"
+			  "\tfprintf(stderr, \"Error Ranking: no corresponding domain: "
+			  "(i, j, N) = (%ld, %ld, %ld)\\n\", i, j, N);\n"
+			  "\texit(1);\n"
+			  "}\n"
+			  "\n");
+	isl_pw_qpolynomial_free(q);
+
+	/* Ehrhart: the parameters only */
+	q = pwqp("[N] -> { N : N >= 1 }");
+	CHECK(trahrhe_emit_polynomial(output_open(&out), TRAHRHE_POLY_EHRHART,
+								  false, q, s) == 0);
+	CHECK_STR(output_close(&out),
+			  "/******************************** Ehrhart Polynomials "
+			  "********************************/\n"
+			  "static inline long int Ehrhart(long int N)\n"
+			  "{\n"
+			  "\tif (-1 + N >= 0)\n"
+			  "\t\treturn N;\n"
+			  "\tfprintf(stderr, \"Error Ehrhart: no corresponding domain: "
+			  "(N) = (%ld)\\n\", N);\n"
+			  "\texit(1);\n"
+			  "}\n"
+			  "\n");
+	isl_pw_qpolynomial_free(q);
+	isl_set_free(s);
 }
 
 int main(void) {
@@ -270,6 +346,7 @@ int main(void) {
 	test_print_polynomial_exists();
 	test_closed_form_text();
 	test_emit_assign();
+	test_emit_polynomial();
 	isl_ctx_free(ctx);
 	if (failures != 0) {
 		fprintf(stderr, "%d failure(s)\n", failures);

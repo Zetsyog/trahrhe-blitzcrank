@@ -8,9 +8,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    _PB_TSTEPS > 0 and _PB_N >= 3 
+    _PB_TSTEPS > 0 and _PB_N >= 3
 Ehrhart Expression :
-    (-8 * _PB_TSTEPS + 12 * _PB_TSTEPS * _PB_N + -6 * _PB_TSTEPS * _PB_N^2 + _PB_TSTEPS * _PB_N^3) 
+    (-8 * _PB_TSTEPS + 12 * _PB_TSTEPS * _PB_N + -6 * _PB_TSTEPS * _PB_N^2 + _PB_TSTEPS * _PB_N^3)
 
 
 Ranking polynomial:
@@ -21,56 +21,56 @@ Case no. 0
 Validity domain :
     2 <= t0 <= _PB_TSTEPS and 3 + 2t0 <= t1 < _PB_N + 2t0 and 3 + 2t0 <= t2 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0
 Ranking Expression :
-    (((((3 - 6 * _PB_N + 4 * _PB_N^2 - _PB_N^3) + (-14 + 18 * _PB_N - 8 * _PB_N^2 + _PB_N^3) * t0) + (4 - 4 * _PB_N + _PB_N^2) * t1) + (-2 + _PB_N) * t2) + t3) 
+    (((((3 - 6 * _PB_N + 4 * _PB_N^2 - _PB_N^3) + (-14 + 18 * _PB_N - 8 * _PB_N^2 + _PB_N^3) * t0) + (4 - 4 * _PB_N + _PB_N^2) * t1) + (-2 + _PB_N) * t2) + t3)
 
 Case no. 1
 ----------
 Validity domain :
     t2 = 2 + 2t0 and _PB_N >= 3 and 2 <= t0 <= _PB_TSTEPS and 3 + 2t0 <= t1 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0
 Ranking Expression :
-    ((((-1 - 4 * _PB_N + 4 * _PB_N^2 - _PB_N^3) + (-18 + 20 * _PB_N - 8 * _PB_N^2 + _PB_N^3) * t0) + (4 - 4 * _PB_N + _PB_N^2) * t1) + t3) 
+    ((((-1 - 4 * _PB_N + 4 * _PB_N^2 - _PB_N^3) + (-18 + 20 * _PB_N - 8 * _PB_N^2 + _PB_N^3) * t0) + (4 - 4 * _PB_N + _PB_N^2) * t1) + t3)
 
 Case no. 2
 ----------
 Validity domain :
     t1 = 2 + 2t0 and _PB_N >= 3 and 2 <= t0 <= _PB_TSTEPS and 3 + 2t0 <= t2 < _PB_N + 2t0 and 2 + 2t0 <= t3 < _PB_N + 2t0
 Ranking Expression :
-    ((((11 - 14 * _PB_N + 6 * _PB_N^2 - _PB_N^3) + (-6 + 10 * _PB_N - 6 * _PB_N^2 + _PB_N^3) * t0) + (-2 + _PB_N) * t2) + t3) 
+    ((((11 - 14 * _PB_N + 6 * _PB_N^2 - _PB_N^3) + (-6 + 10 * _PB_N - 6 * _PB_N^2 + _PB_N^3) * t0) + (-2 + _PB_N) * t2) + t3)
 
 Case no. 3
 ----------
 Validity domain :
     t1 = 2 + 2t0 and t2 = 2 + 2t0 and _PB_N >= 3 and 2 <= t0 <= _PB_TSTEPS and 2 + 2t0 <= t3 < _PB_N + 2t0
 Ranking Expression :
-    (((7 - 12 * _PB_N + 6 * _PB_N^2 - _PB_N^3) + (-10 + 12 * _PB_N - 6 * _PB_N^2 + _PB_N^3) * t0) + t3) 
+    (((7 - 12 * _PB_N + 6 * _PB_N^2 - _PB_N^3) + (-10 + 12 * _PB_N - 6 * _PB_N^2 + _PB_N^3) * t0) + t3)
 
 Case no. 4
 ----------
 Validity domain :
     t0 = 1 and _PB_TSTEPS > 0 and 5 <= t1 <= 1 + _PB_N and 5 <= t2 <= 1 + _PB_N and 4 <= t3 <= 1 + _PB_N
 Ranking Expression :
-    ((((-11 + 12 * _PB_N - 4 * _PB_N^2) + (4 - 4 * _PB_N + _PB_N^2) * t1) + (-2 + _PB_N) * t2) + t3) 
+    ((((-11 + 12 * _PB_N - 4 * _PB_N^2) + (4 - 4 * _PB_N + _PB_N^2) * t1) + (-2 + _PB_N) * t2) + t3)
 
 Case no. 5
 ----------
 Validity domain :
     t0 = 1 and t2 = 4 and _PB_TSTEPS > 0 and _PB_N >= 3 and 5 <= t1 <= 1 + _PB_N and 4 <= t3 <= 1 + _PB_N
 Ranking Expression :
-    (((-19 + 16 * _PB_N - 4 * _PB_N^2) + (4 - 4 * _PB_N + _PB_N^2) * t1) + t3) 
+    (((-19 + 16 * _PB_N - 4 * _PB_N^2) + (4 - 4 * _PB_N + _PB_N^2) * t1) + t3)
 
 Case no. 6
 ----------
 Validity domain :
     t0 = 1 and t1 = 4 and _PB_TSTEPS > 0 and _PB_N >= 3 and 5 <= t2 <= 1 + _PB_N and 4 <= t3 <= 1 + _PB_N
 Ranking Expression :
-    (((5 - 4 * _PB_N) + (-2 + _PB_N) * t2) + t3) 
+    (((5 - 4 * _PB_N) + (-2 + _PB_N) * t2) + t3)
 
 Case no. 7
 ----------
 Validity domain :
-    t0 = 1 and t1 = 4 and t2 = 4 and _PB_TSTEPS > 0 and _PB_N >= 3 and 4 <= t3 <= 1 + _PB_N 
+    t0 = 1 and t1 = 4 and t2 = 4 and _PB_TSTEPS > 0 and _PB_N >= 3 and 4 <= t3 <= 1 + _PB_N
 Ranking Expression :
-    ((-1 - 2 * t0) + t3) 
+    ((-1 - 2 * t0) + t3)
 
 Trahrhe expressions:
 (no trahrhe expressions when dichotomy is enabled)

@@ -9,9 +9,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    NMAX > 0 
+    NMAX > 0
 Ehrhart Expression :
-    (1/2 * NMAX^2 + 1/2 * NMAX^3) 
+    (1/2 * NMAX^2 + 1/2 * NMAX^3)
 
 
 Ranking polynomial:
@@ -22,28 +22,28 @@ Case no. 0
 Validity domain :
     t1 > 0 and 0 < t2 < NMAX and t1 <= t3 < NMAX
 Ranking Expression :
-    (((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + (NMAX - t1) * t2) + t3) 
+    (((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + (NMAX - t1) * t2) + t3)
 
 Case no. 1
 ----------
 Validity domain :
     t2 = 0 and NMAX > 0 and t1 > 0 and t1 <= t3 < NMAX
 Ranking Expression :
-    ((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + t3) 
+    ((1 + (-1 + 1/2 * NMAX + NMAX^2) * t1 + -1/2 * NMAX * t1^2) + t3)
 
 Case no. 2
 ----------
 Validity domain :
     t1 = 0 and 0 < t2 < NMAX and 0 <= t3 < NMAX
 Ranking Expression :
-    ((1 + NMAX * t2) + t3) 
+    ((1 + NMAX * t2) + t3)
 
 Case no. 3
 ----------
 Validity domain :
-    t1 = 0 and t2 = 0 and NMAX > 0 and 0 <= t3 < NMAX 
+    t1 = 0 and t2 = 0 and NMAX > 0 and 0 <= t3 < NMAX
 Ranking Expression :
-    ((1 - t1) + t3) 
+    ((1 - t1) + t3)
 
 Trahrhe expressions:
 (no trahrhe expressions when dichotomy is enabled)

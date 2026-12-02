@@ -51,9 +51,13 @@ int trahrhe_emit_polynomial(FILE *f, trahrhe_poly_kind_t kind, bool tiling,
 int trahrhe_emit_ehrhart_max(FILE *f, __isl_keep isl_pw_qpolynomial *ehrhart,
 							 __isl_keep isl_set *set, int nb_prog_param);
 
-/* Emit the statements "var = <pa>;" (an if/else chain when pa has several
- * pieces). */
-int trahrhe_emit_assign(FILE *f, const char *var, __isl_keep isl_pw_aff *pa);
+/* Emit `depth` tabs */
+void trahrhe_emit_indent(FILE *f, unsigned depth);
+
+/* Emit the statements "var = <pa>;" (an if / else if / else chain when pa
+ * has several pieces), indented by `depth` tabs. */
+int trahrhe_emit_assign(FILE *f, unsigned depth, const char *var,
+						__isl_keep isl_pw_aff *pa);
 
 /*
  * Emit the inverse of the ranking polynomial for one variable: the

@@ -8,9 +8,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    LONG_PARAMETER_NAME > 0 
+    LONG_PARAMETER_NAME > 0
 Ehrhart Expression :
-    (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2) 
+    (1/2 * LONG_PARAMETER_NAME + 1/2 * LONG_PARAMETER_NAME^2)
 
 
 Ranking polynomial:
@@ -21,14 +21,14 @@ Case no. 0
 Validity domain :
     0 < very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a
 Ranking Expression :
-    ((1 + 1/2 * very_long_iterator_a + 1/2 * very_long_iterator_a^2) + very_long_iterator_b) 
+    ((1 + 1/2 * very_long_iterator_a + 1/2 * very_long_iterator_a^2) + very_long_iterator_b)
 
 Case no. 1
 ----------
 Validity domain :
-    very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0 
+    very_long_iterator_a = 0 and very_long_iterator_b = 0 and LONG_PARAMETER_NAME > 0
 Ranking Expression :
-    (1 + very_long_iterator_b) 
+    (1 + very_long_iterator_b)
 
 Trahrhe expressions:
 ==== very_long_iterator_a Trahrhe expressions ====

@@ -2,9 +2,7 @@
  * C functions of piecewise objects: Ehrhart and ranking polynomials, the
  * maximum Ehrhart polynomial of a tiling level, and pw_aff assignments.
  *
- * The odd spacing of the generated code ("if((c) )", "return (v) ;",
- * "x =  v ;") is the historical output, kept so that the goldens do not
- * change.
+ * Generated code is indented with one tab per level.
  */
 
 #include <stdlib.h>
@@ -25,14 +23,18 @@ void trahrhe_emit_names(FILE *f, __isl_keep isl_set *set,
 	}
 }
 
-/* "    if((cond) ) { return (value) ; }" for every piece */
+void trahrhe_emit_indent(FILE *f, unsigned depth) {
+	for (unsigned i = 0; i < depth; i++) {
+		fputc('\t', f);
+	}
+}
+
+/* "if (cond) return value;" for every piece */
 static void emit_pieces(FILE *f, const trahrhe_c_pieces_t *pieces) {
 	for (size_t i = 0; i < pieces->n; i++) {
 		fprintf(f,
-				"    if((%s) )\n"
-				"    {\n"
-				"        return (%s) ;\n"
-				"    }\n",
+				"\tif (%s)\n"
+				"\t\treturn %s;\n",
 				pieces->p[i].cond, pieces->p[i].value);
 	}
 }
@@ -45,36 +47,31 @@ static void emit_pieces(FILE *f, const trahrhe_c_pieces_t *pieces) {
 static void emit_no_domain(FILE *f, const char *name, __isl_keep isl_set *set,
 						   bool with_dims) {
 	if (set == nullptr) {
-		fprintf(
-			f,
-			"    fprintf(stderr,\"Error %s: no corresponding domain\\n\");\n"
-			"    exit(1);\n"
-			"}  /* end %s */\n\n",
-			name, name);
+		fprintf(f,
+				"\tfprintf(stderr, \"Error %s: no corresponding domain\\n\");\n"
+				"\texit(1);\n"
+				"}\n\n",
+				name);
 		return;
 	}
 	unsigned nb_var = with_dims ? isl_set_dim(set, isl_dim_set) : 0;
 	unsigned nb_param = isl_set_dim(set, isl_dim_param);
 
-	fprintf(f, "    fprintf(stderr,\"Error %s: no corresponding domain: (",
+	fprintf(f, "\tfprintf(stderr, \"Error %s: no corresponding domain: (",
 			name);
-	trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ",", "", false);
-	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ",", "", true);
+	trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ", ", "", false);
+	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ", ", "",
+					   nb_var > 0);
 	fprintf(f, ") = (");
-	for (unsigned i = 0; i < nb_var; i++) {
-		fprintf(f, "%s%%ld", i > 0 ? "," : "");
-	}
-	for (unsigned i = 0; i < nb_param; i++) {
-		fprintf(f, ",%%ld");
+	for (unsigned i = 0; i < nb_var + nb_param; i++) {
+		fprintf(f, "%s%%ld", i > 0 ? ", " : "");
 	}
 	fprintf(f, ")\\n\"");
-	trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ",", "", true);
-	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ",", "", true);
-	fprintf(f,
-			");\n"
-			"    exit(1);\n"
-			"}  /* end %s */\n\n",
-			name);
+	trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ", ", "", true);
+	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ", ", "", true);
+	fprintf(f, ");\n"
+			   "\texit(1);\n"
+			   "}\n\n");
 }
 
 int trahrhe_emit_polynomial(FILE *f, trahrhe_poly_kind_t kind, bool tiling,
@@ -102,15 +99,15 @@ int trahrhe_emit_polynomial(FILE *f, trahrhe_poly_kind_t kind, bool tiling,
 			"static inline long int %s(",
 			name, name);
 	if (kind == TRAHRHE_POLY_RANKING) {
-		trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ",", "long int ",
+		trahrhe_emit_names(f, set, isl_dim_set, 0, nb_var, ", ", "long int ",
 						   false);
 	}
-	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ",", "long int ",
+	trahrhe_emit_names(f, set, isl_dim_param, 0, nb_param, ", ", "long int ",
 					   kind == TRAHRHE_POLY_RANKING);
 	fprintf(f, ")\n{\n");
 
 	if (pieces.p[0].cond == nullptr) {
-		fprintf(f, "    return %s;\n}\n", pieces.p[0].value);
+		fprintf(f, "\treturn %s;\n}\n\n", pieces.p[0].value);
 	} else {
 		emit_pieces(f, &pieces);
 		emit_no_domain(f, name, set, kind == TRAHRHE_POLY_RANKING);
@@ -187,7 +184,7 @@ int trahrhe_emit_ehrhart_max(FILE *f, __isl_keep isl_pw_qpolynomial *ehrhart,
 						 : "no enclosing level",
 			name);
 	if (nb_prog_param > 0) {
-		trahrhe_emit_names(f, set, isl_dim_param, 0, nb_prog_param, ",",
+		trahrhe_emit_names(f, set, isl_dim_param, 0, nb_prog_param, ", ",
 						   "long int ", false);
 	} else {
 		fprintf(f, "void");
@@ -195,8 +192,7 @@ int trahrhe_emit_ehrhart_max(FILE *f, __isl_keep isl_pw_qpolynomial *ehrhart,
 	fprintf(f, ")\n{\n");
 
 	if (pieces.p[0].cond == nullptr) {
-		fprintf(f, "    return %s;\n}  /* end %s */\n\n", pieces.p[0].value,
-				name);
+		fprintf(f, "\treturn %s;\n}\n\n", pieces.p[0].value);
 	} else {
 		emit_pieces(f, &pieces);
 		emit_no_domain(f, name, nullptr, false);
@@ -217,26 +213,17 @@ static bool is_select(__isl_keep isl_ast_expr *expr) {
 
 /*
  * The chain of selects "c1 ? a1 : c2 ? a2 : ... : z" that isl builds for pa
- * becomes nested if/else. isl prints the operands of a select without
- * parentheses, so each operand printed alone has the text of the inline
- * expression.
+ * becomes an if / else if / else chain. isl prints the operands of a select
+ * without parentheses, so each operand printed alone has the text of the
+ * inline expression. Any other operand (even one containing a select) is
+ * printed whole.
  */
-int trahrhe_emit_assign(FILE *f, const char *var, __isl_keep isl_pw_aff *pa) {
+int trahrhe_emit_assign(FILE *f, unsigned depth, const char *var,
+						__isl_keep isl_pw_aff *pa) {
 	isl_ast_expr *expr = trahrhe_pw_aff_to_ast(pa);
 	if (expr == nullptr) {
 		fprintf(stderr, "Error: failed to build the C expression of %s\n", var);
 		return -1;
-	}
-
-	if (!is_select(expr)) {
-		char *str = isl_ast_expr_to_C_str(expr);
-		isl_ast_expr_free(expr);
-		if (str == nullptr) {
-			return -1;
-		}
-		fprintf(f, "    %s = %s;\n", var, str);
-		free(str);
-		return 0;
 	}
 
 	int rc = 0;
@@ -250,11 +237,16 @@ int trahrhe_emit_assign(FILE *f, const char *var, __isl_keep isl_pw_aff *pa) {
 		if (cond_str == nullptr || value_str == nullptr) {
 			rc = -1;
 		} else {
-			fprintf(f,
-					"    if(%s%s ){\n"
-					"        %s =  %s ;\n"
-					"    }else{\n",
-					nb_if == 0 ? "" : " ", cond_str, var, value_str);
+			if (nb_if == 0) {
+				trahrhe_emit_indent(f, depth);
+				fprintf(f, "if (%s) {\n", cond_str);
+			} else {
+				fprintf(f, " else if (%s) {\n", cond_str);
+			}
+			trahrhe_emit_indent(f, depth + 1);
+			fprintf(f, "%s = %s;\n", var, value_str);
+			trahrhe_emit_indent(f, depth);
+			fprintf(f, "}");
 		}
 		free(cond_str);
 		free(value_str);
@@ -270,11 +262,16 @@ int trahrhe_emit_assign(FILE *f, const char *var, __isl_keep isl_pw_aff *pa) {
 	if (last == nullptr) {
 		return -1;
 	}
-	fprintf(f, "        %s =  %s;\n", var, last);
-	free(last);
-	for (size_t j = 0; j < nb_if; j++) {
-		fprintf(f, "}");
+	if (nb_if == 0) {
+		trahrhe_emit_indent(f, depth);
+		fprintf(f, "%s = %s;\n", var, last);
+	} else {
+		fprintf(f, " else {\n");
+		trahrhe_emit_indent(f, depth + 1);
+		fprintf(f, "%s = %s;\n", var, last);
+		trahrhe_emit_indent(f, depth);
+		fprintf(f, "}\n");
 	}
-	fprintf(f, "\n");
+	free(last);
 	return 0;
 }

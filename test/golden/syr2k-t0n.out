@@ -8,9 +8,9 @@ Ehrhart polynomial:
 Case no. 0
 ----------
 Validity domain :
-    _PB_N > 0 and _PB_M > 0 
+    _PB_N > 0 and _PB_M > 0
 Ehrhart Expression :
-    (1/2 * _PB_N + 1/2 * _PB_N^2) 
+    (1/2 * _PB_N + 1/2 * _PB_N^2)
 
 
 Ranking polynomial:
@@ -21,14 +21,14 @@ Case no. 0
 Validity domain :
     _PB_M > 0 and 0 < t1 < _PB_N and 0 <= t2 <= t1
 Ranking Expression :
-    ((1 + 1/2 * t1 + 1/2 * t1^2) + t2) 
+    ((1 + 1/2 * t1 + 1/2 * t1^2) + t2)
 
 Case no. 1
 ----------
 Validity domain :
-    t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0 
+    t1 = 0 and t2 = 0 and _PB_N > 0 and _PB_M > 0
 Ranking Expression :
-    (1 + t2) 
+    (1 + t2)
 
 Trahrhe expressions:
 ==== t1 Trahrhe expressions ====

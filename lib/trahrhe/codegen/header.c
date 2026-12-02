@@ -10,23 +10,24 @@
 #include <trahrhe/solver/emit.h>
 
 static void emit_prelude(FILE *f, const trahrhe_expr_list_t *exprs) {
-	fprintf(f,
-			"#include <stdio.h>\n"
-			"#include <stdlib.h>\n"
-			"#include <math.h>\n"
-			"#include <complex.h>\n\n"
-			"#ifndef ceild\n"
-			"#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))\n"
-			"#endif\n"
-			"#ifndef floord\n"
-			"#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))\n"
-			"#endif\n"
-			"#ifndef max\n"
-			"#define max(x,y)    ((x) > (y)? (x) : (y))\n"
-			"#endif\n"
-			"#ifndef min\n"
-			"#define min(x,y)    ((x) < (y)? (x) : (y))\n"
-			"#endif\n\n");
+	fprintf(f, "#include <stdio.h>\n"
+			   "#include <stdlib.h>\n"
+			   "#include <math.h>\n"
+			   "#include <complex.h>\n\n"
+			   "#ifndef ceild\n"
+			   "#define ceild(n, d) (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) "
+			   "- 1) / (d))\n"
+			   "#endif\n"
+			   "#ifndef floord\n"
+			   "#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : "
+			   "(n) / (d))\n"
+			   "#endif\n"
+			   "#ifndef max\n"
+			   "#define max(x, y) ((x) > (y) ? (x) : (y))\n"
+			   "#endif\n"
+			   "#ifndef min\n"
+			   "#define min(x, y) ((x) < (y) ? (x) : (y))\n"
+			   "#endif\n\n");
 	if (trahrhe_expr_list_has_expr(exprs)) {
 		trahrhe_emit_closed_form_support(f);
 	}
@@ -122,28 +123,17 @@ int trahrhe_codegen_print_polynomial(FILE *fd,
 			"-----------------------------\n",
 			type);
 
-	/* The spacing is the historical output (goldens). */
-	if (pieces.p[0].cond == nullptr) {
+	for (size_t i = 0; i < pieces.n; i++) {
 		fprintf(fd,
-				"Case no. 1\n"
+				"Case no. %zu\n"
 				"----------\n"
 				"Validity domain :\n"
-				"    Whole domain\n"
+				"    %s\n"
 				"%s Expression :\n"
-				"     %s \n\n",
-				type, pieces.p[0].value);
-	} else {
-		for (size_t i = 0; i < pieces.n; i++) {
-			fprintf(fd,
-					"Case no. %zu\n"
-					"----------\n"
-					"Validity domain :\n"
-					"    %s%s\n"
-					"%s Expression :\n"
-					"    %s \n\n",
-					i, pieces.p[i].cond, i + 1 == pieces.n ? " " : "", type,
-					pieces.p[i].value);
-		}
+				"    %s\n\n",
+				i,
+				pieces.p[i].cond != nullptr ? pieces.p[i].cond : "Whole domain",
+				type, pieces.p[i].value);
 	}
 	trahrhe_c_pieces_clear(&pieces);
 	return 0;
