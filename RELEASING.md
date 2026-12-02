@@ -94,10 +94,27 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    git push origin dev && git push github dev
    ```
 
+## Release candidates
+
+A release candidate is tagged `vX.Y.Z-rc.N` (`v7.0.0-rc.1`, `v7.0.0-rc.2`, ...)
+and goes through the same steps 1 to 3 as a release, with
+`scripts/release.sh prepare 7.0.0-rc.1`. The differences:
+
+- `release-notes/7.0.0.md` is used for every candidate of 7.0.0.
+- `CHANGELOG.md` lists everything since the last final release (candidate tags
+  are ignored by `git-cliff`), so the final release lists the same changes.
+- CI publishes everything, as for a release: GitLab release (its notes start
+  with a "Release candidate" line; GitLab has no pre-release flag), tarball and
+  Docker image `X.Y.Z-rc.N`. The image is not tagged `X.Y` or `latest`.
+- Do not run `start-dev`: `dev` keeps its `-dev` version. Fix the problems the
+  candidate showed on `dev`, merge `dev` into `main`, and prepare the next
+  candidate (`7.0.0-rc.2`), or the release itself (`7.0.0`).
+- Never move a pushed candidate tag: issue the next one.
+
 ## Building the release files locally
 
 ```bash
-scripts/release-tarball.sh v7.0.0   # dist/: tarball, sha256, RELEASE_NOTES.md
+scripts/release-tarball.sh v7.0.0   # (or v7.0.0-rc.1) dist/: tarball, sha256, RELEASE_NOTES.md
 ```
 
 ## When something goes wrong

@@ -4,12 +4,13 @@
 #   dist/trahrhe-X.Y.Z.tar.gz          git archive of the tag
 #   dist/trahrhe-X.Y.Z.tar.gz.sha256
 #   dist/RELEASE_NOTES.md              the X.Y.Z section of CHANGELOG.md
-# Fails when VERSION in the tag is not X.Y.Z.
+# Also accepts a release candidate tag vX.Y.Z-rc.N (its notes start with a
+# line saying so). Fails when VERSION in the tag is not the tag's version.
 set -euo pipefail
 
-tag="${1:?usage: $0 vX.Y.Z}"
-[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-	echo "release-tarball: '$tag' is not a vX.Y.Z tag" >&2
+tag="${1:?usage: $0 vX.Y.Z[-rc.N]}"
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] || {
+	echo "release-tarball: '$tag' is not a vX.Y.Z or vX.Y.Z-rc.N tag" >&2
 	exit 1
 }
 version="${tag#v}"
@@ -32,6 +33,12 @@ latest="$(grep -m1 '^## \[' dist/CHANGELOG.md || true)"
 	echo "release-tarball: CHANGELOG.md of $tag starts with '$latest', expected $version" >&2
 	exit 1
 }
-scripts/release-notes.sh dist/CHANGELOG.md >dist/RELEASE_NOTES.md
+{
+	if [[ "$version" == *-rc.* ]]; then
+		printf '**Release candidate** of %s: for testing, not a final release.\n\n' \
+			"${version%%-*}"
+	fi
+	scripts/release-notes.sh dist/CHANGELOG.md
+} >dist/RELEASE_NOTES.md
 rm dist/CHANGELOG.md
 ls -l dist

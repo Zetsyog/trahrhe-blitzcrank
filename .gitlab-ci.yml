@@ -102,13 +102,13 @@ memcheck:
       ctest --test-dir build -j "$(nproc)" -L memcheck --output-on-failure'
 
 # ##############################################################################
-# Release: a vX.Y.Z tag (pushed by scripts/release.sh, see RELEASING.md) runs
+# Release: a vX.Y.Z or vX.Y.Z-rc.N tag (pushed by scripts/release.sh, see RELEASING.md) runs
 # the jobs above, then publishes a GitLab release with the source tarball and
 # pushes the Docker image to the project's container registry.
 # ##############################################################################
 .release-rules:
   rules:
-    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(-rc\.[1-9]\d*)?$/
 
 release-tarball:
   stage: release
@@ -135,7 +135,7 @@ release-tarball:
     paths:
       - dist/
     reports:
-      # RELEASE_VERSION (X.Y.Z) for the release job
+      # RELEASE_VERSION (X.Y.Z or X.Y.Z-rc.N) for the release job
       dotenv: release.env
 
 release-docker:
@@ -158,10 +158,12 @@ release-docker:
       creds="$CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD";
       skopeo --insecure-policy copy --dest-creds "$creds"
       docker-archive:image.tar.gz "docker://$CI_REGISTRY_IMAGE:$version";
+      if [[ "$version" != *-* ]]; then
       for tag in "${version%.*}" latest; do
       skopeo --insecure-policy copy --src-creds "$creds" --dest-creds "$creds"
       "docker://$CI_REGISTRY_IMAGE:$version" "docker://$CI_REGISTRY_IMAGE:$tag";
-      done'
+      done;
+      fi'
 
 release:
   stage: release

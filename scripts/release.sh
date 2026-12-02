@@ -4,6 +4,7 @@
 #
 #   scripts/release.sh prepare X.Y.Z     on main: VERSION, CHANGELOG.md, test
 #                                        suite, release commit, tag vX.Y.Z
+#   scripts/release.sh prepare X.Y.Z-rc.N   the same for a release candidate
 #   scripts/release.sh start-dev X.Y.Z   on dev: merge main, VERSION = X.Y.Z-dev
 set -euo pipefail
 
@@ -16,13 +17,19 @@ die() {
 }
 
 usage() {
-	sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//' >&2
+	sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' >&2
 	exit 2
 }
 
 check_version() {
 	[[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
 		die "'$1' is not a version (expected X.Y.Z)"
+}
+
+# X.Y.Z, or X.Y.Z-rc.N for a release candidate
+check_release_version() {
+	[[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] ||
+		die "'$1' is not a version (expected X.Y.Z or X.Y.Z-rc.N)"
 }
 
 check_branch() {
@@ -54,7 +61,8 @@ need() {
 # section of CHANGELOG.md, before the entries generated from the commits.
 # Fails if the section does not exist.
 insert_notes() {
-	local version="$1" notes="release-notes/$1.md"
+	# a release candidate uses the notes of its final version
+	local version="$1" notes="release-notes/${1%%-*}.md"
 	[[ -f "$notes" ]] || return 0
 	local tmp
 	tmp="$(mktemp)"
@@ -80,7 +88,7 @@ insert_notes() {
 
 prepare() {
 	local version="$1" tag="v$1"
-	check_version "$version"
+	check_release_version "$version"
 	need git-cliff
 	need nix
 	check_branch main
@@ -138,10 +146,19 @@ release: $tag tagged (message: git tag -n99 $tag). Publish with:
 
   git push --atomic $REMOTE main $tag && git push $MIRROR main $tag
 
+EOF
+	if [[ "$version" == *-rc.* ]]; then
+		cat <<EOF
+dev keeps its version: fix what the candidate showed on dev, merge dev into
+main, then run prepare again with the next candidate (or with ${version%%-*}).
+EOF
+	else
+		cat <<EOF
 then start the next version on dev:
 
   scripts/release.sh start-dev X.Y.Z
 EOF
+	fi
 }
 
 start_dev() {
