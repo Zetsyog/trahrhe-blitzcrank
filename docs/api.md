@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="assets/trahrhe-horizontal-light.svg#gitlab-light-mode-only" alt="Trahrhe Blitzcrank" width="420">
+  <img src="assets/trahrhe-horizontal-dark.svg#gitlab-dark-mode-only" alt="Trahrhe Blitzcrank" width="420">
+</p>
+
 # Library API
 
 The `trahrhe` library computes, for a parametric polyhedral domain (the

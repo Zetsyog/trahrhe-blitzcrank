@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="docs/assets/trahrhe-horizontal-light.svg#gitlab-light-mode-only" alt="Trahrhe Blitzcrank" width="420">
+  <img src="docs/assets/trahrhe-horizontal-dark.svg#gitlab-dark-mode-only" alt="Trahrhe Blitzcrank" width="420">
+</p>
+
 # Trahrhe-blitzcrank
 
 Lightning Fast Inverted ranking Ehrhart polynomial calculator written in C
