@@ -403,39 +403,21 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 	}
 	fprintf(input_header_file, ")\n{\n");
 
-	p = isl_printer_flush(p);
-	p = isl_printer_print_pw_qpolynomial_fold(p, fold);
-	char *str_fold = isl_printer_get_str(p);
-	p = isl_printer_flush(p);
-
-	int nb_case = isl_pw_qpolynomial_fold_n_piece(fold);
-
-	char *context = nullptr;
-	char *token_ctx = nullptr;
-	char *token = strtok_r(str_fold, ":", &context);
-
-	if (token != nullptr && !strchr(token, '?')) {
-		fprintf(input_header_file, "    return %s;\n}  /* end %s */\n\n", token,
-				function_name);
+	trahrhe_c_pieces_t pieces;
+	int rc = trahrhe_pw_fold_to_c_pieces(fold, &pieces);
+	if (rc != 0) {
+		/* nothing usable to emit */
+	} else if (pieces.p[0].cond == nullptr) {
+		fprintf(input_header_file, "    return %s;\n}  /* end %s */\n\n",
+				pieces.p[0].value, function_name);
 	} else {
-		for (int i = 0; i < nb_case && token != nullptr; i++) {
-			char *start_cond = strtok_r(token, "?", &token_ctx);
-			char *start_expr = strtok_r(nullptr, "?", &token_ctx);
-			if (start_cond == nullptr || start_expr == nullptr)
-				break;
-			while (*start_expr == ' ')
-				start_expr++;
-			while (*start_cond == ' ')
-				start_cond++;
-
+		for (size_t i = 0; i < pieces.n; i++) {
 			fprintf(input_header_file,
-					"    if(%s)\n"
+					"    if((%s) )\n"
 					"    {\n"
-					"        return %s;\n"
+					"        return (%s) ;\n"
 					"    }\n",
-					start_cond, start_expr);
-
-			token = strtok_r(nullptr, ":", &context);
+					pieces.p[i].cond, pieces.p[i].value);
 		}
 
 		fprintf(
@@ -446,80 +428,89 @@ int isl_pw_qpolynomial_max_to_c_function_str(
 			function_name, function_name);
 	}
 
-	free(str_fold);
+	trahrhe_c_pieces_clear(&pieces);
 	free(function_name);
 	free(lb_names);
 	free(ub_names);
 	isl_printer_free(p);
 	isl_pw_qpolynomial_fold_free(fold);
 
-	return 0;
+	return rc;
 }
 
+static bool is_select(__isl_keep isl_ast_expr *expr) {
+	if (isl_ast_expr_get_type(expr) != isl_ast_expr_op) {
+		return false;
+	}
+	enum isl_ast_expr_op_type op = isl_ast_expr_op_get_type(expr);
+	return op == isl_ast_expr_op_select || op == isl_ast_expr_op_cond;
+}
+
+/*
+ * Emit "var_name = <pa>" as C statements: the chain of selects
+ * "c1 ? a1 : c2 ? a2 : ... : z" that isl builds for pa becomes nested
+ * if/else. isl prints the operands of a select without parentheses, so each
+ * operand printed alone has the text of the inline expression. The odd
+ * spacing is the historical output (goldens).
+ */
 int isl_pw_aff_to_c_if_statement(__isl_keep isl_pw_aff *input_pw_aff,
 								 FILE *input_header_file,
 								 const char *var_name) {
-	isl_ctx *printer_ctx = isl_pw_aff_get_ctx(input_pw_aff);
-
-	isl_printer *p = isl_printer_to_str(printer_ctx);
-
-	p = isl_printer_set_output_format(p, ISL_FORMAT_C);
-
-	int nb_case = isl_pw_aff_n_piece(input_pw_aff);
-
-	p = isl_printer_print_pw_aff(p, input_pw_aff);
-
-	// Copy the input string to a modifiable buffer
-	char *str_isl_pw_aff = isl_printer_get_str(p);
-	p = isl_printer_flush(p);
-
-	char *start_expr;
-	char *start_cond;
-	char *context = nullptr; // For strtok_r
-	char *token;
-
-	token = strtok_r(str_isl_pw_aff, ":", &context);
-
-	if (!strchr(token, '?')) {
-		fprintf(input_header_file, "    %s = %s;\n", var_name, token);
-	} else {
-		// Loop through the polynomials
-		for (int i = 0; i < nb_case; i++) {
-			// Split the token into expression and condition based on '?'
-			start_cond = strtok_r(token, "?", &token);
-			start_expr = strtok_r(nullptr, "?", &token);
-
-			// Trim spaces
-			// while (*start_expr == ' ') start_expr++;
-			// while (*start_cond == ' ') start_cond++;
-
-			if (!start_expr) {
-				fprintf(input_header_file, "        %s = %s;\n", var_name,
-						start_cond);
-				for (int j = 0; j < i; j++) {
-					fprintf(input_header_file, "}");
-				}
-				fprintf(input_header_file, "\n");
-
-				free(str_isl_pw_aff);
-				isl_printer_free(p);
-				return 0;
-			}
-
-			fprintf(input_header_file,
-					"    if(%s){\n"
-					"        %s = %s;\n"
-					"    }else{\n",
-					start_cond, var_name, start_expr);
-
-			// Get the next token for the loop
-			token = strtok_r(nullptr, ":", &context);
-		}
+	isl_ast_expr *expr = trahrhe_pw_aff_to_ast(input_pw_aff);
+	if (expr == nullptr) {
+		fprintf(stderr, "Error: failed to build the C expression of %s\n",
+				var_name);
+		return -1;
 	}
 
-	free(str_isl_pw_aff);
+	if (!is_select(expr)) {
+		char *str = isl_ast_expr_to_C_str(expr);
+		isl_ast_expr_free(expr);
+		if (str == nullptr) {
+			return -1;
+		}
+		fprintf(input_header_file, "    %s = %s;\n", var_name, str);
+		free(str);
+		return 0;
+	}
 
-	isl_printer_free(p);
+	int rc = 0;
+	size_t nb_if = 0;
+	while (rc == 0 && is_select(expr)) {
+		isl_ast_expr *cond = isl_ast_expr_op_get_arg(expr, 0);
+		isl_ast_expr *value = isl_ast_expr_op_get_arg(expr, 1);
+		isl_ast_expr *other = isl_ast_expr_op_get_arg(expr, 2);
+		char *cond_str = isl_ast_expr_to_C_str(cond);
+		char *value_str = isl_ast_expr_to_C_str(value);
+		if (cond_str == nullptr || value_str == nullptr) {
+			rc = -1;
+		} else {
+			fprintf(input_header_file,
+					"    if(%s%s ){\n"
+					"        %s =  %s ;\n"
+					"    }else{\n",
+					nb_if == 0 ? "" : " ", cond_str, var_name, value_str);
+		}
+		free(cond_str);
+		free(value_str);
+		isl_ast_expr_free(cond);
+		isl_ast_expr_free(value);
+		isl_ast_expr_free(expr);
+		expr = other;
+		nb_if++;
+	}
+
+	char *last = rc == 0 ? isl_ast_expr_to_C_str(expr) : nullptr;
+	isl_ast_expr_free(expr);
+	if (last == nullptr) {
+		return -1;
+	}
+	fprintf(input_header_file, "        %s =  %s;\n", var_name, last);
+	free(last);
+	for (size_t j = 0; j < nb_if; j++) {
+		fprintf(input_header_file, "}");
+	}
+	fprintf(input_header_file, "\n");
 	return 0;
 }
 
