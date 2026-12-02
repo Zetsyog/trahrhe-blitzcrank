@@ -33,6 +33,20 @@ cmake --build . -j
 cmake --install . --prefix /your/install/path
 ```
 
+## Docker
+
+Each release is published as a Docker image (CLI and maxima included) in the
+GitLab container registry, tagged `X.Y.Z`, `X.Y` and `latest`. The working
+directory is `/work`: mount the current directory there to read and write files.
+
+```bash
+docker run --rm -v "$PWD:/work" --user "$(id -u):$(id -g)" \
+  registry.gitlab.inria.fr/crossett/trahrhe-blitzcrank:latest \
+  -d "[N] -> { [i, j] : 0 <= i < N and 0 <= j <= i }" -g -o header.h -t2
+```
+
+To build the image locally: `nix build .#dockerImage && docker load < result`.
+
 ## CLI usage
 
 ```bash

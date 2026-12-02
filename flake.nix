@@ -56,12 +56,37 @@
             runHook postCheck
           '';
         };
+        # Release image (pushed by the release-docker CI job). It holds the
+        # exact trahrhe store path that the checks test; maxima comes with the
+        # wrapper's closure (`-n`).
+        #   docker run --rm -v "$PWD:/work" trahrhe:X.Y.Z -d "..." -g -o out.h
+        dockerImage = pkgs.dockerTools.buildLayeredImage {
+          name = "trahrhe";
+          tag = trahrhe.version;
+          contents = [ trahrhe pkgs.bashInteractive pkgs.coreutils ];
+          # maxima writes temporary files
+          extraCommands = ''
+            mkdir -p work tmp
+            chmod 1777 tmp
+          '';
+          config = {
+            Entrypoint = [ "${trahrhe}/bin/trahrhe" ];
+            WorkingDir = "/work";
+            Env = [ "HOME=/tmp" "TMPDIR=/tmp" ];
+            Labels = {
+              "org.opencontainers.image.title" = "trahrhe";
+              "org.opencontainers.image.version" = trahrhe.version;
+              "org.opencontainers.image.licenses" = "MIT";
+            };
+          };
+        };
       in
       {
         packages = {
           inherit barvinok trahrhe;
           default = trahrhe;
-        };
+        }
+        // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux { inherit dockerImage; };
 
         checks = {
           # build + test suite
