@@ -13,8 +13,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#include <isl/ast.h>
 #include <isl/aff.h>
+#include <isl/ast.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
 
@@ -30,7 +30,7 @@ char *trahrhe_set_to_c(__isl_keep isl_set *set);
 
 /* One piece of a piecewise object, printed as C. */
 typedef struct {
-	char *cond;  /* NULL when the value holds on the whole domain */
+	char *cond; /* NULL when the value holds on the whole domain */
 	char *value;
 } trahrhe_c_piece_t;
 

@@ -27,8 +27,7 @@ static char *dup_range(const char *start, size_t len) {
 }
 
 static __isl_give isl_printer *c_printer(isl_ctx *ctx) {
-	return isl_printer_set_output_format(isl_printer_to_str(ctx),
-										 ISL_FORMAT_C);
+	return isl_printer_set_output_format(isl_printer_to_str(ctx), ISL_FORMAT_C);
 }
 
 static char *printer_take_str(__isl_take isl_printer *p, const char *what) {
@@ -82,8 +81,7 @@ char *trahrhe_set_to_c(__isl_keep isl_set *set) {
 	/* "(" <set> ") ? (1) : 0" */
 	isl_qpolynomial *one =
 		isl_qpolynomial_one_on_domain(isl_set_get_space(set));
-	isl_pw_qpolynomial *wrap =
-		isl_pw_qpolynomial_alloc(isl_set_copy(set), one);
+	isl_pw_qpolynomial *wrap = isl_pw_qpolynomial_alloc(isl_set_copy(set), one);
 	isl_printer *p = c_printer(isl_set_get_ctx(set));
 	p = isl_printer_print_pw_qpolynomial(p, wrap);
 	isl_pw_qpolynomial_free(wrap);
@@ -98,8 +96,7 @@ char *trahrhe_set_to_c(__isl_keep isl_set *set) {
 	size_t lp = sizeof(prefix) - 1, ls = sizeof(suffix) - 1;
 	if (len < lp + ls || strncmp(str, prefix, lp) != 0 ||
 		strcmp(str + len - ls, suffix) != 0) {
-		fprintf(stderr, "Error: unexpected isl C output for a set: %s\n",
-				str);
+		fprintf(stderr, "Error: unexpected isl C output for a set: %s\n", str);
 		free(str);
 		return nullptr;
 	}
@@ -147,8 +144,8 @@ static isl_stat push_piece(trahrhe_c_pieces_t *out, __isl_take isl_set *set,
 	return isl_stat_ok;
 }
 
-static isl_stat qp_piece(__isl_take isl_set *set, __isl_take isl_qpolynomial *qp,
-						 void *user) {
+static isl_stat qp_piece(__isl_take isl_set *set,
+						 __isl_take isl_qpolynomial *qp, void *user) {
 	char *value = trahrhe_qp_to_c(qp);
 	isl_qpolynomial_free(qp);
 	return push_piece(user, set, value);
@@ -219,8 +216,8 @@ static char *isl_body(__isl_take isl_pw_qpolynomial *pwqp) {
 	return res;
 }
 
-static __isl_give isl_pw_qpolynomial *one_piece(__isl_take isl_set *set,
-											   __isl_take isl_qpolynomial *qp) {
+static __isl_give isl_pw_qpolynomial *
+one_piece(__isl_take isl_set *set, __isl_take isl_qpolynomial *qp) {
 	return isl_pw_qpolynomial_alloc(set, qp);
 }
 
@@ -240,9 +237,9 @@ static char *isl_cond(__isl_keep isl_set *set) {
 		return dup_range("false", 5);
 	}
 	isl_space *space = isl_set_get_space(set);
-	char *with = isl_body(one_piece(
-		isl_set_copy(set),
-		isl_qpolynomial_one_on_domain(isl_space_copy(space))));
+	char *with = isl_body(
+		one_piece(isl_set_copy(set),
+				  isl_qpolynomial_one_on_domain(isl_space_copy(space))));
 	char *without = isl_body(
 		one_piece(isl_set_universe(isl_space_copy(space)),
 				  isl_qpolynomial_one_on_domain(isl_space_copy(space))));
@@ -266,8 +263,8 @@ static char *isl_cond(__isl_keep isl_set *set) {
 static isl_stat isl_piece(__isl_take isl_set *set,
 						  __isl_take isl_qpolynomial *qp, void *user) {
 	char *cond = isl_cond(set);
-	char *value = isl_body(
-		one_piece(isl_set_universe(isl_set_get_space(set)), qp));
+	char *value =
+		isl_body(one_piece(isl_set_universe(isl_set_get_space(set)), qp));
 	isl_set_free(set);
 	if (cond == nullptr || value == nullptr) {
 		free(cond);

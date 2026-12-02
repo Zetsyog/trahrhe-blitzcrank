@@ -301,7 +301,10 @@ int trahrhe_print_polynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
 		 type != TRAHRHE_POLYNOMIAL_RANKING)) {
 		return -1;
 	}
-	print_pw_qpolynomial(fp, pwqp, (int)type);
+	if (trahrhe_codegen_print_polynomial(
+			fp, pwqp, type == TRAHRHE_POLYNOMIAL_RANKING) != 0) {
+		return -1;
+	}
 	return ferror(fp) ? -1 : 0;
 }
 
@@ -355,23 +358,24 @@ int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 	int rc = 0;
 	if (context->tile_level == 0) {
 		TRAHRHE_LOG_DEBUG(context, "Generating header for tile level 0\n");
-		rc = generate_header(context->input_domain, ehrhart_polynomials[0],
-						ranking_polynomials[0], trahrhe_expressions, fp);
+		rc = trahrhe_codegen_header(
+			context->input_domain, ehrhart_polynomials[0],
+			ranking_polynomials[0], trahrhe_expressions, fp);
 	}
 
 	if (context->tile_level == 1) {
-		rc = generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
-							   ranking_polynomials[0], nullptr, nullptr,
-							   nullptr, 1, trahrhe_expressions, fp,
-							   context->gen_header_level);
+		rc = trahrhe_codegen_tiling_header(
+			context->input_domain, ehrhart_polynomials[0],
+			ranking_polynomials[0], nullptr, nullptr, nullptr, 1,
+			trahrhe_expressions, fp, context->gen_header_level);
 	}
 
 	if (context->tile_level > 1) {
-		rc = generate_tiling_header(context->input_domain, ehrhart_polynomials[0],
-							   ranking_polynomials[0], tiling_set + 1,
-							   ehrhart_polynomials + 1, ranking_polynomials + 1,
-							   context->tile_level, trahrhe_expressions, fp,
-							   context->gen_header_level);
+		rc = trahrhe_codegen_tiling_header(
+			context->input_domain, ehrhart_polynomials[0],
+			ranking_polynomials[0], tiling_set + 1, ehrhart_polynomials + 1,
+			ranking_polynomials + 1, context->tile_level, trahrhe_expressions,
+			fp, context->gen_header_level);
 	}
 	if (rc != 0) {
 		TRAHRHE_LOG_ERROR(context, "Failed to generate the header");
@@ -397,7 +401,8 @@ int trahrhe_print_expr_list(trahrhe_context_t *context, FILE *fp,
 		return -1;
 	}
 
-	print_trahrhe_expressions(fp, list, context->input_domain, (int)ndim);
+	trahrhe_codegen_print_expressions(fp, list, context->input_domain,
+									  (int)ndim);
 	return ferror(fp) ? -1 : 0;
 }
 
