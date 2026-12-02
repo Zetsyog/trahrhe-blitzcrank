@@ -62,11 +62,15 @@ stages:
 
 check:
   stage: test
+  tags:
+    - ci.inria.fr
   script:
     - nix flake check -L
 
 sanitize:
   stage: test
+  tags:
+    - ci.inria.fr
   script:
     - >
       nix develop -c bash -c '
@@ -77,6 +81,8 @@ sanitize:
 
 memcheck:
   stage: test
+  tags:
+    - ci.inria.fr
   script:
     - >
       nix develop -c bash -c '
@@ -94,6 +100,8 @@ memcheck:
 
 release-tarball:
   stage: release
+  tags:
+    - ci.inria.fr
   extends: .release-rules
   needs: [check, sanitize, memcheck]
   # no nix store to keep
@@ -120,6 +128,8 @@ release-tarball:
 
 release:
   stage: release
+  tags:
+    - ci.inria.fr
   extends: .release-rules
   needs: [release-tarball]
   image: registry.gitlab.com/gitlab-org/release-cli:latest
