@@ -78,7 +78,31 @@ on `vX.Y.Z` tags and have never run. On the first release, check that the
 generic package registry is enabled on gitlab.inria.fr. If it is not, link the
 `dist/` job artifacts from the release (`expire_in: never`) instead.
 
-## 6. ~~Rewrite `lib/trahrhe/legacy/`~~ (done)
+## 6. Investigate the "cranking" way of computing ranking polynomials
+
+"Easy Counting and Ranking for Simple Loops" (A. Ketterlin, Université de
+Strasbourg, CC BY 4.0): <https://inria.hal.science/hal-04922024v1/document>.
+The paper includes the source of `cranking.py`, its reference implementation
+(not kept in this repo). It computes the counting and ranking polynomials of loop nests (and the
+unranking) in a binomial basis, with finite differences/interpolation instead
+of Ehrhart polynomials from barvinok.
+
+To investigate:
+
+- what it covers (affine/polynomial bounds, sequences of loops, parameters)
+  and what it cannot do compared with the isl/barvinok path (non-convex
+  domains, `max`/`min` bounds, existentials, piecewise results)
+- whether it gives the same ranking polynomials as the current pipeline (run
+  it on the test domains with `-v` and compare the ranks)
+- cost: polynomial size and computation time on the 3D domains, `skew3b -t3`
+  (see 4.), many parameters
+- its ghost-loop validation (`provably_false`): could it replace or check our
+  handling of empty loops?
+- its unranking (`unisolve`, binary search on the polynomial in the binomial
+  basis) vs. our closed forms and fallback dichotomy (see 1.)
+- licensing: CC BY 4.0, so attribution is needed if any code is ported
+
+## 7. ~~Rewrite `lib/trahrhe/legacy/`~~ (done)
 
 The legacy sources were kept as-is because they worked, then rewritten, one
 branch per step. Each step must keep the rank checks passing
