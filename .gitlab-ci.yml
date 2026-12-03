@@ -128,12 +128,7 @@ release-tarball:
       nixpkgs#gnugrep nixpkgs#coreutils -c bash -euo pipefail -c '
       git config --global --add safe.directory "$CI_PROJECT_DIR";
       scripts/release-tarball.sh "$CI_COMMIT_TAG";
-      version="${CI_COMMIT_TAG#v}";
-      for f in "dist/trahrhe-$version.tar.gz" "dist/trahrhe-$version.tar.gz.sha256"; do
-      curl --fail-with-body --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file "$f"
-      "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/trahrhe/$version/${f#dist/}";
-      done;
-      echo "RELEASE_VERSION=$version" > release.env'
+      scripts/release-upload.sh "$CI_COMMIT_TAG"'
   artifacts:
     paths:
       - dist/
@@ -154,20 +149,8 @@ release-docker:
   script:
     - mkdir -p "$TMPDIR"
     - >
-      nix shell nixpkgs#skopeo nixpkgs#bash nixpkgs#coreutils -c bash -euo pipefail -c '
-      version="${CI_COMMIT_TAG#v}";
-      [[ "$(cat VERSION)" == "$version" ]] ||
-      { echo "VERSION ($(cat VERSION)) does not match the tag $CI_COMMIT_TAG" >&2; exit 1; };
-      nix build -L --out-link image.tar.gz .#dockerImage;
-      creds="$CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD";
-      skopeo --insecure-policy copy --dest-creds "$creds"
-      docker-archive:image.tar.gz "docker://$CI_REGISTRY_IMAGE:$version";
-      if [[ "$version" != *-* ]]; then
-      for tag in "${version%.*}" latest; do
-      skopeo --insecure-policy copy --src-creds "$creds" --dest-creds "$creds"
-      "docker://$CI_REGISTRY_IMAGE:$version" "docker://$CI_REGISTRY_IMAGE:$tag";
-      done;
-      fi'
+      nix shell nixpkgs#skopeo nixpkgs#bash nixpkgs#coreutils
+      -c scripts/release-docker.sh "$CI_COMMIT_TAG"
 
 release:
   stage: release
