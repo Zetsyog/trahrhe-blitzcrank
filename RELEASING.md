@@ -78,11 +78,15 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    If the tests fail or you press Ctrl-C at the pause, `VERSION` and
    `CHANGELOG.md` are restored.
 
-3. Publish: push `main` and the tag to GitLab, then to the GitHub mirror.
+3. Publish: push `main` and the tag to GitLab.
 
    ```bash
-   git push --atomic origin main v7.0.0 && git push github main v7.0.0
+   git push --atomic origin main v7.0.0
    ```
+
+   Push to GitLab only. The `github` remote is a mirror, used only when
+   GitLab is unavailable. In that case, `TRAHRHE_RELEASE_REMOTE=github`
+   makes `scripts/release.sh` check and print against it instead.
 
    The tag pipeline runs `check`, `sanitize` and `memcheck`, then
    `release-tarball`, `release-docker` and `release`. Check the release page
@@ -94,7 +98,7 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    ```bash
    git switch dev
    scripts/release.sh start-dev 7.1.0
-   git push origin dev && git push github dev
+   git push origin dev
    ```
 
 ## Release candidates

@@ -9,7 +9,6 @@
 set -euo pipefail
 
 REMOTE="${TRAHRHE_RELEASE_REMOTE:-origin}"
-MIRROR="${TRAHRHE_RELEASE_MIRROR:-github}"
 
 die() {
 	echo "release: $*" >&2
@@ -144,7 +143,7 @@ prepare() {
 	cat <<EOF
 release: $tag tagged (message: git tag -n99 $tag). Publish with:
 
-  git push --atomic $REMOTE main $tag && git push $MIRROR main $tag
+  git push --atomic $REMOTE main $tag
 
 EOF
 	if [[ "$version" == *-rc.* ]]; then
@@ -177,7 +176,7 @@ start_dev() {
 	cat <<EOF
 release: dev is now at $version-dev. Publish with:
 
-  git push $REMOTE dev && git push $MIRROR dev
+  git push $REMOTE dev
 EOF
 }
 
