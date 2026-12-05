@@ -56,6 +56,8 @@
  *    LARGE_PARAM_SETS and `static int in_domain(const long *x, const long *p)`
  *    (its constraints). For ranks pc in [1, Ehrhart], the point given by
  *    trahrhe_<d> must be in the domain and its Ranking must be pc.
+ *  - RC_BENCH (with RC_ROUNDTRIP): also times the inversion (used by
+ *    bench/solver/, not by the test suite).
  */
 #ifndef TRAHRHE_RANK_CHECK_H
 #define TRAHRHE_RANK_CHECK_H
@@ -873,6 +875,81 @@ static void rc_check_roundtrip(const long *params) {
 		rc_roundtrip_rank(params, rc_random_rank(E));
 	}
 }
+
+/* -------------------------------------------------------------------------
+ * RC_BENCH (with RC_ROUNDTRIP): run time of the inversion, for
+ * bench/solver/. For each large parameter set, the round trip above is
+ * checked (untimed), then RC_BENCH_RANKS random ranks are fully inverted
+ * (every dimension) 5 times; the best time per inversion is printed, with
+ * the number of closed-form fallbacks per inversion.
+ * ---------------------------------------------------------------------- */
+#ifdef RC_BENCH
+#include <time.h>
+#ifndef RC_BENCH_RANKS
+#define RC_BENCH_RANKS 100000
+#endif
+#define RC_BENCH_REPS 5
+
+static double rc_now(void) {
+	struct timespec t;
+	clock_gettime(CLOCK_MONOTONIC, &t);
+	return (double)t.tv_sec + (double)t.tv_nsec * 1e-9;
+}
+
+static void rc_bench(const long *params) {
+	long failures0 = rc_failures, fallbacks0 = rc_fallbacks;
+	rc_check_roundtrip(params);
+	long rt_fail = rc_failures - failures0;
+	long rt_fallbacks = rc_fallbacks - fallbacks0;
+
+	long args[RC_MAX_ARGS];
+	int n = rc_args(args, NULL, 0, params, NULL, 0);
+	long E = rc_call(RC_EHRHART, n, args);
+	long *pcs = malloc(sizeof(long) * RC_BENCH_RANKS);
+	if (!pcs) {
+		fprintf(stderr, "rank-check: out of memory\n");
+		exit(2);
+	}
+	for (int i = 0; i < RC_BENCH_RANKS; i++) {
+		pcs[i] = rc_random_rank(E);
+	}
+
+	volatile long sink = 0;
+	double best = 1e30;
+	long rep_fallbacks = -1;
+	for (int rep = 0; rep < RC_BENCH_REPS; rep++) {
+		long fb0 = rc_fallbacks;
+		double t0 = rc_now();
+		for (int i = 0; i < RC_BENCH_RANKS; i++) {
+			long prefix[NDIM + 1];
+			prefix[0] = pcs[i];
+			for (int d = 0; d < NDIM; d++) {
+				int m = rc_args(args, prefix, d + 1, params, NULL, 0);
+				prefix[d + 1] = rc_call(RC_TRAHRHE[d], m, args);
+			}
+			sink += prefix[NDIM];
+		}
+		double t = rc_now() - t0;
+		if (t < best) {
+			best = t;
+		}
+		if (rep_fallbacks < 0) {
+			rep_fallbacks = rc_fallbacks - fb0;
+		}
+	}
+	(void)sink;
+
+	printf("BENCH params=");
+	for (int i = 0; i < NPARAM; i++) {
+		printf("%s%ld", i ? "," : "", params[i]);
+	}
+	printf(" E=%ld ns=%.1f fallback_per_inv=%.4f rt_fail=%ld "
+		   "rt_fallbacks=%ld\n",
+		   E, best * 1e9 / RC_BENCH_RANKS,
+		   (double)rep_fallbacks / RC_BENCH_RANKS, rt_fail, rt_fallbacks);
+	free(pcs);
+}
+#endif /* RC_BENCH */
 #endif /* RC_ROUNDTRIP */
 
 static void enumerate(const long *p, rc_points *out);
@@ -925,7 +1002,11 @@ static void rc_check_params(const long *params) {
 
 #if defined(RC_ROUNDTRIP)
 #define RC_SETS LARGE_PARAM_SETS
+#ifdef RC_BENCH
+#define RC_CHECK_SET rc_bench
+#else
 #define RC_CHECK_SET rc_check_roundtrip
+#endif
 #define RC_PRINT_SUMMARY(nsets)                                                \
 	printf("roundtrip-check: %zu parameter sets, %ld points in all, %ld "      \
 		   "ranks, %ld checks, %ld failures, %ld closed-form fallbacks\n",     \
