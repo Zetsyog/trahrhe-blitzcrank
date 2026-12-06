@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Tests of the C and isl text of the pieces of isl objects
  * (lib/trahrhe/codegen/), on hand-written isl objects.
  *
@@ -35,7 +36,7 @@ static int failures = 0;
 		}                                                                      \
 	} while (0)
 
-/* Compare and free `actual` */
+/** @brief Compare and free `actual` */
 #define CHECK_STR(actual, expected)                                            \
 	check_str(__FILE__, __LINE__, #actual, (actual), (expected))
 
@@ -60,7 +61,7 @@ static isl_pw_qpolynomial *pwqp(const char *str) {
 	return isl_pw_qpolynomial_read_from_str(ctx, str);
 }
 
-/* Output of an emitter writing to a FILE */
+/** @brief Output of an emitter writing to a FILE */
 typedef struct {
 	FILE *f;
 	char *buf;
@@ -149,8 +150,10 @@ static void test_pw_fold_to_c_pieces(void) {
 	isl_pw_qpolynomial_fold_free(fold);
 }
 
-/* The old code split the printed polynomial on ':', which cut a condition
- * "exists (e0: ...)" after "e0". */
+/**
+ * @brief The old code split the printed polynomial on ':', which cut a
+ * condition "exists (e0: ...)" after "e0".
+ */
 static void test_isl_pieces_exists(void) {
 	trahrhe_c_pieces_t p;
 	isl_pw_qpolynomial *q =
@@ -196,7 +199,9 @@ static void test_isl_pieces_exists(void) {
 	isl_pw_qpolynomial_free(q);
 }
 
-/* -p output of a polynomial whose condition has an existential variable */
+/**
+ * @brief -p output of a polynomial whose condition has an existential variable
+ */
 static void test_print_polynomial_exists(void) {
 	isl_pw_qpolynomial *q =
 		pwqp("[N] -> { N : exists (e0, e1 : N = 3e0 + 5e1 and e0 >= 0 and "
@@ -235,8 +240,10 @@ static void test_print_polynomial_exists(void) {
 	isl_pw_qpolynomial_free(q);
 }
 
-/* guards and rank bounds of the closed forms must be valid C, also on the
- * universe */
+/**
+ * @brief guards and rank bounds of the closed forms must be valid C, also on
+ * the universe
+ */
 static void test_closed_form_text(void) {
 	isl_set *s = set("[N] -> { : }");
 	CHECK_STR(trahrhe_set_to_c_cond(s), "1");
@@ -292,7 +299,7 @@ static void test_emit_assign(void) {
 								"\t\t}\n");
 }
 
-/* a polynomial function with two pieces and its failure path */
+/** @brief a polynomial function with two pieces and its failure path */
 static void test_emit_polynomial(void) {
 	isl_set *s = set("[N] -> { [i, j] : 0 <= i < N and 0 <= j <= i }");
 	isl_pw_qpolynomial *q =

@@ -9,17 +9,18 @@
 extern "C" {
 #endif
 
-/* Text of lib/trahrhe/solver/real_roots.h, embedded at build time */
+/** @brief Text of lib/trahrhe/solver/real_roots.h, embedded at build time */
 extern const char trahrhe_real_roots_text[];
 
-/*
- * Emit the definitions the closed forms need (trahrhe_real_roots()), once
- * per generated header.
+/**
+ * @brief Emit the definitions the closed forms need (trahrhe_real_roots()),
+ * once per generated header.
+ * @param f Stream the definitions are written to.
  */
 void trahrhe_emit_closed_form_support(FILE *f);
 
-/*
- * Emit the body of one piece of trahrhe_<x>_closed_form():
+/**
+ * @brief Emit the body of one piece of trahrhe_<x>_closed_form():
  *
  *   if (rank_min <= pc <= rank_max and domain) {
  *       for each real root x of the piece polynomial (= pc):
@@ -28,15 +29,26 @@ void trahrhe_emit_closed_form_support(FILE *f);
  *
  * or, for a piece of constant value, main_var = value. rank_min, rank_max,
  * domain and check are C expressions.
+ *
+ * @param f Stream the code is written to.
+ * @param piece The piece.
+ * @param main_var Name of the main variable.
+ * @param rank_min C expression of the lower rank bound.
+ * @param rank_max C expression of the upper rank bound.
+ * @param domain C condition on the parameters (and outer variables).
+ * @param check C condition the value of main_var must satisfy.
  */
 void trahrhe_emit_closed_form_piece(FILE *f, const trahrhe_expr_piece_t *piece,
 									const char *main_var, const char *rank_min,
 									const char *rank_max, const char *domain,
 									const char *check);
 
-/*
- * Human readable form of the value of a piece, for `-p`: the constant value,
- * or "x such that <polynomial in x> = pc". Returns a malloc'd string.
+/**
+ * @brief Human readable form of the value of a piece, for `-p`: the constant
+ * value, or "x such that <polynomial in x> = pc".
+ * @param piece The piece.
+ * @param main_var Name of the main variable.
+ * @return A malloc'd string.
  */
 char *trahrhe_piece_value_str(const trahrhe_expr_piece_t *piece,
 							  const char *main_var);
@@ -45,4 +57,4 @@ char *trahrhe_piece_value_str(const trahrhe_expr_piece_t *piece,
 }
 #endif
 
-#endif // TRAHRHE_SOLVER_EMIT_H
+#endif /* TRAHRHE_SOLVER_EMIT_H */

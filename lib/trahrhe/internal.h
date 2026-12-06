@@ -54,7 +54,7 @@ extern "C" {
 	} while (0)
 
 struct trahrhe_context {
-	// Input parameters
+	/* Input parameters */
 	int verbosity;
 	size_t tile_level;
 	bool use_dichotomy;
@@ -147,7 +147,7 @@ trahrhe_pw_qp_chamber_decomposition(trahrhe_context_t *context,
 									isl_size tiling_level);
 
 #ifdef __cplusplus
-} // extern "C"
+} /* extern "C" */
 #endif
 
-#endif // TRAHRHE_INTERNAL_H
+#endif /* TRAHRHE_INTERNAL_H */

@@ -26,19 +26,30 @@ typedef enum {
 	TRAHRHE_UPPER_BOUND = 1
 } trahrhe_bound_t;
 
-/* Position of the param lb<x_i> or ub<x_i> in a tiling domain */
+/**
+ * @brief Position of the param lb<x_i> or ub<x_i> in a tiling domain
+ * @param nb_param Number of params of the input domain.
+ * @param i Index of the var x_i.
+ * @param bound Lower (lb) or upper (ub) bound.
+ * @return The position of the param.
+ */
 static inline int trahrhe_tiling_param_pos(int nb_param, int i,
 										   trahrhe_bound_t bound) {
 	return nb_param + 2 * i + (int)bound;
 }
 
-/* Number of params of a tiling domain of level `level` */
+/**
+ * @brief Number of params of a tiling domain of level `level`
+ * @param nb_param Number of params of the input domain.
+ * @param level The tiling level.
+ * @return The number of params.
+ */
 static inline int trahrhe_tiling_nb_params(int nb_param, int level) {
 	return nb_param + 2 * level;
 }
 
-/*
- * The domain whose cardinality is the ranking polynomial of `domain`.
+/**
+ * @brief The domain whose cardinality is the ranking polynomial of `domain`.
  *
  * The vars of `domain` become params too (same names, after the params of
  * `domain`): they are the reference point x. The vars are the counted points
@@ -49,12 +60,13 @@ static inline int trahrhe_tiling_nb_params(int nb_param, int level) {
  * so the rank of x is the number of points lexicographically before it, x
  * included (it starts at 1).
  *
- * Returns NULL if `domain` has no vars.
+ * @param domain The input domain, taken.
+ * @return The ranking domain, NULL if `domain` has no vars or on error.
  */
 __isl_give isl_set *trahrhe_ranking_domain(__isl_take isl_set *domain);
 
-/*
- * The domain of tiling level `level` (1 <= level < number of vars): the
+/**
+ * @brief The domain of tiling level `level` (1 <= level < number of vars): the
  * points of `domain` in the tile lb<x_i> <= x_i <= ub<x_i> (i < level), with
  * the bounds of each tile within those of the domain:
  *
@@ -64,13 +76,15 @@ __isl_give isl_set *trahrhe_ranking_domain(__isl_take isl_set *domain);
  *
  * and x_level moved to the first var, so that the ranking counts on it.
  *
- * Returns NULL if `level` is out of range.
+ * @param domain The input domain, taken.
+ * @param level The tiling level.
+ * @return The tiling domain, NULL if `level` is out of range or on error.
  */
 __isl_give isl_set *trahrhe_tiling_domain(__isl_take isl_set *domain,
 										  int level);
 
 #ifdef __cplusplus
-} // extern "C"
+} /* extern "C" */
 #endif
 
-#endif // TRAHRHE_DOMAIN_DOMAIN_H
+#endif /* TRAHRHE_DOMAIN_DOMAIN_H */

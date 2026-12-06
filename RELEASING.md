@@ -24,11 +24,14 @@ Release files:
   `vX.Y.Z` tag is pushed and the tests pass, they publish a GitLab release.
   It carries the version's `CHANGELOG.md` section, `trahrhe-X.Y.Z.tar.gz`
   (`git archive` of the tag) and its sha256, both stored in the project's
-  package registry.
+  package registry. The job runs `scripts/release-tarball.sh`, then
+  `scripts/release-upload.sh`.
 - The `release-docker` job: pushes the Docker image (`.#dockerImage` of
   `flake.nix`, the same `trahrhe` the checks test) to the project's container
   registry as `X.Y.Z`, `X.Y` and `latest`. It fails if `VERSION` differs from
-  the tag. The `check` job builds the image on every pipeline, without pushing.
+  the tag. The job runs `scripts/release-docker.sh`, which retries each push
+  (the runners' connection to the registry sometimes fails the TLS handshake).
+  The `check` job builds the image on every pipeline, without pushing.
 
 When the major version changes, also update `find_package(trahrhe N REQUIRED)`
 in `test/package/CMakeLists.txt`. The package accepts only the same major
@@ -75,11 +78,15 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    If the tests fail or you press Ctrl-C at the pause, `VERSION` and
    `CHANGELOG.md` are restored.
 
-3. Publish: push `main` and the tag to GitLab, then to the GitHub mirror.
+3. Publish: push `main` and the tag to GitLab.
 
    ```bash
-   git push --atomic origin main v7.0.0 && git push github main v7.0.0
+   git push --atomic origin main v7.0.0
    ```
+
+   Push to GitLab only. The `github` remote is a mirror, used only when
+   GitLab is unavailable. In that case, `TRAHRHE_RELEASE_REMOTE=github`
+   makes `scripts/release.sh` check and print against it instead.
 
    The tag pipeline runs `check`, `sanitize` and `memcheck`, then
    `release-tarball`, `release-docker` and `release`. Check the release page
@@ -91,7 +98,7 @@ All commands run in the dev shell (`nix develop`, which provides `git-cliff`).
    ```bash
    git switch dev
    scripts/release.sh start-dev 7.1.0
-   git push origin dev && git push github dev
+   git push origin dev
    ```
 
 ## Release candidates

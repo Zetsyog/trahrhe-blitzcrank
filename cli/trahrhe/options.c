@@ -8,8 +8,8 @@
 #else
 #ifndef nullptr
 #define nullptr NULL
-#endif // nullptr
-#endif // __STDC_VERSION__
+#endif /* nullptr */
+#endif /* __STDC_VERSION__ */
 
 #include <errno.h>
 #include <getopt.h>
@@ -26,11 +26,18 @@
 #define TRAHRHE_USAGE_OPTION(option, description)                              \
 	fprintf(stderr, "\t%-35s%s", option, description)
 
-/* getopt value of long options without a short form */
+/** @brief getopt value of long options without a short form */
 #define TRAHRHE_OPT_GEN_HEADER_LEVEL 1000
 #define TRAHRHE_OPT_VERSION 1001
 
-/* Parse a whole decimal number in [min, max]. Returns false on error. */
+/**
+ * @brief Parse a whole decimal number in [min, max].
+ * @param str The string to parse.
+ * @param min Smallest accepted value.
+ * @param max Largest accepted value.
+ * @param out Set to the value on success, unchanged on error.
+ * @return true on success, false if str is not a number in [min, max].
+ */
 static bool parse_long(const char *str, long min, long max, long *out) {
 	if (str == nullptr || *str == '\0') {
 		return false;
@@ -82,10 +89,10 @@ trahrhe_options_t *trahrhe_options_alloc(void) {
 	options->gen_header = false;
 	options->print_results = false;
 	options->tile_level = 0;
-	options->use_dichotomy = true; // default to using dichotomy
+	options->use_dichotomy = true; /* default to using dichotomy */
 	options->quiet = false;
 	options->verbose = false;
-	options->gen_header_level = -1; // default to all header generation
+	options->gen_header_level = -1; /* default to all header generation */
 	return options;
 }
 
@@ -124,7 +131,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 	while (1) {
 		opt = getopt_long(argc, argv, optstring, longopts, &option_index);
 		if (opt == -1) {
-			break; // No more options
+			break; /* No more options */
 		}
 		switch (opt) {
 		case TRAHRHE_OPT_GEN_HEADER_LEVEL: {
@@ -142,7 +149,7 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 		}
 		case 'd':
 			if (options->domain) {
-				free(options->domain); // Free previously allocated memory
+				free(options->domain); /* Free previously allocated memory */
 			}
 			if (strstr(optarg, "%") != nullptr) {
 				fprintf(
@@ -155,16 +162,17 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv) {
 					"program. Program exited.\n");
 				exit(EXIT_FAILURE);
 			}
-			options->domain = strdup(optarg); // Duplicate the string
+			options->domain = strdup(optarg); /* Duplicate the string */
 			break;
 		case 'g':
 			options->gen_header = true;
 			break;
 		case 'o':
 			if (options->header_path) {
-				free(options->header_path); // Free previously allocated memory
+				/* Free previously allocated memory */
+				free(options->header_path);
 			}
-			options->header_path = strdup(optarg); // Duplicate the string
+			options->header_path = strdup(optarg); /* Duplicate the string */
 			break;
 		case 't': {
 			/* negative values are parsed here and rejected after the loop */

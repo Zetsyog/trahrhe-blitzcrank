@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Tests of the public library API (include/trahrhe/trahrhe.h).
  * Run it under valgrind or a sanitizer build to also catch leaks.
  */
@@ -29,7 +30,13 @@ static int failures = 0;
 static const char *TRI3 = "[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}";
 static const char *RECT2 = "[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }";
 
-/* Evaluate a parametric polynomial at the given parameter values */
+/**
+ * @brief Evaluate a parametric polynomial at the given parameter values
+ * @param ctx The isl context.
+ * @param pwqp The polynomial.
+ * @param params Parameter set in isl format, e.g. "[N] -> { : N = 4 }".
+ * @return The value at a point of that set.
+ */
 static long eval_params(isl_ctx *ctx, isl_pw_qpolynomial *pwqp,
 						const char *params) {
 	isl_set *s = isl_set_read_from_str(ctx, params);
@@ -46,7 +53,7 @@ static trahrhe_context_t *new_context(void) {
 	return ctx;
 }
 
-/* Basic computation: Ehrhart polynomial counts the points */
+/** @brief Basic computation: Ehrhart polynomial counts the points */
 static void test_ehrhart_values(void) {
 	trahrhe_context_t *ctx = new_context();
 	trahrhe_context_parse_input_domain(ctx, (char *)TRI3);
@@ -76,8 +83,11 @@ static void test_ehrhart_values(void) {
 	trahrhe_context_free(ctx);
 }
 
-/* Replacing the input domain must drop every cached result (no stale data,
- * no leak) */
+/**
+ * @brief Replacing the input domain must drop every cached result (no stale
+ * data, no leak)
+ * @param tile_level Tile level of the context.
+ */
 static void test_reset_domain(size_t tile_level) {
 	trahrhe_context_t *ctx = new_context();
 	isl_ctx *ictx = trahrhe_context_get_isl_ctx(ctx);
@@ -115,7 +125,7 @@ static void test_reset_domain(size_t tile_level) {
 	trahrhe_context_free(ctx);
 }
 
-/* Getters return what setters stored */
+/** @brief Getters return what setters stored */
 static void test_getters(void) {
 	trahrhe_context_t *ctx = new_context();
 	CHECK(trahrhe_context_get_verbosity(ctx) == TRAHRHE_VERBOSITY_NONE);
@@ -139,7 +149,9 @@ static void test_getters(void) {
 	trahrhe_context_free(ctx);
 }
 
-/* Errors are reported, never crash (asserts are compiled out in Release) */
+/**
+ * @brief Errors are reported, never crash (asserts are compiled out in Release)
+ */
 static void test_errors(void) {
 	trahrhe_context_t *ctx = new_context();
 	size_t n = 42;
@@ -180,8 +192,10 @@ static void test_errors(void) {
 	trahrhe_context_free(ctx);
 }
 
-/* Exact inversion (-n) of a domain whose ranking polynomial has periodic
- * coefficients cannot be computed: the library must report it, not exit */
+/**
+ * @brief Exact inversion (-n) of a domain whose ranking polynomial has periodic
+ * coefficients cannot be computed: the library must report it, not exit
+ */
 static void test_exact_inversion_error(void) {
 	trahrhe_context_t *ctx = new_context();
 	trahrhe_context_use_dichotomy(ctx, false);
@@ -200,8 +214,10 @@ static void test_exact_inversion_error(void) {
 	trahrhe_context_free(ctx);
 }
 
-/* Dichotomy: one entry per dimension, none has a closed form; the accessors
- * accept NULL and out of range indices */
+/**
+ * @brief Dichotomy: one entry per dimension, none has a closed form; the
+ * accessors accept NULL and out of range indices
+ */
 static void test_expr_dichotomy(void) {
 	trahrhe_context_t *ctx = new_context();
 	trahrhe_context_use_dichotomy(ctx, true);
@@ -230,7 +246,11 @@ static void test_expr_dichotomy(void) {
 	trahrhe_context_free(ctx);
 }
 
-/* Read a whole stream (rewound) into a string */
+/**
+ * @brief Read a whole stream (rewound) into a string
+ * @param f The stream, positioned at its end.
+ * @return The content, malloc'd, NULL on error.
+ */
 static char *read_stream(FILE *f) {
 	long size = ftell(f);
 	if (size < 0) {
@@ -245,8 +265,13 @@ static char *read_stream(FILE *f) {
 	return buf;
 }
 
-/* Exact inversion (-n): every dimension has a closed form, the pieces are
- * complete, and generating the header does not modify the expressions */
+/**
+ * @brief Exact inversion (-n): every dimension has a closed form, the pieces
+ * are complete, and generating the header does not modify the expressions
+ * @param domain The domain, in isl format.
+ * @param params Parameter values for which the domain is not empty, as an
+ * isl set.
+ */
 static void test_expr_exact(const char *domain, const char *params) {
 	trahrhe_context_t *ctx = new_context();
 	isl_ctx *ictx = trahrhe_context_get_isl_ctx(ctx);
@@ -357,13 +382,17 @@ static void test_expr_exact(const char *domain, const char *params) {
 	trahrhe_context_free(ctx);
 }
 
-/* Size of what was written to a tmpfile */
+/**
+ * @brief Size of what was written to a tmpfile
+ * @param f The tmpfile.
+ * @return The number of bytes written, -1 on error.
+ */
 static long written(FILE *f) {
 	fflush(f);
 	return ftell(f);
 }
 
-/* Printing functions: output on success, errors instead of crashes */
+/** @brief Printing functions: output on success, errors instead of crashes */
 static void test_print(void) {
 	FILE *f = tmpfile();
 	CHECK(f != NULL);
@@ -417,7 +446,7 @@ static void test_print(void) {
 	fclose(f);
 }
 
-/* Changing options after a computation must not return stale results */
+/** @brief Changing options after a computation must not return stale results */
 static void test_options_invalidate(void) {
 	trahrhe_context_t *ctx = new_context();
 	trahrhe_context_parse_input_domain(ctx, TRI3);
@@ -432,8 +461,78 @@ static void test_options_invalidate(void) {
 	trahrhe_context_free(ctx);
 }
 
+/**
+ * @brief trahrhe_generate_maxcut_header() into a string
+ * @param domain The domain, in isl format.
+ * @param name Prefix of the generated functions.
+ * @return The header, malloc'd, NULL on error.
+ */
+static char *maxcut_header(const char *domain, const char *name) {
+	trahrhe_context_t *ctx = new_context();
+	char *res = NULL;
+	if (domain == NULL ||
+		trahrhe_context_parse_input_domain(ctx, (char *)domain) == 0) {
+		FILE *f = tmpfile();
+		if (f != NULL && trahrhe_generate_maxcut_header(ctx, f, name) == 0) {
+			long len = ftell(f);
+			res = calloc((size_t)len + 1, 1);
+			rewind(f);
+			if (fread(res, 1, (size_t)len, f) != (size_t)len) {
+				free(res);
+				res = NULL;
+			}
+		}
+		if (f != NULL) {
+			fclose(f);
+		}
+	}
+	trahrhe_context_free(ctx);
+	return res;
+}
+
+/** @brief Values are checked against enumeration by the maxcut-* tests */
+static void test_maxcut(void) {
+	char *h = maxcut_header(RECT2, "mc");
+	CHECK(h != NULL);
+	if (h != NULL) {
+		CHECK(strstr(h, "static inline long int mc_count(long int N, "
+						"long int M, long int s, long int t, long int c)") !=
+			  NULL);
+		CHECK(strstr(h, "static inline long int mc(long int N, long int M, "
+						"long int b, long int t)") != NULL);
+	}
+	free(h);
+
+	/* the names of the header avoid those of the domain */
+	h = maxcut_header("[s, t] -> { [c, b] : 0 <= c < s and 0 <= b < t }", "mc");
+	CHECK(h != NULL);
+	if (h != NULL) {
+		CHECK(strstr(h, "mc(long int s, long int t, long int b_, "
+						"long int t_)") != NULL);
+		CHECK(strstr(h, "mc_count(long int s, long int t, long int s_, "
+						"long int t_, long int c_)") != NULL);
+	}
+	free(h);
+
+	/* errors */
+	CHECK(maxcut_header("[N] -> { [i] : 0 <= i < N }", "mc") == NULL);
+	CHECK(maxcut_header("[N] -> { [i, j] : 0 <= i < N and j >= 0 }", "mc") ==
+		  NULL);
+	CHECK(maxcut_header(RECT2, NULL) == NULL);
+	CHECK(maxcut_header(RECT2, "") == NULL);
+	CHECK(maxcut_header(RECT2, "1mc") == NULL);
+	CHECK(maxcut_header(RECT2, "m-c") == NULL);
+	CHECK(maxcut_header(NULL, "mc") == NULL); /* no input domain */
+	trahrhe_context_t *ctx = new_context();
+	trahrhe_context_parse_input_domain(ctx, (char *)RECT2);
+	CHECK(trahrhe_generate_maxcut_header(ctx, NULL, "mc") != 0);
+	trahrhe_context_free(ctx);
+	CHECK(trahrhe_generate_maxcut_header(NULL, stdout, "mc") != 0);
+}
+
 int main(void) {
 	test_errors();
+	test_maxcut();
 	test_options_invalidate();
 	test_exact_inversion_error();
 	test_ehrhart_values();

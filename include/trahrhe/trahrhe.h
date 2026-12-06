@@ -28,13 +28,18 @@ typedef enum {
 	TRAHRHE_VERBOSITY_ALL = 1000
 } trahrhe_verbosity_t;
 
-/* errors and warnings only: the library is silent unless something is wrong */
+/**
+ * @brief errors and warnings only: the library is silent unless something is
+ * wrong
+ */
 #define TRAHRHE_VERBOSITY_DEFAULT TRAHRHE_VERBOSITY_WARNING
 
 typedef struct trahrhe_context trahrhe_context_t;
 
-/* closed forms of the inverted ranking polynomials, see
- * trahrhe_get_inverted_polynomials_expr() */
+/**
+ * @brief closed forms of the inverted ranking polynomials, see
+ * trahrhe_get_inverted_polynomials_expr()
+ */
 typedef struct trahrhe_expr_list trahrhe_expr_list_t;
 typedef struct trahrhe_expr trahrhe_expr_t;
 typedef struct trahrhe_expr_piece trahrhe_expr_piece_t;
@@ -214,16 +219,21 @@ trahrhe_get_inverted_polynomials_expr(trahrhe_context_t *context);
 /**
  * @brief Free a list of trahrhe expressions. Must be called before the
  * context that computed it is freed. NULL is accepted.
+ * @param list The list to free.
  */
 void trahrhe_expr_list_free(trahrhe_expr_list_t *list);
 
 /**
- * @brief Number of entries in the list (0 if list is NULL).
+ * @brief Number of entries in the list.
+ * @param list The list.
+ * @return The number of entries, 0 if list is NULL.
  */
 size_t trahrhe_expr_list_size(const trahrhe_expr_list_t *list);
 
 /**
  * @brief Entry i of the list.
+ * @param list The list.
+ * @param i Index of the entry.
  * @return The expression, owned by the list, or NULL if the entry has no
  * closed form, i is out of range or list is NULL.
  */
@@ -231,7 +241,9 @@ const trahrhe_expr_t *trahrhe_expr_list_get(const trahrhe_expr_list_t *list,
 											size_t i);
 
 /**
- * @brief Number of pieces (cases) of an expression (0 if expr is NULL).
+ * @brief Number of pieces (cases) of an expression.
+ * @param expr The expression.
+ * @return The number of pieces, 0 if expr is NULL.
  */
 size_t trahrhe_expr_n_piece(const trahrhe_expr_t *expr);
 
@@ -240,6 +252,8 @@ size_t trahrhe_expr_n_piece(const trahrhe_expr_t *expr);
  * A piece applies when rank_min <= pc <= rank_max and the parameters belong
  * to its domain. Its value then gives the main variable, and the piece is
  * used if the result belongs to its check set.
+ * @param expr The expression.
+ * @param i Index of the piece.
  * @return The piece, owned by the expression, or NULL if i is out of range
  * or expr is NULL.
  */
@@ -249,6 +263,7 @@ const trahrhe_expr_piece_t *trahrhe_expr_get_piece(const trahrhe_expr_t *expr,
 /**
  * @brief Lower rank bound of a piece: the ranking polynomial at the lexmin
  * of the piece.
+ * @param piece The piece.
  * @return A copy, to be freed by the caller, or NULL if piece is NULL.
  */
 __isl_give isl_pw_qpolynomial *
@@ -257,6 +272,7 @@ trahrhe_expr_piece_get_rank_min(const trahrhe_expr_piece_t *piece);
 /**
  * @brief Upper rank bound of a piece: the ranking polynomial at the lexmax
  * of the piece.
+ * @param piece The piece.
  * @return A copy, to be freed by the caller, or NULL if piece is NULL.
  */
 __isl_give isl_pw_qpolynomial *
@@ -264,6 +280,7 @@ trahrhe_expr_piece_get_rank_max(const trahrhe_expr_piece_t *piece);
 
 /**
  * @brief Constraints on the parameters (and outer variables) of a piece.
+ * @param piece The piece.
  * @return A copy, to be freed by the caller, or NULL if piece is NULL.
  */
 __isl_give isl_set *
@@ -272,6 +289,7 @@ trahrhe_expr_piece_get_domain(const trahrhe_expr_piece_t *piece);
 /**
  * @brief Constraints a value computed by the piece must satisfy (the domain
  * constraints, including the main variable).
+ * @param piece The piece.
  * @return A copy, to be freed by the caller, or NULL if piece is NULL.
  */
 __isl_give isl_set *
@@ -280,6 +298,7 @@ trahrhe_expr_piece_get_check(const trahrhe_expr_piece_t *piece);
 /**
  * @brief Value of the main variable when it is constant on the piece, as a C
  * expression.
+ * @param piece The piece.
  * @return A string owned by the piece, or NULL if piece is NULL or if the
  * main variable is given by a polynomial (see
  * trahrhe_expr_piece_get_degree()).
@@ -290,6 +309,7 @@ const char *trahrhe_expr_piece_get_value(const trahrhe_expr_piece_t *piece);
  * @brief Degree of the polynomial whose roots give the main variable: on the
  * piece, the main variable is the floor of a real root x of
  * sum(coeff_k * x^k, k = 0..degree) = pc.
+ * @param piece The piece.
  * @return The degree (>= 1), 0 for a piece of constant value
  * (trahrhe_expr_piece_get_value()), or -1 if piece is NULL.
  */
@@ -298,6 +318,8 @@ int trahrhe_expr_piece_get_degree(const trahrhe_expr_piece_t *piece);
 /**
  * @brief Coefficient k (of x^k) of the polynomial of a piece, as a C
  * expression of type long double.
+ * @param piece The piece.
+ * @param k Exponent of x.
  * @return A string owned by the piece, or NULL if piece is NULL, of constant
  * value, or if k is not in [0, degree].
  */
@@ -319,6 +341,26 @@ const char *trahrhe_expr_piece_get_coeff(const trahrhe_expr_piece_t *piece,
 int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							const trahrhe_expr_list_t *trahrhe_expressions);
 
+/**
+ * @brief Generate a C header with the largest cross-section of the slices of
+ * the input domain.
+ *
+ * Dim 0 (x1) is cut into slices of width t aligned on min(x1): slice b holds
+ * min(x1) + b*t <= x1 < min(x1) + (b+1)*t. The header defines
+ * `<name>(params..., long b, long t)`, the largest number of points of slice
+ * b with c <= x2 < c + t over every c (x2 is dim 1), and the helper
+ * `<name>_count(params..., long s, long t, long c)`. The maximum is exact (a
+ * loop over c), and t is an argument: the header holds for every t.
+ * Independent of the tile level and of the trahrhe expressions.
+ * @param context Pointer to the context. The input domain must have at least
+ * 2 dimensions, with bounded dims 0 and 1.
+ * @param fp Stream the header is written to.
+ * @param name Name of the generated function (a C identifier).
+ * @return 0 on success, -1 on error.
+ */
+int trahrhe_generate_maxcut_header(trahrhe_context_t *context, FILE *const fp,
+								   const char *name);
+
 /**************************************************************************
  *                        Printing functions
  *
@@ -326,7 +368,7 @@ int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
  * change between versions: do not parse it.
  ************************************************************************ */
 
-/* Kind of polynomial printed by trahrhe_print_polynomial() */
+/** @brief Kind of polynomial printed by trahrhe_print_polynomial() */
 typedef enum {
 	TRAHRHE_POLYNOMIAL_EHRHART = 0,
 	TRAHRHE_POLYNOMIAL_RANKING = 1
@@ -359,4 +401,4 @@ int trahrhe_print_expr_list(trahrhe_context_t *context, FILE *fp,
 }
 #endif
 
-#endif // TRAHRHE_H
+#endif /* TRAHRHE_H */

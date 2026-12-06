@@ -185,6 +185,11 @@ a domain and generates the header, like the CLI. Include
 dichotomy, ownership, caching), the reference of every function and the
 functions of the generated header.
 
+[docs/solver-benchmark.md](docs/solver-benchmark.md) compares exact mode
+(`-n`) before and after the native solver replaced Maxima, and against the
+default dichotomic search: generation time, run time of the generated code
+(untiled and per tiling level) and fallbacks to the dichotomic search.
+
 ## Contributors
 
 - Philippe Clauss

@@ -8,8 +8,8 @@
 #else
 #ifndef nullptr
 #define nullptr NULL
-#endif // nullptr
-#endif // __STDC_VERSION__
+#endif /* nullptr */
+#endif /* __STDC_VERSION__ */
 
 #include <assert.h>
 #include <stdarg.h>

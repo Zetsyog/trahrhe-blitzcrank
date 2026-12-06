@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * C functions of piecewise objects: Ehrhart and ranking polynomials, the
  * maximum Ehrhart polynomial of a tiling level, and pw_aff assignments.
  *
@@ -29,7 +30,11 @@ void trahrhe_emit_indent(FILE *f, unsigned depth) {
 	}
 }
 
-/* "if (cond) return value;" for every piece */
+/**
+ * @brief "if (cond) return value;" for every piece
+ * @param f Stream the statements are written to.
+ * @param pieces The pieces, each with a condition.
+ */
 static void emit_pieces(FILE *f, const trahrhe_c_pieces_t *pieces) {
 	for (size_t i = 0; i < pieces->n; i++) {
 		fprintf(f,
@@ -39,10 +44,14 @@ static void emit_pieces(FILE *f, const trahrhe_c_pieces_t *pieces) {
 	}
 }
 
-/*
- * End of a function whose pieces do not cover every input: report the
+/**
+ * @brief End of a function whose pieces do not cover every input: report the
  * input and exit. With `set`, the message lists the arguments (the dims
  * when `with_dims`, then the parameters) and their values.
+ * @param f Stream the code is written to.
+ * @param name Name of the function, quoted in the message.
+ * @param set Domain naming the arguments, NULL for a message without them.
+ * @param with_dims Whether the dims of `set` are arguments.
  */
 static void emit_no_domain(FILE *f, const char *name, __isl_keep isl_set *set,
 						   bool with_dims) {
@@ -118,12 +127,16 @@ int trahrhe_emit_polynomial(FILE *f, trahrhe_poly_kind_t kind, bool tiling,
 	return 0;
 }
 
-/*
- * The tiling Ehrhart polynomial (params [prog..., lb0, ub0, lb1, ub1, ...])
- * restricted to width-1 bands: lb<d> and ub<d> become the domain
- * [lb0, ub0, lb1, ub1, ...] (parameters [prog...]), restricted to
- * ub<d> = lb<d>. ub<d> cannot be substituted away: isl only substitutes in
- * quasi-polynomials without integer divisions.
+/**
+ * @brief The tiling Ehrhart polynomial (params [prog..., lb0, ub0, lb1, ub1,
+ * ...]) restricted to width-1 bands: lb<d> and ub<d> become the domain [lb0,
+ * ub0, lb1, ub1, ...] (parameters [prog...]), restricted to ub<d> = lb<d>.
+ * ub<d> cannot be substituted away: isl only substitutes in quasi-polynomials
+ * without integer divisions.
+ * @param ehrhart The tiling Ehrhart polynomial.
+ * @param nb_prog_param Number of program parameters.
+ * @param nb_pairs Number of lb/ub pairs after them.
+ * @return The restricted polynomial, NULL on error.
  */
 static __isl_give isl_pw_qpolynomial *
 width_one_band_volume(__isl_keep isl_pw_qpolynomial *ehrhart, int nb_prog_param,
@@ -139,8 +152,8 @@ width_one_band_volume(__isl_keep isl_pw_qpolynomial *ehrhart, int nb_prog_param,
 	return isl_pw_qpolynomial_intersect_domain(pw, bands);
 }
 
-/*
- * <dim>_Ehrhart(..., lb<d>, ub<d>, ...) is the volume of the bands
+/**
+ * @brief <dim>_Ehrhart(..., lb<d>, ub<d>, ...) is the volume of the bands
  * [lb<d>, ub<d>] of the enclosing levels. With lb<d> == ub<d> == x it is the
  * volume of a single column; its maximum over x (barvinok's `ub`, i.e.
  * isl_pw_qpolynomial_bound with isl_fold_max) is the largest column volume,
@@ -149,6 +162,11 @@ width_one_band_volume(__isl_keep isl_pw_qpolynomial *ehrhart, int nb_prog_param,
  * The params of `set` are [prog params ..., lb<d0>, ub<d0>, lb<d1>, ...]:
  * one lb/ub pair per enclosing tiling level (math.c adds them after the
  * nb_prog_param program parameters). Level 1 has none.
+ * @param f Stream the function is written to.
+ * @param ehrhart Ehrhart polynomial of the tiling level.
+ * @param set Domain of the tiling level.
+ * @param nb_prog_param Number of program parameters of `set`.
+ * @return 0 on success, -1 on error.
  */
 int trahrhe_emit_ehrhart_max(FILE *f, __isl_keep isl_pw_qpolynomial *ehrhart,
 							 __isl_keep isl_set *set, int nb_prog_param) {
@@ -211,12 +229,17 @@ static bool is_select(__isl_keep isl_ast_expr *expr) {
 	return op == isl_ast_expr_op_select || op == isl_ast_expr_op_cond;
 }
 
-/*
- * The chain of selects "c1 ? a1 : c2 ? a2 : ... : z" that isl builds for pa
- * becomes an if / else if / else chain. isl prints the operands of a select
- * without parentheses, so each operand printed alone has the text of the
- * inline expression. Any other operand (even one containing a select) is
- * printed whole.
+/**
+ * @brief The chain of selects "c1 ? a1 : c2 ? a2 : ... : z" that isl builds for
+ * pa becomes an if / else if / else chain. isl prints the operands of a select
+ * without parentheses, so each operand printed alone has the text of the inline
+ * expression. Any other operand (even one containing a select) is printed
+ * whole.
+ * @param f Stream the statements are written to.
+ * @param depth Indentation, in tabs.
+ * @param var Name of the assigned variable.
+ * @param pa The assigned value.
+ * @return 0 on success, -1 on error.
  */
 int trahrhe_emit_assign(FILE *f, unsigned depth, const char *var,
 						__isl_keep isl_pw_aff *pa) {

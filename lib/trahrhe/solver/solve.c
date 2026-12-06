@@ -13,8 +13,8 @@
 #include <trahrhe/solver/real_roots.h>
 #include <trahrhe/solver/solve.h>
 
-/*
- * In a piece of the ranking polynomial, the parameters are
+/**
+ * @brief In a piece of the ranking polynomial, the parameters are
  *
  *   [domain params (nb_param) | outer dims | main dim | inner dims]
  *                               ^ nb_param   ^ main     ^ main + 1
@@ -26,9 +26,9 @@ struct trahrhe_solve_data {
 	unsigned nb_dim;
 	unsigned dimension;
 	size_t tile_level;
-	/* pieces computed so far */
+	/** @brief pieces computed so far */
 	trahrhe_expr_t *expr;
-	/* set when an expression could not be computed */
+	/** @brief set when an expression could not be computed */
 	bool error;
 };
 
@@ -36,14 +36,16 @@ static unsigned trahrhe_main_pos(const struct trahrhe_solve_data *data) {
 	return data->nb_param + data->dimension;
 }
 
-/* The part of a piece that the generated code reads besides the value */
+/**
+ * @brief The part of a piece that the generated code reads besides the value
+ */
 struct trahrhe_piece_bounds {
-	/* ranking polynomial at the lexmin / lexmax of the piece */
+	/** @brief ranking polynomial at the lexmin / lexmax of the piece */
 	isl_pw_qpolynomial *rank_min;
 	isl_pw_qpolynomial *rank_max;
-	/* constraints of the piece on the parameters and outer dims */
+	/** @brief constraints of the piece on the parameters and outer dims */
 	isl_set *domain;
-	/* the same, with the main dim */
+	/** @brief the same, with the main dim */
 	isl_set *check;
 };
 
@@ -98,11 +100,14 @@ static isl_stat trahrhe_take_last_aff(__isl_take isl_set *set,
 	return isl_stat_ok;
 }
 
-/*
- * Lexmin of the inner dims of the piece, as affine expressions of the
+/**
+ * @brief Lexmin of the inner dims of the piece, as affine expressions of the
  * parameters up to the main dim. When the lexmin is piecewise, its last
  * piece is used (as the legacy solver did).
- * Returns an array of n_inner affs (nullptr entries on failure).
+ * @param set Domain of the piece.
+ * @param main Position of the main dim among the parameters of set.
+ * @param n_inner Number of inner dims, after the main dim.
+ * @return An array of n_inner affs (nullptr entries on failure).
  */
 static isl_aff **trahrhe_inner_lexmin(__isl_keep isl_set *set, unsigned main,
 									  unsigned n_inner) {
@@ -138,10 +143,12 @@ static char *trahrhe_pw_aff_to_c(__isl_keep isl_pw_aff *pa) {
 	return str;
 }
 
-/*
- * The ranking polynomial does not depend on the main dim on this piece: the
- * main dim must be fixed by the piece (an equality). Returns its value as a
- * C expression, or nullptr.
+/**
+ * @brief The ranking polynomial does not depend on the main dim on this piece:
+ * the main dim must be fixed by the piece (an equality).
+ * @param set Domain of the piece.
+ * @param data The inverted dimension.
+ * @return The value of the main dim as a C expression, or nullptr.
  */
 static char *trahrhe_fixed_main_value(__isl_keep isl_set *set,
 									  const struct trahrhe_solve_data *data) {
@@ -166,7 +173,13 @@ static char *trahrhe_fixed_main_value(__isl_keep isl_set *set,
 	return value;
 }
 
-/* isl_pw_qpolynomial_foreach_piece() callback: one piece of the ranking */
+/**
+ * @brief isl_pw_qpolynomial_foreach_piece() callback: one piece of the ranking
+ * @param set Domain of the piece, taken.
+ * @param qp Ranking polynomial on the piece, taken.
+ * @param user The struct trahrhe_solve_data.
+ * @return isl_stat_ok, or isl_stat_error once data->error is set.
+ */
 static isl_stat trahrhe_solve_piece(__isl_take isl_set *set,
 									__isl_take isl_qpolynomial *qp,
 									void *user) {

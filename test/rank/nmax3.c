@@ -1,5 +1,8 @@
-/* [NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1
- *                          and t1 <= t3 <= NMAX-1 and NMAX >= 1 } */
+/**
+ * @file
+ * [NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1
+ *                          and t1 <= t3 <= NMAX-1 and NMAX >= 1 }
+ */
 #define NDIM 3
 #define NPARAM 1
 #define D0 t1
@@ -17,7 +20,7 @@ static void enumerate(const long *p, rc_points *out) {
 				VISIT(out, t1, t2, t3);
 }
 
-/* large parameters (roundtrip-*, without enumeration) */
+/** @brief large parameters (roundtrip-*, without enumeration) */
 static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {{1000}, {20000}};
 
 static int in_domain(const long *x, const long *p) {

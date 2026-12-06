@@ -8,8 +8,8 @@
 #else
 #ifndef nullptr
 #define nullptr NULL
-#endif // nullptr
-#endif // __STDC_VERSION__
+#endif /* nullptr */
+#endif /* __STDC_VERSION__ */
 
 #include <stddef.h>
 #include <stdio.h>
@@ -58,7 +58,7 @@ void trahrhe_print(trahrhe_options_t *options, trahrhe_context_t *context,
 		return;
 	}
 
-	// TODO: write prettier output with some awesome formatting and ascii art
+	/* TODO: write prettier output with some awesome formatting and ascii art */
 	fprintf(fp, "Trahrhe computations:\n");
 	fprintf(fp, "Domain:\n");
 	p = isl_printer_print_set(p, domain);

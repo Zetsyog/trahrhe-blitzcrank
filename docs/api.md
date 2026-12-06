@@ -447,6 +447,36 @@ number of dimensions, an invalid header level, or a write error on the
 stream. The stream is neither flushed nor closed: check the result of
 `fclose()` too.
 
+#### `trahrhe_generate_maxcut_header`
+
+```c
+int trahrhe_generate_maxcut_header(trahrhe_context_t *context, FILE *const fp,
+                                   const char *name);
+```
+
+Writes a C header with the largest cross-section of the slices of the input
+domain. Dim 0 (`x1`) is cut into slices of width `t` aligned on `min(x1)`:
+slice `b` holds `min(x1) + b*t <= x1 < min(x1) + (b+1)*t`. The header defines:
+
+- `long int <name>(params..., long int b, long int t)`: the largest number of
+  points of slice `b` with `c <= x2 < c + t`, over every `c` (`x2` is dim 1);
+- `long int <name>_count(params..., long int s, long int t, long int c)`: the
+  number of points with `s <= x1 < s + t` and `c <= x2 < c + t`, the Ehrhart
+  quasi-polynomial of that window.
+
+`t` is an argument, so one header serves every slice width. The maximum is
+exact: `<name>()` loops over the window positions `c` in `[min(x2), max(x2)]`
+(a bound computed by barvinok can be below the maximum). The names of the
+arguments and locals never collide with those of the domain: a `_` is
+appended when needed. The header does not depend on the tile level nor on the
+trahrhe expressions, and can be included next to the one of
+`trahrhe_generate_header()`.
+
+Returns 0, or -1 on error: missing argument, a context without an input
+domain, a domain with fewer than 2 dimensions or whose dims 0 and 1 are not
+bounded, or a `name` that is not a C identifier. The stream is neither flushed
+nor closed.
+
 ### Printing
 
 These functions print in the human-readable format of the CLI's `-p` option.

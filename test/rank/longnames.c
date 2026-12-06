@@ -1,7 +1,10 @@
-/* Long identifiers: exercises name buffers in the code generator.
+/**
+ * @file
+ * Long identifiers: exercises name buffers in the code generator.
  * [LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] :
  *     0 <= very_long_iterator_a < LONG_PARAMETER_NAME
- *     and 0 <= very_long_iterator_b <= very_long_iterator_a } */
+ *     and 0 <= very_long_iterator_b <= very_long_iterator_a }
+ */
 #define NDIM 2
 #define NPARAM 1
 #define D0 very_long_iterator_a
@@ -17,7 +20,7 @@ static void enumerate(const long *p, rc_points *out) {
 			VISIT(out, a, b);
 }
 
-/* large parameters (roundtrip-*, without enumeration) */
+/** @brief large parameters (roundtrip-*, without enumeration) */
 static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {{1000000}, {10000000}};
 
 static int in_domain(const long *x, const long *p) {

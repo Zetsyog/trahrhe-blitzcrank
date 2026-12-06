@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Inverse of the ranking polynomial for one variable (the "trahrhe"
  * functions): dichotomic search, and closed forms (-n) checked against it.
  */
@@ -14,16 +15,16 @@
 #include <trahrhe/solver/emit.h>
 #include <trahrhe/util.h>
 
-/* The variable inverted by the functions being generated */
+/** @brief The variable inverted by the functions being generated */
 typedef struct {
 	isl_set *set;
-	unsigned mode;		  /* see trahrhe_emit_inverse() */
-	unsigned main;		  /* its dim */
-	unsigned nb_var;	  /* dims of set */
-	unsigned nb_outer;	  /* dims before main passed as arguments */
-	const char *main_var; /* its name */
-	char *base;			  /* "<main>_trahrhe_<main>" or "trahrhe_<main>" */
-	char *ranking;		  /* "<main>_Ranking" or "Ranking" */
+	unsigned mode;		  /**< see trahrhe_emit_inverse() */
+	unsigned main;		  /**< its dim */
+	unsigned nb_var;	  /**< dims of set */
+	unsigned nb_outer;	  /**< dims before main passed as arguments */
+	const char *main_var; /**< its name */
+	char *base;			  /**< "<main>_trahrhe_<main>" or "trahrhe_<main>" */
+	char *ranking;		  /**< "<main>_Ranking" or "Ranking" */
 } inverse_t;
 
 static int inverse_init(inverse_t *inv, isl_set *set, unsigned mode) {
@@ -54,8 +55,14 @@ static void inverse_clear(inverse_t *inv) {
 	free(inv->ranking);
 }
 
-/* The arguments after "pc" (or "m"): the enclosing dims (no tiling) then the
- * parameters, each as ", long int x" when `typed`, ", x" otherwise. */
+/**
+ * @brief The arguments after "pc" (or "m"): the enclosing dims (no tiling) then
+ * the parameters, each as ", long int x" when `typed`, ", x" otherwise.
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @param typed Whether to write the parameter types (declaration) or not
+ * (call).
+ */
 static void emit_outer_args(FILE *f, const inverse_t *inv, bool typed) {
 	const char *prefix = typed ? "long int " : "";
 	trahrhe_emit_names(f, inv->set, isl_dim_set, 0, inv->nb_outer, ", ", prefix,
@@ -65,7 +72,12 @@ static void emit_outer_args(FILE *f, const inverse_t *inv, bool typed) {
 					   true);
 }
 
-/* "<ranking>(dims with main replaced by `main_value`, params)" */
+/**
+ * @brief "<ranking>(dims with main replaced by `main_value`, params)"
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @param main_value C expression passed for the main variable.
+ */
 static void emit_ranking_call(FILE *f, const inverse_t *inv,
 							  const char *main_value) {
 	fprintf(f, "%s(", inv->ranking);
@@ -80,7 +92,13 @@ static void emit_ranking_call(FILE *f, const inverse_t *inv,
 	fprintf(f, ")");
 }
 
-/* "/ ****** name ****** /" and "static inline long int name(long int pc..."*/
+/**
+ * @brief "/ ****** name ****** /" and
+ * "static inline long int name(long int pc..."
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @param name Name of the function.
+ */
 static void emit_pc_function_start(FILE *f, const inverse_t *inv,
 								   const char *name) {
 	fprintf(f,
@@ -92,8 +110,13 @@ static void emit_pc_function_start(FILE *f, const inverse_t *inv,
 	fprintf(f, ")\n{\n");
 }
 
-/* Min (or max) of the main variable, as a function of the parameters and,
- * without tiling, of the enclosing dimensions */
+/**
+ * @brief Min (or max) of the main variable, as a function of the parameters
+ * and, without tiling, of the enclosing dimensions
+ * @param inv The inverted variable.
+ * @param max true for the max, false for the min.
+ * @return The bound, NULL on error.
+ */
 static __isl_give isl_pw_aff *main_var_bound(const inverse_t *inv, bool max) {
 	isl_set *set = isl_set_copy(inv->set);
 	if (inv->mode != 0) {
@@ -112,10 +135,15 @@ static int emit_main_var_bound(FILE *f, const inverse_t *inv, bool max,
 	return rc;
 }
 
-/* Emit the assignments of the dimensions inner to the main variable to the
- * lexicographically first point of the domain where main variable == m (a
- * variable named "m" must exist in the generated code), indented by
- * `depth`. */
+/**
+ * @brief Emit the assignments of the dimensions inner to the main variable to
+ * the lexicographically first point of the domain where main variable == m (a
+ * variable named "m" must exist in the generated code), indented by `depth`.
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @param depth Indentation, in tabs.
+ * @return 0 on success, -1 on error.
+ */
 static int emit_inner_lexmin(FILE *f, const inverse_t *inv, unsigned depth) {
 	isl_size nb_param = isl_set_dim(inv->set, isl_dim_param);
 
@@ -168,8 +196,13 @@ static int emit_inner_lexmin(FILE *f, const inverse_t *inv, unsigned depth) {
 	return rc;
 }
 
-/* <base>_first_rank(m, ...): rank of the first point of the domain where
- * the main variable equals m (what the dichotomic search probes). */
+/**
+ * @brief <base>_first_rank(m, ...): rank of the first point of the domain where
+ * the main variable equals m (what the dichotomic search probes).
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @return 0 on success, -1 on error.
+ */
 static int emit_first_rank_function(FILE *f, const inverse_t *inv) {
 	fprintf(f, "static inline long int %s_first_rank(long int m", inv->base);
 	emit_outer_args(f, inv, true);
@@ -261,9 +294,11 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
 	return 0;
 }
 
-/*
- * C text of a rank bound: the value of the FIRST piece of pwqp. The other
- * pieces are ignored (see TODO.md, 1.).
+/**
+ * @brief C text of a rank bound: the value of the FIRST piece of pwqp. The
+ * other pieces are ignored (see TODO.md, 1.).
+ * @param pwqp The rank bound.
+ * @return The C expression, malloc'd, NULL on error.
  */
 char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
 	trahrhe_c_pieces_t pieces;
@@ -275,7 +310,12 @@ char *trahrhe_rank_bound_to_c(__isl_keep isl_pw_qpolynomial *pwqp) {
 	return res;
 }
 
-/* C condition equivalent to the parameter set `set` ("1" for the universe) */
+/**
+ * @brief C condition equivalent to the parameter set `set` ("1" for the
+ * universe)
+ * @param set The parameter set.
+ * @return The C condition, malloc'd, NULL on error.
+ */
 char *trahrhe_set_to_c_cond(__isl_keep isl_set *set) {
 	char *cond = trahrhe_set_to_c(set);
 	if (cond == nullptr || cond[0] != '\0') {
@@ -322,11 +362,11 @@ static int emit_closed_form_function(FILE *f, const inverse_t *inv,
 	return 0;
 }
 
-/*
- * Exact inversion (-n). The closed forms (roots of the ranking polynomial,
- * see lib/trahrhe/solver/) are not always right (off-by-one lexmin of a
- * ranking piece, rounding, pieces with no closed form...), so the generated
- * function is:
+/**
+ * @brief Exact inversion (-n). The closed forms (roots of the ranking
+ * polynomial, see lib/trahrhe/solver/) are not always right (off-by-one lexmin
+ * of a ranking piece, rounding, pieces with no closed form...), so the
+ * generated function is:
  *
  *   <f>(pc, ...):
  *       c = <f>_closed_form(pc, ...)
@@ -340,6 +380,10 @@ static int emit_closed_form_function(FILE *f, const inverse_t *inv,
  * <f>_first_rank(x) is the rank of the first point where the main variable
  * equals x, i.e. exactly what the dichotomic search probes, so the result is
  * always the one of the dichotomic search.
+ * @param f Stream the code is written to.
+ * @param inv The inverted variable.
+ * @param expr The closed forms.
+ * @return 0 on success, -1 on error.
  */
 static int emit_checked_closed_form(FILE *f, const inverse_t *inv,
 									const trahrhe_expr_t *expr) {

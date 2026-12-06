@@ -34,6 +34,9 @@ void trahrhe_options_free(trahrhe_options_t *options);
 
 /**
  * @brief Parse command line arguments and fill the options structure.
+ * @param options Pointer to the options structure to fill.
+ * @param argc Number of arguments, as given to main().
+ * @param argv Arguments, as given to main().
  */
 void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv);
 
@@ -41,4 +44,4 @@ void trahrhe_options_parse(trahrhe_options_t *options, int argc, char **argv);
 }
 #endif
 
-#endif // TRAHRHE_CLI_OPTION_H
+#endif /* TRAHRHE_CLI_OPTION_H */

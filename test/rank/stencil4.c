@@ -1,6 +1,9 @@
-/* [_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS
+/**
+ * @file
+ * [_PB_TSTEPS, _PB_N] -> { [t0, t1, t2, t3] : 0 < t0 <= _PB_TSTEPS
  *     and 2 + 2t0 <= t1 < _PB_N + 2t0 and 2 + 2t0 <= t2 < _PB_N + 2t0
- *     and 2 + 2t0 <= t3 < _PB_N + 2t0 } */
+ *     and 2 + 2t0 <= t3 < _PB_N + 2t0 }
+ */
 #define NDIM 4
 #define NPARAM 2
 #define D0 t0
@@ -9,11 +12,13 @@
 #define D3 t3
 #include "rank_check.h"
 
-/* Not in the list: {4, 3}, and any N = 3 with T >= 2 (known bug, TODO.md 2.).
- * With N = 3 each t0 has the single t1 = 2 + 2t0, so the slice t0 in [1, 2]
- * has t1 in {4, 6}. The dichotomy of t1_trahrhe_t1 probes t1 = 5, which has
- * no point: t1_Ranking(5, 2, 6, 6, ...) prints "no corresponding domain" and
- * exits. */
+/**
+ * @brief Not in the list: {4, 3}, and any N = 3 with T >= 2 (known bug,
+ * TODO.md 2.). With N = 3 each t0 has the single t1 = 2 + 2t0, so the slice t0
+ * in [1, 2] has t1 in {4, 6}. The dichotomy of t1_trahrhe_t1 probes t1 = 5,
+ * which has no point: t1_Ranking(5, 2, 6, 6, ...) prints "no corresponding
+ * domain" and exits.
+ */
 static const long PARAM_SETS[][RC_NPARAM_ALLOC] = {{1, 3}, {2, 4}, {3, 5}};
 
 static void enumerate(const long *p, rc_points *out) {
@@ -25,7 +30,7 @@ static void enumerate(const long *p, rc_points *out) {
 					VISIT(out, t0, t1, t2, t3);
 }
 
-/* large parameters (roundtrip-*, without enumeration) */
+/** @brief large parameters (roundtrip-*, without enumeration) */
 static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {{10, 100}, {200, 1000}};
 
 static int in_domain(const long *x, const long *p) {

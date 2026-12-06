@@ -1,8 +1,11 @@
-/* Scaled-down version of the README skewed domain (1000 -> 10, 2600 -> 26,
+/**
+ * @file
+ * Scaled-down version of the README skewed domain (1000 -> 10, 2600 -> 26,
  * 2000 -> 20) so it can be fully enumerated:
  * { [x,y,z] : 0 <= x <= 2*10-1
  *             and floord(x+1,2) <= y <= floord(x+2*26-2,2)
- *             and floord(x+1,2) <= z <= floord(x+2*20-2,2) } */
+ *             and floord(x+1,2) <= z <= floord(x+2*20-2,2) }
+ */
 #define NDIM 3
 #define NPARAM 0
 #define D0 x

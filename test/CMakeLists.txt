@@ -333,6 +333,45 @@ if(TRAHRHE_TEST_MEMCHECK AND MEMCHECK_COMMAND)
 endif()
 
 # ##############################################################################
+# Maxcut header (trahrhe_generate_maxcut_header), against enumeration
+# ##############################################################################
+add_executable(trahrhe-test-maxcut maxcut/maxcut_check.c)
+target_compile_options(trahrhe-test-maxcut PRIVATE ${TRAHRHE_WARNING_FLAGS})
+target_link_libraries(trahrhe-test-maxcut trahrhe::trahrhe)
+
+function(trahrhe_test_maxcut name domain)
+  add_test(
+    NAME maxcut-${name}
+    COMMAND
+      ${CMAKE_COMMAND} -DCHECK=$<TARGET_FILE:trahrhe-test-maxcut>
+      "-DDOMAIN=${domain}" -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/maxcut-${name}
+      -DCC=${CMAKE_C_COMPILER} -P ${TRAHRHE_TEST_DIR}/cmake/run_maxcut_check.cmake)
+  set_tests_properties(maxcut-${name} PROPERTIES LABELS maxcut)
+endfunction()
+
+trahrhe_test_maxcut(tri "[N]->{[i,j]: 0<=i<N and 0<=j<=i}")
+# min(x1) = 2, printed by isl with a ">=" condition
+trahrhe_test_maxcut(offset "[N]->{[i,j]: 2<=i<N and 0<=j<N}")
+# negative x2
+trahrhe_test_maxcut(negative "[N]->{[i,j]: 0<=i<N and -N<=j<0}")
+# parity: barvinok's upper bound is below the maximum here
+trahrhe_test_maxcut(parity "[N]->{[i,j]: 0<=i<N and 0<=j<=i and j mod 2 = 0}")
+trahrhe_test_maxcut(
+  mod3 "[N]->{[i,j,k]: 0<=i<N and -i<=j<=i and 0<=k<=j+i and (i+j) mod 3 = 1}")
+trahrhe_test_maxcut(noparam "{[i,j]: 0<=i<10 and 0<=j<=i}")
+# piecewise min(x1)
+trahrhe_test_maxcut(piecewise "[N]->{[i,j]: N-5<=i<N and i>=0 and 0<=j<N}")
+# skewed stencil (diamond tiling of jacobi-1d)
+trahrhe_test_maxcut(
+  diamond
+  "[T, N] -> { [t1, t2] : T > 0 and 0 <= t1 <= -2 + 4T and 2 + t1 <= 2t2 <= -2 + N + t1 and t2 >= 1 + t1 - 2T }")
+trahrhe_test_maxcut(
+  stencil4
+  "[T, N] -> { [t1, t2, t3, t4] : T > 0 and 4 <= t1 <= 2 + 4T and 2 + t1 <= 2t2 <= -4 + N + t1 and 1 <= t3 < N - 1 and 1 <= t4 < N - 1 }")
+trahrhe_test_maxcut(
+  rect2 "[N, M] -> { [i, j, k] : 0 <= i < M and 0 <= j < N and 0 <= k <= i }")
+
+# ##############################################################################
 # Unit tests of internal code
 # ##############################################################################
 # root finder copied into the generated headers (closed forms, -n)

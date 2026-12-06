@@ -130,7 +130,13 @@ static void pieces_push(trahrhe_c_pieces_t *out, char *cond, char *value) {
 	out->n++;
 }
 
-/* Append (cond, value) of one piece; takes set and the printed value. */
+/**
+ * @brief Append (cond, value) of one piece; takes set and the printed value.
+ * @param out The pieces.
+ * @param set Domain of the piece.
+ * @param value The printed value, NULL on error.
+ * @return isl_stat_ok, or isl_stat_error if set or value cannot be printed.
+ */
 static isl_stat push_piece(trahrhe_c_pieces_t *out, __isl_take isl_set *set,
 						   char *value) {
 	char *cond = trahrhe_set_to_c(set);
@@ -158,8 +164,13 @@ static isl_stat fold_piece(__isl_take isl_set *set,
 	return push_piece(user, set, value);
 }
 
-/* As print_pw_qpolynomial_c / print_pw_qpolynomial_fold_c: no piece -> "0",
- * a single piece on the universe -> its value alone. */
+/**
+ * @brief As print_pw_qpolynomial_c / print_pw_qpolynomial_fold_c: no piece ->
+ * "0", a single piece on the universe -> its value alone.
+ * @param out The pieces.
+ * @param stat Result of the foreach_piece that filled out.
+ * @return 0 on success, -1 on error (and *out is empty).
+ */
 static int finish_pieces(trahrhe_c_pieces_t *out, isl_stat stat) {
 	if (stat < 0) {
 		trahrhe_c_pieces_clear(out);
@@ -196,7 +207,11 @@ int trahrhe_pw_fold_to_c_pieces(__isl_keep isl_pw_qpolynomial_fold *pwf,
 		out, isl_pw_qpolynomial_fold_foreach_piece(pwf, &fold_piece, out));
 }
 
-/* "{ " <body> " }" of pwqp printed in isl format, after the parameters */
+/**
+ * @brief "{ " <body> " }" of pwqp printed in isl format, after the parameters
+ * @param pwqp The piecewise quasi-polynomial.
+ * @return The body, malloc'd, NULL on error.
+ */
 static char *isl_body(__isl_take isl_pw_qpolynomial *pwqp) {
 	char *str = isl_pw_qpolynomial_to_str(pwqp);
 	isl_pw_qpolynomial_free(pwqp);
@@ -221,9 +236,13 @@ one_piece(__isl_take isl_set *set, __isl_take isl_qpolynomial *qp) {
 	return isl_pw_qpolynomial_alloc(set, qp);
 }
 
-/* Condition of a piece in isl format: what print_disjuncts adds after the
- * value, i.e. the body of (set, 1) minus the body of (universe, 1) and
- * " : ". NULL on error, "" for the universe. */
+/**
+ * @brief Condition of a piece in isl format: what print_disjuncts adds after
+ * the value, i.e. the body of (set, 1) minus the body of (universe, 1) and
+ * " : ".
+ * @param set Domain of the piece.
+ * @return The condition, malloc'd, "" for the universe, NULL on error.
+ */
 static char *isl_cond(__isl_keep isl_set *set) {
 	isl_size n = isl_set_n_basic_set(set);
 	isl_bool universe = isl_set_plain_is_universe(set);
