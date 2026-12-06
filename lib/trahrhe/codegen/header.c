@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Generated headers (-g) and the printed polynomials and expressions (-p).
  */
 
@@ -60,7 +61,19 @@ int trahrhe_codegen_header(__isl_keep isl_set *set,
 	return 0;
 }
 
-/* The functions of one tiling level, whose domain is `set` */
+/**
+ * @brief The functions of one tiling level, whose domain is `set`
+ * @param f Stream the functions are written to.
+ * @param set Domain of the level.
+ * @param ehrhart Ehrhart polynomial of the level.
+ * @param ranking Ranking polynomial of the level.
+ * @param expr Closed forms of the inverted ranking polynomial, NULL for the
+ * dichotomic search only.
+ * @param nb_prog_param Number of program parameters (the others are the
+ * bounds of the enclosing levels).
+ * @param with_max Whether to emit <dim0>_Ehrhart_max.
+ * @return 0 on success, -1 on error.
+ */
 static int emit_tiling_level(FILE *f, __isl_keep isl_set *set,
 							 __isl_keep isl_pw_qpolynomial *ehrhart,
 							 __isl_keep isl_pw_qpolynomial *ranking,

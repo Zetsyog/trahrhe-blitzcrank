@@ -8,8 +8,8 @@
 #else
 #ifndef nullptr
 #define nullptr NULL
-#endif // nullptr
-#endif // __STDC_VERSION__
+#endif /* nullptr */
+#endif /* __STDC_VERSION__ */
 
 #include <assert.h>
 #include <ctype.h>
@@ -89,13 +89,13 @@ void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context) {
 	assert(context && "Context is nullptr");
 	assert(context->input_domain && "Input domain is nullptr");
 
-	// If polynomials are already computed, we have nothing to do
+	/* If polynomials are already computed, we have nothing to do */
 	if (context->ehrhart_polynomials != nullptr) {
 		return;
 	}
 	TRAHRHE_LOG_DEBUG(context, "computing Ehrhart polynomials...\n");
 
-	// If tiling is enabled we need to ensure tiling sets have been computed
+	/* If tiling is enabled we need to ensure tiling sets have been computed */
 	isl_set **tiling_set_list = nullptr;
 	size_t nset = 0;
 	tiling_set_list = trahrhe_get_tiling_set_list(context, &nset);
@@ -127,7 +127,7 @@ void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context) {
 	}
 
 	/* Check if the computation was successful */
-	// TODO: better error handling
+	/* TODO: better error handling */
 	for (size_t i = 0; i < nset; i++) {
 		if (ehrhart_polynomials[i] == nullptr) {
 			TRAHRHE_LOG_ERROR(context, "Failed to compute Ehrhart polynomials");

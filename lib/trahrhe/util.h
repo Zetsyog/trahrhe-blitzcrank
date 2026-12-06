@@ -13,8 +13,9 @@ void trahrhe_safe_strcat(char *dest, const char *src, size_t max_size);
 
 /**
  * @brief printf into a newly allocated string of the right size
+ * @param format printf format, followed by its arguments.
  * @return The string, to be freed by the caller. Exits on allocation failure.
  */
 char *trahrhe_asprintf(const char *format, ...)
 	__attribute__((format(printf, 1, 2)));
-#endif // TRAHRHE_UTIL_H
+#endif /* TRAHRHE_UTIL_H */

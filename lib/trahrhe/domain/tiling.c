@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * The domain of a tiling level (see domain.h)
  */
 #include <stdbool.h>
@@ -13,7 +14,15 @@
 #include <trahrhe/domain/domain.h>
 #include <trahrhe/util.h>
 
-/* Name the params lb<x_i>, ub<x_i> of `set` after the var x_i of `domain` */
+/**
+ * @brief Name the params lb<x_i>, ub<x_i> of `set` after the var x_i of
+ * `domain`
+ * @param set The tiling domain, taken.
+ * @param domain The input domain.
+ * @param nb_param Number of params of the input domain.
+ * @param level The tiling level.
+ * @return The renamed set, NULL on error.
+ */
 static __isl_give isl_set *name_bound_params(__isl_take isl_set *set,
 											 __isl_keep isl_set *domain,
 											 int nb_param, int level) {
@@ -36,7 +45,15 @@ static __isl_give isl_set *name_bound_params(__isl_take isl_set *set,
 	return set;
 }
 
-/* lo <= hi, with lo and hi each a var (isl_dim_set) or a param */
+/**
+ * @brief lo <= hi, with lo and hi each a var (isl_dim_set) or a param
+ * @param set The set, taken.
+ * @param lo_type Type of lo.
+ * @param lo Position of lo.
+ * @param hi_type Type of hi.
+ * @param hi Position of hi.
+ * @return The set with the constraint, NULL on error.
+ */
 static __isl_give isl_set *add_le(__isl_take isl_set *set,
 								  enum isl_dim_type lo_type, int lo,
 								  enum isl_dim_type hi_type, int hi) {
@@ -47,10 +64,15 @@ static __isl_give isl_set *add_le(__isl_take isl_set *set,
 	return isl_set_add_constraint(set, c);
 }
 
-/*
- * `set` restricted to param >= bound (`lower`) or param <= bound, where
+/**
+ * @brief `set` restricted to param >= bound (`lower`) or param <= bound, where
  * `bound` is a pw_aff on the params of the input domain (dim_min / dim_max),
  * on the params where it is defined
+ * @param set The set, taken.
+ * @param param Position of the param.
+ * @param bound The bound, taken.
+ * @param lower true for param >= bound, false for param <= bound.
+ * @return The restricted set, NULL on error.
  */
 static __isl_give isl_set *restrict_param(__isl_take isl_set *set, int param,
 										  __isl_take isl_pw_aff *bound,

@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Rank checker for trahrhe-generated headers.
  *
  * A domain test file (test/rank/<domain>.c) contains the *real* loop nest
@@ -67,8 +68,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Count the calls where an exact closed form (-n) was wrong or missing and
- * the generated code fell back to the dichotomic search */
+/**
+ * @brief Count the calls where an exact closed form (-n) was wrong or missing
+ * and the generated code fell back to the dichotomic search
+ */
 static long rc_fallbacks = 0;
 #define TRAHRHE_FALLBACK(function_name) ((void)(function_name), rc_fallbacks++)
 
@@ -108,7 +111,7 @@ static long rc_fallbacks = 0;
  * Points collected from the loop nest
  * ---------------------------------------------------------------------- */
 typedef struct {
-	long *data; /* n * NDIM longs */
+	long *data; /**< n * NDIM longs */
 	size_t n;
 	size_t cap;
 } rc_points;
@@ -128,7 +131,7 @@ static void rc_push(rc_points *ps, const long *x) {
 
 #define RC_PT(ps, idx) ((ps)->data + (size_t)(idx) * NDIM)
 
-/* Called from the innermost loop body of the domain file */
+/** @brief Called from the innermost loop body of the domain file */
 #define VISIT(out, ...)                                                        \
 	do {                                                                       \
 		const long rc_pt_[NDIM] = {__VA_ARGS__};                               \
@@ -230,7 +233,11 @@ static long rc_failures = 0;
 static long rc_checks = 0;
 #define RC_MAX_REPORTED_FAILURES 20
 
-/* a check that is not a comparison of values: rc_context describes it */
+/**
+ * @brief a check that is not a comparison of values: rc_context describes it
+ * @param ok Whether the check passed.
+ * @param what Description of the check, printed on failure.
+ */
 static void rc_assert(int ok, const char *what) {
 	rc_checks++;
 	if (ok) {
@@ -360,7 +367,16 @@ static void rc_check_loop_order(const rc_points *pts) {
 	}
 }
 
-/* Build `prefix..., params...` into args, return the count */
+/**
+ * @brief Build `prefix..., params..., bounds...` into args
+ * @param args Filled with the arguments.
+ * @param prefix Arguments before the parameters.
+ * @param nprefix Number of prefix arguments.
+ * @param params The NPARAM parameters.
+ * @param bounds Arguments after the parameters (tile bounds).
+ * @param nbounds Number of bounds.
+ * @return The number of arguments.
+ */
 static int rc_args(long *args, const long *prefix, int nprefix,
 				   const long *params, const long *bounds, int nbounds) {
 	int n = 0;
@@ -376,7 +392,12 @@ static int rc_args(long *args, const long *prefix, int nprefix,
 	return n;
 }
 
-/* Full-domain check: level 0 (or the whole thing when there is no tiling) */
+/**
+ * @brief Full-domain check: level 0 (or the whole thing when there is no
+ * tiling)
+ * @param params The parameters.
+ * @param pts The points of the domain at these parameters.
+ */
 static void rc_check_full_domain(const long *params, const rc_points *pts) {
 	long args[RC_MAX_ARGS];
 	int n;
@@ -427,7 +448,13 @@ static void rc_check_full_domain(const long *params, const rc_points *pts) {
 }
 
 #if TRAHRHE_TILE >= 2
-/* Distinct values taken by dimension d over all points, subsampled */
+/**
+ * @brief Distinct values taken by dimension d over all points, subsampled
+ * @param pts The points.
+ * @param d The dimension.
+ * @param out Filled with the values, sorted (at most RC_MAX_BOUND_VALUES).
+ * @return The number of values.
+ */
 static size_t rc_bound_values(const rc_points *pts, int d, long *out) {
 	long *all = malloc(pts->n * sizeof(long));
 	size_t nall = 0;
@@ -467,7 +494,12 @@ static size_t rc_bound_values(const rc_points *pts, int d, long *out) {
 	return nout;
 }
 
-/* Reorder point x for level L: x_L first, then the other dims in order */
+/**
+ * @brief Reorder point x for level L: x_L first, then the other dims in order
+ * @param x The point.
+ * @param L The level.
+ * @param y Filled with the reordered point.
+ */
 static void rc_reorder(const long *x, int L, long *y) {
 	int n = 0;
 	y[n++] = x[L];
@@ -611,7 +643,12 @@ static const rc_points *rc_tl_pts;
 static int rc_tl_dim;
 static long rc_tiles = 0, rc_empty_tiles = 0;
 
-/* order point indices by dimension rc_tl_dim, then by index */
+/**
+ * @brief order point indices by dimension rc_tl_dim, then by index
+ * @param a Pointer to the first index (into rc_tl_pts).
+ * @param b Pointer to the second index.
+ * @return < 0, 0 or > 0, as for qsort().
+ */
 static int rc_tl_cmp(const void *a, const void *b) {
 	size_t ia = *(const size_t *)a, ib = *(const size_t *)b;
 	long va = RC_PT(rc_tl_pts, ia)[rc_tl_dim];
@@ -622,7 +659,15 @@ static int rc_tl_cmp(const void *a, const void *b) {
 	return ia < ib ? -1 : ia > ib;
 }
 
-/* first position in sorted[0 .. n) whose dimension L is >= v */
+/**
+ * @brief first position in sorted[0 .. n) whose dimension L is >= v
+ * @param pts The points.
+ * @param sorted Indices of points, sorted by dimension L.
+ * @param n Number of indices.
+ * @param L The dimension.
+ * @param v The searched value.
+ * @return The position, n if there is none.
+ */
 static size_t rc_tl_lower(const rc_points *pts, const size_t *sorted, size_t n,
 						  int L, long v) {
 	size_t lo = 0, hi = n;
@@ -637,7 +682,7 @@ static size_t rc_tl_lower(const rc_points *pts, const size_t *sorted, size_t n,
 	return lo;
 }
 
-/* tile volume rules, see rc_tl_volume */
+/** @brief tile volume rules, see rc_tl_volume */
 #define RC_TL_NRULES 7
 
 static long rc_tl_volume(int rule, long total) {
@@ -822,7 +867,11 @@ static long rc_ranks_checked = 0;
 static long rc_total_size = 0; /* sum of Ehrhart over the parameter sets */
 static unsigned long long rc_lcg = 0x9E3779B97F4A7C15ULL;
 
-/* deterministic rank in [1, E] */
+/**
+ * @brief deterministic rank in [1, E]
+ * @param E Number of points (E >= 1).
+ * @return The rank.
+ */
 static long rc_random_rank(long E) {
 	rc_lcg = rc_lcg * 6364136223846793005ULL + 1442695040888963407ULL;
 	return 1 + (long)((rc_lcg >> 1) % (unsigned long long)E);
@@ -981,7 +1030,11 @@ static void rc_bench(const long *params) {
 
 static unsigned long long rc_bt_lcg = 0x9E3779B97F4A7C15ULL;
 
-/* deterministic value in [0, n) */
+/**
+ * @brief deterministic value in [0, n)
+ * @param n Upper bound (n >= 1).
+ * @return The value.
+ */
 static long rc_bt_random(long n) {
 	rc_bt_lcg = rc_bt_lcg * 6364136223846793005ULL + 1442695040888963407ULL;
 	return (long)((rc_bt_lcg >> 1) % (unsigned long long)n);
@@ -1003,7 +1056,16 @@ typedef struct {
 	size_t n, cap;
 } rc_bt_calls;
 
-/* record the call <D_L>_trahrhe_<D_L>(pc, params, bounds) and evaluate it */
+/**
+ * @brief record the call <D_L>_trahrhe_<D_L>(pc, params, bounds) and evaluate
+ * it
+ * @param L The level.
+ * @param rec The recorded calls of level L.
+ * @param pc The rank.
+ * @param params The parameters.
+ * @param bounds The 2 * L tile bounds of the enclosing levels.
+ * @return The value of the dimension of level L.
+ */
 static long rc_bt_trahrhe(int L, rc_bt_calls *rec, long pc,
 						  const long *params, const long *bounds) {
 	if (rec->n == rec->cap) {
@@ -1121,7 +1183,7 @@ static void rc_check_params(const long *params) {
 #endif
 
 #ifdef RC_EXPECT_NO_FALLBACK
-/* this mode is declared with exact closed forms: never fall back */
+/** @brief this mode is declared with exact closed forms: never fall back */
 #define RC_CHECK_NO_FALLBACK()                                                 \
 	do {                                                                       \
 		if (rc_fallbacks != 0) {                                               \

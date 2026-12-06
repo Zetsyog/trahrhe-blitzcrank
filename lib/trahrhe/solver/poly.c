@@ -11,7 +11,12 @@
 #include <trahrhe/solver/poly.h>
 #include <trahrhe/util.h>
 
-/* Append to a malloc'd string (nullptr counts as "") */
+/**
+ * @brief Append to a malloc'd string (nullptr counts as "")
+ * @param str The string, freed.
+ * @param suffix The text to append.
+ * @return The new string, malloc'd.
+ */
 static char *trahrhe_str_append(char *str, const char *suffix) {
 	char *res = trahrhe_asprintf("%s%s", str != nullptr ? str : "", suffix);
 	free(str);
@@ -21,13 +26,18 @@ static char *trahrhe_str_append(char *str, const char *suffix) {
 struct trahrhe_coeff_data {
 	unsigned pos;
 	isl_space *space;
-	/* coefficient text per exponent of the main parameter */
+	/** @brief coefficient text per exponent of the main parameter */
 	char **coeffs;
 	int n_coeffs;
 	bool error;
 };
 
-/* "a*b*b" for the factors of term other than the main parameter */
+/**
+ * @brief "a*b*b" for the factors of term other than the main parameter
+ * @param term The term.
+ * @param data Position of the main parameter and space naming the others.
+ * @return The factors, malloc'd, nullptr when there is none.
+ */
 static char *trahrhe_term_factors(isl_term *term,
 								  const struct trahrhe_coeff_data *data) {
 	char *factors = nullptr;
@@ -53,7 +63,11 @@ static char *trahrhe_term_factors(isl_term *term,
 	return factors;
 }
 
-/* "n.0L" or "n.0L/d.0L" for the absolute value of v */
+/**
+ * @brief "n.0L" or "n.0L/d.0L" for the absolute value of v
+ * @param v A rational value.
+ * @return The C expression, malloc'd.
+ */
 static char *trahrhe_abs_val_to_c(__isl_keep isl_val *v) {
 	isl_val *den = isl_val_get_den_val(v);
 	/* isl 0.20 has no isl_val_get_num_val() */

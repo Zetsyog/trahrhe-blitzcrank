@@ -8,8 +8,8 @@
 #else
 #ifndef nullptr
 #define nullptr NULL
-#endif // nullptr
-#endif // __STDC_VERSION__
+#endif /* nullptr */
+#endif /* __STDC_VERSION__ */
 
 #include <assert.h>
 #include <ctype.h>
@@ -32,7 +32,10 @@
 #include <trahrhe/codegen/codegen.h>
 #include <trahrhe/solver/solve.h>
 
-/* Drop every result computed from the input domain and the options */
+/**
+ * @brief Drop every result computed from the input domain and the options
+ * @param context Pointer to the context.
+ */
 static void trahrhe_context_clear_cache(trahrhe_context_t *context) {
 	if (context->ehrhart_polynomials != nullptr) {
 		for (size_t i = 0; i < context->nehrhart; i++) {
@@ -173,8 +176,14 @@ __isl_keep isl_ctx *trahrhe_context_get_isl_ctx(trahrhe_context_t *context) {
 	return context->isl_context;
 }
 
-/* Common checks of the computation getters. Real checks, not asserts:
- * asserts are compiled out of the default (Release) build. */
+/**
+ * @brief Common checks of the computation getters. Real checks, not asserts:
+ * asserts are compiled out of the default (Release) build.
+ * @param context Pointer to the context.
+ * @param len Length of the getter's result, set to 0 here.
+ * @return true if the results can be computed, false (after a message when
+ * context is set) otherwise.
+ */
 static bool trahrhe_check_ready(trahrhe_context_t *context, size_t *len) {
 	if (context == nullptr || len == nullptr) {
 		return false;

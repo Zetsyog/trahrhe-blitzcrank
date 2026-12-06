@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Maxcut header: the largest cross-section of the slices of a domain.
  *
  * Dim 0 of the domain (x1) is cut into slices of width t aligned on min(x1):
@@ -31,18 +32,20 @@
 #include <trahrhe/codegen/isl_c.h>
 #include <trahrhe/util.h>
 
-/* Names of the generated header that must not collide with the domain's */
+/**
+ * @brief Names of the generated header that must not collide with the domain's
+ */
 enum {
-	MC_S,	 /* slice start */
-	MC_T,	 /* width of the slices and height of the windows */
-	MC_C,	 /* window position */
-	MC_B,	 /* slice index */
-	MC_M,	 /* running maximum */
-	MC_V,	 /* count of one window */
-	MC_X1,	 /* min(x1) */
-	MC_LO,	 /* min(x2) */
-	MC_HI,	 /* max(x2) */
-	MC_NAMES /* number of names */
+	MC_S,	 /**< slice start */
+	MC_T,	 /**< width of the slices and height of the windows */
+	MC_C,	 /**< window position */
+	MC_B,	 /**< slice index */
+	MC_M,	 /**< running maximum */
+	MC_V,	 /**< count of one window */
+	MC_X1,	 /**< min(x1) */
+	MC_LO,	 /**< min(x2) */
+	MC_HI,	 /**< max(x2) */
+	MC_NAMES /**< number of names */
 };
 
 static const char *const mc_base[MC_NAMES] = {
@@ -60,8 +63,12 @@ static bool name_in_set(__isl_keep isl_set *set, enum isl_dim_type type,
 	return false;
 }
 
-/* Every name of mc_base, with '_' appended until it is neither a dim nor a
- * parameter of `set` nor an earlier name. */
+/**
+ * @brief Every name of mc_base, with '_' appended until it is neither a dim nor
+ * a parameter of `set` nor an earlier name.
+ * @param set The domain.
+ * @param names Filled with the names, malloc'd.
+ */
 static void fresh_names(__isl_keep isl_set *set, char *names[MC_NAMES]) {
 	for (int i = 0; i < MC_NAMES; i++) {
 		char *name = trahrhe_asprintf("%s", mc_base[i]);
@@ -82,8 +89,19 @@ static void fresh_names(__isl_keep isl_set *set, char *names[MC_NAMES]) {
 	}
 }
 
-/* coef_x * x + coef_p * p + coef_q * q + cst >= 0, x a dim, p and q params
- * (q < 0: none) */
+/**
+ * @brief coef_x * x + coef_p * p + coef_q * q + cst >= 0, x a dim, p and q
+ * params (q < 0: none)
+ * @param set The set, taken.
+ * @param x Position of the dim, < 0 for none.
+ * @param coef_x Coefficient of x.
+ * @param p Position of the param p.
+ * @param coef_p Coefficient of p.
+ * @param q Position of the param q, < 0 for none.
+ * @param coef_q Coefficient of q.
+ * @param cst Constant term.
+ * @return The set with the constraint, NULL on error.
+ */
 static __isl_give isl_set *add_ineq(__isl_take isl_set *set, int x, int coef_x,
 									int p, int coef_p, int q, int coef_q,
 									int cst) {
@@ -100,8 +118,13 @@ static __isl_give isl_set *add_ineq(__isl_take isl_set *set, int x, int coef_x,
 	return isl_set_add_constraint(set, c);
 }
 
-/* The points of the domain in the window at c of the slice starting at s,
- * with params [domain params..., s, t, c] */
+/**
+ * @brief The points of the domain in the window at c of the slice starting at
+ * s, with params [domain params..., s, t, c]
+ * @param dom The domain.
+ * @param names Names of the generated header (see fresh_names()).
+ * @return The window set, NULL on error.
+ */
 static __isl_give isl_set *window_set(__isl_keep isl_set *dom,
 									  char *const names[MC_NAMES]) {
 	isl_size np = isl_set_dim(dom, isl_dim_param);
@@ -138,7 +161,13 @@ static void emit_macros(FILE *f) {
 			   "#endif\n\n");
 }
 
-/* min or max of dim `pos` of dom, NULL (after a message) when unbounded */
+/**
+ * @brief min or max of dim `pos` of dom
+ * @param dom The domain.
+ * @param pos Position of the dim.
+ * @param is_max true for the max, false for the min.
+ * @return The extremum, NULL on error or (after a message) when unbounded.
+ */
 static __isl_give isl_pw_aff *dim_extremum(__isl_keep isl_set *dom, int pos,
 										   bool is_max) {
 	isl_pw_aff *pa = is_max ? isl_set_dim_max(isl_set_copy(dom), pos)

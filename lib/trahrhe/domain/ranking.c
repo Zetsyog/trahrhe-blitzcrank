@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * The domain whose cardinality is the ranking polynomial (see domain.h)
  */
 #include <stdbool.h>
@@ -10,11 +11,17 @@
 
 #include <trahrhe/domain/domain.h>
 
-/*
- * `set` with params [P, x] and vars y, restricted to the disjunct `i` of
+/**
+ * @brief `set` with params [P, x] and vars y, restricted to the disjunct `i` of
  * y <<= x:
  *
  *   y_j = x_j for j < i, and y_i < x_i (y_i <= x_i if `last`)
+ *
+ * @param set The set, taken.
+ * @param nb_param Number of params P.
+ * @param i Index of the disjunct.
+ * @param last Whether i is the last var.
+ * @return The restricted set, NULL on error.
  */
 static __isl_give isl_set *lex_disjunct(__isl_take isl_set *set, int nb_param,
 										int i, bool last) {

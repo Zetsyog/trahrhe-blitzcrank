@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Tests of the domain transformations (lib/trahrhe/domain/), on hand-written
  * isl sets.
  *
@@ -32,7 +33,13 @@ static isl_ctx *ctx;
 
 static isl_set *set(const char *str) { return isl_set_read_from_str(ctx, str); }
 
-/* "a,b,c": the names of the dims of `type`, in order */
+/**
+ * @brief "a,b,c": the names of the dims of `type`, in order
+ * @param s The set.
+ * @param type Type of the dims.
+ * @param buf Filled with the names.
+ * @param size Size of buf.
+ */
 static void dim_names(isl_set *s, enum isl_dim_type type, char *buf,
 					  size_t size) {
 	buf[0] = '\0';
@@ -44,8 +51,10 @@ static void dim_names(isl_set *s, enum isl_dim_type type, char *buf,
 	}
 }
 
-/* Check and free `actual`: equal to `expected`, with these param and var
- * names */
+/**
+ * @brief Check and free `actual`: equal to `expected`, with these param and var
+ * names
+ */
 #define CHECK_SET(actual, expected, params, vars)                              \
 	check_set(__LINE__, (actual), (expected), (params), (vars))
 

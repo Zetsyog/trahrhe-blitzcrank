@@ -1,5 +1,8 @@
-/* [N] -> { [i] : 3 <= i <= N + 2 }
- * One dimension, with an offset lower bound so that the rank is not i + 1 */
+/**
+ * @file
+ * [N] -> { [i] : 3 <= i <= N + 2 }
+ * One dimension, with an offset lower bound so that the rank is not i + 1
+ */
 #define NDIM 1
 #define NPARAM 1
 #define D0 i
@@ -13,7 +16,7 @@ static void enumerate(const long *p, rc_points *out) {
 		VISIT(out, i);
 }
 
-/* large parameters (roundtrip-*, without enumeration) */
+/** @brief large parameters (roundtrip-*, without enumeration) */
 static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {
 	{1000000}, {1000000000000}};
 

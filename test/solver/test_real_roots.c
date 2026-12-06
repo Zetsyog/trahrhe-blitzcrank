@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * Tests of the root finder copied into the generated headers
  * (lib/trahrhe/solver/real_roots.h).
  */
@@ -18,7 +19,13 @@ static int failures = 0;
 		}                                                                      \
 	} while (0)
 
-/* c = scale * prod (x - roots[i]) */
+/**
+ * @brief c = scale * prod (x - roots[i])
+ * @param n Number of roots.
+ * @param roots The roots.
+ * @param scale The leading coefficient.
+ * @param c Filled with the TRAHRHE_MAX_DEGREE + 1 coefficients, lowest first.
+ */
 static void expand(int n, const long double *roots, long double scale,
 				   long double *c) {
 	c[0] = 1.0L;
@@ -45,7 +52,11 @@ static bool has_root(int n, const long double *r, long double x) {
 	return false;
 }
 
-/* every given root is found, whatever the scaling */
+/**
+ * @brief every given root is found, whatever the scaling
+ * @param deg Degree of the polynomial.
+ * @param roots Its deg roots.
+ */
 static void check_roots(int deg, const long double *roots) {
 	const long double scales[] = {1.0L, 1.0L / 6.0L, -3.0L};
 	for (size_t s = 0; s < sizeof(scales) / sizeof(scales[0]); s++) {

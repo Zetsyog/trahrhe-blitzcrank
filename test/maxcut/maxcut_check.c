@@ -1,4 +1,5 @@
-/*
+/**
+ * @file
  * maxcut_check DOMAIN HEADER DRIVER
  *
  * Writes HEADER with trahrhe_generate_maxcut_header() (function
@@ -49,7 +50,14 @@ static isl_stat visit(__isl_take isl_point *pt, void *user) {
 	return isl_stat_ok;
 }
 
-/* One "check(...)" line per slice of the domain at these parameters */
+/**
+ * @brief One "check(...)" line per slice of the domain at these parameters
+ * @param f Stream the lines are written to.
+ * @param dom The domain.
+ * @param param Values of the parameters.
+ * @param np Number of parameters.
+ * @return 0 on success, -1 on error.
+ */
 static int write_checks(FILE *f, __isl_keep isl_set *dom, const long *param,
 						int np) {
 	isl_set *s = isl_set_copy(dom);

@@ -1,4 +1,7 @@
-/* [N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M } */
+/**
+ * @file
+ * [N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }
+ */
 #define NDIM 3
 #define NPARAM 2
 #define D0 i
@@ -16,7 +19,7 @@ static void enumerate(const long *p, rc_points *out) {
 				VISIT(out, i, j, k);
 }
 
-/* large parameters (roundtrip-*, without enumeration) */
+/** @brief large parameters (roundtrip-*, without enumeration) */
 static const long LARGE_PARAM_SETS[][RC_NPARAM_ALLOC] = {
 	{20000, 3000}, {3, 1000000000}};
 
