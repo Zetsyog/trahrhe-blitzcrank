@@ -10,14 +10,16 @@
 #   gen   : header generation time, 3 sequential runs per case and mode
 #   check : rank and tiled checks of every header (test/rank/), counting the
 #           closed-form fallbacks to the dichotomic search
-#   bench : run time of one full inversion (t0n, t0) at the large parameters
-#           of the roundtrip tests (RC_BENCH in test/rank/rank_check.h),
-#           BENCH_RUNS processes per case (default 5)
-#   chart : docs/assets/solver-benchmark.svg and OUT/tables.md (chart.py)
+#   bench : run time of the generated inversion at the large parameters of
+#           the roundtrip tests (RC_BENCH in test/rank/rank_check.h), every
+#           mode, BENCH_RUNS processes per case (default 5): one full
+#           inversion untiled, the level functions on random tile paths tiled
+#   chart : docs/assets/solver-benchmark.svg, docs/assets/dichotomy-vs-exact.svg
+#           and OUT/tables.md (chart.py)
 #
 # Needs nix (Maxima, bison and flex come from the flake's pinned nixpkgs) and
-# the dev shell (`nix develop`) for the build dependencies. Takes ~15 min,
-# mostly the Maxima runs. Run it on an idle machine: gen is timed.
+# the dev shell (`nix develop`) for the build dependencies. Takes ~30 min,
+# mostly the Maxima runs and the run-time benchmark. Run it on an idle machine: gen is timed.
 set -euo pipefail
 
 REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -40,17 +42,18 @@ done
 declare -A REF=([old]=$OLD_REF [new]=$NEW_REF)
 cli() { echo "$OUT/src/$1/build/cli/trahrhe"; }
 
-# The domains and -n modes of test/CMakeLists.txt (t0: dichotomy baseline).
+# The domains and -n modes of test/CMakeLists.txt, each with its dichotomy
+# counterpart (same tile level without -n).
 # name|rank file|domain|modes
 CASES=(
-	"tri3|tri3.c|[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}|t0 t0n t1n t2n t3n"
-	"nmax3|nmax3.c|[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}|t0 t0n t2n t3n"
-	"nm3|nm3.c|[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j < M and j < k < N }|t0 t0n t2n t3n"
-	"syr2k|syr2k.c|[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }|t0 t0n t2n"
-	"rect2|rect2.c|[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }|t0 t0n t2n"
-	"tri3m|tri3m.c|[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }|t0 t0n t2n t3n"
-	"line1|line1.c|[N] -> { [i] : 3 <= i <= N + 2 }|t0 t0n t1n"
-	"longnames|longnames.c|[LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] : 0 <= very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a }|t0 t0n t2n"
+	"tri3|tri3.c|[N]->{[i,j,k]: 0<=i<N and 0<=j<=i and 0<=k<=j}|t0 t0n t1 t1n t2 t2n t3 t3n"
+	"nmax3|nmax3.c|[NMAX] -> { [t1,t2,t3] : 0 <= t1 <= NMAX-1 and 0 <= t2 <= NMAX-1 and t1 <= t3 <= NMAX-1 and NMAX>=1}|t0 t0n t2 t2n t3 t3n"
+	"nm3|nm3.c|[N, M] -> { [i, j, k] : N >= 11 and M >= 101 and 0 <= i < N and i <= j < M and j < k < N }|t0 t0n t2 t2n t3 t3n"
+	"syr2k|syr2k.c|[_PB_N, _PB_M] -> { [t1, t2] : _PB_M > 0 and t1 < _PB_N and 0 <= t2 <= t1 }|t0 t0n t2 t2n"
+	"rect2|rect2.c|[N, M] -> { [i, j] : 0 <= i < N and 0 <= j < M }|t0 t0n t2 t2n"
+	"tri3m|tri3m.c|[N, M] -> { [i, j, k] : 0 <= i < N and 0 <= j <= i and 0 <= k <= M }|t0 t0n t2 t2n t3 t3n"
+	"line1|line1.c|[N] -> { [i] : 3 <= i <= N + 2 }|t0 t0n t1 t1n"
+	"longnames|longnames.c|[LONG_PARAMETER_NAME] -> { [very_long_iterator_a, very_long_iterator_b] : 0 <= very_long_iterator_a < LONG_PARAMETER_NAME and 0 <= very_long_iterator_b <= very_long_iterator_a }|t0 t0n t2 t2n"
 )
 
 flags() { # t2n -> "-t2 -n"
@@ -113,7 +116,8 @@ run_check() {
 	local cflags="-O1"
 	case $kind in
 	tiled) cflags="-O1 -DRC_TILED_EXECUTION" ;;
-	bench) cflags="-O2 -DRC_ROUNDTRIP -DRC_BENCH" ;;
+	bench) # untiled: full inversion; tiled: level functions on tile paths
+		if ((tile == 0)); then cflags="-O2 -DRC_ROUNDTRIP -DRC_BENCH"; else cflags="-O2 -DRC_BENCH"; fi ;;
 	esac
 	# shellcheck disable=SC2086
 	if ! cc -std=gnu17 -w $cflags -DTRAHRHE_TILE="$tile" -I "$w" -I "$REPO/test/rank" \
@@ -159,8 +163,8 @@ phase_check() {
 phase_bench() {
 	: >"$OUT/bench.txt"
 	for c in "${CASES[@]}"; do
-		IFS='|' read -r name rank _dom _modes <<<"$c"
-		for m in t0n t0; do
+		IFS='|' read -r name rank _dom modes <<<"$c"
+		for m in $modes; do
 			for v in old new; do
 				run_check "$v" "$name" "$rank" "$m" bench | tee -a "$OUT/bench.txt"
 			done
@@ -169,8 +173,9 @@ phase_bench() {
 }
 
 phase_chart() {
-	python3 "$HERE/chart.py" "$OUT" "$REPO/docs/assets/solver-benchmark.svg" >"$OUT/tables.md"
-	echo "chart: docs/assets/solver-benchmark.svg, tables: $OUT/tables.md"
+	python3 "$HERE/chart.py" "$OUT" "$REPO/docs/assets" >"$OUT/tables.md"
+	echo "charts: docs/assets/{solver-benchmark,dichotomy-vs-exact}.svg, tables: $OUT/tables.md"
+	grep -E "failures|mismatches" "$OUT/tables.md"
 }
 
 for p in "${PHASES[@]}"; do

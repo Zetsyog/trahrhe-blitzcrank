@@ -56,8 +56,9 @@
  *    LARGE_PARAM_SETS and `static int in_domain(const long *x, const long *p)`
  *    (its constraints). For ranks pc in [1, Ehrhart], the point given by
  *    trahrhe_<d> must be in the domain and its Ranking must be pc.
- *  - RC_BENCH (with RC_ROUNDTRIP): also times the inversion (used by
- *    bench/solver/, not by the test suite).
+ *  - RC_BENCH (with RC_ROUNDTRIP): also times the inversion. With
+ *    TRAHRHE_TILE >= 1 (without RC_ROUNDTRIP): times the level functions on
+ *    random tile paths. Used by bench/solver/, not by the test suite.
  */
 #ifndef TRAHRHE_RANK_CHECK_H
 #define TRAHRHE_RANK_CHECK_H
@@ -952,6 +953,139 @@ static void rc_bench(const long *params) {
 #endif /* RC_BENCH */
 #endif /* RC_ROUNDTRIP */
 
+/* -------------------------------------------------------------------------
+ * RC_BENCH with tiling (TRAHRHE_TILE >= 1, without RC_ROUNDTRIP): run time
+ * of the level functions <D_L>_trahrhe_<D_L>, for bench/solver/. No
+ * enumeration: for each large parameter set, RC_BENCH_PATHS random tile
+ * paths are drawn as a user program tiles (see rc_check_tiled), with
+ * RC_BENCH_TILES tiles per level: at level L, inside the box of the tiles of
+ * the enclosing levels, the lower and upper bounds of a random tile are
+ * computed with <D_L>_trahrhe_<D_L>, and that tile is the box of level L + 1.
+ * The calls are recorded, then replayed per level RC_BENCH_REPS times; the
+ * best time per call is printed with the fallbacks per call. The checksum
+ * hashes every tile bound: headers with and without -n of the same domain
+ * must print the same one.
+ * ---------------------------------------------------------------------- */
+#if defined(RC_BENCH) && TRAHRHE_TILE >= 1
+#if defined(RC_ROUNDTRIP) || defined(RC_TILED_EXECUTION)
+#error "RC_BENCH with tiling excludes RC_ROUNDTRIP and RC_TILED_EXECUTION"
+#endif
+#include <time.h>
+#ifndef RC_BENCH_PATHS
+#define RC_BENCH_PATHS 20000
+#endif
+#ifndef RC_BENCH_TILES
+#define RC_BENCH_TILES 16
+#endif
+#define RC_BENCH_REPS 5
+
+static unsigned long long rc_bt_lcg = 0x9E3779B97F4A7C15ULL;
+
+/* deterministic value in [0, n) */
+static long rc_bt_random(long n) {
+	rc_bt_lcg = rc_bt_lcg * 6364136223846793005ULL + 1442695040888963407ULL;
+	return (long)((rc_bt_lcg >> 1) % (unsigned long long)n);
+}
+
+static double rc_bt_now(void) {
+	struct timespec t;
+	clock_gettime(CLOCK_MONOTONIC, &t);
+	return (double)t.tv_sec + (double)t.tv_nsec * 1e-9;
+}
+
+typedef struct {
+	long args[RC_MAX_ARGS];
+	int n;
+} rc_bt_call;
+
+typedef struct {
+	rc_bt_call *data;
+	size_t n, cap;
+} rc_bt_calls;
+
+/* record the call <D_L>_trahrhe_<D_L>(pc, params, bounds) and evaluate it */
+static long rc_bt_trahrhe(int L, rc_bt_calls *rec, long pc,
+						  const long *params, const long *bounds) {
+	if (rec->n == rec->cap) {
+		rec->cap = rec->cap ? 2 * rec->cap : 1024;
+		rec->data = realloc(rec->data, rec->cap * sizeof *rec->data);
+		if (!rec->data) {
+			fprintf(stderr, "rank-check: out of memory\n");
+			exit(2);
+		}
+	}
+	rc_bt_call *c = &rec->data[rec->n++];
+	long prefix[1] = {pc};
+	c->n = rc_args(c->args, prefix, 1, params, bounds, 2 * L);
+	return rc_call(RC_LEVELS[L].trahrhe, c->n, c->args);
+}
+
+static void rc_bench_tiled(const long *params) {
+	rc_bt_calls rec[TRAHRHE_TILE] = {0};
+	unsigned long long checksum = 1469598103934665603ULL; /* FNV-1a */
+
+	for (int p = 0; p < RC_BENCH_PATHS; p++) {
+		long bounds[2 * NDIM] = {0};
+		for (int L = 0; L < TRAHRHE_TILE; L++) {
+			long args[RC_MAX_ARGS];
+			int n = rc_args(args, NULL, 0, params, bounds, 2 * L);
+			long total = rc_call(RC_LEVELS[L].ehrhart, n, args);
+			if (total <= 0) {
+				break;
+			}
+			long vol = (total + RC_BENCH_TILES - 1) / RC_BENCH_TILES;
+			long t = rc_bt_random((total + vol - 1) / vol);
+			long lb = rc_bt_trahrhe(L, &rec[L], t * vol + 1, params, bounds);
+			long ub = (t + 1) * vol >= total
+						  ? rc_bt_trahrhe(L, &rec[L], total, params, bounds)
+						  : rc_bt_trahrhe(L, &rec[L], (t + 1) * vol + 1, params,
+										  bounds) - 1;
+			checksum = (checksum ^ (unsigned long long)lb) * 1099511628211ULL;
+			checksum = (checksum ^ (unsigned long long)ub) * 1099511628211ULL;
+			if (lb > ub) {
+				break; /* empty tile */
+			}
+			bounds[2 * L] = lb;
+			bounds[2 * L + 1] = ub;
+		}
+	}
+
+	for (int L = 0; L < TRAHRHE_TILE; L++) {
+		if (rec[L].n == 0) {
+			continue;
+		}
+		volatile long sink = 0;
+		double best = 1e30;
+		long rep_fallbacks = -1;
+		for (int rep = 0; rep < RC_BENCH_REPS; rep++) {
+			long fb0 = rc_fallbacks;
+			double t0 = rc_bt_now();
+			for (size_t i = 0; i < rec[L].n; i++) {
+				sink += rc_call(RC_LEVELS[L].trahrhe, rec[L].data[i].n,
+								rec[L].data[i].args);
+			}
+			double t = rc_bt_now() - t0;
+			if (t < best) {
+				best = t;
+			}
+			if (rep_fallbacks < 0) {
+				rep_fallbacks = rc_fallbacks - fb0;
+			}
+		}
+		(void)sink;
+		printf("BENCHT params=");
+		for (int i = 0; i < NPARAM; i++) {
+			printf("%s%ld", i ? "," : "", params[i]);
+		}
+		printf(" level=%d dim=%s calls=%zu ns=%.1f fallback_per_call=%.4f "
+			   "checksum=%016llx\n",
+			   L, RC_LEVELS[L].dim, rec[L].n, best * 1e9 / (double)rec[L].n,
+			   (double)rep_fallbacks / (double)rec[L].n, checksum);
+		free(rec[L].data);
+	}
+}
+#endif /* RC_BENCH && TRAHRHE_TILE >= 1 */
+
 static void enumerate(const long *p, rc_points *out);
 
 static long rc_total_points = 0;
@@ -1012,6 +1146,13 @@ static void rc_check_params(const long *params) {
 		   "ranks, %ld checks, %ld failures, %ld closed-form fallbacks\n",     \
 		   (nsets), rc_total_size, rc_ranks_checked, rc_checks, rc_failures,   \
 		   rc_fallbacks)
+#elif defined(RC_BENCH)
+#define RC_SETS LARGE_PARAM_SETS
+#define RC_CHECK_SET rc_bench_tiled
+#define RC_PRINT_SUMMARY(nsets)                                                \
+	printf("bench-tiled (tile=%d): %zu parameter sets, %ld closed-form "       \
+		   "fallbacks\n",                                                      \
+		   TRAHRHE_TILE, (nsets), rc_fallbacks)
 #elif defined(RC_TILED_EXECUTION)
 #define RC_PRINT_SUMMARY(nsets)                                                \
 	printf("tiled-check (tile=%d): %zu parameter sets, %ld points, %ld "       \
