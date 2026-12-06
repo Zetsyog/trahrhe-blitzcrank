@@ -30,6 +30,7 @@ set(TRAHRHE_OWN_SOURCES
     trahrhe/codegen/header.c
     trahrhe/codegen/inverse.c
     trahrhe/codegen/pw.c
+    trahrhe/codegen/maxcut.c
     trahrhe/codegen/isl_c.c
     trahrhe/solver/emit.c
     trahrhe/solver/poly.c

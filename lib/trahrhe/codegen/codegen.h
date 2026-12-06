@@ -42,6 +42,10 @@ int trahrhe_codegen_print_polynomial(FILE *fd,
 									 __isl_keep isl_pw_qpolynomial *pwqp,
 									 bool ranking);
 
+/* Maxcut header of `set` (see maxcut.c): <name>_count(params, s, t, c) and
+ * <name>(params, b, t). Returns 0 or -1. */
+int trahrhe_codegen_maxcut(__isl_keep isl_set *set, const char *name, FILE *f);
+
 /* Every piece of the trahrhe expressions of the first nb_var variables */
 void trahrhe_codegen_print_expressions(FILE *fd,
 									   const trahrhe_expr_list_t *exprs,

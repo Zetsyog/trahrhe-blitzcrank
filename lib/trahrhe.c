@@ -12,6 +12,7 @@
 #endif // __STDC_VERSION__
 
 #include <assert.h>
+#include <ctype.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -305,6 +306,37 @@ int trahrhe_print_polynomial(FILE *fp, isl_pw_qpolynomial *pwqp,
 		return -1;
 	}
 	return ferror(fp) ? -1 : 0;
+}
+
+static bool trahrhe_is_c_identifier(const char *name) {
+	if (name == nullptr || !(isalpha((unsigned char)name[0]) || name[0] == '_')) {
+		return false;
+	}
+	for (const char *p = name + 1; *p != '\0'; p++) {
+		if (!(isalnum((unsigned char)*p) || *p == '_')) {
+			return false;
+		}
+	}
+	return true;
+}
+
+int trahrhe_generate_maxcut_header(trahrhe_context_t *context, FILE *const fp,
+								   const char *name) {
+	size_t len = 0;
+	if (fp == nullptr || !trahrhe_check_ready(context, &len)) {
+		return -1;
+	}
+	if (!trahrhe_is_c_identifier(name)) {
+		TRAHRHE_LOG_ERROR(context, "maxcut function name '%s' is not a C "
+								   "identifier",
+						  name != nullptr ? name : "(null)");
+		return -1;
+	}
+	if (trahrhe_codegen_maxcut(context->input_domain, name, fp) != 0) {
+		TRAHRHE_LOG_ERROR(context, "Failed to generate the maxcut header");
+		return -1;
+	}
+	return 0;
 }
 
 int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,

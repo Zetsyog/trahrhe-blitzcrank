@@ -432,8 +432,73 @@ static void test_options_invalidate(void) {
 	trahrhe_context_free(ctx);
 }
 
+/* trahrhe_generate_maxcut_header() into a string (NULL on error) */
+static char *maxcut_header(const char *domain, const char *name) {
+	trahrhe_context_t *ctx = new_context();
+	char *res = NULL;
+	if (domain == NULL ||
+		trahrhe_context_parse_input_domain(ctx, (char *)domain) == 0) {
+		FILE *f = tmpfile();
+		if (f != NULL && trahrhe_generate_maxcut_header(ctx, f, name) == 0) {
+			long len = ftell(f);
+			res = calloc((size_t)len + 1, 1);
+			rewind(f);
+			if (fread(res, 1, (size_t)len, f) != (size_t)len) {
+				free(res);
+				res = NULL;
+			}
+		}
+		if (f != NULL) {
+			fclose(f);
+		}
+	}
+	trahrhe_context_free(ctx);
+	return res;
+}
+
+/* Values are checked against enumeration by the maxcut-* tests */
+static void test_maxcut(void) {
+	char *h = maxcut_header(RECT2, "mc");
+	CHECK(h != NULL);
+	if (h != NULL) {
+		CHECK(strstr(h, "static inline long int mc_count(long int N, "
+						"long int M, long int s, long int t, long int c)") !=
+			  NULL);
+		CHECK(strstr(h, "static inline long int mc(long int N, long int M, "
+						"long int b, long int t)") != NULL);
+	}
+	free(h);
+
+	/* the names of the header avoid those of the domain */
+	h = maxcut_header("[s, t] -> { [c, b] : 0 <= c < s and 0 <= b < t }", "mc");
+	CHECK(h != NULL);
+	if (h != NULL) {
+		CHECK(strstr(h, "mc(long int s, long int t, long int b_, "
+						"long int t_)") != NULL);
+		CHECK(strstr(h, "mc_count(long int s, long int t, long int s_, "
+						"long int t_, long int c_)") != NULL);
+	}
+	free(h);
+
+	/* errors */
+	CHECK(maxcut_header("[N] -> { [i] : 0 <= i < N }", "mc") == NULL);
+	CHECK(maxcut_header("[N] -> { [i, j] : 0 <= i < N and j >= 0 }", "mc") ==
+		  NULL);
+	CHECK(maxcut_header(RECT2, NULL) == NULL);
+	CHECK(maxcut_header(RECT2, "") == NULL);
+	CHECK(maxcut_header(RECT2, "1mc") == NULL);
+	CHECK(maxcut_header(RECT2, "m-c") == NULL);
+	CHECK(maxcut_header(NULL, "mc") == NULL); /* no input domain */
+	trahrhe_context_t *ctx = new_context();
+	trahrhe_context_parse_input_domain(ctx, (char *)RECT2);
+	CHECK(trahrhe_generate_maxcut_header(ctx, NULL, "mc") != 0);
+	trahrhe_context_free(ctx);
+	CHECK(trahrhe_generate_maxcut_header(NULL, stdout, "mc") != 0);
+}
+
 int main(void) {
 	test_errors();
+	test_maxcut();
 	test_options_invalidate();
 	test_exact_inversion_error();
 	test_ehrhart_values();

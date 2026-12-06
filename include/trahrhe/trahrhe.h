@@ -319,6 +319,26 @@ const char *trahrhe_expr_piece_get_coeff(const trahrhe_expr_piece_t *piece,
 int trahrhe_generate_header(trahrhe_context_t *context, FILE *const fp,
 							const trahrhe_expr_list_t *trahrhe_expressions);
 
+/**
+ * @brief Generate a C header with the largest cross-section of the slices of
+ * the input domain.
+ *
+ * Dim 0 (x1) is cut into slices of width t aligned on min(x1): slice b holds
+ * min(x1) + b*t <= x1 < min(x1) + (b+1)*t. The header defines
+ * `<name>(params..., long b, long t)`, the largest number of points of slice
+ * b with c <= x2 < c + t over every c (x2 is dim 1), and the helper
+ * `<name>_count(params..., long s, long t, long c)`. The maximum is exact (a
+ * loop over c), and t is an argument: the header holds for every t.
+ * Independent of the tile level and of the trahrhe expressions.
+ * @param context Pointer to the context. The input domain must have at least
+ * 2 dimensions, with bounded dims 0 and 1.
+ * @param fp Stream the header is written to.
+ * @param name Name of the generated function (a C identifier).
+ * @return 0 on success, -1 on error.
+ */
+int trahrhe_generate_maxcut_header(trahrhe_context_t *context, FILE *const fp,
+								   const char *name);
+
 /**************************************************************************
  *                        Printing functions
  *
