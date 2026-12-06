@@ -291,8 +291,8 @@ fell back to the dichotomic search. Modes with no fallbacks in either version
 | tri3m | rank `-t3 -n` | 4,297 | 1,752 |
 | tri3m | tiled `-t3 -n` | 1,240 | 290 |
 
-The fallbacks that remain in 7.0.0 come from the per-piece lexmin (TODO.md,
-section 1).
+The fallbacks that remain in 7.0.0 come from the per-piece lexmin
+([issue #1](https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/-/issues/1)).
 
 ## Setup
 

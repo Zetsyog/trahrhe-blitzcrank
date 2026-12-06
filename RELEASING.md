@@ -42,7 +42,7 @@ version (`SameMajorVersion`), so the `package-consumer` test fails until then.
 - Protect the `v*` tags on GitLab (Settings → Repository → Protected tags).
 - Enable the container registry (Settings → General → Visibility, project
   features, permissions → Container registry).
-- Check that the pipeline passes on `main` (see `TODO.md`, CI).
+- Check that the pipeline passes on `main`.
 
 ## Making a release
 

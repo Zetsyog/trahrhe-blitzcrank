@@ -159,7 +159,7 @@ The inverse of the ranking polynomial can be computed in two ways:
   in the domain, check it exactly against the ranking polynomial, and fall
   back to the binary search when the closed form is wrong or missing. The result is the same as with dichotomy, and
   faster when the closed form is right (often not yet the case on 3D
-  domains, see [TODO.md](../TODO.md)).
+  domains, see [issue #1](https://gitlab.inria.fr/crossett/trahrhe-blitzcrank/-/issues/1)).
 
 Solving can fail, for example when the ranking polynomial has periodic
 coefficients. `trahrhe_get_inverted_polynomials_expr()` then returns `NULL`,

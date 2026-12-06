@@ -14,7 +14,7 @@
 
 /**
  * @brief Not in the list: {4, 3}, and any N = 3 with T >= 2 (known bug,
- * TODO.md 2.). With N = 3 each t0 has the single t1 = 2 + 2t0, so the slice t0
+ * issue #2). With N = 3 each t0 has the single t1 = 2 + 2t0, so the slice t0
  * in [1, 2] has t1 in {4, 6}. The dichotomy of t1_trahrhe_t1 probes t1 = 5,
  * which has no point: t1_Ranking(5, 2, 6, 6, ...) prints "no corresponding
  * domain" and exits.

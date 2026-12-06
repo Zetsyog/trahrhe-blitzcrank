@@ -253,7 +253,7 @@ static void test_closed_form_text(void) {
 	CHECK_STR(trahrhe_rank_bound_to_c(q), "N*N");
 	isl_pw_qpolynomial_free(q);
 
-	/* the first piece only (TODO.md, 1.) */
+	/* the first piece only (issue #1) */
 	q = pwqp("[N] -> { N : N >= 0; -N : N < 0 }");
 	CHECK_STR(trahrhe_rank_bound_to_c(q), "N");
 	isl_pw_qpolynomial_free(q);

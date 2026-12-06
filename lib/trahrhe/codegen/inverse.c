@@ -296,7 +296,7 @@ static int emit_dichotomic_function(FILE *f, const inverse_t *inv,
 
 /**
  * @brief C text of a rank bound: the value of the FIRST piece of pwqp. The
- * other pieces are ignored (see TODO.md, 1.).
+ * other pieces are ignored (see issue #1).
  * @param pwqp The rank bound.
  * @return The C expression, malloc'd, NULL on error.
  */

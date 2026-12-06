@@ -109,7 +109,7 @@ int trahrhe_emit_inverse(FILE *f, __isl_keep isl_set *set,
 
 /**
  * @brief C text of a rank bound of a closed form: the value of the FIRST piece
- * of pwqp (see TODO.md, 1.).
+ * of pwqp (see issue #1).
  * @param pwqp The rank bound.
  * @return The C expression, malloc'd, NULL on error.
  */
