@@ -11,7 +11,9 @@
 # up before a release is tagged.
 #
 # Pipelines run for merge requests, for the default branch and for tags. A
-# vX.Y.Z tag also runs the release stage (see the end of this file).
+# vX.Y.Z tag also runs the release stage (see the end of this file). A pipeline
+# can also be started by hand on any branch from Build > Pipelines > Run
+# pipeline.
 #
 # To make a green pipeline mandatory before merging, enable "Pipelines must
 # succeed" in Settings > Merge requests (a project setting, not a file one).
@@ -20,6 +22,9 @@ workflow:
   rules:
     # merge request pipeline (the result of the merge request, not a branch)
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # manual run (Build > Pipelines > Run pipeline), even with a merge request
+    # open for the branch
+    - if: $CI_PIPELINE_SOURCE == "web"
     # no duplicate branch pipeline when a merge request is open for the branch
     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
       when: never
