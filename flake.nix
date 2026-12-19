@@ -48,6 +48,25 @@
             runHook postCheck
           '';
         };
+        # Prototype without barvinok: the interpolation counter, plain isl
+        # (MIT) and GMP only. The goldens are barvinok's output and the count
+        # tests need barvinok: only the semantic tests run, on the domains the
+        # prototype counts in reasonable time.
+        trahrhe-interp = trahrhe.overrideAttrs (old: {
+          pname = "trahrhe-interp";
+          buildInputs = [ pkgs.isl_0_27 pkgs.gmp ];
+          cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+            "-DTRAHRHE_COUNT_BACKEND=interp"
+            "-DTRAHRHE_WITH_BARVINOK=OFF"
+          ];
+          checkPhase = ''
+            runHook preCheck
+            ctest --output-on-failure -j $NIX_BUILD_CORES \
+              -LE 'memcheck|golden|count' -E "$TRAHRHE_INTERP_SLOW"
+            runHook postCheck
+          '';
+          TRAHRHE_INTERP_SLOW = "(stencil4|skew3b|mod3)(-|$)";
+        });
         # Release image (pushed by the release-docker CI job). It holds the
         # exact trahrhe store path that the checks test.
         #   docker run --rm -v "$PWD:/work" trahrhe:X.Y.Z -d "..." -g -o out.h
@@ -74,7 +93,7 @@
       in
       {
         packages = {
-          inherit barvinok trahrhe;
+          inherit barvinok trahrhe trahrhe-interp;
           default = trahrhe;
         }
         // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux { inherit dockerImage; };
@@ -82,6 +101,8 @@
         checks = {
           # build + test suite
           default = trahrhe;
+          # build without barvinok + semantic tests (prototype)
+          interp = trahrhe-interp;
           # a separate project using the installed package (find_package)
           consumer = pkgs.stdenv.mkDerivation {
             pname = "trahrhe-consumer";

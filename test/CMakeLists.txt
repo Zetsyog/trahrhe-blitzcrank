@@ -51,6 +51,24 @@ if(TRAHRHE_SANITIZE)
   string(APPEND _rank_cflags " ${_san}")
 endif()
 
+# The interpolation counter against barvinok (count-<domain>), on every set
+# trahrhe counts for a domain: with the interpolation backend, when barvinok
+# is linked too
+if(TRAHRHE_WITH_BARVINOK AND TRAHRHE_COUNT_BACKEND STREQUAL "interp")
+  add_executable(trahrhe-test-count count/test_count.c)
+  target_include_directories(trahrhe-test-count
+                             PRIVATE ${PROJECT_SOURCE_DIR}/lib)
+  target_compile_options(trahrhe-test-count PRIVATE ${TRAHRHE_WARNING_FLAGS})
+  target_link_libraries(trahrhe-test-count trahrhe::trahrhe)
+endif()
+
+function(trahrhe_test_count name domain)
+  if(TARGET trahrhe-test-count AND NOT TEST count-${name})
+    add_test(NAME count-${name} COMMAND trahrhe-test-count "${domain}")
+    set_tests_properties(count-${name} PROPERTIES LABELS count)
+  endif()
+endfunction()
+
 # mode string "t2n" -> flags "-t2 -n", tile 2
 function(_trahrhe_mode mode out_flags out_tile)
   if(NOT mode MATCHES "^t([0-9]+)(n?)$")
@@ -108,18 +126,24 @@ function(trahrhe_test_domain name)
     "MODES;FAIL_MODES;MEMCHECK_MODES;RANK_KNOWN_BUGS;TILED_KNOWN_BUGS;EXACT_CLOSED_FORM;ROUNDTRIP_MODES;SPLIT_MODES"
     ${ARGN})
 
+  trahrhe_test_count(${name} "${T_DOMAIN}")
+
   foreach(mode IN LISTS T_MODES)
     _trahrhe_mode(${mode} flags tile)
 
-    add_test(
-      NAME golden-${name}-${mode}
-      COMMAND
-        ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:trahrhe-cli> "-DDOMAIN=${T_DOMAIN}"
-        "-DFLAGS=${flags}" -DNAME=${name}-${mode}
-        -DGOLDEN_DIR=${TRAHRHE_GOLDEN_DIR}
-        -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/golden -P
-        ${TRAHRHE_TEST_DIR}/cmake/run_golden.cmake)
-    set_tests_properties(golden-${name}-${mode} PROPERTIES LABELS golden)
+    # the goldens are barvinok's output: the interpolation counter gives
+    # other (equivalent) pieces, checked by the semantic tests below
+    if(TRAHRHE_COUNT_BACKEND STREQUAL "barvinok")
+      add_test(
+        NAME golden-${name}-${mode}
+        COMMAND
+          ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:trahrhe-cli>
+          "-DDOMAIN=${T_DOMAIN}" "-DFLAGS=${flags}" -DNAME=${name}-${mode}
+          -DGOLDEN_DIR=${TRAHRHE_GOLDEN_DIR}
+          -DWORK_DIR=${TRAHRHE_TEST_WORK_DIR}/golden -P
+          ${TRAHRHE_TEST_DIR}/cmake/run_golden.cmake)
+      set_tests_properties(golden-${name}-${mode} PROPERTIES LABELS golden)
+    endif()
 
     if(T_RANK)
       _trahrhe_rank_test(rank ${name} ${mode} "${flags}" ${tile} ""
@@ -340,6 +364,7 @@ target_compile_options(trahrhe-test-maxcut PRIVATE ${TRAHRHE_WARNING_FLAGS})
 target_link_libraries(trahrhe-test-maxcut trahrhe::trahrhe)
 
 function(trahrhe_test_maxcut name domain)
+  trahrhe_test_count(maxcut-${name} "${domain}")
   add_test(
     NAME maxcut-${name}
     COMMAND
