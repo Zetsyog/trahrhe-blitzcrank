@@ -48,6 +48,7 @@
 #include <isl/vertices.h>
 
 #include <trahrhe/count/count.h>
+#include <trahrhe/count/internal.h>
 
 /* fixed instances are enumerated when the bounding box of their vars but the
  * last has at most this many points (isl counts the last var at once) */
@@ -1565,24 +1566,8 @@ fit_cell(__isl_keep isl_basic_set *bset, __isl_keep isl_basic_set *cb,
 							aff, isl_dim_param, free_dim[j],
 							(int)rcoef[(size_t)r * (size_t)f + (size_t)j]);
 					}
-					aff =
-						isl_aff_mod_val(aff, isl_val_int_from_si(ctx, rmod[r]));
-					isl_qpolynomial *mod = isl_qpolynomial_from_aff(aff);
-					for (long sv = 0; sv < rmod[r]; sv++) {
-						if (sv == g) {
-							continue;
-						}
-						isl_qpolynomial *fac = isl_qpolynomial_add(
-							isl_qpolynomial_copy(mod),
-							isl_qpolynomial_val_on_domain(
-								isl_space_copy(params),
-								isl_val_int_from_si(ctx, -sv)));
-						fac = isl_qpolynomial_scale_val(
-							fac, isl_val_div(isl_val_one(ctx),
-											 isl_val_int_from_si(ctx, g - sv)));
-						t = isl_qpolynomial_mul(t, fac);
-					}
-					isl_qpolynomial_free(mod);
+					t = isl_qpolynomial_mul(t, trahrhe_qp_residue_indicator(
+												   params, aff, rmod[r], g));
 				}
 				res = isl_qpolynomial_add(res, t);
 			}

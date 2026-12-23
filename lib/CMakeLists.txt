@@ -34,6 +34,7 @@ set(TRAHRHE_OWN_SOURCES
     trahrhe/codegen/isl_c.c
     trahrhe/count/count.c
     trahrhe/count/interp.c
+    trahrhe/count/qp.c
     trahrhe/solver/emit.c
     trahrhe/solver/poly.c
     trahrhe/solver/solve.c
@@ -42,6 +43,9 @@ set(TRAHRHE_OWN_SOURCES
     trahrhe/util.c)
 if(TRAHRHE_WITH_BARVINOK)
   list(APPEND TRAHRHE_OWN_SOURCES trahrhe/count/barvinok.c)
+endif()
+if(TRAHRHE_COUNT_BACKEND STREQUAL "polylib")
+  list(APPEND TRAHRHE_OWN_SOURCES trahrhe/count/polylib.c)
 endif()
 
 # Create the library
@@ -65,6 +69,9 @@ else()
 endif()
 if(TRAHRHE_COUNT_BACKEND STREQUAL "interp")
   target_compile_definitions(trahrhe PRIVATE TRAHRHE_COUNT_INTERP)
+elseif(TRAHRHE_COUNT_BACKEND STREQUAL "polylib")
+  target_compile_definitions(trahrhe PRIVATE TRAHRHE_COUNT_POLYLIB)
+  target_link_libraries(trahrhe PUBLIC polylib::polylib)
 endif()
 
 # internal headers

@@ -48,15 +48,18 @@ option(TRAHRHE_SANITIZE "Build with -fsanitize=address,undefined" OFF)
 option(TRAHRHE_ENABLE_CLANG_TIDY "Run clang-tidy while compiling" OFF)
 
 # Counting of integer points (Ehrhart quasi-polynomials): barvinok's
-# isl_set_card, or the interpolation counter, which only needs isl.
+# isl_set_card, the interpolation counter, which only needs isl, or PolyLib's
+# Ehrhart polynomials.
 set(TRAHRHE_COUNT_BACKEND
     barvinok
-    CACHE STRING "Counter of integer points: barvinok or interp")
-set_property(CACHE TRAHRHE_COUNT_BACKEND PROPERTY STRINGS barvinok interp)
+    CACHE STRING "Counter of integer points: barvinok, interp or polylib")
+set_property(CACHE TRAHRHE_COUNT_BACKEND PROPERTY STRINGS barvinok interp
+                                                  polylib)
 option(TRAHRHE_WITH_BARVINOK
        "Link barvinok (needed by the barvinok counter and the count tests)" ON)
-if(NOT TRAHRHE_COUNT_BACKEND MATCHES "^(barvinok|interp)$")
-  message(FATAL_ERROR "TRAHRHE_COUNT_BACKEND must be barvinok or interp, "
+if(NOT TRAHRHE_COUNT_BACKEND MATCHES "^(barvinok|interp|polylib)$")
+  message(FATAL_ERROR "TRAHRHE_COUNT_BACKEND must be barvinok, interp or "
+                      "polylib, "
                       "not '${TRAHRHE_COUNT_BACKEND}'")
 endif()
 if(TRAHRHE_COUNT_BACKEND STREQUAL "barvinok" AND NOT TRAHRHE_WITH_BARVINOK)
@@ -107,6 +110,10 @@ if(TRAHRHE_WITH_BARVINOK)
   endif()
 elseif(NOT TARGET isl::isl)
   find_package(isl REQUIRED)
+endif()
+# with barvinok, this is the PolyLib it bundles
+if(TRAHRHE_COUNT_BACKEND STREQUAL "polylib" AND NOT TARGET polylib::polylib)
+  find_package(polylib REQUIRED)
 endif()
 
 # ##############################################################################
@@ -179,6 +186,7 @@ if(TRAHRHE_INSTALL)
           "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findbarvinok.cmake"
           "${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindNTL.cmake"
           "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findisl.cmake"
+          "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Findpolylib.cmake"
     DESTINATION ${TRAHRHE_CMAKE_INSTALL_DIR})
 
   install(

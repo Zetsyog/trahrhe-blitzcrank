@@ -51,10 +51,10 @@ if(TRAHRHE_SANITIZE)
   string(APPEND _rank_cflags " ${_san}")
 endif()
 
-# The interpolation counter against barvinok (count-<domain>), on every set
-# trahrhe counts for a domain: with the interpolation backend, when barvinok
-# is linked too
-if(TRAHRHE_WITH_BARVINOK AND TRAHRHE_COUNT_BACKEND STREQUAL "interp")
+# The counter of the build against barvinok (count-<domain>), on every set
+# trahrhe counts for a domain: with the interp or polylib backend, when
+# barvinok is linked too
+if(TRAHRHE_WITH_BARVINOK AND NOT TRAHRHE_COUNT_BACKEND STREQUAL "barvinok")
   add_executable(trahrhe-test-count count/test_count.c)
   target_include_directories(trahrhe-test-count
                              PRIVATE ${PROJECT_SOURCE_DIR}/lib)
@@ -65,7 +65,8 @@ endif()
 function(trahrhe_test_count name domain)
   if(TARGET trahrhe-test-count AND NOT TEST count-${name})
     add_test(NAME count-${name} COMMAND trahrhe-test-count "${domain}")
-    set_tests_properties(count-${name} PROPERTIES LABELS count)
+    # slow domains fail instead of holding the suite
+    set_tests_properties(count-${name} PROPERTIES LABELS count TIMEOUT 600)
   endif()
 endfunction()
 

@@ -31,6 +31,22 @@
           doCheck = false;
         };
 
+        # PolyLib (MIT), upstream git: not packaged in nixpkgs
+        polylib = pkgs.stdenv.mkDerivation {
+          pname = "polylib";
+          version = "6.02-unstable-2026-12-14";
+          src = pkgs.fetchFromGitHub {
+            owner = "vincentloechner";
+            repo = "polylib";
+            rev = "c90e5c7b3c985b2cdd74f04cef8f5aea5ea71693";
+            hash = "sha256-9Q60qzNj3qqc+vQasAjsG1TvTY6dFASZa9EFhyFo/Qs=";
+          };
+          nativeBuildInputs = [ pkgs.autoreconfHook pkgs.pkg-config ];
+          buildInputs = [ pkgs.gmp ];
+          enableParallelBuilding = true;
+          doCheck = false;
+        };
+
         buildDeps = [ barvinok pkgs.gmp pkgs.ntl ];
         nativeDeps = with pkgs; [ cmake pkg-config ];
 
@@ -67,6 +83,16 @@
           '';
           TRAHRHE_INTERP_SLOW = "(stencil4|skew3b|mod3)(-|$)";
         });
+        # Prototype without barvinok: PolyLib's Ehrhart polynomials, with isl,
+        # PolyLib (both MIT) and GMP only. Same tests as trahrhe-interp.
+        trahrhe-polylib = trahrhe-interp.overrideAttrs (old: {
+          pname = "trahrhe-polylib";
+          buildInputs = [ pkgs.isl_0_27 polylib pkgs.gmp ];
+          cmakeFlags = (trahrhe.cmakeFlags or [ ]) ++ [
+            "-DTRAHRHE_COUNT_BACKEND=polylib"
+            "-DTRAHRHE_WITH_BARVINOK=OFF"
+          ];
+        });
         # Release image (pushed by the release-docker CI job). It holds the
         # exact trahrhe store path that the checks test.
         #   docker run --rm -v "$PWD:/work" trahrhe:X.Y.Z -d "..." -g -o out.h
@@ -93,7 +119,7 @@
       in
       {
         packages = {
-          inherit barvinok trahrhe trahrhe-interp;
+          inherit barvinok polylib trahrhe trahrhe-interp trahrhe-polylib;
           default = trahrhe;
         }
         // pkgs.lib.optionalAttrs pkgs.stdenv.isLinux { inherit dockerImage; };
@@ -103,6 +129,7 @@
           default = trahrhe;
           # build without barvinok + semantic tests (prototype)
           interp = trahrhe-interp;
+          polylib = trahrhe-polylib;
           # a separate project using the installed package (find_package)
           consumer = pkgs.stdenv.mkDerivation {
             pname = "trahrhe-consumer";

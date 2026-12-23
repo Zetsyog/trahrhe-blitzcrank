@@ -6,8 +6,9 @@
  * quasi-polynomials that the rest of trahrhe works on.
  *
  * trahrhe_set_card() is the counter selected at build time
- * (TRAHRHE_COUNT_BACKEND): barvinok's isl_set_card, or the interpolation
- * counter of interp.c, which only needs isl.
+ * (TRAHRHE_COUNT_BACKEND): barvinok's isl_set_card, the interpolation
+ * counter of interp.c, which only needs isl, or PolyLib's Ehrhart
+ * polynomials (polylib.c).
  */
 
 #include <isl/polynomial.h>
@@ -35,6 +36,12 @@ __isl_give isl_pw_qpolynomial *trahrhe_set_card(__isl_take isl_set *set);
  * on a simplex lattice of the class.
  */
 __isl_give isl_pw_qpolynomial *trahrhe_set_card_interp(__isl_take isl_set *set);
+
+/**
+ * @brief trahrhe_set_card() with PolyLib (Polyhedron_Enumerate). Only defined
+ * when trahrhe is built with the polylib backend.
+ */
+__isl_give isl_pw_qpolynomial *trahrhe_set_card_polylib(__isl_take isl_set *set);
 
 /**
  * @brief trahrhe_set_card() with barvinok (isl_set_card). Only defined when

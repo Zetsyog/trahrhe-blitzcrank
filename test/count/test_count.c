@@ -1,6 +1,7 @@
 /**
  * @file
- * The interpolation counter against barvinok (lib/trahrhe/count/).
+ * The counter of the build (TRAHRHE_COUNT_BACKEND: interp or polylib)
+ * against barvinok (lib/trahrhe/count/).
  *
  * Usage: trahrhe-test-count <domain>
  *
@@ -31,7 +32,7 @@
 #define MAX_EVALS 1500
 
 static int failures = 0;
-static double total_barvinok = 0, total_interp = 0;
+static double total_barvinok = 0, total_other = 0;
 
 static double now(void) {
 	struct timespec ts;
@@ -78,14 +79,14 @@ static void check(const char *what, __isl_take isl_set *set) {
 	double t0 = now();
 	isl_pw_qpolynomial *ref = trahrhe_set_card_barvinok(isl_set_copy(set));
 	double t1 = now();
-	isl_pw_qpolynomial *got = trahrhe_set_card_interp(isl_set_copy(set));
+	isl_pw_qpolynomial *got = trahrhe_set_card(isl_set_copy(set));
 	double t2 = now();
 	total_barvinok += t1 - t0;
-	total_interp += t2 - t1;
+	total_other += t2 - t1;
 
 	bool ok = ref != NULL && got != NULL;
 	if (got == NULL) {
-		fprintf(stderr, "%s: the interpolation counter failed\n", what);
+		fprintf(stderr, "%s: the counter failed\n", what);
 	}
 	isl_space *space = NULL;
 	if (ok) {
@@ -147,7 +148,7 @@ static void check(const char *what, __isl_take isl_set *set) {
 			fprintf(stderr, "%s: at %s barvinok gives ", what, ps);
 			free(ps);
 			isl_val_dump(a);
-			fprintf(stderr, "  interpolation gives ");
+			fprintf(stderr, "  the counter gives ");
 			isl_val_dump(b);
 			ok = false;
 		}
@@ -165,7 +166,7 @@ static void check(const char *what, __isl_take isl_set *set) {
 		ok = false;
 	}
 	printf("%-12s %2d params, %4d points (%4d non-zero), barvinok %8.3fs, "
-		   "interp %8.3fs: %s\n",
+		   "counter %8.3fs: %s\n",
 		   what, m, nevals, nonzero, t1 - t0, t2 - t1, ok ? "ok" : "FAILED");
 	if (!ok) {
 		failures++;
@@ -200,8 +201,8 @@ int main(int argc, char **argv) {
 		snprintf(what, sizeof(what), "ranking-t%d", level);
 		check(what, trahrhe_ranking_domain(tiling));
 	}
-	printf("total: barvinok %.3fs, interp %.3fs\n", total_barvinok,
-		   total_interp);
+	printf("total: barvinok %.3fs, counter %.3fs\n", total_barvinok,
+		   total_other);
 
 	isl_set_free(domain);
 	isl_ctx_free(ctx);
