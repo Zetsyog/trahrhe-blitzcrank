@@ -22,7 +22,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <barvinok/isl.h>
 #include <isl/constraint.h>
 #include <isl/local_space.h>
 #include <isl/space.h>
@@ -30,6 +29,7 @@
 #include <trahrhe/codegen/codegen.h>
 #include <trahrhe/codegen/internal.h>
 #include <trahrhe/codegen/isl_c.h>
+#include <trahrhe/count/count.h>
 #include <trahrhe/util.h>
 
 /**
@@ -186,7 +186,7 @@ static __isl_give isl_pw_aff *dim_extremum(__isl_keep isl_set *dom, int pos,
 
 static int emit_count(FILE *f, const char *name, __isl_keep isl_set *dom,
 					  __isl_keep isl_set *window, char *const names[MC_NAMES]) {
-	isl_pw_qpolynomial *count = isl_set_card(isl_set_copy(window));
+	isl_pw_qpolynomial *count = trahrhe_set_card(isl_set_copy(window));
 	trahrhe_c_pieces_t pieces;
 	int rc = trahrhe_pw_qp_to_c_pieces(count, &pieces);
 	isl_pw_qpolynomial_free(count);

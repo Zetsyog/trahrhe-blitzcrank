@@ -8,7 +8,7 @@
 #   memcheck  valgrind tests
 #
 # `check` also builds the Docker image (.#dockerImage), so a broken image shows
-# up before a release is tagged.
+# up before a release is tagged. On a tag, release-docker pushes that image.
 #
 # Pipelines run for merge requests, for the default branch and for tags. A
 # vX.Y.Z tag also runs the release stage (see the end of this file). A pipeline
@@ -75,7 +75,14 @@ check:
   script:
     - nix flake check -L
     # reuses the trahrhe that flake check just built and tested
-    - nix build -L --no-link .#dockerImage
+    - nix build -L --out-link image.tar.gz .#dockerImage
+    # on a tag, hand the image to release-docker: its job starts with an empty
+    # nix store, and building trahrhe there would run the test suite again
+    - if [ -n "${CI_COMMIT_TAG:-}" ]; then cp -L image.tar.gz docker-image.tar.gz; fi
+  artifacts:
+    paths:
+      - docker-image.tar.gz
+    expire_in: 1 week
 
 sanitize:
   stage: test
@@ -147,7 +154,11 @@ release-docker:
     - ci.inria.fr
     - medium
   extends: .release-rules
+  # the image built and tested by check (docker-image.tar.gz)
   needs: [check, sanitize, memcheck]
+  # no nix store to keep
+  cache: []
+  after_script: []
   variables:
     # skopeo unpacks the archive in TMPDIR (default /var/tmp)
     TMPDIR: "$CI_PROJECT_DIR/.tmp"
@@ -155,7 +166,7 @@ release-docker:
     - mkdir -p "$TMPDIR"
     - >
       nix shell nixpkgs#skopeo nixpkgs#bash nixpkgs#coreutils
-      -c scripts/release-docker.sh "$CI_COMMIT_TAG"
+      -c scripts/release-docker.sh "$CI_COMMIT_TAG" docker-image.tar.gz
 
 release:
   stage: release

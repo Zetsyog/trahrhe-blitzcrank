@@ -18,7 +18,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <barvinok/isl.h>
 #include <isl/ctx.h>
 #include <isl/map_type.h>
 #include <isl/polynomial.h>
@@ -28,6 +27,7 @@
 #include <trahrhe/internal.h>
 #include <trahrhe/trahrhe.h>
 
+#include <trahrhe/count/count.h>
 #include <trahrhe/domain/domain.h>
 
 #define TRAHRHE_MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -123,7 +123,8 @@ void trahrhe_compute_ehrhart_polynomial(trahrhe_context_t *context) {
 	}
 
 	for (size_t i = 0; i < nset; i++) {
-		ehrhart_polynomials[i] = isl_set_card(isl_set_copy(tiling_set_list[i]));
+		ehrhart_polynomials[i] =
+			trahrhe_set_card(isl_set_copy(tiling_set_list[i]));
 	}
 
 	/* Check if the computation was successful */
@@ -189,7 +190,7 @@ void trahrhe_compute_ranking_polynomials(trahrhe_context_t *context) {
 	}
 
 	for (size_t i = 0; i < nranking; i++) {
-		isl_pw_qpolynomial *p = isl_set_card(
+		isl_pw_qpolynomial *p = trahrhe_set_card(
 			trahrhe_ranking_domain(isl_set_copy(context->tiling_set_list[i])));
 
 		if (p == nullptr) {
@@ -282,7 +283,7 @@ static isl_stat trahrhe_bset_decomposition(__isl_take isl_set *domain,
 			isl_set_move_dims(isl_set_copy(set), isl_dim_set, 0, isl_dim_param,
 							  ref, isl_set_dim(set, isl_dim_param) - ref);
 
-		isl_pw_qpolynomial *card_trans_set = isl_set_card(trans_set);
+		isl_pw_qpolynomial *card_trans_set = trahrhe_set_card(trans_set);
 
 		DataForChamberDecomposition decompose_data = {
 			.domain = set, .original_qp = piece, .result = nullptr};

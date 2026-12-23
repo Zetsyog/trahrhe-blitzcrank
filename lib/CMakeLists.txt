@@ -32,12 +32,21 @@ set(TRAHRHE_OWN_SOURCES
     trahrhe/codegen/pw.c
     trahrhe/codegen/maxcut.c
     trahrhe/codegen/isl_c.c
+    trahrhe/count/count.c
+    trahrhe/count/interp.c
+    trahrhe/count/qp.c
     trahrhe/solver/emit.c
     trahrhe/solver/poly.c
     trahrhe/solver/solve.c
     trahrhe/internal.c
     trahrhe/expr.c
     trahrhe/util.c)
+if(TRAHRHE_WITH_BARVINOK)
+  list(APPEND TRAHRHE_OWN_SOURCES trahrhe/count/barvinok.c)
+endif()
+if(TRAHRHE_COUNT_BACKEND STREQUAL "polylib")
+  list(APPEND TRAHRHE_OWN_SOURCES trahrhe/count/polylib.c)
+endif()
 
 # Create the library
 add_library(trahrhe STATIC ${TRAHRHE_OWN_SOURCES} ${TRAHRHE_REAL_ROOTS_TEXT_C})
@@ -50,9 +59,20 @@ target_include_directories(
                  $<BUILD_INTERFACE:${TRAHRHE_INCLUDE_DIR}>
                  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
-# The public header includes isl: barvinok (with isl, NTL, GMP) is a public
-# dependency
-target_link_libraries(trahrhe PUBLIC barvinok::barvinok)
+# The public header includes isl: barvinok (with isl, NTL, GMP), or isl alone
+# without barvinok, is a public dependency
+if(TRAHRHE_WITH_BARVINOK)
+  target_link_libraries(trahrhe PUBLIC barvinok::barvinok)
+  target_compile_definitions(trahrhe PRIVATE TRAHRHE_HAVE_BARVINOK)
+else()
+  target_link_libraries(trahrhe PUBLIC isl::isl)
+endif()
+if(TRAHRHE_COUNT_BACKEND STREQUAL "interp")
+  target_compile_definitions(trahrhe PRIVATE TRAHRHE_COUNT_INTERP)
+elseif(TRAHRHE_COUNT_BACKEND STREQUAL "polylib")
+  target_compile_definitions(trahrhe PRIVATE TRAHRHE_COUNT_POLYLIB)
+  target_link_libraries(trahrhe PUBLIC polylib::polylib)
+endif()
 
 # internal headers
 target_include_directories(trahrhe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

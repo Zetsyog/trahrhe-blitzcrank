@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <barvinok/isl.h>
 #include <isl/ctx.h>
 #include <isl/polynomial.h>
 #include <isl/set.h>
