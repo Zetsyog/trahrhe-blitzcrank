@@ -189,6 +189,8 @@ functions of the generated header.
 (`-n`) before and after the native solver replaced Maxima, and against the
 default dichotomic search: generation time, run time of the generated code
 (untiled and per tiling level) and fallbacks to the dichotomic search.
+[docs/inversion-benchmark.md](docs/inversion-benchmark.md) shows how the cost of
+both forms grows with the size of 2D, 3D and stencil domains.
 
 ## Contributors
 
